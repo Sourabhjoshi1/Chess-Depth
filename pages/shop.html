@@ -1,6 +1,6 @@
 ---
 title: "Chess Workbooks & Puzzle Books (PDF) for Kids and Adults | ChessDepth Shop"
-description: "Printable chess workbooks, puzzle books, 90-day improvement plans and opening repertoires from ChessDepth coaches. Instant PDF download, from $4.99, with 8 free packs. Pay in USD or SGD."
+description: "Printable chess workbooks, puzzle books, 90-day improvement plans and opening repertoires from ChessDepth coaches. Instant PDF download, from $4.99, plus 9 free packs. Pay in USD or SGD."
 permalink: /shop/
 page_css: shop
 crumb: Shop
@@ -49,7 +49,7 @@ crumb: Shop
       <p class="sp-path-h"><i class="fas fa-route"></i> Our coaches' suggested order for {{ s.name | downcase }}s</p>
       <ol class="sp-path-list">
         {%- for slug in s.path %}{% assign pp = site.products | where: "slug", slug | first %}{% if pp %}
-        <li><span class="sp-path-n">{{ forloop.index }}</span><div class="sp-path-t"><a href="{{ pp.url }}"><b>{{ pp.title }}</b></a><small>{{ pp.size }} · {{ pp.format }}</small></div><div class="sp-path-buy">{% include product-price.html p=pp %}{% include product-cta.html p=pp small=true %}</div></li>
+        <li><span class="sp-path-n">{{ forloop.index }}</span><div class="sp-path-t"><a href="{{ pp.url }}"><b>{{ pp.title | remove: " (Free)" }}</b></a><small>{{ pp.size }} · {{ pp.format }}</small></div><div class="sp-path-buy">{% include product-price.html p=pp %}{% include product-cta.html p=pp small=true %}</div></li>
         {%- endif %}{% endfor %}
       </ol>
     </div>
