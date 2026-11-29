@@ -15,12 +15,13 @@
     s.innerHTML = '₹99 <s class="sp-was">$' + s.getAttribute("data-usd") + '</s>';
   });
   var t = document.querySelector('.sp-trust li:nth-child(2) span');
+  var ic = document.querySelector('.sp-trust li:nth-child(2) i'); if (ic) ic.className = 'fas fa-rupee-sign';
   if (t) t.innerHTML = '<b>Every paid PDF just ₹99 in India</b>Special India price, applied automatically at checkout';
   var hero = document.querySelector('.sp-hero-in, .sp-detail-info');
   if (hero && !document.querySelector('.sp-in-banner')) {
     var b = document.createElement("p"); b.className = "sp-in-banner";
     b.innerHTML = '🇮🇳 <b>India price:</b> every paid PDF is just <b>₹99</b>. The discount is applied automatically when you tap Buy now.';
-    hero.appendChild(b);
+    var tr = hero.querySelector('.sp-trust, .sp-assure'); if (tr) hero.insertBefore(b, tr); else hero.appendChild(b);
   }
 })();
 </script>
