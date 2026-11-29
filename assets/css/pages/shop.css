@@ -219,3 +219,4 @@ html.dark .sp-clear, html.dark .sp-faq a { color: #a5b4fc; }
 .sp-sticky .sp-buy, .sp-sticky .sp-notify { background: #4f46e5; color: #fff; } .sp-sticky .sp-download { background: #16a34a; }
 @media (min-width: 860px) { .sp-sticky { display: none !important; } }
 html.dark .sp-sticky { background: #162032; } html.dark .sp-sticky-t b, html.dark .sp-next a b { color: #f1f5f9; } html.dark .sp-next { border-color: #3730a3; }
+@media (max-width: 859px) { body.sp-has-sticky .cda-fab { bottom: 84px; } body.sp-has-sticky .cda-fab-tip { display: none; } }

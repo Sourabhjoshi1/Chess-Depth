@@ -77,7 +77,7 @@ layout: default
 {%- assign sp_live = false -%}{%- if page.gumroad != "" and page.gumroad %}{% assign sp_live = true %}{% endif %}{%- if page.download != "" and page.download %}{% assign sp_live = true %}{% endif %}
 {%- if sp_live %}
 <div class="sp-sticky" id="sp-sticky" hidden><div class="sp-sticky-t"><b>{{ page.title | remove: " (Free)" }}</b>{% include product-price.html p=page %}</div>{% include product-cta.html p=page small=true %}</div>
-<script>(function(){var b=document.querySelector(".sp-detail-buy"),s=document.getElementById("sp-sticky"),f=document.querySelector("footer");if(!b||!s)return;function u(){var r=b.getBoundingClientRect(),fr=f?f.getBoundingClientRect().top:1e9;s.hidden=!(r.bottom<0&&fr>innerHeight);}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u();})();</script>
+<script>(function(){var b=document.querySelector(".sp-detail-buy"),s=document.getElementById("sp-sticky"),f=document.querySelector("footer");if(!b||!s)return;function u(){var r=b.getBoundingClientRect(),fr=f?f.getBoundingClientRect().top:1e9;s.hidden=!(r.bottom<0&&fr>innerHeight);document.body.classList.toggle("sp-has-sticky",!s.hidden);}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u();})();</script>
 {%- endif %}
 {%- assign related = site.products | where: "category", page.category | sort: "order" -%}
 {%- if related.size > 1 %}
