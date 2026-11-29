@@ -1,0 +1,19 @@
+{
+ "date": "2026-11-29",
+ "fen": "8/8/4kpp1/3p1b2/p6P/2B5/6P1/6K1 b - - 0 1",
+ "move": "Bh3",
+ "mark": "!!",
+ "line": [
+  "gxh3",
+  "Kf5",
+  "Kf2",
+  "Ke4",
+  "Bxf6",
+  "d4"
+ ],
+ "white": "Veselin Topalov",
+ "black": "Alexei Shirov",
+ "event": "Linares 1998",
+ "explain": "The bishop was blocking f5, the king's road to the centre. Bh3!! clears it with tempo: if White ignores it, Bxg2 follows. Black's king then marches Kf5-e4-d3, and White's lone bishop cannot stop both the a- and d-pawns.",
+ "idea": "In the endgame, time often matters more than material."
+}
