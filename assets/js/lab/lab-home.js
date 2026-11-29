@@ -33,7 +33,7 @@ async function today(st, prog) {
   if (learnStep) { const t = plan.find((x) => x.id === "learn"); t.href = learnStep[0]; t.sub = learnStep[2]; }
   const days = prog.streak.count || 0, trainedToday = got > 0;
   const streakLine = trainedToday ? `<i class="fas fa-fire"></i> ${days}-day streak` : days ? `<i class="fas fa-fire"></i> Train today to keep your ${days}-day streak` : `<i class="fas fa-fire"></i> Start a streak today`;
-  const earned = BADGES.filter((b) => prog.badges[b.id]), next = BADGES.filter((b) => !prog.badges[b.id]).slice(0, 3);
+  const earned = BADGES.filter((b) => prog.badges[b.id]), seen = new Set(), next = BADGES.filter((b) => { const fam = b.id.replace(/-[^-]+$/, ""); if (prog.badges[b.id] || seen.has(fam)) return false; seen.add(fam); return true; }).slice(0, 3);
   box.innerHTML = `<div class="lab-today-head"><div><p class="lab-hero-kicker">Today</p><h2 class="lab-h2">Welcome back, ${esc(firstName(st.user))}</h2></div>
       <div class="lab-today-goal"><div class="lab-ring" style="--p:${pct}"><span>${got}<small>/${goal}</small></span></div><div><b>${got >= goal ? "Daily goal reached!" : "Daily goal"}</b><p>${got >= goal ? "Great work. Anything more is a bonus." : `${goal - got} more points today`}</p><p class="lab-streak-line${!trainedToday && days ? " is-risk" : ""}">${streakLine}</p></div></div></div>
     <div class="lab-plan${planDone ? " is-done" : ""}">
