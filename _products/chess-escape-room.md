@@ -8,7 +8,7 @@ format: "PDF · 18 pages"
 size: "20 puzzles + 5 secret codes"
 price_inr: ""
 price_usd: "6.99"
-gumroad: ""
+gumroad: "https://chessdepth.gumroad.com/l/chess-escape-room"
 glyph: "♔"
 badge: New
 description: "A chess adventure for kids: solve 20 puzzles to crack five secret codes, escape the rooms of Castle Caïssa and find the stolen crown."
