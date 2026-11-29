@@ -6,11 +6,11 @@ page_css: shop
 crumb: Shop
 ---
 {%- assign products = site.products | sort: "order" -%}
-{%- assign avail = "" | split: "" -%}{%- assign soon = "" | split: "" -%}{%- assign paid = 0 -%}{%- assign free = 0 -%}
+{%- assign freebies = "" | split: "" -%}{%- assign avail = "" | split: "" -%}{%- assign soon = "" | split: "" -%}{%- assign paid = 0 -%}{%- assign free = 0 -%}
 {%- for p in products -%}
   {%- assign ok = false -%}
   {%- if p.gumroad and p.gumroad != "" -%}{%- assign ok = true -%}{%- assign paid = paid | plus: 1 -%}{%- endif -%}
-  {%- if p.download and p.download != "" -%}{%- assign ok = true -%}{%- assign free = free | plus: 1 -%}{%- endif -%}
+  {%- if p.download and p.download != "" -%}{%- assign ok = true -%}{%- assign free = free | plus: 1 -%}{%- assign freebies = freebies | push: p -%}{%- endif -%}
   {%- if ok -%}{%- assign avail = avail | push: p -%}{%- else -%}{%- assign soon = soon | push: p -%}{%- endif -%}
 {%- endfor -%}
 {%- assign avail_cats = avail | map: "category" | uniq -%}
@@ -84,7 +84,6 @@ crumb: Shop
   {%- endfor %}
   <p class="sp-empty" hidden>No products of this type for that level yet. <button type="button" class="sp-clear" data-clear>Show all levels</button></p>
 
-  {%- assign freebies = avail | where_exp: "p", "p.download != nil and p.download != ''" %}
   <section id="free" class="sp-free" aria-labelledby="sp-free-h">
     <div>
       <h2 class="sp-h2" id="sp-free-h"><i class="fas fa-gift"></i> Try us free first</h2>
