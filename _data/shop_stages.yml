@@ -1,0 +1,22 @@
+# "Find your level" on /shop/. Each product lists its stages in _products/*.md (stages: "beginner club").
+# path: a suggested order to work through, by product file name (free first).
+- id: new
+  name: New to chess
+  hint: Learning the rules
+  icon: fa-seedling
+  path: [chess-from-zero, foundation-worksheets, plan-beginner]
+- id: beginner
+  name: Beginner
+  hint: Up to about 1200
+  icon: fa-chess-pawn
+  path: [beginners-complete-pack, checkmate-patterns, italian-repertoire]
+- id: club
+  name: Club player
+  hint: About 1200 to 1600
+  icon: fa-chess-knight
+  path: [cct-workbook, tactics-by-theme, plan-1200-1600]
+- id: tournament
+  name: Tournament player
+  hint: About 1600 and up
+  icon: fa-trophy
+  path: [pawn-structures, advanced-worksheets, plan-1600-1900]

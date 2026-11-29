@@ -1,5 +1,6 @@
 ---
 title: "Opening Basics: Every Major Opening from Both Sides (Free)"
+stages: "beginner club"
 category: "openings"
 order: 0
 level: "All levels · beginners to club players"

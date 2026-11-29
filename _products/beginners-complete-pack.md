@@ -1,5 +1,6 @@
 ---
 title: "Beginner's Complete Pack (Free)"
+stages: "beginner"
 category: worksheets
 order: -1
 level: Knows the rules · roughly 400–1100 rating

@@ -16,8 +16,12 @@ layout: default
         {%- if page.size != "" and page.size %}<li><i class="fas fa-layer-group"></i> {{ page.size }}</li>{% endif %}
       </ul>
       <div class="sp-detail-buy">{% include product-price.html p=p %}{% include product-cta.html p=p %}</div>
-      {%- if page.download != "" and page.download %}<p class="sp-detail-note">Free PDF download · No sign-up needed · Print on A4</p>
-      {%- elsif page.gumroad == "" or page.gumroad == nil %}<p class="sp-detail-note">This product is being prepared. Tap Notify me and we'll message you when it's ready.</p>{% else %}<p class="sp-detail-note">Secure checkout by Gumroad · Instant download</p>{% endif %}
+      {%- if page.download != "" and page.download %}
+      <ul class="sp-assure"><li><i class="fas fa-gift"></i> Free PDF, no sign-up</li><li><i class="fas fa-print"></i> Prints on US Letter or A4</li><li><i class="fas fa-check-double"></i> Answers checked with Stockfish</li></ul>
+      {%- elsif page.gumroad == "" or page.gumroad == nil %}<p class="sp-detail-note">This product is being prepared. Tap Notify me and we'll message you when it's ready.</p>
+      {%- else %}
+      <ul class="sp-assure"><li><i class="fas fa-bolt"></i> Instant PDF download</li><li><i class="fas fa-lock"></i> Secure checkout by Gumroad</li><li><i class="fas fa-globe-americas"></i> Pay in USD, SGD or your currency</li><li><i class="fas fa-print"></i> Prints on US Letter or A4</li><li><i class="fas fa-shield-alt"></i> Faulty file? Fixed or refunded within 7 days</li></ul>
+      {%- endif %}
     </div>
   </div>
 </section>
@@ -44,6 +48,19 @@ layout: default
     {%- endif %}
   </div>
   <aside class="sp-side">
+    {%- assign nxt = nil -%}{%- assign nxt_stage = nil -%}
+    {%- for st in site.data.shop_stages -%}{%- for slug in st.path -%}
+      {%- if slug == page.slug and nxt == nil -%}{%- assign i = forloop.index0 | plus: 1 -%}{%- assign ns = st.path[i] -%}
+        {%- if ns -%}{%- assign nxt = site.products | where: "slug", ns | first -%}{%- assign nxt_stage = st -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}{%- endfor %}
+    {%- if nxt %}
+    <div class="sp-side-card sp-next">
+      <p class="sp-side-h"><i class="fas fa-route"></i> Next step for {{ nxt_stage.name | downcase }}s</p>
+      <p><a href="{{ nxt.url }}"><b>{{ nxt.title }}</b></a><br>{{ nxt.description | truncatewords: 18 }}</p>
+      <div class="sp-next-buy">{% include product-price.html p=nxt %}<a href="{{ nxt.url }}" class="sp-more">See it <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+    {%- endif %}
     <div class="sp-side-card">
       <p class="sp-side-h">Want a coach to guide you?</p>
       <p>Our classes use the same curriculum, with live feedback and game reviews.</p>
@@ -57,6 +74,11 @@ layout: default
   </aside>
 </div>
 
+{%- assign sp_live = false -%}{%- if page.gumroad != "" and page.gumroad %}{% assign sp_live = true %}{% endif %}{%- if page.download != "" and page.download %}{% assign sp_live = true %}{% endif %}
+{%- if sp_live %}
+<div class="sp-sticky" id="sp-sticky" hidden><div class="sp-sticky-t"><b>{{ page.title | remove: " (Free)" }}</b>{% include product-price.html p=page %}</div>{% include product-cta.html p=page small=true %}</div>
+<script>(function(){var b=document.querySelector(".sp-detail-buy"),s=document.getElementById("sp-sticky");if(!b||!s||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){s.hidden=e[0].isIntersecting||e[0].boundingClientRect.top>0;}).observe(b);})();</script>
+{%- endif %}
 {%- assign related = site.products | where: "category", page.category | sort: "order" -%}
 {%- if related.size > 1 %}
 <section class="cd-wrap sp-related">

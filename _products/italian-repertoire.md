@@ -1,5 +1,6 @@
 ---
 title: "1.e4 Starter Repertoire: The Italian Game"
+stages: "beginner club"
 category: "openings"
 order: 1
 level: "Beginners to club players, up to about 1600"

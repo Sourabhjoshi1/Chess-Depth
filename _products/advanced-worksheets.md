@@ -1,5 +1,6 @@
 ---
 title: "Advanced Worksheet Pack"
+stages: "tournament"
 category: "worksheets"
 order: 3
 level: "Rated tournament players, roughly 1500–2000"

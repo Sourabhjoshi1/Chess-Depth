@@ -1,5 +1,6 @@
 ---
 title: "Chess from Zero: Absolute Beginner's Pack (Free)"
+stages: "new"
 category: worksheets
 order: -2
 level: Complete beginners · no rating needed

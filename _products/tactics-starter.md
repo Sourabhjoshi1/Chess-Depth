@@ -1,5 +1,6 @@
 ---
 title: Tactics Starter Pack (Free)
+stages: "beginner"
 category: puzzles
 order: 1
 level: 600–1400 rating

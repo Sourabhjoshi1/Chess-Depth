@@ -1,5 +1,6 @@
 ---
 title: Checks, Captures and Threats Workbook (Free)
+stages: "beginner club"
 category: puzzles
 order: 2
 level: Beginners to club players

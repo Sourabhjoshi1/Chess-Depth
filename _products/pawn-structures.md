@@ -1,5 +1,6 @@
 ---
 title: "Understanding Pawn Structures (Free)"
+stages: "club tournament"
 category: "openings"
 order: 1
 level: "Improving players · roughly 800 to 1800"

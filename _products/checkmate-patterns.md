@@ -1,5 +1,6 @@
 ---
 title: "100 Checkmate Patterns"
+stages: "beginner club"
 category: "puzzles"
 order: 2
 level: "Beginners to club players, roughly 500–1700"

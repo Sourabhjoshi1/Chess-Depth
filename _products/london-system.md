@@ -1,5 +1,6 @@
 ---
 title: "The London System for Club Players"
+stages: "club"
 category: "openings"
 order: 3
 level: "Club players, roughly 1000–1800"

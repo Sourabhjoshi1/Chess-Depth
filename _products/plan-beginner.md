@@ -1,5 +1,6 @@
 ---
 title: "90-Day Improvement Plan: Beginner to 1200"
+stages: "new beginner"
 category: "plans"
 order: 1
 level: "New players and children, unrated to about 1200"

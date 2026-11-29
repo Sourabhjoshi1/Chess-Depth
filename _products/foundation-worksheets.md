@@ -1,5 +1,6 @@
 ---
 title: Foundation Worksheets (Free)
+stages: "new beginner"
 category: worksheets
 order: 1
 level: Level 1 · 0–1100 rating

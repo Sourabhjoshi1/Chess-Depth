@@ -1,5 +1,6 @@
 ---
 title: "Essential Endgames Workbook"
+stages: "club tournament"
 category: "puzzles"
 order: 4
 level: "Club players, roughly 1000–1800"

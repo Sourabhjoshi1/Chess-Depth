@@ -1,41 +1,72 @@
 ---
-title: "Chess Shop: Worksheets, Plans, Puzzles & Openings | ChessDepth"
-description: "Digital chess products from ChessDepth: printable worksheet packs, 90-day improvement plans, puzzle collections and opening repertoires. Instant download."
+title: "Chess Workbooks & Puzzle Books (PDF) for Kids and Adults | ChessDepth Shop"
+description: "Printable chess workbooks, puzzle books, 90-day improvement plans and opening repertoires from ChessDepth coaches. Instant PDF download, from $4.99, with 8 free packs. Pay in USD or SGD."
 permalink: /shop/
 page_css: shop
 crumb: Shop
 ---
 {%- assign products = site.products | sort: "order" -%}
-{%- assign live = products | where_exp: "p", "p.gumroad != ''" -%}
-{%- assign avail = "" | split: "" -%}{%- assign soon = "" | split: "" -%}
+{%- assign avail = "" | split: "" -%}{%- assign soon = "" | split: "" -%}{%- assign paid = 0 -%}{%- assign free = 0 -%}
 {%- for p in products -%}
   {%- assign ok = false -%}
-  {%- if p.gumroad and p.gumroad != "" -%}{%- assign ok = true -%}{%- endif -%}
-  {%- if p.download and p.download != "" -%}{%- assign ok = true -%}{%- endif -%}
+  {%- if p.gumroad and p.gumroad != "" -%}{%- assign ok = true -%}{%- assign paid = paid | plus: 1 -%}{%- endif -%}
+  {%- if p.download and p.download != "" -%}{%- assign ok = true -%}{%- assign free = free | plus: 1 -%}{%- endif -%}
   {%- if ok -%}{%- assign avail = avail | push: p -%}{%- else -%}{%- assign soon = soon | push: p -%}{%- endif -%}
 {%- endfor -%}
 {%- assign avail_cats = avail | map: "category" | uniq -%}
-{% include page-hero.html eyebrow="ChessDepth Shop" title="Train at home with our material" lead="Printable worksheet packs, day-by-day improvement plans, puzzle collections and opening repertoires, written by our coaches and used in our classes." %}
+{%- assign prices = avail | where_exp: "p", "p.price_usd != ''" | map: "price_usd" | sort -%}
 
-<section class="sp-steps-wrap">
-  <ol class="sp-steps cd-wrap">
-    <li><i class="fas fa-shopping-bag"></i><div><b>Choose a product</b><span>Every product shows its level and what's inside.</span></div></li>
-    <li><i class="fas fa-lock"></i><div><b>Free or secure checkout</b><span>Free packs download straight away. Paid packs: UPI, cards or PayPal via Gumroad.</span></div></li>
-    <li><i class="fas fa-download"></i><div><b>Print and train</b><span>Every PDF is made for A4, with full solutions and explanations.</span></div></li>
-  </ol>
+<section class="sp-hero cd-hero-bg">
+  <div class="cd-wrap sp-hero-in">
+    <p class="cd-hero-eyebrow">ChessDepth Shop</p>
+    <h1 class="sp-hero-title">Chess workbooks that make practice at home count</h1>
+    <p class="sp-hero-lead">Printable puzzle books, workbooks, 90-day plans and opening repertoires, written by our coaches and used in our live classes. Download instantly and start today.</p>
+    <div class="sp-hero-cta">
+      <a href="#level" class="sp-hero-btn"><i class="fas fa-compass"></i> Find the right pack for your level</a>
+      <a href="#free" class="sp-hero-link">Or start with a free pack <i class="fas fa-arrow-down"></i></a>
+    </div>
+    <ul class="sp-trust" aria-label="Why buy from ChessDepth">
+      <li><i class="fas fa-bolt"></i><span><b>Instant PDF download</b>Delivered by email and kept in your library</span></li>
+      <li><i class="fas fa-dollar-sign"></i><span><b>From ${{ prices.first }}, priced in US dollars</b>Pay in USD, SGD or your own currency</span></li>
+      <li><i class="fas fa-print"></i><span><b>Prints on US Letter or A4</b>Made for printing and writing on</span></li>
+      <li><i class="fas fa-check-double"></i><span><b>Every puzzle engine-checked</b>Full answers that explain the idea</span></li>
+    </ul>
+  </div>
 </section>
 
 <div class="cd-wrap sp-page">
-  {%- if avail_cats.size > 1 %}
-  <nav class="sp-filters" aria-label="Product categories">
-    <button type="button" class="sp-chip is-active" data-filter="all" aria-pressed="true">All</button>
-    {%- for c in site.data.shop %}
-    {%- if avail_cats contains c.id %}
-    <button type="button" class="sp-chip" data-filter="{{ c.id }}" aria-pressed="false"><i class="fas {{ c.icon }}"></i> {{ c.name }}</button>
-    {%- endif %}
+
+  <section id="level" class="sp-level" aria-labelledby="sp-level-h">
+    <h2 class="sp-h2" id="sp-level-h">Find your level</h2>
+    <p class="sp-sub">Pick where you are now. We'll show what to work through first and filter the shop for you.</p>
+    <div class="sp-stages" role="group" aria-label="Player level">
+      {%- for s in site.data.shop_stages %}
+      <button type="button" class="sp-stage" data-stage="{{ s.id }}" aria-pressed="false"><i class="fas {{ s.icon }}"></i><b>{{ s.name }}</b><small>{{ s.hint }}</small></button>
+      {%- endfor %}
+    </div>
+    {%- for s in site.data.shop_stages %}
+    <div class="sp-path" data-path="{{ s.id }}" hidden>
+      <p class="sp-path-h"><i class="fas fa-route"></i> Our coaches' suggested order for {{ s.name | downcase }}s</p>
+      <ol class="sp-path-list">
+        {%- for slug in s.path %}{% assign pp = site.products | where: "slug", slug | first %}{% if pp %}
+        <li><span class="sp-path-n">{{ forloop.index }}</span><div class="sp-path-t"><a href="{{ pp.url }}"><b>{{ pp.title }}</b></a><small>{{ pp.size }} · {{ pp.format }}</small></div><div class="sp-path-buy">{% include product-price.html p=pp %}{% include product-cta.html p=pp small=true %}</div></li>
+        {%- endif %}{% endfor %}
+      </ol>
+    </div>
     {%- endfor %}
-  </nav>
-  {%- endif %}
+  </section>
+
+  <div class="sp-toolbar" id="products">
+    {%- if avail_cats.size > 1 %}
+    <nav class="sp-filters" aria-label="Product type">
+      <button type="button" class="sp-chip is-active" data-filter="all" aria-pressed="true">All products</button>
+      {%- for c in site.data.shop %}{% if avail_cats contains c.id %}
+      <button type="button" class="sp-chip" data-filter="{{ c.id }}" aria-pressed="false"><i class="fas {{ c.icon }}"></i> {{ c.name }}</button>
+      {%- endif %}{% endfor %}
+    </nav>
+    {%- endif %}
+    <p class="sp-count" aria-live="polite"><span id="sp-n">{{ avail.size }}</span> products<span id="sp-stage-label"></span> <button type="button" id="sp-clear" class="sp-clear" hidden>Show all levels</button></p>
+  </div>
 
   {%- for c in site.data.shop %}
   {%- assign items = avail | where: "category", c.id %}
@@ -51,6 +82,20 @@ crumb: Shop
   </section>
   {%- endif %}
   {%- endfor %}
+  <p class="sp-empty" hidden>No products of this type for that level yet. <button type="button" class="sp-clear" data-clear>Show all levels</button></p>
+
+  {%- assign freebies = avail | where_exp: "p", "p.download != nil and p.download != ''" %}
+  <section id="free" class="sp-free" aria-labelledby="sp-free-h">
+    <div>
+      <h2 class="sp-h2" id="sp-free-h"><i class="fas fa-gift"></i> Try us free first</h2>
+      <p>{{ freebies.size }} complete packs, free to download with no sign-up. See how we teach before you buy anything.</p>
+    </div>
+    <ul class="sp-free-list">
+      {%- for p in freebies %}
+      <li><a href="{{ p.url }}"><span class="sp-free-glyph" aria-hidden="true">{{ p.glyph | default: "♞" }}</span><span><b>{{ p.title | remove: " (Free)" }}</b><small>{{ p.size }}</small></span></a></li>
+      {%- endfor %}
+    </ul>
+  </section>
 
   {%- if soon.size > 0 %}
   <section class="sp-soon" aria-labelledby="sp-soon-h">
@@ -64,30 +109,71 @@ crumb: Shop
   </section>
   {%- endif %}
 
-  {%- if site.shop.gumroad_profile != "" and site.shop.gumroad_profile %}
-  <p class="sp-all"><a href="{{ site.shop.gumroad_profile }}" target="_blank" rel="noopener">See all products on Gumroad <i class="fas fa-external-link-alt"></i></a></p>
-  {%- endif %}
+  <section class="sp-coach" aria-labelledby="sp-coach-h">
+    <div>
+      <h2 id="sp-coach-h">Rather learn with a coach?</h2>
+      <p>The same curriculum, taught live online by our coaches, one-to-one or in small groups of 2 to 4. Class times are arranged around your time zone, including US and Singapore evenings and weekends.</p>
+    </div>
+    <div class="sp-coach-cta">
+      <a href="/register/" class="sp-hero-btn"><i class="fas fa-chalkboard-teacher"></i> Book a free demo class</a>
+      <a href="/courses/" class="sp-coach-link">See classes and fees <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
 
   <section class="sp-faq" aria-labelledby="sp-faq-h">
     <h2 class="sp-h2" id="sp-faq-h">Questions</h2>
-    <details><summary>How do I receive the files?</summary><p>Right after payment you get a download link by email, and the files stay in your free Gumroad library so you can download them again any time.</p></details>
-    <details><summary>Can I pay in rupees with UPI?</summary><p>Yes. Prices are shown in rupees for buyers in India, and Gumroad also accepts cards and PayPal from other countries in your own currency.</p></details>
-    <details><summary>Can I print the worksheets?</summary><p>Yes. All PDFs are made to print on A4 paper, for your own use and your own students' practice.</p></details>
-    <details><summary>Are these the same as the material in your classes?</summary><p>They come from the same curriculum. Classes add a coach, live feedback and game reviews; the products are for practising on your own.</p></details>
-    <details><summary>A product says "Coming soon". Can I get it?</summary><p>Tap <b>Notify me</b> and send us the WhatsApp message. We'll tell you as soon as it's ready.</p></details>
+    <details><summary>How do I get my files?</summary><p>Checkout is handled by Gumroad. Right after paying you can download the PDF, and you also get the link by email. The files stay in your free Gumroad library, so you can download them again on any device.</p></details>
+    <details><summary>Which currencies and payment methods can I use?</summary><p>Prices are set in US dollars. At checkout Gumroad shows the amount in your own currency (for example SGD in Singapore) and accepts major credit and debit cards and PayPal.</p></details>
+    <details><summary>Will it print on US Letter paper?</summary><p>Yes. The PDFs are laid out on A4. On US Letter, choose "Fit to page" (or "Shrink to fit") in the print dialog and everything fits with a slightly wider margin. They also work on a tablet with a note-taking app.</p></details>
+    <details><summary>What age are they for?</summary><p>Each product shows the level it suits. Children who are learning the rules, from about 5 or 6 with a parent's help, should start with Chess from Zero. Older children and adults can use the "Find your level" picker above.</p></details>
+    <details><summary>I'm a coach or a school. Can I use them with my students?</summary><p>Yes, you can print copies for the students you teach yourself. Please don't share or resell the files publicly. For a whole school or club, message us on WhatsApp and we'll arrange it.</p></details>
+    <details><summary>What if a file has a problem?</summary><p>Digital files can't be returned, but if a file is faulty, incomplete or doesn't match its description, tell us within 7 days and we'll fix it or refund you in full. See our <a href="/refunds/">refund policy</a>.</p></details>
+    <details><summary>Are these the same as the material in your classes?</summary><p>Yes, they come from the same curriculum. Classes add a coach, live feedback and reviews of your own games; the products are for practising on your own between classes or instead of them.</p></details>
   </section>
 </div>
-{%- if live.size > 0 %}
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"ChessDepth Shop","url":"{{ page.url | absolute_url }}","description":{{ page.description | jsonify }},
+ "mainEntity":{"@type":"ItemList","numberOfItems":{{ avail.size }},"itemListElement":[{% for p in avail %}{"@type":"ListItem","position":{{ forloop.index }},"url":"{{ p.url | absolute_url }}","name":{{ p.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}}
+</script>
+{%- if paid > 0 %}
 <script src="https://gumroad.com/js/gumroad.js" defer></script>
 {%- endif %}
 <script>
 (function () {
-  var chips = document.querySelectorAll(".sp-chip"), groups = document.querySelectorAll(".sp-group");
-  function show(f) {
-    chips.forEach(function (c) { var on = c.getAttribute("data-filter") === f; c.classList.toggle("is-active", on); c.setAttribute("aria-pressed", on); });
-    groups.forEach(function (g) { g.hidden = f !== "all" && g.getAttribute("data-cat") !== f; });
+  var chips = document.querySelectorAll(".sp-chip"), groups = document.querySelectorAll(".sp-group"), stages = document.querySelectorAll(".sp-stage"),
+      paths = document.querySelectorAll(".sp-path"), cards = document.querySelectorAll(".sp-group .sp-card"), clears = document.querySelectorAll(".sp-clear"),
+      cat = "all", stage = "", names = {};
+  stages.forEach(function (b) { names[b.getAttribute("data-stage")] = b.querySelector("b").textContent; });
+  function apply() {
+    var n = 0;
+    chips.forEach(function (c) { var on = c.getAttribute("data-filter") === cat; c.classList.toggle("is-active", on); c.setAttribute("aria-pressed", on); });
+    stages.forEach(function (b) { var on = b.getAttribute("data-stage") === stage; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on); });
+    paths.forEach(function (p) { p.hidden = p.getAttribute("data-path") !== stage; });
+    cards.forEach(function (c) { var ok = !stage || (" " + c.getAttribute("data-stages") + " ").indexOf(" " + stage + " ") > -1; c.hidden = !ok; });
+    groups.forEach(function (g) {
+      var vis = g.querySelectorAll(".sp-card:not([hidden])").length;
+      g.hidden = (cat !== "all" && g.getAttribute("data-cat") !== cat) || vis === 0;
+      if (!g.hidden) n += vis;
+    });
+    document.getElementById("sp-n").textContent = n;
+    document.getElementById("sp-stage-label").textContent = stage ? " for " + names[stage].toLowerCase() + "s" : "";
+    clears.forEach(function (c) { c.hidden = !stage; });
+    document.querySelector(".sp-empty").hidden = n > 0;
+    try { var h = [stage, cat !== "all" ? cat : ""].filter(Boolean).join("-"); history.replaceState(null, "", h ? "#" + h : location.pathname); } catch (e) {}
   }
-  chips.forEach(function (c) { c.addEventListener("click", function () { var f = c.getAttribute("data-filter"); show(f); try { history.replaceState(null, "", f === "all" ? location.pathname : "#" + f); } catch (e) {} }); });
-  var h = location.hash.slice(1); if (h && document.querySelector('.sp-chip[data-filter="' + h + '"]')) show(h);
+  chips.forEach(function (c) { c.addEventListener("click", function () { cat = c.getAttribute("data-filter"); apply(); }); });
+  stages.forEach(function (b) { b.addEventListener("click", function () { var s = b.getAttribute("data-stage"); stage = stage === s ? "" : s; apply(); if (stage && typeof window.gtag === "function") gtag("event", "shop_level_select", { level: stage }); }); });
+  clears.forEach(function (c) { c.addEventListener("click", function () { stage = ""; apply(); }); });
+  document.querySelector(".sp-empty").hidden = true;
+  // deep links: #club, #puzzles, #club-puzzles
+  var h = location.hash.slice(1);
+  if (h) {
+    h.split("-").forEach(function (part) {
+      if (names[part]) stage = part;
+      if (document.querySelector('.sp-chip[data-filter="' + part + '"]')) cat = part;
+    });
+    if (stage || cat !== "all") apply();
+  }
 })();
 </script>

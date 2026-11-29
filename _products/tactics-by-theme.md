@@ -1,5 +1,6 @@
 ---
 title: "150 Tactics by Theme"
+stages: "club"
 category: "puzzles"
 order: 3
 level: "Club players, roughly 1000–1800"

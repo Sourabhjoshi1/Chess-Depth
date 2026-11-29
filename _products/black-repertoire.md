@@ -1,5 +1,6 @@
 ---
 title: "Black Repertoire: Caro-Kann and Queen's Gambit Declined"
+stages: "club tournament"
 category: "openings"
 order: 2
 level: "Club players, roughly 1200–1900"

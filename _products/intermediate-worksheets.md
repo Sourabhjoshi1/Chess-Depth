@@ -1,5 +1,6 @@
 ---
 title: Intermediate Worksheets (Free)
+stages: "beginner club"
 category: worksheets
 order: 2
 level: Level 2 · 900–1500 rating
