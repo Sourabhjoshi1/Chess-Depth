@@ -1,6 +1,8 @@
 ---
 title: "Beginner's Complete Pack (Free)"
 stages: "beginner"
+image: "/assets/images/shop/beginners-complete-pack.jpg"
+seo_title: "Free Chess Workbook for Beginners: Tactics, Openings and Endgames (PDF) | ChessDepth"
 category: worksheets
 order: -1
 level: Knows the rules · roughly 400–1100 rating

@@ -1,6 +1,8 @@
 ---
 title: "1.e4 Starter Repertoire: The Italian Game"
 stages: "beginner club"
+image: "/assets/images/shop/italian-repertoire.jpg"
+seo_title: "Italian Game Opening Repertoire for White: 1.e4 Guide (PDF) | ChessDepth"
 category: "openings"
 order: 1
 level: "Beginners to club players, up to about 1600"

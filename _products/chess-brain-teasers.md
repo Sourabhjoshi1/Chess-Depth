@@ -1,6 +1,8 @@
 ---
 title: "Chess Brain Teasers: 25 Puzzles Beyond the Game"
 stages: "beginner club tournament"
+image: "/assets/images/shop/chess-brain-teasers.jpg"
+seo_title: "Chess Brain Teasers: Knight's Tours, Eight Queens and Logic Puzzles (PDF) | ChessDepth"
 category: "puzzles"
 order: 5
 level: "Curious players aged 8 and up · any rating"

@@ -1,6 +1,8 @@
 ---
 title: "Chess from Zero: Absolute Beginner's Pack (Free)"
 stages: "new"
+image: "/assets/images/shop/chess-from-zero.jpg"
+seo_title: "Chess from Zero: Free Chess Workbook for Absolute Beginners (PDF) | ChessDepth"
 category: worksheets
 order: -2
 level: Complete beginners · no rating needed

@@ -1,6 +1,8 @@
 ---
 title: Foundation Worksheets (Free)
 stages: "new beginner"
+image: "/assets/images/shop/foundation-worksheets.jpg"
+seo_title: "Free Chess Worksheets for Kids and Beginners (PDF) | ChessDepth"
 category: worksheets
 order: 1
 level: Level 1 · 0–1100 rating

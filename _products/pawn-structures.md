@@ -1,6 +1,8 @@
 ---
 title: "Understanding Pawn Structures (Free)"
 stages: "club tournament"
+image: "/assets/images/shop/pawn-structures.jpg"
+seo_title: "Chess Pawn Structures Explained: Free Guide (PDF) | ChessDepth"
 category: "openings"
 order: 1
 level: "Improving players · roughly 800 to 1800"

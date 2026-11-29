@@ -1,6 +1,8 @@
 ---
 title: "The London System for Club Players"
 stages: "club"
+image: "/assets/images/shop/london-system.jpg"
+seo_title: "London System Chess Opening Guide for Club Players (PDF) | ChessDepth"
 category: "openings"
 order: 3
 level: "Club players, roughly 1000–1800"

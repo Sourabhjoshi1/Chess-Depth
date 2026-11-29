@@ -3,7 +3,7 @@
 {%- if p.download != "" and p.download -%}
 <a href="{{ p.download }}" class="sp-buy sp-download{% if include.small %} sp-buy-sm{% endif %}" data-product="{{ p.title | escape }}" download><i class="fas fa-download"></i> Download free</a>
 {%- elsif p.gumroad != "" and p.gumroad -%}
-<a href="{{ p.gumroad }}" class="sp-buy{% if include.small %} sp-buy-sm{% endif %}" data-product="{{ p.title | escape }}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener">
+<a href="{{ p.gumroad }}" data-usd="{{ p.price_usd }}" class="sp-buy{% if include.small %} sp-buy-sm{% endif %}" data-product="{{ p.title | escape }}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener">
   {%- if p.price_inr == "0" %}<i class="fas fa-download"></i> Get it free{% else %}<i class="fas fa-shopping-bag"></i> Buy now{% endif %}</a>
 {%- else -%}
 {%- capture msg %}Hi, please tell me when "{{ p.title }}" is available in the ChessDepth Shop.{% endcapture -%}

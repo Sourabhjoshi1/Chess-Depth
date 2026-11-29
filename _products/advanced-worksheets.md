@@ -1,6 +1,8 @@
 ---
 title: "Advanced Worksheet Pack"
 stages: "tournament"
+image: "/assets/images/shop/advanced-worksheets.jpg"
+seo_title: "Advanced Chess Worksheets: Positional Play and Rook Endgames (PDF) | ChessDepth"
 category: "worksheets"
 order: 3
 level: "Rated tournament players, roughly 1500–2000"

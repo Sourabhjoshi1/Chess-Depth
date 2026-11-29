@@ -1,6 +1,8 @@
 ---
 title: Intermediate Worksheets (Free)
 stages: "beginner club"
+image: "/assets/images/shop/intermediate-worksheets.jpg"
+seo_title: "Free Intermediate Chess Worksheets: Forks, Pins and CCT (PDF) | ChessDepth"
 category: worksheets
 order: 2
 level: Level 2 · 900–1500 rating

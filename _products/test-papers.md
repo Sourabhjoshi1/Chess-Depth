@@ -1,6 +1,8 @@
 ---
 title: Evaluation Test Papers (Free)
 stages: "beginner"
+image: "/assets/images/shop/test-papers.jpg"
+seo_title: "Free Chess Test Papers with Answers for Students (PDF) | ChessDepth"
 category: worksheets
 order: 4
 level: Level 1 and 2

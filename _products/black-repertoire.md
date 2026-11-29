@@ -1,6 +1,8 @@
 ---
 title: "Black Repertoire: Caro-Kann and Queen's Gambit Declined"
 stages: "club tournament"
+image: "/assets/images/shop/black-repertoire.jpg"
+seo_title: "Caro-Kann and Queen's Gambit Declined Repertoire for Black (PDF) | ChessDepth"
 category: "openings"
 order: 2
 level: "Club players, roughly 1200–1900"

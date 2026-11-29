@@ -220,3 +220,11 @@ html.dark .sp-clear, html.dark .sp-faq a { color: #a5b4fc; }
 @media (min-width: 860px) { .sp-sticky { display: none !important; } }
 html.dark .sp-sticky { background: #162032; } html.dark .sp-sticky-t b, html.dark .sp-next a b { color: #f1f5f9; } html.dark .sp-next { border-color: #3730a3; }
 @media (max-width: 859px) { body.sp-has-sticky .cda-fab { bottom: 84px; } body.sp-has-sticky .cda-fab-tip { display: none; } }
+/* India pricing */
+.sp-was { font-size: .7em; font-weight: 500; color: #9ca3af; margin-left: .25rem; }
+.sp-in-banner { margin-top: 1.2rem; display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: .6rem; padding: .55rem .9rem; font-size: .92rem; color: #fff; }
+.sp-detail-buy .sp-was { color: #c7d2fe; }
+.sp-about { margin-top: 3.5rem; max-width: 52rem; }
+.sp-about p { color: #374151; line-height: 1.75; margin-top: .8rem; }
+.sp-about a { color: #4f46e5; font-weight: 600; text-decoration: underline; }
+html.dark .sp-about p { color: #a8b3c4; } html.dark .sp-about a { color: #a5b4fc; }

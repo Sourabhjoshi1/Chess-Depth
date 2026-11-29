@@ -1,6 +1,8 @@
 ---
 title: "Tournament Ready: The Chess Player's Toolkit (Free)"
 stages: "beginner club tournament"
+image: "/assets/images/shop/tournament-toolkit.jpg"
+seo_title: "Chess Tournament Checklist, Rules and Score Sheets: Free Toolkit (PDF) | ChessDepth"
 category: "plans"
 order: 0
 level: "Every level · players and parents"

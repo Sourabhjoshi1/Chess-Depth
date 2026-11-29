@@ -1,6 +1,8 @@
 ---
 title: Tactics Starter Pack (Free)
 stages: "beginner"
+image: "/assets/images/shop/tactics-starter.jpg"
+seo_title: "Free Chess Tactics Puzzles for Beginners: 30 Puzzles (PDF) | ChessDepth"
 category: puzzles
 order: 1
 level: 600–1400 rating

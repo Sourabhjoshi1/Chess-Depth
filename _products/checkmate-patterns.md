@@ -1,6 +1,8 @@
 ---
 title: "100 Checkmate Patterns"
 stages: "beginner club"
+image: "/assets/images/shop/checkmate-patterns.jpg"
+seo_title: "100 Checkmate Patterns: Chess Puzzle Book (PDF) | ChessDepth"
 category: "puzzles"
 order: 2
 level: "Beginners to club players, roughly 500–1700"

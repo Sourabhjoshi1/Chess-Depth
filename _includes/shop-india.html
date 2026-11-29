@@ -1,0 +1,26 @@
+{%- comment -%} India pricing: visitors in India (by device time zone) see every paid PDF at about ₹99. Each Buy link gets the Gumroad discount code for its price tier (codes set up in Gumroad > Checkout > Discounts). {%- endcomment -%}
+<script>
+(function () {
+  var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var forced = /[?&]region=in\b/.test(location.search), off = /[?&]region=(?!in\b)/.test(location.search);
+  if (off || !(forced || tz === "Asia/Kolkata" || tz === "Asia/Calcutta")) return;
+  var CODES = { "4.99": "INDIA99A", "5.99": "INDIA99B", "6.99": "INDIA99C", "7.99": "INDIA99D", "9.99": "INDIA99E" };
+  document.documentElement.classList.add("cd-in");
+  document.querySelectorAll('a.sp-buy[data-usd]').forEach(function (a) {
+    var c = CODES[a.getAttribute("data-usd")]; if (!c) return;
+    var u = a.getAttribute("href").split("?"); a.setAttribute("href", u[0].replace(/\/$/, "") + "/" + c + (u[1] ? "?" + u[1] : ""));
+  });
+  document.querySelectorAll('.sp-price[data-usd]').forEach(function (s) {
+    if (!CODES[s.getAttribute("data-usd")]) return;
+    s.innerHTML = '₹99 <s class="sp-was">$' + s.getAttribute("data-usd") + '</s>';
+  });
+  var t = document.querySelector('.sp-trust li:nth-child(2) span');
+  if (t) t.innerHTML = '<b>Every paid PDF just ₹99 in India</b>Special India price, applied automatically at checkout';
+  var hero = document.querySelector('.sp-hero-in, .sp-detail-info');
+  if (hero && !document.querySelector('.sp-in-banner')) {
+    var b = document.createElement("p"); b.className = "sp-in-banner";
+    b.innerHTML = '🇮🇳 <b>India price:</b> every paid PDF is just <b>₹99</b>. The discount is applied automatically when you tap Buy now.';
+    hero.appendChild(b);
+  }
+})();
+</script>

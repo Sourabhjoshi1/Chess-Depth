@@ -1,9 +1,28 @@
 ---
 title: "Chess Workbooks & Puzzle Books (PDF) for Kids and Adults | ChessDepth Shop"
-description: "Printable chess workbooks, puzzle books, 90-day improvement plans and opening repertoires from ChessDepth coaches. Instant PDF download, from $4.99, plus 9 free packs. Pay in USD or SGD."
+description: "Printable chess workbooks, puzzle books, 90-day improvement plans and opening repertoires from ChessDepth coaches. Instant PDF download, from $4.99, plus 10 free packs. Pay in USD or SGD."
 permalink: /shop/
 page_css: shop
 crumb: Shop
+faq:
+  - q: "How do I get my files after buying?"
+    a: "Checkout is handled by Gumroad. Right after paying you can download the PDF, and you also get the link by email. The files stay in your free Gumroad library, so you can download them again on any device."
+  - q: "Which currencies and payment methods can I use?"
+    a: "Prices are set in US dollars. At checkout Gumroad shows the amount in your own currency (for example SGD in Singapore) and accepts major credit and debit cards and PayPal."
+  - q: "Is there a special price in India?"
+    a: "Yes. Visitors in India see every paid PDF at about ₹99. The discount is applied automatically when you tap Buy now on this site."
+  - q: "Will the PDFs print on US Letter paper?"
+    a: "Yes. The PDFs are laid out on A4. On US Letter, choose \"Fit to page\" (or \"Shrink to fit\") in the print dialog and everything fits with a slightly wider margin. They also work on a tablet with a note-taking app."
+  - q: "What age are the chess workbooks for?"
+    a: "Each product shows the level it suits. Children learning the rules, from about 5 or 6 with a parent's help, should start with the free Chess from Zero pack. Children aged 7 to 12 love the Chess Escape Room. Older children and adults can use the \"Find your level\" picker."
+  - q: "I'm a chess coach or a school. Can I use them with my students?"
+    a: "Yes, you can print copies for the students you teach yourself. Please don't share or resell the files publicly. For a whole school or club, message us on WhatsApp and we'll arrange it."
+  - q: "What if a file has a problem?"
+    a: "Digital files can't be returned, but if a file is faulty, incomplete or doesn't match its description, tell us within 7 days and we'll fix it or refund you in full. See our [refund policy](/refunds/)."
+  - q: "Are these the same as the material in your chess classes?"
+    a: "Yes, they come from the same curriculum. Classes add a coach, live feedback and reviews of your own games; the PDFs are for practising on your own."
+image: /assets/images/og-shop.jpg
+image_alt: "ChessDepth Shop: printable chess workbooks and puzzle books"
 ---
 {%- assign products = site.products | sort: "order" -%}
 {%- assign freebies = "" | split: "" -%}{%- assign avail = "" | split: "" -%}{%- assign soon = "" | split: "" -%}{%- assign paid = 0 -%}{%- assign free = 0 -%}
@@ -119,16 +138,12 @@ crumb: Shop
     </div>
   </section>
 
-  <section class="sp-faq" aria-labelledby="sp-faq-h">
-    <h2 class="sp-h2" id="sp-faq-h">Questions</h2>
-    <details><summary>How do I get my files?</summary><p>Checkout is handled by Gumroad. Right after paying you can download the PDF, and you also get the link by email. The files stay in your free Gumroad library, so you can download them again on any device.</p></details>
-    <details><summary>Which currencies and payment methods can I use?</summary><p>Prices are set in US dollars. At checkout Gumroad shows the amount in your own currency (for example SGD in Singapore) and accepts major credit and debit cards and PayPal.</p></details>
-    <details><summary>Will it print on US Letter paper?</summary><p>Yes. The PDFs are laid out on A4. On US Letter, choose "Fit to page" (or "Shrink to fit") in the print dialog and everything fits with a slightly wider margin. They also work on a tablet with a note-taking app.</p></details>
-    <details><summary>What age are they for?</summary><p>Each product shows the level it suits. Children who are learning the rules, from about 5 or 6 with a parent's help, should start with Chess from Zero. Older children and adults can use the "Find your level" picker above.</p></details>
-    <details><summary>I'm a coach or a school. Can I use them with my students?</summary><p>Yes, you can print copies for the students you teach yourself. Please don't share or resell the files publicly. For a whole school or club, message us on WhatsApp and we'll arrange it.</p></details>
-    <details><summary>What if a file has a problem?</summary><p>Digital files can't be returned, but if a file is faulty, incomplete or doesn't match its description, tell us within 7 days and we'll fix it or refund you in full. See our <a href="/refunds/">refund policy</a>.</p></details>
-    <details><summary>Are these the same as the material in your classes?</summary><p>Yes, they come from the same curriculum. Classes add a coach, live feedback and reviews of your own games; the products are for practising on your own between classes or instead of them.</p></details>
+  <section class="sp-about" aria-labelledby="sp-about-h">
+    <h2 class="sp-h2" id="sp-about-h">Printable chess PDFs for every level</h2>
+    <p>The ChessDepth Shop has <b>chess workbooks for kids</b>, <b>chess puzzle books</b> with full solutions, day-by-day <b>chess training plans</b> and <b>opening repertoires</b>, all as printable PDFs you can download straight away. Everything is written by our coaches and taught in our live online classes, which run for families in the US, Singapore, the UK and India.</p>
+    <p>New to the game? Start with <a href="/shop/chess-from-zero/">Chess from Zero</a> and the <a href="/shop/chess-escape-room/">Chess Escape Room</a> for kids. Club players improve fastest with <a href="/shop/tactics-by-theme/">150 Tactics by Theme</a>, <a href="/shop/checkmate-patterns/">100 Checkmate Patterns</a> and the <a href="/shop/endgame-workbook/">Essential Endgames Workbook</a>. Playing a tournament soon? Download the free <a href="/shop/tournament-toolkit/">Tournament Ready toolkit</a>. Every puzzle is checked with Stockfish and every answer explains the idea, so you learn the pattern, not just the move.</p>
   </section>
+  <div class="sp-faq">{% include faq.html title="Questions about the Shop" %}</div>
 </div>
 
 <script type="application/ld+json">
@@ -176,3 +191,4 @@ crumb: Shop
   }
 })();
 </script>
+{% include shop-india.html %}

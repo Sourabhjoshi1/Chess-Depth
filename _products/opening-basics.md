@@ -1,6 +1,8 @@
 ---
 title: "Opening Basics: Every Major Opening from Both Sides (Free)"
 stages: "beginner club"
+image: "/assets/images/shop/opening-basics.jpg"
+seo_title: "Chess Openings for Beginners: 21 Openings Explained Free (PDF) | ChessDepth"
 category: "openings"
 order: 0
 level: "All levels · beginners to club players"
