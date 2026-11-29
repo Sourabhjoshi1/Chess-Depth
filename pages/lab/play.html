@@ -1,0 +1,61 @@
+---
+title: "Play Chess vs Computer: 8 Levels with Hints and Review | ChessDepth Chess Lab"
+description: "Play chess against the computer at eight levels, from complete beginner to expert. Get hints, take back moves, play out any position, and get a move-by-move review of your mistakes after each game."
+permalink: /lab/play/
+page_css: lab
+ads: false
+crumb: Play vs Computer
+head_scripts:
+  - src: "https://cdn.jsdelivr.net/npm/chessboard-element@1.2.0/bundled/chessboard-element.bundled.js"
+    type: module
+---
+{% include lab-bar.html %}
+<section class="cd-wrap lab-page">
+  <div id="lab-gate" class="lab-gate"><p class="lab-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading…</p></div>
+  <div id="lab-app" class="hidden">
+    <div class="pl-layout">
+      <div class="pl-board-col">
+        <div class="pl-player pl-top" id="pl-top"></div>
+        <chess-board id="pl-board" class="lab-board" draggable-pieces></chess-board>
+        <div class="pl-player pl-bottom" id="pl-bottom"></div>
+      </div>
+      <div class="pl-side">
+        <h1 class="lab-h1">Play vs computer</h1>
+        <div id="pl-setup" class="pl-setup">
+          <p class="pl-label">Level</p>
+          <div id="pl-levels" class="pl-levels" role="radiogroup" aria-label="Computer level"></div>
+          <p id="pl-level-note" class="pl-note"></p>
+          <p class="pl-label">You play</p>
+          <div class="op-modes pl-colors" role="radiogroup" aria-label="Your colour">
+            <button type="button" class="op-mode is-active" data-color="w" role="radio" aria-checked="true">White</button>
+            <button type="button" class="op-mode" data-color="r" role="radio" aria-checked="false">Random</button>
+            <button type="button" class="op-mode" data-color="b" role="radio" aria-checked="false">Black</button>
+          </div>
+          <p id="pl-fen-note" class="pl-note hidden"></p>
+          <button type="button" id="pl-start" class="lab-btn pl-start"><i class="fas fa-chess"></i>Start game</button>
+        </div>
+        <div id="pl-game" class="hidden">
+          <p id="pl-status" class="op-status"></p>
+          <div class="tt-actions">
+            <button type="button" id="pl-hint" class="lab-btn-o"><i class="far fa-lightbulb"></i>Hint</button>
+            <button type="button" id="pl-back" class="lab-btn-o"><i class="fas fa-undo"></i>Take back</button>
+            <button type="button" id="pl-flip" class="lab-btn-o" aria-label="Flip board"><i class="fas fa-sync-alt"></i>Flip</button>
+            <button type="button" id="pl-resign" class="lab-btn-o"><i class="far fa-flag"></i>Resign</button>
+          </div>
+          <ol id="pl-moves" class="pl-moves" aria-label="Moves"></ol>
+          <div id="pl-after" class="pl-after hidden">
+            <div class="tt-actions">
+              <button type="button" id="pl-review" class="lab-btn"><i class="fas fa-search"></i>Review my game</button>
+              <button type="button" id="pl-again" class="lab-btn-o"><i class="fas fa-redo"></i>New game</button>
+              <a id="pl-lichess" class="lab-btn-o" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i>Lichess</a>
+            </div>
+          </div>
+          <div id="pl-rv" class="pl-rv hidden" aria-live="polite"></div>
+        </div>
+        <div id="pl-record" class="pl-record"></div>
+        <p class="tt-points-note">Points: a win earns 10 + 5 × the level, a draw 5 + 2 × the level and a finished loss 3, for games of at least 8 moves (half for a win when you used hints). Your game is saved in this browser, so you can come back to it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module" src="/assets/js/lab/play.js?v={{ site.time | date: "%s" }}"></script>

@@ -27,3 +27,21 @@ export function bestMove(fen, movetime = 500) {
   return job;
 }
 export function newGame() { if (worker) worker.postMessage("ucinewgame"); }
+
+// Play at a chosen strength. opts: { skill (0-20), elo (1320-3190), depth, movetime }. Returns { move, score }.
+export function engineMove(fen, opts = {}) {
+  const job = queue.then(() => loadEngine()).then((w) => new Promise((resolve) => {
+    let score = null;
+    w.onmessage = (e) => {
+      const l = String(e.data);
+      const m = l.match(/ score (cp|mate) (-?\d+)/); if (m) score = m[1] === "cp" ? { cp: Number(m[2]) } : { mate: Number(m[2]) };
+      if (l.startsWith("bestmove")) resolve({ move: l.split(" ")[1], score });
+    };
+    if (opts.elo) { w.postMessage("setoption name Skill Level value 20"); w.postMessage("setoption name UCI_LimitStrength value true"); w.postMessage(`setoption name UCI_Elo value ${opts.elo}`); }
+    else { w.postMessage("setoption name UCI_LimitStrength value false"); w.postMessage(`setoption name Skill Level value ${opts.skill == null ? 20 : opts.skill}`); }
+    w.postMessage(`position fen ${fen}`);
+    w.postMessage(opts.depth ? `go depth ${opts.depth}` : `go movetime ${opts.movetime || 300}`);
+  }));
+  queue = job.catch(() => {});
+  return job;
+}

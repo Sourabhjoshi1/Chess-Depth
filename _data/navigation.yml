@@ -33,7 +33,7 @@
     - title: Chess Lab home
       url: /lab/
       icon: fa-flask
-      desc: Your training, points and daily goal
+      desc: Today's training plan, streak and badges
     - title: Courses
       url: /lab/courses/
       icon: fa-graduation-cap
@@ -46,6 +46,10 @@
       url: /lab/tactics/
       icon: fa-bolt
       desc: Tactics trainer, Depth Dive and Depth Sprint
+    - title: Play vs computer
+      url: /lab/play/
+      icon: fa-chess
+      desc: Eight levels, hints and a game review
     - title: Blindfold trainer
       url: /blindfold/
       icon: fa-eye-slash

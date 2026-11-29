@@ -1,6 +1,6 @@
 ---
 title: "My Progress | ChessDepth Chess Lab"
-description: "Your ChessDepth Chess Lab progress: points, level, streak, puzzle rating, tactical strengths, openings and the weekly leaderboard."
+description: "Your ChessDepth Chess Lab progress: weekly summary, points, level, streak, puzzle rating, tactical strengths, games against the computer, badges and a report to share with parents and coaches."
 permalink: /lab/progress/
 page_css: lab
 ads: false
@@ -10,7 +10,9 @@ crumb: My Progress
 <section class="cd-wrap lab-page">
   <div id="lab-gate" class="lab-gate"><p class="lab-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading…</p></div>
   <div id="lab-app" class="hidden">
-    <h1 class="lab-h1">My progress</h1>
+    <div class="pd-head"><h1 class="lab-h1">My progress</h1>
+      <div class="pd-head-act"><button type="button" id="pd-report-btn" class="lab-btn"><i class="fas fa-file-alt"></i>Report for parents and coaches</button></div></div>
+    <section class="pd-card pd-week" id="pd-week" aria-label="This week"></section>
     <div class="pd-top">
       <div class="pd-card pd-level" id="pd-level"></div>
       <div class="pd-card" id="pd-points"></div>
@@ -20,10 +22,11 @@ crumb: My Progress
       <div class="pd-card" id="pd-rush"></div>
       <div class="pd-card" id="pd-coords"></div>
       <div class="pd-card" id="pd-endgames"></div>
+      <div class="pd-card" id="pd-games"></div>
     </div>
     <section class="pd-card pd-cal-card"><h2 class="pd-h2">Training calendar</h2><div id="pd-calendar"></div></section>
     <div class="pd-grid2">
-      <section class="pd-card"><h2 class="pd-h2">Puzzle rating</h2><div id="pd-chart"></div></section>
+      <section class="pd-card"><div class="pd-h2-row"><h2 class="pd-h2">Puzzle rating</h2><div class="pd-range" id="pd-range" role="group" aria-label="Chart range"><button type="button" data-r="7">7 days</button><button type="button" data-r="30" class="is-active">30 days</button><button type="button" data-r="0">All</button></div></div><div id="pd-chart"></div></section>
       <section class="pd-card"><h2 class="pd-h2">Weekly leaderboard</h2><div id="pd-leaderboard"></div></section>
       <section class="pd-card"><h2 class="pd-h2">Tactical themes</h2><div id="pd-themes"></div></section>
       <section class="pd-card"><h2 class="pd-h2">Openings</h2><div id="pd-openings"></div></section>
@@ -32,6 +35,8 @@ crumb: My Progress
         <p class="pd-small">Earn points in every Lab tool: puzzles, Depth Dive, Depth Sprint, openings, endgames and coordinates. Practising on consecutive days adds a streak bonus.</p>
         <button type="button" id="pd-reset" class="lab-link hidden">Reset demo progress</button></section>
     </div>
+    <section class="pd-card pd-badges-card" id="badges"><h2 class="pd-h2">Badges</h2><div id="pd-badges"></div></section>
+    <section id="pd-report" class="pd-report hidden" aria-label="Progress report"></section>
   </div>
 </section>
 <script type="module" src="/assets/js/lab/progress.js?v={{ site.time | date: "%s" }}"></script>

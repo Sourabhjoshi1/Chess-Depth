@@ -138,6 +138,7 @@ async function run(st, prog) {
     P.cleanRun = clean ? (P.cleanRun || 0) + 1 : 0; P.bestRun = Math.max(P.bestRun || 0, P.cleanRun);
     for (const t of cur.themes) { const r = (P.byTheme[t] = P.byTheme[t] || { s: 0, a: 0 }); r.a++; if (clean) r.s++; }
     P.history.push([Date.now(), Math.round(P.rating)]); P.history = P.history.slice(-120);
+    { const dk = new Date(), k = dk.getFullYear() + "-" + String(dk.getMonth() + 1).padStart(2, "0") + "-" + String(dk.getDate()).padStart(2, "0"); P.daily = P.daily || {}; const r = (P.daily[k] = P.daily[k] || { a: 0, s: 0 }); r.a++; if (clean) r.s++; const ks = Object.keys(P.daily).sort(); if (ks.length > 120) ks.slice(0, ks.length - 120).forEach((x) => delete P.daily[x]); }
     P.seen.push(cur.id); P.seen = P.seen.slice(-3000);
     let pts = 0;
     if (clean) pts = 5 + Math.round(cur.rating / 200);
@@ -153,7 +154,7 @@ async function run(st, prog) {
     const diff = Math.round(P.rating - before);
     setStatus(clean ? "Solved!" : solved ? "Completed" : "Solution shown", clean ? `+${res.added} points` + (P.cleanRun % 5 === 0 ? " (5 in a row bonus!)" : "") : solved ? `+${res.added} points. Solve it without mistakes for full points.` : "No points this time. You'll get the next one!", clean ? "ok" : solved ? "" : "bad");
     ui.info.innerHTML = `<p><b>Puzzle rating:</b> ${cur.rating}</p><p><b>Themes:</b> ${cur.themes.map(themeLabel).map(esc).join(", ")}</p><p><b>Your rating:</b> ${Math.round(P.rating)} <span class="${diff >= 0 ? "tt-up" : "tt-down"}">(${diff >= 0 ? "+" : ""}${diff})</span></p>${!clean ? `<p class="tt-retry"><i class="fas fa-redo"></i> Added to your missed puzzles. Choose "Retry my missed puzzles" to try it again later.</p>` : cur.retry ? `<p class="tt-retry ok"><i class="fas fa-check"></i> Taken off your missed list.</p>` : ""}
-      <p class="tt-links"><a href="https://lichess.org/analysis/standard/${encodeURIComponent(startFen).replace(/%20/g, "_")}" target="_blank" rel="noopener"><i class="fas fa-search"></i> Analyse on Lichess</a>${cur.opponentFirst ? ` · <a href="https://lichess.org/training/${esc(cur.id)}" target="_blank" rel="noopener">Puzzle on Lichess</a>` : ""}</p>
+      <p class="tt-links"><a href="/lab/play/?fen=${encodeURIComponent(board.game.fen())}"><i class="fas fa-chess"></i> Play on from here</a> · <a href="https://lichess.org/analysis/standard/${encodeURIComponent(startFen).replace(/%20/g, "_")}" target="_blank" rel="noopener"><i class="fas fa-search"></i> Analyse on Lichess</a>${cur.opponentFirst ? ` · <a href="https://lichess.org/training/${esc(cur.id)}" target="_blank" rel="noopener">Puzzle on Lichess</a>` : ""}</p>
       ${cur.opponentFirst ? `<p class="tt-credit">Puzzle from the Lichess database (CC0)</p>` : `<p class="tt-credit">ChessDepth Original</p>`}`;
     updateStats();
     track("lab_puzzle", { result: clean ? "clean" : solved ? "completed" : "shown", rating: cur.rating });

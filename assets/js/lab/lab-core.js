@@ -5,6 +5,7 @@
 //   "demo"     - everything stored in this browser; open with ?demo=1 (for testing before launch).
 //   "closed"   - Firebase not set up yet and no demo requested: the Lab shows "opening soon".
 import { firebaseConfig } from "../firebase-config.js";
+import { checkBadges } from "./badges.js";
 
 export const CFG = window.CD_LAB || {};
 export const LEVELS = [
@@ -60,11 +61,12 @@ function blankProgress() {
   return { v: 1, points: 0, week: { key: weekKey(), points: 0 }, streak: { last: null, count: 0, best: 0 },
     puzzle: { rating: 1000, solved: 0, attempted: 0, cleanRun: 0, bestRun: 0, byTheme: {}, history: [], seen: [] },
     openings: {}, log: [], pstreak: { best: 0, runs: 0, last: 0, total: 0, history: [], seen: [] },
-    rush: { best3: 0, best5: 0, runs: 0, history: [] }, coords: { best: {}, runs: 0 }, endgames: {}, lessons: {}, days: {}, goal: 50 };
+    rush: { best3: 0, best5: 0, runs: 0, history: [] }, coords: { best: {}, runs: 0 }, endgames: {}, lessons: {}, days: {}, goal: 50,
+    play: { games: 0, w: 0, d: 0, l: 0, byLevel: {}, history: [] }, badges: {}, plans: {} };
 }
 function normalise(p) {
   const b = blankProgress(); p = p || {};
-  const out = { ...b, ...p, puzzle: { ...b.puzzle, ...(p.puzzle || {}) }, streak: { ...b.streak, ...(p.streak || {}) }, pstreak: { ...b.pstreak, ...(p.pstreak || {}) }, rush: { ...b.rush, ...(p.rush || {}) }, coords: { ...b.coords, ...(p.coords || {}) }, endgames: p.endgames || {}, lessons: p.lessons || {}, days: p.days || {}, week: { ...b.week, ...(p.week || {}) }, openings: p.openings || {}, log: p.log || [] };
+  const out = { ...b, ...p, puzzle: { ...b.puzzle, ...(p.puzzle || {}) }, streak: { ...b.streak, ...(p.streak || {}) }, pstreak: { ...b.pstreak, ...(p.pstreak || {}) }, rush: { ...b.rush, ...(p.rush || {}) }, coords: { ...b.coords, ...(p.coords || {}) }, endgames: p.endgames || {}, lessons: p.lessons || {}, days: p.days || {}, week: { ...b.week, ...(p.week || {}) }, openings: p.openings || {}, log: p.log || [], play: { ...b.play, ...(p.play || {}) }, badges: p.badges || {}, plans: p.plans || {} };
   if (out.week.key !== weekKey()) out.week = { key: weekKey(), points: 0 };
   return out;
 }
@@ -113,12 +115,39 @@ export function award(points, reason) {
   p.days = p.days || {}; p.days[today] = (p.days[today] || 0) + total;
   const keys = Object.keys(p.days); if (keys.length > 400) keys.sort().slice(0, keys.length - 400).forEach((k) => delete p.days[k]);
   if (total > 0) { p.log.unshift({ t: Date.now(), pts: total, why: reason + (streakBonus ? " (+" + streakBonus + " streak bonus)" : "") }); p.log = p.log.slice(0, 40); }
+  const fresh = checkBadges(p);
   saveProgress();
   const after = levelFor(p.points);
-  const res = { added: total, streakBonus, levelUp: after.index > before.index ? after : null };
+  const res = { added: total, streakBonus, levelUp: after.index > before.index ? after : null, badges: fresh };
   document.dispatchEvent(new CustomEvent("cdlab:points", { detail: { progress: p, ...res } }));
+  if (fresh.length) document.dispatchEvent(new CustomEvent("cdlab:badges", { detail: { badges: fresh } }));
   return res;
 }
+
+// ---------- daily training plan ----------
+// Four tasks for today, worked out from what the member has done today. Completing all four pays a one-off bonus.
+const isToday = (t) => dayKey(new Date(t)) === dayKey();
+export function planToday(p) {
+  const today = dayKey(), pz = ((p.puzzle.daily || {})[today]) || { a: 0, s: 0 };
+  const warm = (p.rush.history || []).some((h) => isToday(h[0])) || (p.pstreak.history || []).some((h) => isToday(h[0]));
+  const learn = (p.log || []).some((l) => isToday(l.t) && /lesson|endgame|opening|learn|practice|course|positional|coordinates|whole/i.test(l.why) && !/^Puzzle/.test(l.why));
+  const game = (p.play.history || []).some((h) => isToday(h[0]));
+  return [
+    { id: "warm", done: warm, title: "Warm up", sub: "One Depth Sprint or Depth Dive run", href: "/lab/rush/", icon: "fa-stopwatch" },
+    { id: "puzzles", done: pz.a >= 5, title: "Solve 5 puzzles", sub: `${Math.min(pz.a, 5)} of 5 done today`, href: "/lab/tactics/", icon: "fa-bolt", count: Math.min(pz.a, 5), of: 5 },
+    { id: "learn", done: learn, title: "Learn something new", sub: "A lesson, an opening or an endgame", href: "/lab/courses/", icon: "fa-graduation-cap" },
+    { id: "play", done: game, title: "Play a game", sub: "Against the computer, at your level", href: "/lab/play/", icon: "fa-chess" },
+  ];
+}
+// Call after any activity: pays the plan bonus once per day when all four tasks are done.
+export function checkPlan() {
+  const p = progress; if (!p) return null;
+  const today = dayKey(); p.plans = p.plans || {};
+  if (p.plans[today]) return null;
+  if (planToday(p).every((t) => t.done)) { p.plans[today] = Date.now(); const r = award(25, "Daily training plan complete"); document.dispatchEvent(new CustomEvent("cdlab:plan", { detail: r })); return r; }
+  return null;
+}
+document.addEventListener("cdlab:points", (e) => { if (!/Daily training plan/.test((e.detail && e.detail.progress && e.detail.progress.log[0] || {}).why || "")) setTimeout(checkPlan, 0); });
 
 // ---------- Depth Dive ----------
 export function recordStreakRun(score) {

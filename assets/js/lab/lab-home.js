@@ -1,6 +1,7 @@
 // ChessDepth Chess Lab - public showcase page: show the right call to action for each visitor.
 import { startLabPage, esc } from "./shell.js";
-import { CFG, levelFor, promoActive, promoLabel, dayKey, firstName } from "./lab-core.js";
+import { CFG, levelFor, promoActive, promoLabel, dayKey, firstName, planToday, checkPlan } from "./lab-core.js";
+import { BADGES, checkBadges } from "./badges.js";
 
 const THEMES = { fork: "Fork", pin: "Pin", skewer: "Skewer", discoveredAttack: "Discovered attack", deflection: "Deflection", attraction: "Decoy", hangingPiece: "Hanging piece", sacrifice: "Sacrifice", mateIn1: "Mate in 1", mateIn2: "Mate in 2", mateIn3: "Mate in 3", backRankMate: "Back-rank mate", promotion: "Promotion", rookEndgame: "Rook endgame", pawnEndgame: "Pawn endgame", defensiveMove: "Defensive move", quietMove: "Quiet move", intermezzo: "Zwischenzug" };
 // Members see a "today" panel: daily goal, streak and the most useful next steps.
@@ -25,9 +26,27 @@ async function today(st, prog) {
   if (!(prog.rush && prog.rush.runs)) steps.push(["/lab/rush/", "fa-stopwatch", "Try Depth Sprint", "How many can you solve in 3 minutes?"]);
   if (!(prog.coords && prog.coords.runs)) steps.push(["/lab/coordinates/", "fa-th", "Learn the board in 30 seconds", "The Coordinates trainer."]);
   steps.push(["/lab/tactics/", "fa-bolt", "Solve rated puzzles", `Your puzzle rating: ${Math.round(P.rating)}.`]);
+  checkPlan(); checkBadges(prog);
+  const plan = planToday(prog), done = plan.filter((t) => t.done).length, planDone = !!(prog.plans || {})[dayKey()];
+  // Point the "learn" task at the most useful thing to learn today.
+  const learnStep = steps.find((x) => /opening|lesson|endgame/i.test(x[2]));
+  if (learnStep) { const t = plan.find((x) => x.id === "learn"); t.href = learnStep[0]; t.sub = learnStep[2]; }
+  const days = prog.streak.count || 0, trainedToday = got > 0;
+  const streakLine = trainedToday ? `<i class="fas fa-fire"></i> ${days}-day streak` : days ? `<i class="fas fa-fire"></i> Train today to keep your ${days}-day streak` : `<i class="fas fa-fire"></i> Start a streak today`;
+  const earned = BADGES.filter((b) => prog.badges[b.id]), next = BADGES.filter((b) => !prog.badges[b.id]).slice(0, 3);
   box.innerHTML = `<div class="lab-today-head"><div><p class="lab-hero-kicker">Today</p><h2 class="lab-h2">Welcome back, ${esc(firstName(st.user))}</h2></div>
-      <div class="lab-today-goal"><div class="lab-ring" style="--p:${pct}"><span>${got}<small>/${goal}</small></span></div><div><b>${got >= goal ? "Daily goal reached!" : "Daily goal"}</b><p>${got >= goal ? "Great work. Anything more is a bonus." : `${goal - got} more points today`} · <i class="fas fa-fire"></i> ${prog.streak.count || 0}-day streak</p></div></div></div>
-    <div class="lab-next">${steps.slice(0, 4).map(([href, ic, t, sub]) => `<a class="lab-next-item" href="${href}"><i class="fas ${ic}"></i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span><i class="fas fa-chevron-right lab-next-go"></i></a>`).join("")}</div>`;
+      <div class="lab-today-goal"><div class="lab-ring" style="--p:${pct}"><span>${got}<small>/${goal}</small></span></div><div><b>${got >= goal ? "Daily goal reached!" : "Daily goal"}</b><p>${got >= goal ? "Great work. Anything more is a bonus." : `${goal - got} more points today`}</p><p class="lab-streak-line${!trainedToday && days ? " is-risk" : ""}">${streakLine}</p></div></div></div>
+    <div class="lab-plan${planDone ? " is-done" : ""}">
+      <div class="lab-plan-head"><h3><i class="fas fa-clipboard-list"></i> Today's training plan <small>about 15 minutes</small></h3><span class="lab-plan-count">${planDone ? '<i class="fas fa-check-circle"></i> Done! +25 bonus' : `${done} of 4 done · finish all for +25 bonus points`}</span></div>
+      <div class="lab-plan-bar" role="progressbar" aria-label="Plan progress" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="4"><span style="width:${done * 25}%"></span></div>
+      <ol class="lab-plan-list">${plan.map((t) => `<li class="${t.done ? "is-done" : ""}"><a href="${t.href}"><span class="lab-plan-check" aria-hidden="true">${t.done ? '<i class="fas fa-check"></i>' : `<i class="fas ${t.icon}"></i>`}</span><span><b>${esc(t.title)}</b><small>${esc(t.sub)}</small></span><span class="sr-only">${t.done ? "(done)" : ""}</span></a></li>`).join("")}</ol>
+    </div>
+    <h3 class="lab-h3">Also suggested for you</h3>
+    <div class="lab-next">${steps.slice(0, 4).map(([href, ic, t, sub]) => `<a class="lab-next-item" href="${href}"><i class="fas ${ic}"></i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span><i class="fas fa-chevron-right lab-next-go"></i></a>`).join("")}</div>
+    <div class="lab-badges-strip"><div><h3 class="lab-h3"><i class="fas fa-medal"></i> Badges <small>${earned.length} of ${BADGES.length}</small></h3>
+      <p>${earned.length ? earned.slice(-6).reverse().map((b) => `<span class="lab-badge" title="${esc(b.desc)}"><i class="fas ${b.icon}"></i>${esc(b.name)}</span>`).join("") : "Earn your first badge by solving a puzzle."}</p></div>
+      ${next.length ? `<div class="lab-badges-next"><small>Next to earn</small>${next.map((b) => `<span class="lab-badge is-locked" title="${esc(b.desc)}"><i class="fas ${b.icon}"></i>${esc(b.desc)}</span>`).join("")}</div>` : ""}
+      <a class="lab-tool-link" href="/lab/progress/#badges">See all badges</a></div>`;
   box.classList.remove("hidden");
 }
 

@@ -16,10 +16,12 @@ function gateHTML(st, toolName) {
   const features = `<ul class="lab-gate-list">
       <li><i class="fas fa-bolt"></i>Tactics trainer with thousands of rated puzzles</li>
       <li><i class="fas fa-fire-alt"></i>Depth Dive and timed Depth Sprint, with all-time leaderboards</li>
+      <li><i class="fas fa-chess"></i>Play the computer at 8 levels, with a game review</li>
       <li><i class="fas fa-chess-king"></i>Endgame trainer against Stockfish</li>
       <li><i class="fas fa-th"></i>Coordinates trainer for learning the board</li>
       <li><i class="fas fa-book-open"></i>Opening courses you learn move by move</li>
-      <li><i class="fas fa-chart-line"></i>Progress dashboard, points, levels and streaks</li>
+      <li><i class="fas fa-clipboard-check"></i>A daily training plan, streaks and badges</li>
+      <li><i class="fas fa-chart-line"></i>Progress dashboard and reports for parents and coaches</li>
       <li><i class="fas fa-trophy"></i>Weekly leaderboard</li></ul>`;
   if (st.mode === "closed") {
     return `<div class="lab-gate-card"><p class="lab-gate-kicker">Opening soon</p><h2>The Chess Lab is almost ready</h2>
@@ -135,6 +137,8 @@ export async function startLabPage({ toolName, ready, publicPage }) {
     const p = e.detail.progress; renderBar(st, p);
     if (e.detail.levelUp) toast(`<b>${e.detail.levelUp.icon} Level up!</b> You're now a ${e.detail.levelUp.name}.`, "lab-toast-level");
   });
+  document.addEventListener("cdlab:badges", (e) => { e.detail.badges.forEach((b, i) => setTimeout(() => toast(`<b><i class="fas ${b.icon}"></i> Badge earned: ${esc(b.name)}</b> ${esc(b.desc)}.`, "lab-toast-level"), 900 * (i + 1))); });
+  document.addEventListener("cdlab:plan", () => toast(`<b><i class="fas fa-clipboard-check"></i> Today's training plan is complete!</b> +25 bonus points.`, "lab-toast-level"));
   const uidOf = (x) => (x.user ? x.user.uid : null) + ":" + x.access;
   let lastKey = uidOf(st);
   onChange(async (s) => {
