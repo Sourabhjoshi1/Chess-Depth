@@ -262,3 +262,7 @@ html.dark .sp-about p { color: #a8b3c4; } html.dark .sp-about a { color: #a5b4fc
   .sp-card .sp-cover-glyph { font-size: 5.5rem; }
   .sp-grid { gap: 1.1rem; }
 }
+.sp-sale-banner { margin-top: 1.2rem; display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; background: #111827; border: 2px solid #fbbf24; border-radius: .7rem; padding: .6rem 1rem; font-size: .92rem; color: #fff; }
+.sp-sale-banner b { color: #fbbf24; }
+.sp-sale-left { background: #fbbf24; color: #111827; border-radius: 9999px; padding: .1rem .7rem; font-size: .82rem; font-weight: 600; }
+.sp-sale-left b { color: #111827; }
