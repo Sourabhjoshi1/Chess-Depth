@@ -228,3 +228,24 @@ html.dark .sp-sticky { background: #162032; } html.dark .sp-sticky-t b, html.dar
 .sp-about p { color: #374151; line-height: 1.75; margin-top: .8rem; }
 .sp-about a { color: #4f46e5; font-weight: 600; text-decoration: underline; }
 html.dark .sp-about p { color: #a8b3c4; } html.dark .sp-about a { color: #a5b4fc; }
+/* final polish (29 Nov) */
+.sp-hero-in { position: relative; }
+.sp-hero-stack { display: none; }
+@media (min-width: 1080px) {
+  .sp-hero-stack { display: block; position: absolute; right: 1.25rem; top: 2.6rem; width: 23rem; height: 21rem; }
+  .sp-hero-title, .sp-hero-lead { max-width: 40rem; }
+  .sp-hero-book { position: absolute; width: 14.5rem; border-radius: .75rem; overflow: hidden; box-shadow: 0 25px 45px -18px rgba(15,10,50,.65); transition: transform .25s; }
+  .sp-hero-book .sp-cover { aspect-ratio: 3 / 4; padding: 1.1rem; }
+  .sp-hero-book .sp-cover-glyph { font-size: 8rem; }
+  .sp-hero-book .sp-cover-title { font-size: 1.1rem; }
+  .sp-hero-book.b1 { left: 0; top: 2.2rem; transform: rotate(-9deg); }
+  .sp-hero-book.b2 { left: 4.4rem; top: .6rem; transform: rotate(-2deg); }
+  .sp-hero-book.b3 { left: 8.6rem; top: 1.6rem; transform: rotate(6deg); }
+  .sp-hero-book:hover { transform: rotate(0) translateY(-6px); z-index: 2; }
+  .sp-trust { margin-top: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-hero-book { transition: none; } }
+.sp-card-desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.sp-card-foot { row-gap: .7rem; }
+.sp-card-foot .sp-buy-sm, .sp-card-foot .sp-notify { width: 100%; justify-content: center; padding: .6rem .95rem; }
+.sp-card-title { font-size: 1.08rem; }

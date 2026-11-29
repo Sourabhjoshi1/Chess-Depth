@@ -37,6 +37,11 @@ image_alt: "ChessDepth Shop: printable chess workbooks and puzzle books"
 
 <section class="sp-hero cd-hero-bg">
   <div class="cd-wrap sp-hero-in">
+    <div class="sp-hero-stack" aria-hidden="true">
+      {%- for slug in "tactics-by-theme,checkmate-patterns,chess-escape-room" | split: "," %}{% assign hp = site.products | where: "slug", slug | first %}
+      <a href="{{ hp.url }}" tabindex="-1" class="sp-hero-book b{{ forloop.index }}">{% include product-cover.html p=hp %}</a>
+      {%- endfor %}
+    </div>
     <p class="cd-hero-eyebrow">ChessDepth Shop</p>
     <h1 class="sp-hero-title">Chess workbooks that make practice at home count</h1>
     <p class="sp-hero-lead">Printable puzzle books, workbooks, 90-day plans and opening repertoires, written by our coaches and used in our live classes. Download instantly and start today.</p>
