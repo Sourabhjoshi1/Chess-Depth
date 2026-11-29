@@ -249,3 +249,10 @@ html.dark .sp-about p { color: #a8b3c4; } html.dark .sp-about a { color: #a5b4fc
 .sp-card-foot { row-gap: .7rem; }
 .sp-card-foot .sp-buy-sm, .sp-card-foot .sp-notify { width: 100%; justify-content: center; padding: .6rem .95rem; }
 .sp-card-title { font-size: 1.08rem; }
+@media (min-width: 1080px) {
+  .sp-hero-stack { width: 27rem; right: 0; }
+  .sp-hero-book { width: 13rem; border: 3px solid rgba(255,255,255,.85); }
+  .sp-hero-book.b1 { left: 0; top: 2.6rem; }
+  .sp-hero-book.b2 { left: 6.6rem; top: .4rem; }
+  .sp-hero-book.b3 { left: 13.2rem; top: 2rem; }
+}

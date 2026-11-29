@@ -38,7 +38,7 @@ image_alt: "ChessDepth Shop: printable chess workbooks and puzzle books"
 <section class="sp-hero cd-hero-bg">
   <div class="cd-wrap sp-hero-in">
     <div class="sp-hero-stack" aria-hidden="true">
-      {%- assign hero_books = "tactics-by-theme,checkmate-patterns,chess-escape-room" | split: "," %}
+      {%- assign hero_books = "italian-repertoire,plan-1200-1600,chess-escape-room" | split: "," %}
       {%- for slug in hero_books %}{% assign hp = site.products | where: "slug", slug | first %}
       <a href="{{ hp.url }}" tabindex="-1" class="sp-hero-book b{{ forloop.index }}">{% include product-cover.html p=hp %}</a>
       {%- endfor %}
