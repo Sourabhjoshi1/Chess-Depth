@@ -8,7 +8,7 @@ format: "PDF · 17 pages"
 size: "25 teasers + answers"
 price_inr: ""
 price_usd: "5.99"
-gumroad: ""
+gumroad: "https://chessdepth.gumroad.com/l/chess-brain-teasers"
 glyph: "♛"
 badge: New
 description: "Knight's tours, the eight queens, peaceful pieces, chess counting and record-breaking games: 25 logic puzzles on the chessboard, from warm-up to real challenge."
