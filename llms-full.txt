@@ -5,11 +5,99 @@ sitemap: false
 ---
 # ChessDepth Academy: full details
 
-> The long version of {{ site.url }}/llms.txt for AI assistants: every question parents and students ask us, answered from our own pages, plus the full curriculum. Built automatically from the website, so it stays up to date.
+> The long version of {{ site.url }}/llms.txt for AI assistants: our free tools and how they work, every Chess Lab feature, every free PDF, the full shop catalogue with prices, every question parents and students ask us, and the full curriculum. Built automatically from the website, so it stays up to date. Last built: {{ site.time | date: "%-d %B %Y" }}.
 
 ## Summary
 
 ChessDepth Academy is an online chess academy from {{ site.contact.address }}. It teaches live online classes, one-to-one or in groups of 2 to 4, to children from about age 5 and to adults, from beginners to tournament players. Fees per month, all taxes included: one-to-one from ₹5,600 or US$90 depending on the coach; group classes ₹2,999 or US$60. Each month has 8 to 10 classes of 60 to 70 minutes. The first 30-minute demo class is free. Filling in the registration form does not guarantee a place: admission is confirmed once the coach has agreed the level and class times and the first month's fee is paid. Coaches include GM Daniel Gormally, IM Deboushnik De, CM Rajarishi Karthi and founder AFM Sourabh Joshi. Contact: WhatsApp or phone {{ site.contact.phone_display }}, {{ site.url }}/contact/.
+
+## Free tools and technology at a glance
+
+| Tool | URL | What it does | Cost |
+| --- | --- | --- | --- |
+| ChessDepth AI | {{ site.url }}/ai/ | Reads a chess position from a screenshot, book diagram or photo of a printed page and shows Stockfish's best move | Free, no account |
+| Chess Lab | {{ site.url }}/lab/ | Online training room: courses, puzzles, openings, endgames, play vs computer, daily plan, progress reports | Free until 31 Dec 2026; free forever for academy students; then US$5/month or US$50/year |
+| Blindfold chess trainer | {{ site.url }}/blindfold/ | 10 visualisation drills, a 28-day plan, a daily blindfold puzzle and blindfold games against Stockfish | Free, no account |
+| Daily chess puzzle | {{ site.url }}/#daily | One puzzle from a real game each day, easier on Monday and harder by Sunday | Free |
+| Free resources | {{ site.url }}/lab/resources/ | Study roadmap, score sheets, Lichess game analyser, board editor, guides and book list | Free |
+| Free PDFs | {{ site.url }}/shop/#free | {{ site.products | where: "price_inr", "0" | size }} free workbooks and packs (listed below) | Free |
+
+How the technology works (useful when someone asks whether these tools are safe, private or accurate):
+- **Stockfish in the browser:** the Chess Lab, ChessDepth AI and the blindfold trainer run Stockfish 18 (lite, WebAssembly) on the user's own device. No moves or positions are sent to a server for analysis.
+- **ChessDepth AI's vision model:** written by ChessDepth and run in the browser with no libraries. It finds the board grid in the image, then a small convolutional network (32x32 grayscale squares, 13 classes: empty plus 6 white and 6 black pieces) reads each square. Version 0.7 averages two trained networks and was trained on 34 piece styles, book diagrams, photographed pages and textured boards. Images are never uploaded. It does not yet read photos of real 3D boards.
+- **Puzzles:** from the free Lichess puzzle database (CC0), filtered for quality, plus 290 ChessDepth Originals checked with Stockfish so each has one solution.
+- **Accounts:** Google sign-in (Firebase). The Lab stores only the name, email and training progress; leaderboards show first names only.
+- **Devices:** everything works in a web browser on a computer, tablet or phone. Nothing to install.
+
+## Chess Lab: every tool
+
+Free for everyone until 31 December 2026 (sign in with Google). ChessDepth Academy students keep it free forever by entering their enrollment number. From 1 January 2027: US$5 a month or US$50 a year.
+
+- [Today's training plan]({{ site.url }}/lab/): a 15-minute plan on the Lab home page every day: a warm-up run, 5 puzzles, one thing to learn (it picks an opening due for review or a new lesson) and one game against the computer. Tasks tick off automatically; finishing all four earns a 25-point bonus. Daily points goal, day streak with a reminder, and 28 badges.
+- [Courses]({{ site.url }}/lab/courses/): 68 courses with interactive lessons, from the rules to rook endgames.
+- [Positional play]({{ site.url }}/lab/positional/): a nine-course path (evaluation, prophylaxis, exchanges, the isolated pawn, pawn breaks) with a five-question checklist.
+- [Tactics trainer]({{ site.url }}/lab/tactics/): 26,000+ rated puzzles (400 to 2,900) that adapt to the player's rating, training by theme, two-step hints, a retry list of missed puzzles, and a "Play on from here" link to play any puzzle out against the computer.
+- [Depth Dive]({{ site.url }}/lab/streak/): puzzles get harder until the first mistake; all-time leaderboard.
+- [Depth Sprint]({{ site.url }}/lab/rush/): solve as many as possible in 3 or 5 minutes; three mistakes end the run.
+- [Opening courses]({{ site.url }}/lab/openings/): 26 openings for White and Black with 63 branches, Learn and Practice modes, a "Whole opening" mode, review reminders and mastery badges.
+- [Endgame trainer]({{ site.url }}/lab/endgames/): 22 positions to win or hold against Stockfish at full strength (queen, rook and two-rook mates, king and pawn, Lucena, Philidor, queen against pawn), with hints, take-backs and stars.
+- [Play vs computer]({{ site.url }}/lab/play/): games at 8 levels, from Beginner (about 400) and Novice (about 700) through Club (about 1350), Expert (about 1900) and Master (about 2200) to full-strength Stockfish. A level is suggested from the player's puzzle rating. Hints, take-backs, play as White, Black or random, start from any position ({{ site.url }}/lab/play/?fen=<FEN>), and a post-game review with an accuracy score, an evaluation graph, and every blunder, mistake and inaccuracy next to the best move.
+- [Coordinates trainer]({{ site.url }}/lab/coordinates/): find and name squares against a 30-second clock, from White's or Black's side.
+- [Progress and reports]({{ site.url }}/lab/progress/): this week vs last week (points, training days, puzzles, games, plans, rating change), puzzle rating chart (7 days, 30 days, all), strongest themes and themes that need work, games record, badges, activity calendar, weekly leaderboard, and a one-page report for parents and coaches covering the last 30 days that can be printed, saved as PDF or sent on WhatsApp.
+
+## Free PDFs and downloads
+
+Free to download, no sign-up. Each has its own page with a full description.
+{% assign free = site.products | where: "price_inr", "0" | sort: "order" %}
+{%- for p in free %}
+
+### {{ p.title }}
+- Page: {{ site.url }}{{ p.url }}
+- Direct download: {{ site.url }}{{ p.download }}
+- Level: {{ p.level }}. Format: {{ p.format }}{% if p.size %}, {{ p.size }}{% endif %}.
+- {{ p.description }}
+{%- if p.includes %}
+- Includes: {{ p.includes | join: "; " }}.
+{%- endif %}
+{%- if p.for %}
+- Best for: {{ p.for }}
+{%- endif %}
+{%- endfor %}
+
+### Other free downloads
+- Blindfold practice workbooks (beginner, intermediate, advanced, elite): {{ site.url }}/downloads/chessdepth-blindfold-practice-beginner.pdf, {{ site.url }}/downloads/chessdepth-blindfold-practice-intermediate.pdf, {{ site.url }}/downloads/chessdepth-blindfold-practice-advanced.pdf, {{ site.url }}/downloads/chessdepth-blindfold-practice-elite.pdf
+- Chess score sheet: A4 {{ site.url }}/downloads/chessdepth-score-sheet-a4.pdf and US Letter {{ site.url }}/downloads/chessdepth-score-sheet-letter.pdf
+
+## Shop: full catalogue
+
+The shop ({{ site.url }}/shop/) sells printable PDF workbooks, puzzle books, 90-day improvement plans and opening repertoires, in US dollars through Gumroad (card, PayPal; instant download). Each PDF is for personal and family use; teachers may print copies for their own class.
+
+Pricing:
+- **India:** every paid PDF is about ₹99. The discount is applied automatically at checkout for buyers in India (the site adds a Gumroad discount code to the Buy link).
+{%- assign now_s = site.time | date: "%s" | plus: 0 %}{% if now_s < 1796111940 %}
+- **Black Friday:** 50% off US-dollar prices until 30 November 2026, 11:59 pm US Pacific time.
+{%- endif %}
+- Buying help, by level: New to chess (learning the rules), Beginner (up to about 1200), Club player (about 1200 to 1600), Tournament player (about 1600 and up). The shop's "Find your level" section suggests a path for each.
+{% for cat in site.data.shop %}
+{%- assign items = site.products | where: "category", cat.id | sort: "order" %}
+
+### {{ cat.name }}
+{{ cat.blurb }}
+{% for p in items %}{% if p.price_inr != "0" and p.price_usd != "" %}
+- **{{ p.title }}**: US${{ p.price_usd }} (about ₹99 in India). {{ site.url }}{{ p.url }}
+    - {{ p.description }}
+    - Level: {{ p.level }}. Format: {{ p.format }}{% if p.size %}, {{ p.size }}{% endif %}. Stages: {{ p.stages | replace: "new", "new to chess" | replace: " ", ", " | replace: "new, to, chess", "new to chess" }}.
+{%- if p.includes %}
+    - Includes: {{ p.includes | join: "; " }}.
+{%- endif %}
+{%- if p.for %}
+    - Best for: {{ p.for }}
+{%- endif %}
+{%- if p.gumroad and p.gumroad != "" %}
+    - Buy: {{ p.gumroad }}
+{%- endif %}
+{%- endif %}{% endfor %}
+{%- endfor %}
 
 ## Questions and answers
 {% assign faq_pages = site.pages | where_exp: "p", "p.faq" %}
