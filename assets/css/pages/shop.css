@@ -256,3 +256,9 @@ html.dark .sp-about p { color: #a8b3c4; } html.dark .sp-about a { color: #a5b4fc
   .sp-hero-book.b2 { left: 6.6rem; top: .4rem; }
   .sp-hero-book.b3 { left: 13.2rem; top: 2rem; }
 }
+@media (max-width: 640px) {
+  .sp-card .sp-cover { aspect-ratio: 16 / 6; }
+  .sp-card .sp-cover-title, .sp-card .sp-cover-level { display: none; }
+  .sp-card .sp-cover-glyph { font-size: 5.5rem; }
+  .sp-grid { gap: 1.1rem; }
+}
