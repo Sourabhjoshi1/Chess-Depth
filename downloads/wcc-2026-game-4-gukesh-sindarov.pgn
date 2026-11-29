@@ -1,0 +1,14 @@
+[Event "Salesforce FIDE World Championship Match 2026"]
+[Site "Cologny, Geneva SUI"]
+[Date "2026.11.28"]
+[Round "4"]
+[White "Gukesh D"]
+[Black "Sindarov, Javokhir"]
+[Result "1/2-1/2"]
+[WhiteElo "2710"]
+[BlackElo "2782"]
+[ECO "C43"]
+[Opening "Petrov's Defence: Modern Attack"]
+[Annotator "Sourabh Joshi, ChessDepth (with Stockfish)"]
+
+1. e4 e5 2. Nf3 Nf6 3. d4 Nxe4 4. dxe5 d5 5. Be2 {Gukesh's surprise. A rare move at the top level. Sindarov thought for 18 minutes before replying.} 5... Nc6 6. O-O a6 {Now it was Sindarov's turn to take Gukesh out of his preparation.} 7. Nc3 Be6 8. Be3 Be7 9. Qb1! {The idea Gukesh called beautiful. The queen waits on the b1-h7 diagonal behind the c2-pawn.} 9... Nxc3 {Correct, after an 8-minute think.} (9... O-O? 10. Nxd5! Bxd5 11. c4 {The pawn hits the bishop and opens the queen's diagonal to the e4-knight. White wins material, about +1.0.}) 10. bxc3 Qc8 11. a4 {Gukesh thought for 25 minutes here.} 11... b6 12. h3 O-O 13. Re1 f6! {At the first chance, Black breaks the e5-pawn that was cramping his position.} 14. exf6 Bxf6 15. Nd4 Nxd4 16. Bxd4 Qd7 17. a5 b5 18. Qb4 {Judit Polgar called White's position extremely pleasant on the Chess.com broadcast. Stockfish says it is only a small edge.} 18... Bf5 19. Bf3 Bxd4 20. cxd4 Rae8! {Black takes the open file. By now Sindarov was ahead on the clock.} 21. Rxe8 Rxe8 22. Re1 {This trades the last rooks and makes the draw very likely.} (22. Qc5 {keeps a little more tension, but Stockfish rates it as only about +0.2.}) 22... Rxe1+ 23. Qxe1 Bxc2 {Black grabs a pawn.} (23... Bxh3? 24. gxh3 {loses a piece for nothing.}) 24. Bxd5+ {Gukesh thought for nearly 15 minutes. White wins the pawn back at once.} 24... Kf8 25. Qb4+ Qe7 26. Qc3 Be4 27. Bxe4 Qxe4 28. Qxc7 Qxd4 29. g3 Qf6 30. Qc8+ Kf7 31. Qb7+ Kf8 32. Qc8+ Kf7 33. Qb7+ Kf8 34. Qc8+ {Gukesh claimed a draw by threefold repetition.} 1/2-1/2
