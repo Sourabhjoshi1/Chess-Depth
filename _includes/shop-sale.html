@@ -1,7 +1,7 @@
-{%- comment -%} Black Friday sale display (non-India visitors). The 50% discount itself is the Gumroad code BLACKFRIDAY50, applied automatically on Gumroad product pages until 30 Nov 2026 23:59 US Pacific. This script only shows the sale prices and banner, and switches itself off at the end time. {%- endcomment -%}
+{%- comment -%} Black Friday sale display (non-India visitors). The 50% discount itself is the Gumroad code BLACKFRIDAY50, applied automatically on Gumroad product pages until 6 Dec 2026 23:59 US Pacific. This script only shows the sale prices and banner, and switches itself off at the end time. {%- endcomment -%}
 <script>
 (function () {
-  var END = Date.parse("2026-12-01T07:59:00Z"), PCT = 50;
+  var END = Date.parse("2026-12-07T07:59:00Z"), PCT = 50;
   if (Date.now() > END) return;
   var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
   if (/[?&]region=in\b/.test(location.search) || ((tz === "Asia/Kolkata" || tz === "Asia/Calcutta") && !/[?&]region=/.test(location.search))) return;
@@ -15,7 +15,7 @@
   var host = document.querySelector('.sp-hero-in, .sp-detail-info');
   if (host) {
     var b = document.createElement("p"); b.className = "sp-sale-banner";
-    b.innerHTML = '<b>Black Friday:</b> 50% off every paid PDF, applied automatically at checkout. Ends Cyber Monday, 30 Nov (US Pacific). <span class="sp-sale-left">Ends in <b id="sp-left">' + left() + '</b></span>';
+    b.innerHTML = '<b>Black Friday:</b> 50% off every paid PDF, applied automatically at checkout. Extended: ends Sunday, 6 Dec (US Pacific). <span class="sp-sale-left">Ends in <b id="sp-left">' + left() + '</b></span>';
     var tr = host.querySelector('.sp-trust, .sp-assure'); if (tr) host.insertBefore(b, tr); else host.appendChild(b);
     setInterval(function () { var e = document.getElementById("sp-left"); if (e) e.textContent = left(); }, 60000);
   }
