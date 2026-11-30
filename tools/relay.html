@@ -1,0 +1,22 @@
+---
+layout: null
+permalink: /tools/relay/
+sitemap: false
+---
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>relay</title></head>
+<body>
+<script>
+// Hands ChessDepth's own public shop images and free PDFs to the Gumroad editor (used to upload covers).
+(async () => {
+  const ok = p => /^\/(assets\/images\/shop\/gumroad\/[\w.-]+\.(jpg|png)|downloads\/chessdepth-[\w-]+\.pdf)$/.test(p);
+  const paths = decodeURIComponent(location.hash.slice(1)).split(',').filter(ok);
+  const files = [];
+  for (const p of paths) {
+    const r = await fetch(p);
+    if (r.ok) files.push({ name: p.split('/').pop(), type: r.headers.get('content-type'), buf: await r.arrayBuffer() });
+  }
+  parent.postMessage({ cdRelay: true, files }, 'https://gumroad.com');
+})();
+</script>
+</body></html>
