@@ -1,0 +1,14 @@
+[Event "Salesforce FIDE World Championship Match 2026"]
+[Site "Cologny, Geneva SUI"]
+[Date "2026.11.29"]
+[Round "5"]
+[White "Sindarov, Javokhir"]
+[Black "Gukesh D"]
+[Result "1-0"]
+[WhiteElo "2782"]
+[BlackElo "2710"]
+[ECO "A05"]
+[Opening "King's Indian Attack"]
+[Annotator "Sourabh Joshi, ChessDepth (with Stockfish)"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O g6 5. d3 Bg7 6. Nbd2 O-O 7. e4 Nc6 8. c3 dxe4 9. dxe4 Qc7 10. Qe2 Rd8 11. Nc4 b5 12. Bf4 Qb7 13. e5 Nd5 {Gukesh thought for 33 minutes here.} 14. Ne3 Be6 15. Rfd1 Nxf4 16. gxf4 Bh6 17. Ng5 {A 21-minute think by Sindarov.} 17... Bxg5 18. fxg5 Qb6 19. h4 c4 20. Nd5 Bxd5 21. Bxd5 e6 22. Bg2 Qc5 23. h5! {The plan: h5, Bxc6 and h6. The pawns on g5 and h6 take away f6, g7 and h8 from Black and make h7 a permanent weakness. Equal for now, but it matters later.} 23... Rac8 24. Bxc6 Qxc6 25. h6 Kf8 26. Kh2 Ke8 27. Qe3 a6 28. Kg3 Rd5 29. Rxd5 Qxd5 30. a4 Rd8 31. f3 Qd2? {The losing move, with about 10 minutes left. After the queen trade, White's rook reaches the eighth rank and wins the h7-pawn.} (31... a5 {or} (31... bxa4) {keeps the queens on, and Stockfish says 0.00.}) 32. Qxd2 Rxd2 33. axb5 axb5 34. Ra8+ Ke7 35. Rh8 Rd8 36. Rxh7 Rb8 37. f4 Rd8 {Gukesh had 51 seconds left.} 38. Rg7 Kf8 39. f5! {A pawn breakthrough.} 39... gxf5 40. g6! fxg6 41. Rxg6 Kf7 42. Rf6+ Kg8 43. Rxe6 Rd2 44. Re7 Rxb2 45. e6 Re2 46. Rg7+ Kh8 47. e7 {The pawn queens unless Black gives up his rook for it, which leaves White a whole rook up. Gukesh resigned.} 1-0
