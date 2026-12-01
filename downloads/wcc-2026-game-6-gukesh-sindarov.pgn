@@ -1,0 +1,14 @@
+[Event "Salesforce FIDE World Championship Match 2026"]
+[Site "Cologny, Geneva SUI"]
+[Date "2026.11.30"]
+[Round "6"]
+[White "Gukesh D"]
+[Black "Sindarov, Javokhir"]
+[Result "0-1"]
+[WhiteElo "2710"]
+[BlackElo "2782"]
+[ECO "B27"]
+[Opening "Sicilian Defence: Hyperaccelerated Dragon"]
+[Annotator "Sourabh Joshi, ChessDepth (with Stockfish)"]
+
+1. e4 c5 2. Nf3 g6 3. d4 cxd4 4. Qxd4 Nf6 5. e5 Nc6 6. Qa4 Nd5 7. Bd2 Bg7 8. Nc3 Nb6 9. Qf4 O-O 10. O-O-O f6 {Sindarov strikes at the centre straight away.} 11. exf6 {A 24-minute think by Gukesh.} 11... Rxf6 12. Qg3 d5 13. Be3 Rxf3!? {An exchange sacrifice: rook for knight. Black gets a strong centre and open lines against the white king. Stockfish says 0.00.} 14. Qxf3 {Another 22-minute think.} (14. gxf3 d4 15. Qh4 {was the most accurate, still equal.}) 14... d4 15. Ne4 (15. Bg5 {or} (15. Nb5) {kept the balance.}) 15... Be6 16. Bf4 Bd5 17. a3 Qd7 18. Nc5 Qc8 19. Ne4 Na5 20. Bd3 Qc6 21. Qe2 (21. Rhe1 {was equal.}) 21... Nac4 22. Rde1 Rc8 23. Qg4? {With 9 minutes left. 23.h4 kept White in the game.} 23... Na4! {Both knights head for the white king.} 24. Re2 Naxb2! {The knight is safe on b2, protected by its partner on c4, and threatens ...Nxd3+.} 25. Bxc4 Qxc4 {Black's queen and rook line up on the c-file, the d-pawn is ready to advance, and the white king has no shelter. Stockfish gives Black about -6. Gukesh resigned.} 0-1
