@@ -96,11 +96,29 @@ For the second game in a row, the clock decided the result. Gukesh used **24 min
 
 I respect Gukesh for trying to win: 1.e4, 5.e5 and queenside castling were brave choices after a loss. But Sindarov was ready. His **13...Rxf3!?** was the kind of practical decision that wins world championship games: it was objectively equal, but it gave Black an easy plan and gave White hard problems to solve with a ticking clock.
 
-For Gukesh the story is the same as in Game 5: long thinks in the middlegame, then mistakes when the clock is low. He has eight games left to turn this around. In 2024 he was behind against Ding Liren and came back, so it's not over. But a two-point lead in a 14-game match is very big, and Sindarov is playing with great confidence.
+For Gukesh the story is the same as in Game 5: long thinks in the middlegame, then mistakes when the clock is low. He has eight games left to turn this around.
 
 Each win in this match is also worth **US$200,000**, so Sindarov has now earned $400,000 from his two wins.
 
-**After a rest day today, Game 7 is on Wednesday 2 December at 7:30 PM IST, with Sindarov playing White.**
+## Can Gukesh still come back?
+
+The numbers are clear. A player needs **7½ points** out of 14 to win the match.
+
+| | Sindarov | Gukesh |
+|---|---|---|
+| **Score now** | 4 | 2 |
+| **Still needs** | 3½ points from 8 games | 5½ points from 8 games |
+| **What that means** | Seven draws would be enough | He must win two more games than Sindarov just to force tiebreaks, and three more to win outright |
+
+Prediction markets now make Sindarov a huge favourite, around 96% on Kalshi. I'd put him a little lower, at about **85–90%**, for three reasons.
+
+1. **Gukesh's problem has been the clock, not his chess.** In Games 5 and 6 he was fine until long middlegame thinks left him with only minutes for the critical moment. That is something he can fix in a rest day.
+2. **He still has White.** The colours swap at the halfway point, so after Sindarov's White in Game 7, Gukesh has White in **Game 8**. Two of the next three games are with White for him.
+3. **History says it can be done.** Coming back from two points down is rare, but it has happened: Steinitz against Zukertort in 1886, Euwe against Alekhine in 1935 (Euwe was 5–2 down after seven games) and Fischer against Spassky in 1972 (0–2 down after two games). Gukesh himself lost the first game of his 2024 match against Ding Liren and still became world champion.
+
+Still, Sindarov has now beaten the world champion twice in a row, once with each colour, and he looks calm and very well prepared. The next three games will probably decide the match: if Gukesh doesn't win at least one of them, it will be very hard to turn around.
+
+**After a rest day today, Game 7 is on Wednesday 2 December at 7:30 PM IST, with Sindarov playing White. Gukesh has White in Game 8 on Thursday 3 December.**
 
 ## Lessons for our students
 
@@ -109,4 +127,4 @@ Each win in this match is also worth **US$200,000**, so Sindarov has now earned 
 3. **Watch your king when your queen leaves.** 23.Qg4 took the queen away from the defence, and the black knights came in at once.
 4. **Time is part of the position.** Twice in a row, the player with more time on the clock found the better moves at the critical moment.
 
-*Sources: the moves and clock times are from the [official Lichess broadcast](https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d). The prize money is from [FIDE's announcement of the schedule, format and prize fund](https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/). The critical moments were checked with Stockfish. Photos from the [FIDE Flickr album](https://www.flickr.com/photos/fide/albums/72177720336988266). Read the [Game 1](/blog/world-chess-championship-2026-game-1-sindarov-gukesh/), [Game 2](/blog/world-chess-championship-2026-game-2-gukesh-sindarov/), [Game 3](/blog/world-chess-championship-2026-game-3-sindarov-gukesh/), [Game 4](/blog/world-chess-championship-2026-game-4-gukesh-sindarov/) and [Game 5](/blog/world-chess-championship-2026-game-5-sindarov-gukesh/) reports and our [match preview](/blog/world-chess-championship-2026-gukesh-vs-sindarov-preview/).*
+*Sources: the moves and clock times are from the [official Lichess broadcast](https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d). The prize money is from [FIDE's announcement of the schedule, format and prize fund](https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/). The critical moments were checked with Stockfish. Photos from the [FIDE Flickr album](https://www.flickr.com/photos/fide/albums/72177720336988266). Kalshi odds as reported on 1 December 2026; match history from Chess.com and the World Chess Hall of Fame. Read the [Game 1](/blog/world-chess-championship-2026-game-1-sindarov-gukesh/), [Game 2](/blog/world-chess-championship-2026-game-2-gukesh-sindarov/), [Game 3](/blog/world-chess-championship-2026-game-3-sindarov-gukesh/), [Game 4](/blog/world-chess-championship-2026-game-4-gukesh-sindarov/) and [Game 5](/blog/world-chess-championship-2026-game-5-sindarov-gukesh/) reports and our [match preview](/blog/world-chess-championship-2026-gukesh-vs-sindarov-preview/).*
