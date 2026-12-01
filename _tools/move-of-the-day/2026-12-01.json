@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-01",
+ "fen": "3r1k2/5pR1/4p1pP/1p2P1P1/2p2P2/2P3K1/1P6/8 w - - 0 1",
+ "move": "f5",
+ "mark": "!",
+ "line": ["gxf5", "g6", "fxg6", "Rxg6"],
+ "white": "Javokhir Sindarov",
+ "black": "Gukesh D",
+ "event": "World Championship 2026, Game 5",
+ "explain": "A pawn breakthrough. White gives up the f-pawn to open lines: after 1...gxf5 2.g6! fxg6 3.Rxg6 the e6-pawn falls next, and the passed e- and h-pawns are too fast for Black's rook. Gukesh had 51 seconds left.",
+ "idea": "Pawns on g5 and h6 cramp the king: break through with f5 and g6."
+}
