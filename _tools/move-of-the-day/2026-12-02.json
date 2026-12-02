@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-02",
+ "fen": "2r3k1/pp2p1bp/2q3p1/3b4/n1npNBQ1/P2B4/1PP1RPPP/2K4R b - - 0 1",
+ "move": "Naxb2",
+ "mark": "!",
+ "line": ["Bxc4", "Qxc4"],
+ "white": "Gukesh D",
+ "black": "Javokhir Sindarov",
+ "event": "World Championship 2026, Game 6",
+ "explain": "The knight lands next to the white king. It can't be taken because the other knight on c4 protects it, and it threatens ...Nxd3+. After 2.Bxc4 Qxc4 Black's queen and rook line up on the c-file and the white king has no shelter. Gukesh resigned.",
+ "idea": "Knights that protect each other are hard to drive away."
+}
