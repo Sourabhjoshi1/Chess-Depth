@@ -1,0 +1,26 @@
+[Event "FIDE World Chess Championship 2026"]
+[Site "Cologny (Geneva), Switzerland"]
+[Date "2026.12.02"]
+[Round "7"]
+[White "Sindarov, Javokhir"]
+[Black "Gukesh D"]
+[Result "1/2-1/2"]
+[WhiteElo "2782"]
+[BlackElo "2710"]
+[ECO "C01"]
+[Annotator "ChessDepth (Stockfish check)"]
+[Opening "French Defense: Exchange Variation"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nc6 5. Nc3 Nge7 6. h3 Ng6 7. a3 Bf5 8.
+Bd3 Qd7 9. Qe2+ Be7 10. Be3 O-O-O 11. O-O-O h5 12. Bxf5 Qxf5 13. Qd3 Qd7 14.
+Kb1 h4 15. Rde1 Bf6 16. Nh2 Nf8 17. Ng4 Be7 18. f4 f5 19. Ne5 Nxe5 20. fxe5 g6
+21. Ne2 Qc6 22. Reg1 Qc4 23. Qxc4 dxc4 24. g4 hxg3 25. Rxg3 Rh4 26. Rf1 c5 27.
+dxc5 Rd5 28. e6 $5
+{ A pawn push after a 19-minute think. Stockfish rates it the best move (about -0.1, equal); 28.Nf4 and 28.Nc3 were slightly worse for White. }
+28... Re5 29. Nc3 a6 30. Ka2 Kd8 31. Rd1+ Ke8 32. Nd5 Nxe6 33. Rxg6 Rxh3 34.
+Bg1 Rh1 35. Rg8+ Bf8 36. Rg2 f4 37. Nf6+ Kf7 38. Nd7 $1
+{ A knight fork on the rook and bishop. 38...Rf5 keeps the bishop guarded and 39.Nxf8 Nxf8 leaves the game level. }
+38... Rf5 39. Nxf8 Nxf8 40. Rg4 f3 41. Rdd4 f2
+{ 41...f2 gives a pawn for the bishop and is also equal (about -0.1). } 42.
+Bxf2 Rxf2 43. Rxc4 Ne6 44. c6 bxc6 45. Rxc6 a5 46. Re4 Nf4 47. Rec4 Ne6 48. Re4
+Nf4 1/2-1/2
