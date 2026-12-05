@@ -3,7 +3,7 @@ import glob, re, yaml
 from PIL import Image, ImageDraw, ImageFont
 F="/usr/share/fonts/truetype/google-fonts/Poppins-"; DJ="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 b=lambda s:ImageFont.truetype(F+"Bold.ttf",s); r=lambda s:ImageFont.truetype(F+"Regular.ttf",s)
-COL={'worksheets':((79,70,229),(37,99,235)),'plans':((124,58,237),(192,38,211)),'puzzles':((30,27,75),(67,56,202)),'openings':((67,56,202),(8,145,178))}
+COL={'worksheets':((79,70,229),(37,99,235)),'plans':((124,58,237),(192,38,211)),'puzzles':((30,27,75),(67,56,202)),'openings':((67,56,202),(8,145,178)),'guides':((15,118,110),(14,116,144))}
 def wrap(d,text,font,w):
     out=[];line=''
     for word in text.split():

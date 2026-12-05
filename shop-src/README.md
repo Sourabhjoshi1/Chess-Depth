@@ -23,3 +23,9 @@ To rebuild: `python3 build.py && node pdf.js` (needs `pip install chess` and Pla
 - `toolkit.py`, `teasers.py`, `escape.py`: one script per product.
 - Escape Room puzzles: mined from low-strength Stockfish self-play (`mine.py`), checked at depth 20 for a unique solution (`select.py` -> `selected.json`).
 - Knight tour puzzles: `tour.py` (unique completion checked by search). Teaser answers: `teasers_calc.py`.
+
+## guides-2026-12 (five free guides)
+
+- `common.py` (shared helpers and teal guide styling) + `lib.py` (copied from new-2026-11; reads `/home/claude/newpdf/build/base.css`, a copy of `new-2026-11/base.css`).
+- `psychology.py`, `parents.py`, `online.py`, `notation.py`, `openings.py`: one script per guide; each writes its PDF to `downloads/`.
+- Every move, trap and quiz position is checked with python-chess when the script runs.

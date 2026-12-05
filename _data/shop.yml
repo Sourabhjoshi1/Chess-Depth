@@ -15,3 +15,7 @@
   name: Worksheet packs
   blurb: The printable worksheets we use in ChessDepth classes, bundled by level.
   icon: fa-file-alt
+- id: guides
+  name: Guides for players and parents
+  blurb: Free guides on the chess journey, tournaments, online chess, notation, openings and the young chess mind.
+  icon: fa-book-open

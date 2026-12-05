@@ -44,6 +44,7 @@
 .sp-worksheets { --c1: #4f46e5; --c2: #2563eb; }
 .sp-plans { --c1: #7c3aed; --c2: #c026d3; }
 .sp-puzzles { --c1: #1e1b4b; --c2: #4338ca; }
+.sp-guides { --c1: #0f766e; --c2: #0e7490; }
 .sp-openings { --c1: #4338ca; --c2: #0891b2; }
 .sp-cover-glyph { position: absolute; right: -.05em; top: -.12em; font-size: 7.5rem; line-height: 1; opacity: .22; font-family: "Segoe UI Symbol", "DejaVu Sans", serif; }
 .sp-cover-brand { font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.8); }
