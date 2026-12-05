@@ -76,7 +76,7 @@ Gukesh, as in Game 6, was the one who had to think. He used **26 minutes** on 10
 
 {% include board.html img="wcc26-g9-32e5" caption="Sindarov – Gukesh, after 31...exd4. White to move, with under 4 minutes left. Which move keeps the advantage?" %}
 
-{% include answer.html text="Sindarov played **32.e5??**, a hasty pawn break. After **32...dxe5** the queens and bishops had room to move, Black's knight and queen were active again, and the evaluation went from about **+1.5** to **+0.2**: a draw. The right move was **32.c4!** (32...Bf6 33.Bxf6 Nxf6 34.c5), which kept the pieces on and the pressure up. Both players were now under 4 minutes, and the rest of the game was a calm queen trade into an equal endgame. After the time control at move 40, both received 30 extra minutes and the draw followed on move 41." %}
+{% include answer.html text="Sindarov played **32.e5??**, a hasty pawn break. After **32...dxe5** the queens and bishops had room to move, Black's knight and queen were active again, and the evaluation went from about **+2.3** to **+0.2**: a draw. The best move was **32.Qc4!**, heading for f7 (32...d3 33.Qf7+ Kc8 34.Qd5, and White wins the d3 pawn), at about **+2.3**. The calmer 32.c4 or 32.f4 also kept a clear edge (about +1.7). Both players were now under 4 minutes, and the rest of the game was a calm queen trade into an equal endgame. After the time control at move 40, both received 30 extra minutes and the draw followed on move 41." %}
 
 ## The clock battle
 
@@ -98,7 +98,7 @@ This time the clock hurt **both** players. Gukesh was lower for most of the game
 
 This was a missed chance for Sindarov and a lucky escape for Gukesh. Sindarov played a good attack, castled long and opened the h-file at the right moment, and the position was better for him for more than 20 moves. A win here would have put him at 6½ and one point from the title.
 
-The blunder came at the worst moment: **3 minutes** left, an extra half hour only 8 moves away. If he had played **32.c4**, he would have kept a clear edge, with the time control only eight moves away. For Gukesh the lesson is the same as in earlier games: the king in the middle and the long thinks at moves 10 and 11 nearly cost him the game, but he defended with great fighting spirit and survived.
+The blunder came at the worst moment: **3 minutes** left, an extra half hour only 8 moves away. If he had played **32.Qc4**, he would have kept a clear edge, with the time control only eight moves away. For Gukesh the lesson is the same as in earlier games: the king in the middle and the long thinks at moves 10 and 11 nearly cost him the game, but he defended with great fighting spirit and survived.
 
 A draw with Black is a useful result for Gukesh, but it does not change the big picture: he needs wins.
 
@@ -118,7 +118,7 @@ After a rest day today, **Game 10 is on Sunday 6 December at 7:30 PM IST, with G
 
 1. **Don't leave your king in the middle when the position opens.** Gukesh's king on e8 for 19 moves gave White the h-file and the g5 break.
 2. **Think before you trade your best piece.** 27...Nxd2+ removed Black's most active knight and handed White the g5 pawn.
-3. **When you are better, keep it simple.** 32.c4 kept all of White's advantages. 32.e5?, a pawn break in a time scramble, gave them away.
+3. **When you are better, keep it simple.** 32.Qc4, or even the calm 32.c4, kept White's advantage. 32.e5?, a pawn break in a time scramble, gave them away.
 4. **Check your clock early, not at move 30.** Gukesh spent 26 minutes on move 10 and Sindarov 22 on move 11, and both were fighting the clock 20 moves later.
 
 *Sources: the moves and clock times are from the [official Lichess broadcast](https://lichess.org/broadcast/fide-world-chess-championship-2026/game-9/gBI5kKDi/ACwXN5MX). The critical moments were checked with Stockfish. Photos from the [FIDE Flickr album](https://www.flickr.com/photos/fide/albums/72177720337236598). Read the [Game 1](/blog/world-chess-championship-2026-game-1-sindarov-gukesh/), [Game 2](/blog/world-chess-championship-2026-game-2-gukesh-sindarov/), [Game 3](/blog/world-chess-championship-2026-game-3-sindarov-gukesh/), [Game 4](/blog/world-chess-championship-2026-game-4-gukesh-sindarov/), [Game 5](/blog/world-chess-championship-2026-game-5-sindarov-gukesh/), [Game 6](/blog/world-chess-championship-2026-game-6-gukesh-sindarov/), [Game 7](/blog/world-chess-championship-2026-game-7-sindarov-gukesh/) and [Game 8](/blog/world-chess-championship-2026-game-8-gukesh-sindarov/) reports and our [match preview](/blog/world-chess-championship-2026-gukesh-vs-sindarov-preview/).*
