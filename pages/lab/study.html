@@ -1,0 +1,105 @@
+---
+title: "Studies | ChessDepth Chess Lab"
+description: "Build chess studies like on Lichess: chapters with moves, variations, comments and arrows, PGN import and export, Stockfish analysis and interactive quiz chapters. Coaches share studies with ChessDepth Academy students."
+permalink: /lab/study/
+page_css: lab
+ads: false
+crumb: Studies
+head_scripts:
+  - src: "https://cdn.jsdelivr.net/npm/chessboard-element@1.2.0/bundled/chessboard-element.bundled.js"
+    type: module
+---
+{% include lab-bar.html %}
+<section class="cd-wrap lab-page">
+  <div id="lab-gate" class="lab-gate"><p class="lab-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading…</p></div>
+  <div id="lab-app" class="hidden">
+
+    <!-- List of studies -->
+    <div id="sd-home">
+      <div class="sd-head">
+        <div><h1 class="lab-h1">Studies</h1>
+          <p class="sd-lead">Your own chess notebook: chapters with moves, variations, comments and arrows. Import a PGN, analyse with Stockfish, or turn a chapter into a quiz. Coaches can share studies with academy students.</p></div>
+        <button type="button" id="sd-new" class="lab-btn"><i class="fas fa-plus"></i>New study</button>
+      </div>
+      <h2 class="sd-h2"><i class="fas fa-chalkboard-teacher"></i> Shared with you</h2>
+      <div id="sd-shared" class="sd-grid"></div>
+      <h2 class="sd-h2"><i class="fas fa-folder-open"></i> My studies</h2>
+      <div id="sd-mine" class="sd-grid"></div>
+    </div>
+
+    <!-- One study -->
+    <div id="sd-view" class="hidden">
+      <div class="sd-layout">
+        <aside class="sd-chapters">
+          <a href="#" id="sd-back" class="sd-back"><i class="fas fa-arrow-left"></i> All studies</a>
+          <input id="sd-title" class="sd-title-in" aria-label="Study title" maxlength="80">
+          <p id="sd-owner" class="sd-owner"></p>
+          <ol id="sd-chlist" class="sd-chlist"></ol>
+          <button type="button" id="sd-addch" class="sd-small-btn"><i class="fas fa-plus"></i> Add chapter</button>
+          <div class="sd-study-tools">
+            <button type="button" id="sd-share" class="sd-small-btn hidden"><i class="fas fa-share-alt"></i> Share with students</button>
+            <button type="button" id="sd-copy" class="sd-small-btn hidden"><i class="fas fa-copy"></i> Copy to my studies</button>
+            <button type="button" id="sd-pgn-all" class="sd-small-btn"><i class="fas fa-download"></i> Download all chapters (PGN)</button>
+            <button type="button" id="sd-del" class="sd-small-btn sd-danger hidden"><i class="fas fa-trash"></i> Delete study</button>
+          </div>
+          <p id="sd-save" class="sd-save" role="status"></p>
+        </aside>
+
+        <div class="sd-board-col">
+          <div class="sd-eval hidden" id="sd-eval"><span id="sd-eval-n">0.0</span><span id="sd-eval-line"></span></div>
+          <chess-board id="sd-board" class="lab-board" draggable-pieces></chess-board>
+          <div class="sd-nav" role="group" aria-label="Move through the chapter">
+            <button type="button" data-nav="first" title="Start (Home)"><i class="fas fa-fast-backward"></i></button>
+            <button type="button" data-nav="prev" title="Back (←)"><i class="fas fa-step-backward"></i></button>
+            <button type="button" data-nav="next" title="Forward (→)"><i class="fas fa-step-forward"></i></button>
+            <button type="button" data-nav="last" title="End (End)"><i class="fas fa-fast-forward"></i></button>
+            <button type="button" data-nav="flip" title="Flip board"><i class="fas fa-retweet"></i></button>
+            <button type="button" id="sd-engine" title="Stockfish analysis" aria-pressed="false"><i class="fas fa-microchip"></i></button>
+          </div>
+          <p class="sd-hint">Right-click and drag to draw arrows (Shift = red, Alt = blue). Arrows are saved on the current move.</p>
+        </div>
+
+        <div class="sd-side">
+          <div class="sd-chhead">
+            <h2 id="sd-chtitle" class="op-title"></h2>
+            <div id="sd-quizbar" class="sd-quizbar hidden"></div>
+          </div>
+          <div id="sd-tree" class="sd-tree" aria-label="Moves"></div>
+          <div id="sd-edit" class="sd-edit">
+            <div class="sd-nags" role="group" aria-label="Mark the move">
+              <button type="button" data-nag="1">!</button><button type="button" data-nag="2">?</button><button type="button" data-nag="3">!!</button>
+              <button type="button" data-nag="4">??</button><button type="button" data-nag="5">!?</button><button type="button" data-nag="6">?!</button>
+            </div>
+            <label for="sd-comment" class="sd-lab">Comment on this move</label>
+            <textarea id="sd-comment" rows="3" maxlength="2000" placeholder="Explain the idea for your students…"></textarea>
+            <div class="sd-node-tools">
+              <button type="button" id="sd-promote" class="sd-small-btn"><i class="fas fa-level-up-alt"></i> Make main line</button>
+              <button type="button" id="sd-cut" class="sd-small-btn sd-danger"><i class="fas fa-cut"></i> Delete from here</button>
+            </div>
+          </div>
+          <p id="sd-comment-view" class="sd-comment-view hidden"></p>
+          <details class="sd-chset" id="sd-chset">
+            <summary><i class="fas fa-cog"></i> Chapter settings</summary>
+            <label class="sd-lab" for="sd-chname">Chapter name</label><input id="sd-chname" maxlength="80">
+            <label class="sd-check"><input type="checkbox" id="sd-chblack"> Show the board from Black's side</label>
+            <label class="sd-check"><input type="checkbox" id="sd-chquiz"> Interactive quiz: students must find the main-line moves for the side at the bottom</label>
+            <div class="sd-node-tools">
+              <button type="button" id="sd-pgn-one" class="sd-small-btn"><i class="fas fa-download"></i> Download PGN</button>
+              <button type="button" id="sd-copypgn" class="sd-small-btn"><i class="fas fa-clipboard"></i> Copy PGN</button>
+              <button type="button" id="sd-delch" class="sd-small-btn sd-danger"><i class="fas fa-trash"></i> Delete chapter</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="sd-dlg" class="sd-dlg">
+  <form method="dialog" id="sd-dlg-form">
+    <h2 id="sd-dlg-h"></h2>
+    <div id="sd-dlg-body"></div>
+    <div class="sd-dlg-btns"><button value="cancel" class="sd-small-btn">Cancel</button><button value="ok" id="sd-dlg-ok" class="lab-btn">OK</button></div>
+  </form>
+</dialog>
+<script type="module" src="/assets/js/lab/study.js?v={{ site.time | date: "%s" }}"></script>

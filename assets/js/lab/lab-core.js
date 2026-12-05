@@ -66,7 +66,7 @@ function blankProgress() {
 }
 function normalise(p) {
   const b = blankProgress(); p = p || {};
-  const out = { ...b, ...p, puzzle: { ...b.puzzle, ...(p.puzzle || {}) }, streak: { ...b.streak, ...(p.streak || {}) }, pstreak: { ...b.pstreak, ...(p.pstreak || {}) }, rush: { ...b.rush, ...(p.rush || {}) }, coords: { ...b.coords, ...(p.coords || {}) }, endgames: p.endgames || {}, lessons: p.lessons || {}, days: p.days || {}, week: { ...b.week, ...(p.week || {}) }, openings: p.openings || {}, log: p.log || [], play: { ...b.play, ...(p.play || {}) }, badges: p.badges || {}, plans: p.plans || {} };
+  const out = { ...b, ...p, puzzle: { ...b.puzzle, ...(p.puzzle || {}) }, streak: { ...b.streak, ...(p.streak || {}) }, pstreak: { ...b.pstreak, ...(p.pstreak || {}) }, rush: { ...b.rush, ...(p.rush || {}) }, coords: { ...b.coords, ...(p.coords || {}) }, endgames: p.endgames || {}, lessons: p.lessons || {}, days: p.days || {}, week: { ...b.week, ...(p.week || {}) }, openings: p.openings || {}, log: p.log || [], play: { ...b.play, ...(p.play || {}) }, badges: p.badges || {}, plans: p.plans || {}, studies: p.studies || {} };
   if (out.week.key !== weekKey()) out.week = { key: weekKey(), points: 0 };
   return out;
 }
@@ -130,7 +130,7 @@ const isToday = (t) => dayKey(new Date(t)) === dayKey();
 export function planToday(p) {
   const today = dayKey(), pz = ((p.puzzle.daily || {})[today]) || { a: 0, s: 0 };
   const warm = (p.rush.history || []).some((h) => isToday(h[0])) || (p.pstreak.history || []).some((h) => isToday(h[0]));
-  const learn = (p.log || []).some((l) => isToday(l.t) && /lesson|endgame|opening|learn|practice|course|positional|coordinates|whole/i.test(l.why) && !/^Puzzle/.test(l.why));
+  const learn = (p.log || []).some((l) => isToday(l.t) && /lesson|endgame|opening|learn|practice|course|positional|coordinates|whole|study/i.test(l.why) && !/^Puzzle/.test(l.why));
   const game = (p.play.history || []).some((h) => isToday(h[0]));
   return [
     { id: "warm", done: warm, title: "Warm up", sub: "One Depth Sprint or Depth Dive run", href: "/lab/rush/", icon: "fa-stopwatch" },
@@ -352,3 +352,61 @@ export async function adminUpdateReview(id, data) {
 }
 
 export function track(name, params) { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) { /* ignore */ } }
+
+// ---------- Studies (Lichess-style: chapters with moves, variations, comments, arrows) ----------
+// studies/{id}: { owner, ownerName, title, desc, chapters: [{ id, title, orient, quiz, data (JSON tree) }],
+//                 sharedWith: [enrollment numbers], created, updated }
+// Owners edit their own studies; admins (coaches) can also share with enrollment numbers;
+// academy students read the studies shared with their enrollment number. Demo mode keeps them in this browser.
+const DEMO_STUDIES = "cd-lab-studies-demo";
+function demoStudies() { try { return JSON.parse(LS.get(DEMO_STUDIES) || "{}"); } catch (e) { return {}; } }
+function sortStudies(rows) { return rows.sort((a, b) => (b.updatedMs || 0) - (a.updatedMs || 0)); }
+function studyRow(id, d) { return { id, ...d, updatedMs: d.updated && d.updated.toMillis ? d.updated.toMillis() : (d.updatedMs || 0) }; }
+export function newStudyId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+export async function listMyStudies() {
+  if (mode === "firebase" && user) {
+    const snap = await fb.getDocs(fb.query(fb.collection(fb.db, "studies"), fb.where("owner", "==", user.uid)));
+    const rows = []; snap.forEach((d) => rows.push(studyRow(d.id, d.data()))); return sortStudies(rows);
+  }
+  return sortStudies(Object.entries(demoStudies()).map(([id, d]) => studyRow(id, d)));
+}
+export async function listSharedStudies() {
+  if (mode === "firebase" && user && enrollmentNo && academy) {
+    const snap = await fb.getDocs(fb.query(fb.collection(fb.db, "studies"), fb.where("sharedWith", "array-contains", enrollmentNo)));
+    const rows = []; snap.forEach((d) => { if (d.data().owner !== user.uid) rows.push(studyRow(d.id, d.data())); }); return sortStudies(rows);
+  }
+  return [];
+}
+export async function getStudy(id) {
+  if (mode === "firebase") { const s = await fb.getDoc(fb.doc(fb.db, "studies", id)); return s.exists() ? studyRow(s.id, s.data()) : null; }
+  const d = demoStudies()[id]; return d ? studyRow(id, d) : null;
+}
+export async function saveStudy(id, data, isNew) {
+  const body = { ...data }; delete body.id; delete body.updatedMs;
+  if (mode === "firebase" && user) {
+    body.updated = fb.serverTimestamp();
+    if (isNew) { body.created = fb.serverTimestamp(); body.owner = user.uid; body.ownerName = firstName(user); body.sharedWith = body.sharedWith || []; }
+    else { delete body.owner; delete body.created; delete body.ownerName; }
+    await fb.setDoc(fb.doc(fb.db, "studies", id), body, { merge: !isNew });
+    return;
+  }
+  const all = demoStudies(); all[id] = { ...(all[id] || { owner: "demo", ownerName: "Demo", sharedWith: [] }), ...body, updatedMs: Date.now() };
+  LS.set(DEMO_STUDIES, JSON.stringify(all));
+}
+export async function deleteStudy(id) {
+  if (mode === "firebase") { await fb.deleteDoc(fb.doc(fb.db, "studies", id)); return; }
+  const all = demoStudies(); delete all[id]; LS.set(DEMO_STUDIES, JSON.stringify(all));
+}
+// Coaches (admins) share a study with enrollment numbers. The rules allow only admins to set sharedWith.
+export async function shareStudy(id, list) {
+  const clean = [...new Set((list || []).map(normalizeEnrollment).filter(Boolean))].slice(0, 300);
+  if (mode === "firebase") { await fb.updateDoc(fb.doc(fb.db, "studies", id), { sharedWith: clean, updated: fb.serverTimestamp() }); return clean; }
+  const all = demoStudies(); if (all[id]) { all[id].sharedWith = clean; LS.set(DEMO_STUDIES, JSON.stringify(all)); } return clean;
+}
+// Interactive chapters a student has completed (kept in their progress; points the first time only).
+export function studyDone(studyId, chapterId) { return !!(progress && progress.studies && progress.studies[studyId + "/" + chapterId]); }
+export function markStudyDone(studyId, chapterId) {
+  if (!progress) return null; progress.studies = progress.studies || {};
+  const k = studyId + "/" + chapterId; if (progress.studies[k]) return null;
+  progress.studies[k] = Date.now(); return award(15, "Study chapter completed");
+}

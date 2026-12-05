@@ -109,6 +109,30 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Studies (chapters of moves, comments and arrows). Lab members create and edit their own;
+    // only admins (coaches) can share a study with enrollment numbers (sharedWith);
+    // academy students can read a study shared with their own linked enrollment number.
+    function myEnrollment() {
+      let sp = /databases/$(database)/documents/students/$(request.auth.uid);
+      return exists(sp) ? get(sp).data.get('enrollment', '') : '';
+    }
+    function validStudy(d) {
+      return d.title is string && d.title.size() <= 80 && d.chapters is list && d.chapters.size() >= 1 && d.chapters.size() <= 64;
+    }
+    match /studies/{id} {
+      allow read: if request.auth != null && (resource.data.owner == request.auth.uid || isAdmin()
+        || (academyStudent() && myEnrollment() in resource.data.get('sharedWith', [])));
+      allow create: if request.auth != null && hasLab() && id.matches('^[a-z0-9]{6,30}$')
+        && request.resource.data.owner == request.auth.uid
+        && validStudy(request.resource.data)
+        && (request.resource.data.get('sharedWith', []).size() == 0 || isAdmin());
+      allow update: if request.auth != null && resource.data.owner == request.auth.uid && hasLab()
+        && validStudy(request.resource.data)
+        && request.resource.data.owner == resource.data.owner
+        && (isAdmin() || request.resource.data.get('sharedWith', []) == resource.data.get('sharedWith', []));
+      allow delete: if request.auth != null && (resource.data.owner == request.auth.uid || isAdmin());
+    }
+
     // All-time Puzzle Streak leaderboard (first names + best streak).
     match /streakBoard/{uid} {
       allow read: if hasLab();
