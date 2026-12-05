@@ -20,6 +20,7 @@ function gateHTML(st, toolName) {
       <li><i class="fas fa-chess-king"></i>Endgame trainer against Stockfish</li>
       <li><i class="fas fa-th"></i>Coordinates trainer for learning the board</li>
       <li><i class="fas fa-book-open"></i>Opening courses you learn move by move</li>
+      <li><i class="fas fa-layer-group"></i>Studies like on Lichess: chapters, variations, arrows and quizzes your coach can share</li>
       <li><i class="fas fa-clipboard-check"></i>A daily training plan, streaks and badges</li>
       <li><i class="fas fa-chart-line"></i>Progress dashboard and reports for parents and coaches</li>
       <li><i class="fas fa-trophy"></i>Weekly leaderboard</li></ul>`;
