@@ -1,0 +1,24 @@
+[Event "FIDE World Chess Championship 2026"]
+[Site "Cologny (Geneva), Switzerland"]
+[Date "2026.12.04"]
+[Round "9"]
+[White "Sindarov, Javokhir"]
+[Black "Gukesh D"]
+[Result "1/2-1/2"]
+[WhiteElo "2782"]
+[BlackElo "2710"]
+[ECO "B06"]
+[Annotator "ChessDepth (Stockfish check)"]
+[Opening "Modern Defense"]
+
+1. e4 g6 2. d4 d6 3. Nc3 a6 4. Be3 Bg7 5. Qd2 b5 6. f3 Nd7 7. h4 h6 8. g4 Bb7
+9. Nge2 c5 10. a3 Ngf6 11. Rh3 Nb6 12. Ng3 Qc7 13. O-O-O b4 14. axb4 cxb4 15.
+Na2 a5 16. h5 Ba6 17. Bxa6 Rxa6 18. Qd3 Nc4 19. Kb1 a4 20. Rc1 Kd7 $2
+{ Black's king walks into the centre. 20...Rb6 or 20...Nd7 kept the balance (about +0.2); after 20...Kd7 White is about +1.7. }
+21. hxg6 fxg6 22. g5 hxg5 23. Rxh8 Bxh8 24. Nf1 Ra5 25. Bd2 Nh5 26. Bxb4 Ra8
+27. Nd2 Nxd2+ $4
+{ 27...Rc8 was equal (+0.3). After 27...Nxd2+ 28.Bxd2 White wins the g5 pawn and is about +1.7, rising to +2.7. }
+28. Bxd2 Qb6 29. c3 a3 30. b4 e5 31. Bxg5 exd4 32. e5 $4
+{ 32.c4! kept White about +1.5. After 32.e5? dxe5 the evaluation falls to about +0.2 and the game is a draw. }
+32... dxe5 33. Qc4 Qe6 34. Qb5+ Qc6 35. Qxc6+ Kxc6 36. cxd4+ Kd6 37. dxe5+ Bxe5
+38. Kc2 Ng7 39. Be3 Ne6 40. Rd1+ Ke7 41. Rd3 1/2-1/2
