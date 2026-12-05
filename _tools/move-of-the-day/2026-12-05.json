@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-05",
+ "fen": "r6b/3k4/1q1p2p1/6Bn/1P1pP3/p1PQ1P2/N7/1KR5 w - - 0 1",
+ "move": "Qc4",
+ "mark": "!",
+ "line": [
+  "d3",
+  "Qf7+",
+  "Kc8",
+  "Qd5"
+ ],
+ "white": "Javokhir Sindarov",
+ "black": "Gukesh D",
+ "event": "World Championship 2026, Game 9",
+ "explain": "The queen goes to c4 and then f7, where it attacks Black's king and pieces. After 1...d3 2.Qf7+ Kc8 3.Qd5 White wins the d3 pawn and stays clearly better. Short of time, Sindarov played 1.e5?? instead, and the game was drawn.",
+ "idea": "When you are better, bring your queen closer to the enemy king."
+}

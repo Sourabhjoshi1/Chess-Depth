@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-03",
+ "fen": "5b2/1p3k2/p3nN2/2P1r3/2p2p2/P7/KPP3R1/3R2Br w - - 0 1",
+ "move": "Nd7",
+ "mark": "!",
+ "line": [
+  "Rf5",
+  "Nxf8"
+ ],
+ "white": "Javokhir Sindarov",
+ "black": "Gukesh D",
+ "event": "World Championship 2026, Game 7",
+ "explain": "A knight fork. From d7 the knight attacks both the rook on e5 and the bishop on f8. Gukesh answers 1...Rf5, which keeps the bishop guarded, and after 2.Nxf8 Nxf8 the game stays level. It ended in a draw.",
+ "idea": "A knight fork wins material only if the forked pieces are not both safe."
+}

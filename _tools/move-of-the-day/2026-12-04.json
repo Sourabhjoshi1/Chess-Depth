@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-04",
+ "fen": "r1bqk2r/ppppnp1p/2n3p1/3N2B1/2Pb4/8/PP2PPPP/R2QKB1R w - - 0 1",
+ "move": "Qxd4",
+ "mark": "!!",
+ "line": [
+  "Nxd4",
+  "Nf6+",
+  "Kf8",
+  "Bh6#"
+ ],
+ "white": "Dmitry Andreikin",
+ "black": "Sergey Karjakin",
+ "event": "2010",
+ "explain": "The queen takes the bishop and offers itself to the knight. If 1...Nxd4, then 2.Nf6+! Kf8 3.Bh6# is checkmate, because the knight on e7 is pinned and the king has no escape. White won the game.",
+ "idea": "A queen sacrifice works when it pulls a defender away."
+}
