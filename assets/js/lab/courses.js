@@ -53,7 +53,7 @@ function syncUrl() {
 async function build(prog) {
   const [ops, egs, orig, lessons] = await Promise.all([
     fetch("/assets/lab/openings.json").then((r) => r.json()).then((d) => d.courses),
-    fetch("/assets/lab/endgames.json").then((r) => r.json()).then((d) => d.lessons),
+    fetch("/assets/lab/endgames.json" + (new URL(import.meta.url).search || "?v=2")).then((r) => r.json()).then((d) => d.lessons),
     fetch("/assets/lab/originals.json").then((r) => r.json()).then((d) => d.puzzles).catch(() => []),
     fetch("/assets/lab/lessons.json").then((r) => r.json()).then((d) => d.courses),
   ]);

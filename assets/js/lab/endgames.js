@@ -82,7 +82,7 @@ async function practiceFen(l) {
 
 async function run(st, prog) {
   const $ = (id) => document.getElementById(id);
-  const data = await fetch("/assets/lab/endgames.json").then((r) => r.json());
+  const data = await fetch("/assets/lab/endgames.json" + (new URL(import.meta.url).search || "?v=2")).then((r) => r.json());
   const lessons = data.lessons, E = prog.endgames;
   prog.egPractice = prog.egPractice || {}; const P = prog.egPractice;
   const ui = { list: $("eg-list"), title: $("eg-title"), intro: $("eg-intro"), positions: $("eg-positions"), goal: $("eg-goal"), status: $("eg-status"), hint: $("eg-hint"), back: $("eg-back"), restart: $("eg-restart"), next: $("eg-next"), tips: $("eg-tips"), judge: $("eg-judge"), sum: $("eg-summary") };
