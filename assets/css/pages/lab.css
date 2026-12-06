@@ -961,3 +961,14 @@ html.dark .sd-chlist button:hover { background: #1e293b; } html.dark .sd-chlist 
 html.dark .sd-quizbar { background: #1e1b4b; border-color: #3730a3; } html.dark .sd-q-msg { color: #c7d2fe; }
 html.dark .sd-comment-view { background: #042f2e; color: #99f6e4; }
 .sd-eval.hidden, .sd-quizbar.hidden, .sd-comment-view.hidden, .sd-edit.hidden, .sd-small-btn.hidden { display: none !important; }
+
+/* Endgame trainer: chapters, summary, referee line */
+.eg-summary { font-size: .85rem; color: #475569; margin: .3rem 0 .8rem; }
+.eg-bar { display: block; height: .4rem; border-radius: 999px; background: #e2e8f0; margin-top: .35rem; overflow: hidden; }
+.eg-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #4f46e5, #0d9488); border-radius: 999px; }
+.eg-chapter { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748b; margin: .9rem 0 .3rem; }
+.eg-chapter:first-child { margin-top: 0; }
+.eg-judge { font-size: .8rem; color: #0f766e; margin-top: .35rem; }
+.eg-judge .fa-microchip { color: #64748b; }
+.eg-practice { border-style: dashed !important; }
+html.dark .eg-summary { color: #94a3b8; } html.dark .eg-bar { background: #273449; } html.dark .eg-judge { color: #5eead4; }

@@ -1,146 +1,471 @@
 {
- "lessons": [
-  {
-   "id": "queen-mate",
-   "name": "Checkmate with king and queen",
-   "level": "Beginner",
-   "goal": "mate",
-   "limit": 30,
-   "intro": "The queen can't checkmate alone: she needs her king. Push the enemy king to the edge, then bring your king up and deliver mate.",
-   "tips": [
-    "Use the queen to make a box around the enemy king, a knight's move away, and shrink it each move.",
-    "Careful: when the king has no moves and isn't in check, it's stalemate (a draw).",
-    "On the edge, stop shrinking. Walk your king up until it faces the enemy king, then mate."
-   ],
-   "pos": [
-    "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
-    "8/8/3k4/8/8/8/1Q6/6K1 w - - 0 1",
-    "7k/8/8/8/3K4/8/8/Q7 w - - 0 1"
-   ]
-  },
-  {
-   "id": "two-rooks",
-   "name": "The two-rook ladder",
-   "level": "Beginner",
-   "goal": "mate",
-   "limit": 15,
-   "intro": "Two rooks mate without help from the king. They take turns checking, pushing the enemy king one row at a time to the edge.",
-   "tips": [
-    "One rook cuts off a row, the other gives check on the next row.",
-    "If the enemy king comes close to a rook, move that rook far away along its row.",
-    "Keep going until the king is on the edge, then the last check is mate."
-   ],
-   "pos": [
-    "8/8/3k4/8/8/8/7R/R5K1 w - - 0 1",
-    "8/2k5/8/8/8/8/8/RR4K1 w - - 0 1"
-   ]
-  },
-  {
-   "id": "rook-mate",
-   "name": "Checkmate with king and rook",
-   "level": "Beginner",
-   "goal": "mate",
-   "limit": 40,
-   "intro": "The rook cuts the enemy king off along a line, your king helps push it back, and the rook delivers mate on the edge.",
-   "tips": [
-    "Put the rook on a row or file to cut the king into a smaller area.",
-    "Bring your king in front of the enemy king (a knight's move or opposite it).",
-    "When the kings face each other, check with the rook to drive the king back a row. Keep the rook far from the enemy king."
-   ],
-   "pos": [
-    "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
-    "4k3/8/8/8/8/8/8/R5K1 w - - 0 1",
-    "8/8/2k5/8/8/8/8/5RK1 w - - 0 1"
-   ]
-  },
-  {
-   "id": "pawn-win",
-   "name": "King and pawn: escort the pawn home",
-   "level": "Advanced beginner",
-   "goal": "promote",
-   "limit": 30,
-   "intro": "With your king in front of your pawn you can win. Use the opposition and outside squares to shoulder the enemy king away, then promote.",
-   "tips": [
-    "King first, pawn second: walk your king ahead of the pawn.",
-    "A king on the sixth rank in front of its pawn always wins (except rook pawns).",
-    "Push the pawn only when your king already controls the square in front of it."
-   ],
-   "pos": [
-    "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
-    "4k3/8/8/3KP3/8/8/8/8 w - - 0 1",
-    "8/8/8/2k5/8/2K5/2P5/8 b - - 0 1"
-   ]
-  },
-  {
-   "id": "pawn-draw",
-   "name": "King against pawn: hold the draw",
-   "level": "Advanced beginner",
-   "goal": "draw",
-   "limit": 40,
-   "intro": "Defending alone against king and pawn, you can draw if your king gets in front of the pawn and keeps the opposition.",
-   "tips": [
-    "Go straight in front of the pawn.",
-    "When the enemy king steps forward, step opposite it (take the opposition).",
-    "Near the back rank, stay on the square in front of the pawn or right beside it; often the game ends in stalemate."
-   ],
-   "pos": [
-    "8/4k3/8/4P3/4K3/8/8/8 b - - 0 1",
-    "4k3/8/8/3PK3/8/8/8/8 b - - 0 1",
-    "8/8/8/3k4/8/8/2KP4/8 b - - 0 1",
-    "2k5/8/8/1KP5/8/8/8/8 b - - 0 1"
-   ]
-  },
-  {
-   "id": "lucena",
-   "name": "The Lucena position: build a bridge",
-   "level": "Intermediate",
-   "goal": "promote",
-   "limit": 30,
-   "intro": "The most important winning rook endgame. Your king is on the queening square and the pawn is on the seventh: cut off the enemy king, then build a bridge with your rook to block the checks.",
-   "tips": [
-    "First check the enemy king away from the pawn, so it is cut off by two files.",
-    "Bring your rook to the fourth rank: this is the 'bridge'.",
-    "Walk your king out; when the checks come, block with the rook on the fourth rank and the pawn promotes."
-   ],
-   "pos": [
-    "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
-    "2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1"
-   ]
-  },
-  {
-   "id": "philidor",
-   "name": "The Philidor position: the third-rank defence",
-   "level": "Intermediate",
-   "goal": "hold",
-   "limit": 25,
-   "intro": "The key drawing method with rook against rook and pawn. Keep your rook on your third rank so the enemy king can't come forward; when the pawn advances, swing the rook behind and check from far away.",
-   "tips": [
-    "Keep your king in front of the pawn and your rook on the sixth rank (your third).",
-    "Wait with the rook along that rank until the pawn moves up.",
-    "Once the pawn reaches your third rank, go to your back rank or behind and give checks from a distance."
-   ],
-   "pos": [
-    "3k4/7R/r7/3PK3/8/8/8/8 b - - 0 1",
-    "4k3/R7/1r6/4PK2/8/8/8/8 b - - 0 1"
-   ]
-  },
-  {
-   "id": "queen-pawn",
-   "name": "Queen against a pawn on the seventh",
-   "level": "Intermediate",
-   "goal": "mate",
-   "limit": 40,
-   "intro": "A pawn one step from queening can be stopped by a queen. Check and pin your way closer until the king has to stand in front of its pawn, bring your king one step nearer each time, then win the pawn and mate.",
-   "tips": [
-    "Give checks, or pin the pawn, to force the king to the queening square.",
-    "Every time the king blocks its own pawn, you get a free move: bring your king closer.",
-    "Then win the pawn and finish with the queen checkmate."
-   ],
-   "pos": [
-    "8/8/8/8/8/2Q5/3pk3/7K w - - 0 1",
-    "6Q1/8/8/8/8/8/3pk3/K7 w - - 0 1",
-    "8/8/8/1K6/8/8/2kp4/7Q w - - 0 1"
-   ]
-  }
- ]
+"chapters": [
+"Basic checkmates",
+"King and pawn",
+"Rook endings",
+"Minor pieces",
+"Queen endings"
+],
+"lessons": [
+{
+"id": "queen-mate",
+"name": "Checkmate with king and queen",
+"level": "Beginner",
+"goal": "mate",
+"limit": 30,
+"intro": "The queen can't checkmate alone: she needs her king. Push the enemy king to the edge, then bring your king up and deliver mate.",
+"tips": [
+"Use the queen to make a box around the enemy king, a knight's move away, and shrink it each move.",
+"Careful: when the king has no moves and isn't in check, it's stalemate (a draw).",
+"On the edge, stop shrinking. Walk your king up until it faces the enemy king, then mate."
+],
+"pos": [
+"8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+"8/8/3k4/8/8/8/1Q6/6K1 w - - 0 1",
+"7k/8/8/8/3K4/8/8/Q7 w - - 0 1"
+],
+"chapter": "Basic checkmates",
+"gen": {
+"w": "Q",
+"b": "",
+"min": 14
+}
+},
+{
+"id": "two-rooks",
+"name": "The two-rook ladder",
+"level": "Beginner",
+"goal": "mate",
+"limit": 15,
+"intro": "Two rooks mate without help from the king. They take turns checking, pushing the enemy king one row at a time to the edge.",
+"tips": [
+"One rook cuts off a row, the other gives check on the next row.",
+"If the enemy king comes close to a rook, move that rook far away along its row.",
+"Keep going until the king is on the edge, then the last check is mate."
+],
+"pos": [
+"8/8/3k4/8/8/8/7R/R5K1 w - - 0 1",
+"8/2k5/8/8/8/8/8/RR4K1 w - - 0 1"
+],
+"chapter": "Basic checkmates",
+"gen": {
+"w": "RR",
+"b": "",
+"min": 8
+}
+},
+{
+"id": "rook-mate",
+"name": "Checkmate with king and rook",
+"level": "Beginner",
+"goal": "mate",
+"limit": 40,
+"intro": "The rook cuts the enemy king off along a line, your king helps push it back, and the rook delivers mate on the edge.",
+"tips": [
+"Put the rook on a row or file to cut the king into a smaller area.",
+"Bring your king in front of the enemy king (a knight's move or opposite it).",
+"When the kings face each other, check with the rook to drive the king back a row. Keep the rook far from the enemy king."
+],
+"pos": [
+"8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+"4k3/8/8/8/8/8/8/R5K1 w - - 0 1",
+"8/8/2k5/8/8/8/8/5RK1 w - - 0 1"
+],
+"chapter": "Basic checkmates",
+"gen": {
+"w": "R",
+"b": "",
+"min": 24
+}
+},
+{
+"id": "two-bishops",
+"chapter": "Basic checkmates",
+"name": "Checkmate with two bishops",
+"level": "Intermediate",
+"goal": "mate",
+"limit": 40,
+"side": "w",
+"intro": "Two bishops on different colours can force mate, but only in a corner. Work together like a wall that moves diagonally, with your king close behind.",
+"tips": [
+"Put the bishops side by side on neighbouring diagonals: together they make a wall the king cannot cross.",
+"Bring your king up to support. The bishops alone cannot shrink the box.",
+"Push the king to the edge, then into a corner. Watch out for stalemate when it has only one or two squares.",
+"Mate comes with one bishop checking and the other covering the escape square."
+],
+"pos": [
+"8/8/3k4/8/8/8/8/2B1KB2 w - - 0 1",
+"4k3/8/8/8/8/8/8/2BBK3 w - - 0 1"
+],
+"gen": {
+"w": "BB",
+"b": "",
+"min": 30
+}
+},
+{
+"id": "bishop-knight",
+"chapter": "Basic checkmates",
+"name": "Checkmate with bishop and knight",
+"level": "Advanced",
+"goal": "mate",
+"limit": 50,
+"side": "w",
+"intro": "The hardest basic mate. You can only mate in a corner of the same colour as your bishop, so first drive the king to the edge, then walk it to the right corner (the \"W\" manoeuvre with the knight).",
+"tips": [
+"The mating corner must be the colour of your bishop (a light-squared bishop mates on a8 or h1).",
+"First drive the king to any edge with your king, bishop and knight together.",
+"If it runs to the wrong corner, use the knight in a W shape (for example Nf7, Ne5, Nd7, Nc5) to push it along the edge.",
+"You have 50 moves before a draw can be claimed. Perfect play takes up to 33."
+],
+"pos": [
+"8/8/8/4k3/8/8/8/1N2KB2 w - - 0 1",
+"8/8/8/8/3k4/8/8/4KBN1 w - - 0 1"
+],
+"gen": {
+"w": "BN",
+"b": "",
+"min": 50
+}
+},
+{
+"id": "pawn-win",
+"name": "King and pawn: escort the pawn home",
+"level": "Advanced beginner",
+"goal": "promote",
+"limit": 30,
+"intro": "With your king in front of your pawn you can win. Use the opposition and outside squares to shoulder the enemy king away, then promote.",
+"tips": [
+"King first, pawn second: walk your king ahead of the pawn.",
+"A king on the sixth rank in front of its pawn always wins (except rook pawns).",
+"Push the pawn only when your king already controls the square in front of it."
+],
+"pos": [
+"3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
+"4k3/8/8/3KP3/8/8/8/8 w - - 0 1",
+"8/8/8/2k5/8/2K5/2P5/8 b - - 0 1"
+],
+"chapter": "King and pawn",
+"gen": {
+"w": "P",
+"b": "",
+"min": 15
+}
+},
+{
+"id": "opposition",
+"chapter": "King and pawn",
+"name": "The opposition",
+"level": "Advanced beginner",
+"goal": "promote",
+"limit": 30,
+"side": "w",
+"intro": "When kings face each other with one square between them, the side that does NOT have to move \"has the opposition\". In king and pawn endings, the opposition often decides between a win and a draw.",
+"tips": [
+"Kings in opposition: same file (or rank) with one empty square between them. The player who has to move must give way.",
+"Put your king in front of your pawn, not behind it.",
+"With the opposition, your king can walk past the enemy king to the key squares in front of the pawn.",
+"Don't rush the pawn. Pawn moves waste the spare tempo you may need later."
+],
+"pos": [
+"8/8/8/2k5/8/8/2PK4/8 w - - 0 1",
+"8/8/1k6/8/1K6/8/1P6/8 w - - 0 1",
+"8/8/4k3/8/8/4K3/4P3/8 w - - 0 1",
+"8/8/8/3k4/8/3K4/3P4/8 b - - 0 1",
+"8/3k4/8/3K4/8/8/3P4/8 b - - 0 1"
+]
+},
+{
+"id": "rule-square",
+"chapter": "King and pawn",
+"name": "The rule of the square",
+"level": "Advanced beginner",
+"goal": "draw",
+"limit": 20,
+"side": "w",
+"intro": "Can your king catch a runaway pawn? Draw a square from the pawn to its promotion rank. If your king can step inside the square, it catches the pawn.",
+"tips": [
+"Imagine a square with one side from the pawn to the last rank.",
+"If it's your move and your king can step into the square, you catch the pawn.",
+"Walk diagonally: a diagonal step gets you closer in two directions at once.",
+"Only one or two king moves work in each position. Count before you move."
+],
+"pos": [
+"7k/8/8/8/p7/8/8/4K3 w - - 0 1",
+"7k/8/8/1p6/8/8/8/5K2 w - - 0 1",
+"k7/8/8/8/6p1/8/8/2K5 w - - 0 1"
+],
+"gen": {
+"w": "",
+"b": "P",
+"user": "w",
+"want": "draw",
+"tricky": true
+}
+},
+{
+"id": "outside-pawn",
+"chapter": "King and pawn",
+"name": "The outside passed pawn",
+"level": "Intermediate",
+"goal": "promote",
+"limit": 40,
+"side": "w",
+"intro": "A passed pawn far away from the other pawns is a powerful decoy. The enemy king has to run after it, and your king eats the pawns it leaves behind.",
+"tips": [
+"Push the outside pawn to drag the enemy king away.",
+"While the king chases it, march your king to the other pawns.",
+"You can give up the outside pawn: winning the other pawns is worth more.",
+"Then promote your remaining pawn with your king in front."
+],
+"pos": [
+"8/8/4kp2/8/P3K3/5P2/8/8 w - - 0 1",
+"8/8/5k2/6p1/P5P1/5K2/8/8 w - - 0 1"
+]
+},
+{
+"id": "breakthrough",
+"chapter": "King and pawn",
+"name": "The pawn breakthrough",
+"level": "Intermediate",
+"goal": "promote",
+"limit": 12,
+"side": "w",
+"intro": "Three pawns against three, with the kings far away. A pawn sacrifice breaks through and one of your pawns promotes. A famous trick every player should know.",
+"tips": [
+"Look for a sacrifice in the middle: push the middle pawn first.",
+"Whichever pawn Black takes with, push the pawn next to it.",
+"Black's king is too far away to help.",
+"Count the moves: your pawn queens first."
+],
+"pos": [
+"7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+"k7/5ppp/8/5PPP/8/8/8/K7 w - - 0 1"
+]
+},
+{
+"id": "pawn-draw",
+"name": "King against pawn: hold the draw",
+"level": "Advanced beginner",
+"goal": "draw",
+"limit": 40,
+"intro": "Defending alone against king and pawn, you can draw if your king gets in front of the pawn and keeps the opposition.",
+"tips": [
+"Go straight in front of the pawn.",
+"When the enemy king steps forward, step opposite it (take the opposition).",
+"Near the back rank, stay on the square in front of the pawn or right beside it; often the game ends in stalemate."
+],
+"pos": [
+"8/4k3/8/4P3/4K3/8/8/8 b - - 0 1",
+"4k3/8/8/3PK3/8/8/8/8 b - - 0 1",
+"8/8/8/3k4/8/8/2KP4/8 b - - 0 1",
+"2k5/8/8/1KP5/8/8/8/8 b - - 0 1"
+],
+"chapter": "King and pawn",
+"gen": {
+"w": "P",
+"b": "",
+"user": "b",
+"want": "draw",
+"stm": "b"
+}
+},
+{
+"id": "rook-pawn",
+"chapter": "King and pawn",
+"name": "The rook pawn draw",
+"level": "Advanced beginner",
+"goal": "draw",
+"limit": 30,
+"side": "b",
+"intro": "A pawn on the a- or h-file is the hardest to win with. If the defending king reaches the corner in front of it, the game is a draw: the attacking king can never push it out.",
+"tips": [
+"Run your king to the corner square in front of the pawn (a8 or h8 here).",
+"Once there, just move between the corner and the square next to it.",
+"Stalemate is your friend: the attacker often has nothing better than to stalemate you."
+],
+"pos": [
+"1k6/8/8/P7/8/8/8/1K6 b - - 0 1"
+]
+},
+{
+"id": "cut-off",
+"chapter": "Rook endings",
+"name": "Cut the king off",
+"level": "Intermediate",
+"goal": "promote",
+"limit": 45,
+"side": "w",
+"intro": "With rook and pawn against rook, the most important idea is to keep the defending king away from your pawn. A rook on a file between the king and the pawn \"cuts it off\".",
+"tips": [
+"Keep your rook on the file that cuts off the enemy king.",
+"Bring your king up in front of your pawn.",
+"Push the pawn only when your king supports it.",
+"When the pawn reaches the seventh rank, look for the Lucena bridge (rook to the fourth rank)."
+],
+"pos": [
+"1r6/8/8/8/6k1/8/2PK4/4R3 w - - 0 1"
+]
+},
+{
+"id": "lucena",
+"name": "The Lucena position: build a bridge",
+"level": "Intermediate",
+"goal": "promote",
+"limit": 30,
+"intro": "The most important winning rook endgame. Your king is on the queening square and the pawn is on the seventh: cut off the enemy king, then build a bridge with your rook to block the checks.",
+"tips": [
+"First check the enemy king away from the pawn, so it is cut off by two files.",
+"Bring your rook to the fourth rank: this is the 'bridge'.",
+"Walk your king out; when the checks come, block with the rook on the fourth rank and the pawn promotes."
+],
+"pos": [
+"1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+"2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1"
+],
+"chapter": "Rook endings"
+},
+{
+"id": "philidor",
+"name": "The Philidor position: the third-rank defence",
+"level": "Intermediate",
+"goal": "hold",
+"limit": 25,
+"intro": "The key drawing method with rook against rook and pawn. Keep your rook on your third rank so the enemy king can't come forward; when the pawn advances, swing the rook behind and check from far away.",
+"tips": [
+"Keep your king in front of the pawn and your rook on the sixth rank (your third).",
+"Wait with the rook along that rank until the pawn moves up.",
+"Once the pawn reaches your third rank, go to your back rank or behind and give checks from a distance."
+],
+"pos": [
+"3k4/7R/r7/3PK3/8/8/8/8 b - - 0 1",
+"4k3/R7/1r6/4PK2/8/8/8/8 b - - 0 1"
+],
+"chapter": "Rook endings"
+},
+{
+"id": "rook-vs-pawn",
+"chapter": "Rook endings",
+"name": "Rook against pawn",
+"level": "Intermediate",
+"goal": "capture",
+"limit": 30,
+"side": "w",
+"intro": "A rook usually beats a pawn, but only if your king gets back in time. Win the pawn and keep your rook.",
+"tips": [
+"Use the rook from behind or from the side to stop the pawn.",
+"Bring your king towards the pawn as fast as you can.",
+"Checks that push the enemy king away from its pawn gain time.",
+"Careful: some natural rook checks let the pawn run and only draw."
+],
+"pos": [
+"8/8/8/3K4/8/1kp5/8/7R w - - 0 1",
+"8/8/8/8/1k6/1p6/8/K2R4 w - - 0 1",
+"7R/8/8/8/4k3/4p3/8/6K1 w - - 0 1"
+],
+"gen": {
+"w": "R",
+"b": "P",
+"want": "win",
+"advanced": true
+}
+},
+{
+"id": "wrong-bishop",
+"chapter": "Minor pieces",
+"name": "The wrong bishop",
+"level": "Intermediate",
+"goal": "draw",
+"limit": 30,
+"side": "b",
+"intro": "Bishop and rook pawn can be a draw! If the bishop does not control the promotion square, the defending king hides in the corner and cannot be driven out.",
+"tips": [
+"Get your king into the corner in front of the pawn and stay there.",
+"The bishop can never attack that corner square, so you can't be forced out.",
+"Watch for stalemate: it is the attacker's problem, not yours."
+],
+"pos": [
+"7k/8/6K1/7P/8/8/4B3/8 b - - 0 1",
+"7k/8/8/6KP/8/8/8/3B4 b - - 0 1"
+]
+},
+{
+"id": "knight-defends",
+"chapter": "Minor pieces",
+"name": "Knight against pawn",
+"level": "Intermediate",
+"goal": "draw",
+"limit": 25,
+"side": "w",
+"intro": "A knight can stop a pawn on the seventh rank if it controls the promotion square or can check the king at the right moment. Hold the draw.",
+"tips": [
+"Keep the knight on a square that covers the promotion square.",
+"If the pawn promotes, can you fork the new queen?",
+"Bring your king closer as soon as you can."
+],
+"pos": [
+"8/8/8/8/8/2k5/1p6/3N2K1 b - - 0 1"
+]
+},
+{
+"id": "queen-pawn",
+"name": "Queen against a pawn on the seventh",
+"level": "Intermediate",
+"goal": "mate",
+"limit": 40,
+"intro": "A pawn one step from queening can be stopped by a queen. Check and pin your way closer until the king has to stand in front of its pawn, bring your king one step nearer each time, then win the pawn and mate.",
+"tips": [
+"Give checks, or pin the pawn, to force the king to the queening square.",
+"Every time the king blocks its own pawn, you get a free move: bring your king closer.",
+"Then win the pawn and finish with the queen checkmate."
+],
+"pos": [
+"8/8/8/8/8/2Q5/3pk3/7K w - - 0 1",
+"6Q1/8/8/8/8/8/3pk3/K7 w - - 0 1",
+"8/8/8/1K6/8/8/2kp4/7Q w - - 0 1"
+],
+"chapter": "Queen endings"
+},
+{
+"id": "queen-bishop-pawn",
+"chapter": "Queen endings",
+"name": "The stalemate defence",
+"level": "Advanced",
+"goal": "draw",
+"limit": 30,
+"side": "b",
+"intro": "Queen against a bishop pawn (or rook pawn) on the seventh is often a draw when the attacking king is far away: when the queen gets close, the defender goes into the corner and offers a stalemate.",
+"tips": [
+"Promote if you can. Otherwise stay next to your pawn.",
+"When the queen checks, go to the corner behind your pawn if taking the pawn would stalemate you.",
+"The attacker needs their king to win, so every tempo matters."
+],
+"pos": [
+"8/8/8/8/8/5K2/1kp5/4Q3 b - - 0 1"
+]
+},
+{
+"id": "queen-rook",
+"chapter": "Queen endings",
+"name": "Queen against rook",
+"level": "Advanced",
+"goal": "capture",
+"limit": 40,
+"side": "w",
+"intro": "A queen beats a rook, but it takes technique. Push the king to the edge, keep the rook from checking you, and win it with a fork or a mate threat.",
+"tips": [
+"Keep your king close to the enemy king, so rook checks run out.",
+"Look for queen forks of king and rook.",
+"The defender keeps the rook next to the king. Use zugzwang: make a waiting move with the queen."
+],
+"pos": [
+"8/8/8/4k3/8/8/3r4/K6Q w - - 0 1"
+],
+"gen": {
+"w": "Q",
+"b": "R",
+"want": "win"
+}
+}
+]
 }

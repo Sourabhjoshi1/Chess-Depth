@@ -27,7 +27,7 @@ async function run(st, prog) {
   const cf = Math.max(CO["find-w"] || 0, CO["find-b"] || 0, CO["find-r"] || 0), cn = Math.max(CO["name-w"] || 0, CO["name-b"] || 0, CO["name-r"] || 0);
   set("pd-coords", `<p class="pd-label">Coordinates best</p><p class="pd-big"><i class="fas fa-th"></i> ${cf}</p><p class="pd-small">${(prog.coords || {}).runs ? `Find the square · Name the square: ${cn}` : `<a href="/lab/coordinates/">Try the 30-second drill</a>`}</p>`);
   const EG = prog.endgames || {}; let egPos = 0, egStars = 0; Object.values(EG).forEach((r) => Object.values(r.stars || {}).forEach((n) => { if (n) { egPos++; egStars += n; } }));
-  set("pd-endgames", `<p class="pd-label">Endgames</p><p class="pd-big"><i class="fas fa-chess-king"></i> ${egPos} <small class="pd-unit">of 22</small></p><p class="pd-small">${egPos ? `${egStars} stars earned` : `<a href="/lab/endgames/">Start with the queen mate</a>`}</p>`);
+  set("pd-endgames", `<p class="pd-label">Endgames</p><p class="pd-big"><i class="fas fa-chess-king"></i> ${egPos} <small class="pd-unit">of 48</small></p><p class="pd-small">${egPos ? `${egStars} stars earned` : `<a href="/lab/endgames/">Start with the queen mate</a>`}</p>`);
 
   // Training calendar: points per day for the last 18 weeks (Monday to Sunday columns).
   const days = prog.days || {}, todayD = new Date(); todayD.setHours(0, 0, 0, 0);

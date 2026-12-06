@@ -78,7 +78,7 @@ async function build(prog) {
   const levelMap = { "Beginner": "Beginner", "Advanced beginner": "Beginner", "Intermediate": "Intermediate" };
   egs.forEach((l) => {
     list.push({ id: "eg-" + l.id, cat: "endgames", title: l.name, desc: l.intro, level: levelMap[l.level] || "Intermediate", fen: l.pos[0],
-      flip: l.goal === "draw" || l.goal === "hold", units: l.pos.length, unitName: "position", meta: `vs Stockfish · ${l.level}`, mins: l.pos.length * 6, href: `/lab/endgames/#${l.id}`,
+      flip: l.side ? l.side === "b" : (l.goal === "draw" || l.goal === "hold"), units: l.pos.length, unitName: "position", meta: `vs the computer · ${l.level}`, mins: l.pos.length * 6, href: `/lab/endgames/#${l.id}`,
       progress: (p) => { const r = p && p.endgames[l.id]; return r ? Object.values(r.stars || {}).filter(Boolean).length : 0; },
       started: (p) => !!(p && p.endgames[l.id]) });
   });
