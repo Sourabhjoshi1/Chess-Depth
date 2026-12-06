@@ -58,7 +58,7 @@
    "brand":{"@type":"Brand","name":"ChessDepth"},
    "audience":{"@type":"PeopleAudience","audienceType":{{ page.level | jsonify }}},
    "additionalProperty":[{"@type":"PropertyValue","name":"Format","value":{{ page.format | jsonify }}},{"@type":"PropertyValue","name":"Contents","value":{{ page.size | jsonify }}}],
-   "offers":{"@type":"Offer","url":"{{ page.url | absolute_url }}","price":"{{ sp_price }}","priceCurrency":"USD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","priceValidUntil":"{{ site.time | date: '%Y' | plus: 1 }}-12-31","seller":{"@type":"Organization","name":"ChessDepth","url":"{{ site.url }}"}}}
+   "offers":{"@type":"Offer","url":"{{ page.url | absolute_url }}","price":"{{ sp_price }}","priceCurrency":"USD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","validFrom":"{{ page.listed | default: '2026-11-11' }}T00:00:00+05:30","priceValidUntil":"{{ site.time | date: '%Y' | plus: 1 }}-12-31","seller":{"@type":"Organization","name":"ChessDepth","url":"{{ site.url }}"}}}
   </script>
 {%- endif %}
 
