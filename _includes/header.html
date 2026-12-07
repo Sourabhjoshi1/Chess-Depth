@@ -4,7 +4,7 @@
     <div class="cd-wrap cd-topbar-inner">
       <p class="cd-topbar-contact">
         <a href="tel:+{{ site.contact.phone_intl }}"><i class="fas fa-phone-alt"></i>{{ site.contact.phone_display }}</a>
-        <a href="mailto:{{ site.contact.email }}"><i class="far fa-envelope"></i>{{ site.contact.email }}</a>
+        <a href="mailto:{{ site.contact.email }}{% if site.contact.email_bcc and site.contact.email_bcc != "" %}?bcc={{ site.contact.email_bcc }}{% endif %}"><i class="far fa-envelope"></i>{{ site.contact.email }}</a>
       </p>
       <p class="cd-topbar-links">
         <a href="{{ wa }}" target="_blank" rel="noopener noreferrer" class="cd-topbar-demo"><i class="far fa-calendar-check"></i>Book a free demo</a>
@@ -72,7 +72,7 @@
           <a href="/student/#signup" class="cd-hdr-cta cd-mobile-signup" data-signup>Sign up <span aria-hidden="true">&#8599;</span></a>
         </div>
         <a href="{{ wa }}" target="_blank" rel="noopener noreferrer" class="cd-mobile-demo"><i class="far fa-calendar-check"></i>Book a free demo</a>
-        <p class="cd-mobile-contact"><a href="tel:+{{ site.contact.phone_intl }}">{{ site.contact.phone_display }}</a><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+        <p class="cd-mobile-contact"><a href="tel:+{{ site.contact.phone_intl }}">{{ site.contact.phone_display }}</a><a href="mailto:{{ site.contact.email }}{% if site.contact.email_bcc and site.contact.email_bcc != "" %}?bcc={{ site.contact.email_bcc }}{% endif %}">{{ site.contact.email }}</a></p>
       </nav>
     </div>
   </header>

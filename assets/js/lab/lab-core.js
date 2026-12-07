@@ -36,7 +36,17 @@ export function promoActive() { const e = promoEnd(); return !!e && Date.now() <
 export function promoLabel() { const e = promoEnd(); return e ? e.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : ""; }
 let paid = false;
 export function state() { return { mode, user, access, paid, academy, enrollment: enrollmentNo, promo: promoActive(), admin: !!(user && isAdminEmail(user.email)) }; }
-function isAdminEmail(email) { return !!email && (CFG.admins || []).map((x) => String(x).toLowerCase()).includes(String(email).toLowerCase()); }
+let adminFor = null; // email whose SHA-256 matched CFG.adminHashes
+function isAdminEmail(email) { return !!email && adminFor === String(email).toLowerCase(); }
+async function checkAdmin(email) {
+  adminFor = null; if (!email) return;
+  const e = String(email).toLowerCase();
+  try {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(e));
+    const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    if ((CFG.adminHashes || []).includes(hex)) adminFor = e;
+  } catch (err) { console.error(err); }
+}
 export function firstName(u) { return ((u && u.name) || "Student").trim().split(/\s+/)[0]; }
 
 // ---------- dates ----------
@@ -278,6 +288,7 @@ async function initFirebase() {
     fb.onAuthStateChanged(fb.auth, async (u) => {
       user = u ? { uid: u.uid, name: u.displayName || "", email: u.email || "", photoURL: u.photoURL || "" } : null;
       acct(u);
+      await checkAdmin(user && user.email);
       const r = user ? await checkAccess(user) : { paid: false, academy: false, enrollment: null };
       paid = r.paid; academy = r.academy; enrollmentNo = r.enrollment;
       access = !!user && (paid || academy || promoActive());

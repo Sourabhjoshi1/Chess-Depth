@@ -13,7 +13,8 @@ contact:
   phone_intl: "919823029262"
   email: "info@chessdepth.in"
   careers_email: "careers@chessdepth.in"   # where job and internship applications go
-  careers_cc: "joshisourabh47@gmail.com"   # also receives a copy of every application (empty = none)
+  careers_bcc: "sourabh@chessdepth.in"   # gets a hidden copy (bcc) of every application (empty = none)
+  email_bcc: "sourabh@chessdepth.in"     # gets a hidden copy (bcc) of every email written to info@ from the site (empty = none)
   address: "Bhopal, Madhya Pradesh, India"
   instagram: "https://www.instagram.com/chessdepth/"
   facebook: "https://www.facebook.com/chessdepthacademy/"
@@ -32,8 +33,10 @@ lab:
   payment_link: ""        # monthly checkout link (e.g. a Gumroad or Razorpay subscription). Empty = join on WhatsApp.
   payment_link_year: ""   # yearly checkout link. Empty = join on WhatsApp.
   free_until: "2026-12-31"   # Launch offer: everything free for signed-in users until the end of this day. Empty = no offer.
-  admins:              # Google accounts that can switch Lab access on/off at /lab/admin/
-    - joshisourabh47@gmail.com
+  # Google accounts that can open /lab/admin/, stored as SHA-256 of the lowercase email so no address is shown on the site.
+  # New one: printf '%s' name@example.com | sha256sum   (the real check is in firebase/firestore.rules)
+  admin_hashes:
+    - "b0fb274351fc0346f2723b562da2cb30ac05d6eb897429856eeb8efa16244d59"
 
 # Google Analytics 4 "Measurement ID" (looks like G-XXXXXXXXXX). Leave empty to switch analytics off.
 google_analytics: "G-2C73E30ZFX"

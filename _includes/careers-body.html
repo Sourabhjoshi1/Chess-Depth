@@ -2,7 +2,7 @@
 {%- assign interns = roles | where: "internship", true -%}
 {%- assign others = roles | where_exp: "r", "r.internship != true" -%}
 {%- assign mail = site.contact.careers_email | default: site.contact.email -%}
-{%- assign cc = "" -%}{%- if site.contact.careers_cc != "" and site.contact.careers_cc -%}{%- capture cc %}cc={{ site.contact.careers_cc }}&amp;{% endcapture -%}{%- endif -%}
+{%- assign cc = "" -%}{%- if site.contact.careers_bcc != "" and site.contact.careers_bcc -%}{%- capture cc %}bcc={{ site.contact.careers_bcc }}&amp;{% endcapture -%}{%- endif -%}
 
 {%- if interns.size > 0 %}
 <section class="cr-interns cr-in-contact" id="careers">
@@ -63,9 +63,17 @@ Lichess or Chess.com username (optional):
 </section>
 {%- endif %}
 
-<section id="open-positions" class="cr-section">
+{%- if interns.size == 0 %}<span id="careers" class="cr-in-contact"></span>{% endif %}
+<section id="open-positions" class="cr-section{% if interns.size == 0 %} cr-in-contact{% endif %}">
+  {%- if interns.size == 0 %}
+  <div class="cd-wrap cr-careers-head">
+    <p class="cr-eyebrow">Careers at ChessDepth</p>
+    <h2 class="cr-h2 cr-h2-big">Join our team</h2>
+    <p class="cr-intro">Help us build the way chess is taught. We're looking for coaches, content creators and marketers who love chess and teaching. Our Winter 2026 internships have closed; new internships will be announced here.</p>
+  </div>
+  {%- endif %}
   <div class="cd-wrap">
-    <h2 class="cr-h2">Other open roles</h2>
+    <h2 class="cr-h2">{% if interns.size == 0 %}Open roles{% else %}Other open roles{% endif %}</h2>
     <p class="cr-intro">We're always looking for people who share our love for chess and our commitment to great teaching.</p>
     <div class="cr-grid">
       {%- for r in others %}

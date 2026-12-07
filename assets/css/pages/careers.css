@@ -76,3 +76,5 @@ html.dark .cr-foot a { color: #a5b4fc; }
 .cr-h2-big { font-size: 2.25rem; margin-top: .3rem; }
 .cr-careers-head .cr-intro { max-width: 44rem; margin-left: auto; margin-right: auto; }
 .cr-in-contact { border-top: 1px solid #e5e7eb; scroll-margin-top: calc(var(--cd-header-h, 76px) + 8px); }
+.cr-section > .cr-careers-head { padding-bottom: 0; text-align: center; }
+.cr-section > .cr-careers-head + .cd-wrap { padding-top: 2rem; }

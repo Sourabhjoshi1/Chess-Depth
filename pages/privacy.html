@@ -9,7 +9,7 @@ crumb: Privacy Policy
 
 <article class="max-w-3xl mx-auto px-4 py-12">
   <div class="cd-prose">
-    <p>ChessDepth ("we", "us") runs this website, chessdepth.in, and offers online chess coaching (as ChessDepth Academy) and online chess tools from Bhopal, Madhya Pradesh, India. This policy explains what information we collect through the website, why we collect it, and the choices you have. If you have any questions, write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+    <p>ChessDepth ("we", "us") runs this website, chessdepth.in, and offers online chess coaching (as ChessDepth Academy) and online chess tools from Bhopal, Madhya Pradesh, India. This policy explains what information we collect through the website, why we collect it, and the choices you have. If you have any questions, write to <a href="mailto:{{ site.contact.email }}{% if site.contact.email_bcc and site.contact.email_bcc != "" %}?bcc={{ site.contact.email_bcc }}{% endif %}">{{ site.contact.email }}</a>.</p>
 
     <h2>Information you give us</h2>
     <ul>
@@ -56,7 +56,7 @@ crumb: Privacy Policy
 
     <h2>Your choices and rights</h2>
     <ul>
-      <li>You can ask us to show, correct or delete the personal information we hold about you, or to stop contacting you, by messaging us on WhatsApp or emailing <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</li>
+      <li>You can ask us to show, correct or delete the personal information we hold about you, or to stop contacting you, by messaging us on WhatsApp or emailing <a href="mailto:{{ site.contact.email }}{% if site.contact.email_bcc and site.contact.email_bcc != "" %}?bcc={{ site.contact.email_bcc }}{% endif %}">{{ site.contact.email }}</a>.</li>
       <li>You can delete your reviews, unlink your Lichess username and sign out of the Student Area and Chess Lab at any time.</li>
       <li>These choices apply to everyone. Depending on where you live, you may also have rights under your local law, such as India's Digital Personal Data Protection Act, 2023 or the UK and EU GDPR, and we will respect them.</li>
       <li>You can block or delete cookies in your browser settings, or install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out add-on</a>.</li>
@@ -70,7 +70,7 @@ crumb: Privacy Policy
 
     <h2>Contact us</h2>
     <p>ChessDepth, Bhopal, Madhya Pradesh, India<br>
-    Email: <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a><br>
+    Email: <a href="mailto:{{ site.contact.email }}{% if site.contact.email_bcc and site.contact.email_bcc != "" %}?bcc={{ site.contact.email_bcc }}{% endif %}">{{ site.contact.email }}</a><br>
     Phone / WhatsApp: <a href="tel:+{{ site.contact.phone_intl }}">{{ site.contact.phone_display }}</a></p>
   </div>
 </article>

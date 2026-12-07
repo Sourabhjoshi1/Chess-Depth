@@ -47,7 +47,7 @@ crumb: Refund & Cancellation Policy
     <p>Approved refunds are paid back the same way you paid: by UPI or bank transfer in India, or through Wise if you paid from outside India, in the currency you paid in, within <strong>7 working days</strong> of approval. Shop refunds are processed through Gumroad. Your bank may take a few extra days to show the money.</p>
 
     <h2>How to ask</h2>
-    <p>WhatsApp or call <a href="tel:+{{ site.contact.phone_intl }}">{{ site.contact.phone_display }}</a>, or email <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>, with the student's name and what you'd like to change. We reply within one working day.</p>
+    <p>WhatsApp or call <a href="tel:+{{ site.contact.phone_intl }}">{{ site.contact.phone_display }}</a>, or email <a href="mailto:{{ site.contact.email }}{% if site.contact.email_bcc and site.contact.email_bcc != "" %}?bcc={{ site.contact.email_bcc }}{% endif %}">{{ site.contact.email }}</a>, with the student's name and what you'd like to change. We reply within one working day.</p>
     <p>See also our <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>.</p>
   </div>
 </article>

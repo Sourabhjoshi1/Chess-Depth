@@ -8,7 +8,7 @@ roles:
   - id: product-intern
     title: Product Management Intern
     internship: true
-    open: true
+    open: false   # Winter 2026 applications closed on 30 Nov 2026
     type: Internship · Remote
     start: December 2026
     duration: 4–5 weeks
@@ -31,7 +31,7 @@ roles:
   - id: quality-intern
     title: Quality Assurance Intern
     internship: true
-    open: true
+    open: false   # Winter 2026 applications closed on 30 Nov 2026
     type: Internship · Remote
     start: December 2026
     duration: 4–5 weeks

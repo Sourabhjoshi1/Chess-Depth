@@ -73,7 +73,7 @@ crumb: Terms of Service
 
     <h2>Contact us</h2>
     <p>ChessDepth, Bhopal, Madhya Pradesh, India<br>
-    Email: <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a><br>
+    Email: <a href="mailto:{{ site.contact.email }}{% if site.contact.email_bcc and site.contact.email_bcc != "" %}?bcc={{ site.contact.email_bcc }}{% endif %}">{{ site.contact.email }}</a><br>
     Phone / WhatsApp: <a href="tel:+{{ site.contact.phone_intl }}">{{ site.contact.phone_display }}</a></p>
     <p>See also our <a href="/privacy/">Privacy Policy</a> and <a href="/refunds/">Refund &amp; Cancellation Policy</a>.</p>
   </div>

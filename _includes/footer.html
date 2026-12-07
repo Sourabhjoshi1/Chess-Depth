@@ -33,7 +33,7 @@
         <ul class="cd-foot-ic">
           <li><i class="fas fa-phone-alt"></i><a href="tel:+{{ site.contact.phone_intl }}">{{ site.contact.phone_display }}</a></li>
           <li><i class="fab fa-whatsapp"></i><a href="{{ wa }}" target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
-          <li><i class="fas fa-envelope"></i><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+          <li><i class="fas fa-envelope"></i><a href="mailto:{{ site.contact.email }}{% if site.contact.email_bcc and site.contact.email_bcc != "" %}?bcc={{ site.contact.email_bcc }}{% endif %}">{{ site.contact.email }}</a></li>
           <li><i class="fas fa-map-marker-alt"></i><span>{{ site.contact.address }}</span></li>
         </ul>
       </div>
