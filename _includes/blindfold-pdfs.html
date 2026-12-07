@@ -1,12 +1,15 @@
-{%- comment -%} The four free blindfold workbooks (_data/blindfold_pdfs.yml). Used on /blindfold/ and in the Student Area. {%- endcomment -%}
+{%- comment -%} The free blindfold workbooks, three per level (_data/blindfold_pdfs.yml). Used on /blindfold/ and in the Student Area. {%- endcomment -%}
 <div class="bfp-grid">
   {%- for p in site.data.blindfold_pdfs %}
-  <a class="bfp-card" href="{{ p.file }}" download data-pdf="blindfold-{{ p.level | downcase }}">
+  <div class="bfp-card">
     <span class="bfp-ic"><i class="fas {{ p.icon }}" aria-hidden="true"></i></span>
     <span class="bfp-lv">{{ p.level }}</span>
     <span class="bfp-rg">{{ p.range }}</span>
-    <span class="bfp-ds">{{ p.desc }}</span>
-    <span class="bfp-dl"><i class="fas fa-download" aria-hidden="true"></i> Free PDF · {{ p.pages }} pages</span>
-  </a>
+    <ul class="bfp-books">
+      {%- for b in p.books %}
+      <li><a href="{{ b.file }}" download data-pdf="blindfold-{{ p.level | downcase }}-{{ b.n }}"><span class="bfp-bn"><i class="fas fa-download" aria-hidden="true"></i> Book {{ b.n }} <small>· {{ b.pages }} pages</small></span><span class="bfp-bd">{{ b.desc }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
   {%- endfor %}
 </div>

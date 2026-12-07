@@ -1,25 +1,70 @@
-# Free blindfold practice workbooks (built by _tools/blindfold-pdfs/build.py). Shown on /blindfold/ and in the Student Area.
+# Free blindfold practice workbooks: three books per level (Book 1: _tools/blindfold-pdfs/build.py, Books 2-3: build2.py).
+# Shown on /blindfold/ and in the Student Area.
 - level: Beginner
   range: Up to 1000
-  file: /downloads/chessdepth-blindfold-practice-beginner.pdf
-  pages: 6
   icon: fa-chess-pawn
-  desc: Square colours, knight jumps, short openings in your head and first blindfold mates in one.
+  desc: "Square colours, knight jumps, short openings and first mates in one."
+  books:
+    - n: 1
+      file: /downloads/chessdepth-blindfold-practice-beginner.pdf
+      pages: 6
+      desc: "Square colours, knight jumps, short openings and first mates in one."
+    - n: 2
+      file: /downloads/chessdepth-blindfold-practice-beginner-2.pdf
+      pages: 7
+      desc: "Walk around the board, knight jumps, spotting checks, six new openings and new mates in one."
+    - n: 3
+      file: /downloads/chessdepth-blindfold-practice-beginner-3.pdf
+      pages: 7
+      desc: "Diagonals square by square, spotting checks, six more openings and a fresh set of mates in one."
 - level: Intermediate
   range: 1000 to 1500
-  file: /downloads/chessdepth-blindfold-practice-intermediate.pdf
-  pages: 7
   icon: fa-chess-knight
-  desc: Bishop diagonals, knight routes, longer opening lines, and mates in one and two.
+  desc: "Bishop diagonals, knight routes, longer openings, mates in one and two."
+  books:
+    - n: 1
+      file: /downloads/chessdepth-blindfold-practice-intermediate.pdf
+      pages: 7
+      desc: "Bishop diagonals, knight routes, longer openings, mates in one and two."
+    - n: 2
+      file: /downloads/chessdepth-blindfold-practice-intermediate-2.pdf
+      pages: 8
+      desc: "Queen reach, knight routes, spotting checks, opening traps, and new mates in one and two."
+    - n: 3
+      file: /downloads/chessdepth-blindfold-practice-intermediate-3.pdf
+      pages: 8
+      desc: "Diagonals, longer knight routes, opening traps, six more openings and new mates in two."
 - level: Advanced
   range: 1500 to 1900
-  file: /downloads/chessdepth-blindfold-practice-advanced.pdf
-  pages: 6
   icon: fa-chess-rook
-  desc: Hold a full position, count legal moves, follow main lines and solve busy mates in two.
+  desc: "Hold a full position, count legal moves, follow main lines, busy mates in two."
+  books:
+    - n: 1
+      file: /downloads/chessdepth-blindfold-practice-advanced.pdf
+      pages: 6
+      desc: "Hold a full position, count legal moves, follow main lines, busy mates in two."
+    - n: 2
+      file: /downloads/chessdepth-blindfold-practice-advanced-2.pdf
+      pages: 5
+      desc: "Count every capture, hold the position, four long main lines and new mates in two."
+    - n: 3
+      file: /downloads/chessdepth-blindfold-practice-advanced-3.pdf
+      pages: 5
+      desc: "Count every check, hold the position, four more main lines and a fresh set of mates in two."
 - level: Elite
   range: 1900 and above
-  file: /downloads/chessdepth-blindfold-practice-elite.pdf
-  pages: 6
   icon: fa-chess-king
-  desc: Famous finishes played in your head, long main lines, crowded mates in two and mates in three.
+  desc: "Famous finishes in your head, long main lines, crowded mates in two and three."
+  books:
+    - n: 1
+      file: /downloads/chessdepth-blindfold-practice-elite.pdf
+      pages: 6
+      desc: "Famous finishes in your head, long main lines, crowded mates in two and three."
+    - n: 2
+      file: /downloads/chessdepth-blindfold-practice-elite-2.pdf
+      pages: 6
+      desc: "The Immortal Game and Greco's attack, counting checks, main lines and new mates in two and three."
+    - n: 3
+      file: /downloads/chessdepth-blindfold-practice-elite-3.pdf
+      pages: 6
+      desc: "The Evergreen Game, counting checks, four more main lines and new mates in two and three."
