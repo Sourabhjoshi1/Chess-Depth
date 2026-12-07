@@ -1,0 +1,30 @@
+[Event "FIDE World Chess Championship 2026"]
+[Site "Cologny (Geneva), Switzerland"]
+[Date "2026.12.06"]
+[Round "10"]
+[White "Gukesh D"]
+[Black "Sindarov, Javokhir"]
+[Result "1/2-1/2"]
+[WhiteElo "2710"]
+[BlackElo "2782"]
+[ECO "C42"]
+[Annotator "ChessDepth (Stockfish check)"]
+[Opening "Petrov's Defense: Nimzowitsch Attack"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Nc3 Nxc3 6. dxc3 Be7 7. Be3 Nc6
+8. Qe2 O-O 9. O-O-O Rb8 10. h4 Bg4 11. Qc4 Qd7 12. Qf4 Qf5 13. Qg3 Bh5 14. Bd3
+Qg4 15. Qh2 Qa4 16. Kb1 Bf6 $6
+{ 16...Rbe8 was more careful. After 16...Bf6 Gukesh gives up the exchange for an attack on the h-file. }
+17. Ng5 Bxd1 18. Rxd1 Rfe8 19. Nxh7 Qxh4 20. Nxf6+ Qxf6 21. Rh1 Kf8 22. Qg3
+Rxe3 23. Qxe3 Qe5
+{ A slow move. After 23...Qe5 Stockfish gives White about +0.8 to +1.1: Black's king on f8 is exposed and the h-file is open. }
+24. Be4 Re8 25. f4 $6
+{ 25.a4! (about +1.1) was the engine move. It gives the white king the a2 square, so Bxc6 followed by Qxa7 becomes a real threat. Right now 25.Bxc6 bxc6 26.Qxa7?? loses to 26...Qe1+ 27.Rxe1 Rxe1#. }
+25... Qe6 26. f5 Qe5 27. a4 $6
+{ 27.Bxc6 bxc6 28.Qf2 kept an edge (about +0.6). Now a4 comes one tempo too late. }
+27... Ke7 28. Qf3 Kd7 29. Bd5 Nd8 30. Bc4 c6 31. Bd3 Kc7 32. Qg4 d5 33. Rh7 c5
+34. Ka2 c4 35. Bf1 Qe4 36. Qg3+ Kd7 37. Qf2 Qe1 38. Qf3 Qd2 $6
+{ 38...Re5! (about -0.9) was Black's chance, attacking f5 while White was down to 90 seconds. }
+39. f6 gxf6 40. Rh4 Nc6 41. Qxf6 Qxc2 42. Qxf7+ Kd6 43. Qxe8
+{ White has won the rook, but Black has a perpetual check: 43...Qb3+ 44.Kb1 Qd1+ 45.Ka2 Qb3+. }
+1/2-1/2
