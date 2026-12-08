@@ -88,6 +88,33 @@ The lesson here is simple and important: **trading into an endgame is a decision
 
 Gukesh used a lot of time early: **30 minutes** on 19...O-O alone, and from move 19 he was well behind on the clock. Sindarov had a **25-minute lead** around move 20, but spent it in the late middlegame. By move 39 both players were down to their last couple of minutes. After the time control the clocks were roughly equal, and in the endgame both were playing on the 30-second increment from move 59. In that phase, Gukesh's moves were the more precise ones.
 
+## After the game: the press conference
+
+<figure class="cd-board" style="max-width:820px">
+  <picture>
+    <source srcset="/assets/images/blog/wcc26-g11-press-both.webp" type="image/webp">
+    <img src="/assets/images/blog/wcc26-g11-press-both.jpg" alt="Gukesh and Sindarov at the post-game press conference after Game 11, seated on either side of moderator Maurice Ashley in front of a black-and-white FIDE backdrop." width="1000" height="667" loading="lazy">
+  </picture>
+  <figcaption>Gukesh and Sindarov at the post-game press conference, with moderator Maurice Ashley. Photo: Y. E. Nisenbaum / FIDE.</figcaption>
+</figure>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;max-width:820px;margin:0 auto 1.5rem">
+<figure class="cd-board" style="margin:0">
+  <picture>
+    <source srcset="/assets/images/blog/wcc26-g11-press-gukesh.webp" type="image/webp">
+    <img src="/assets/images/blog/wcc26-g11-press-gukesh.jpg" alt="Gukesh smiling at the press conference after winning Game 11, with Maurice Ashley beside him." width="1000" height="667" loading="lazy">
+  </picture>
+  <figcaption>A relieved, smiling Gukesh after his first win of the match.</figcaption>
+</figure>
+<figure class="cd-board" style="margin:0">
+  <picture>
+    <source srcset="/assets/images/blog/wcc26-g11-press-sindarov.webp" type="image/webp">
+    <img src="/assets/images/blog/wcc26-g11-press-sindarov.jpg" alt="Sindarov, hand on his chin, listening at the press conference after losing Game 11, next to Maurice Ashley." width="1000" height="667" loading="lazy">
+  </picture>
+  <figcaption>Sindarov after his first loss of the match. Photos: Y. E. Nisenbaum / FIDE.</figcaption>
+</figure>
+</div>
+
 ## My view
 
 <figure class="cd-board" style="max-width:820px">
