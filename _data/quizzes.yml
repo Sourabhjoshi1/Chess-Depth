@@ -7,7 +7,7 @@
 #   questions, minutes, points - shown on the card
 #   topics    - one short line about what it covers
 - level: Beginner
-  ratings: "Up to 1000"
+  ratings: "Up to 800"
   icon: fa-chess-pawn
   quizzes:
     - id: beginner-1
@@ -29,7 +29,7 @@
       points: 47
       topics: "Forks, pins, skewers, discovered attacks, back-rank danger and basic endgames"
 - level: Intermediate
-  ratings: "1000 to 1500"
+  ratings: "800 to 1400"
   icon: fa-chess-knight
   quizzes:
     - id: intermediate-1
@@ -51,7 +51,7 @@
       points: 48
       topics: "18 puzzles + rule of the square, wrong bishop, pawn chains, French breaks and Réti's study"
 - level: Advanced
-  ratings: "1500 to 1900"
+  ratings: "1400 to 2000"
   icon: fa-chess-rook
   quizzes:
     - id: advanced-1
@@ -73,7 +73,7 @@
       points: 48
       topics: "18 puzzles + fortresses, blockades, pawn levers, Benoni and Catalan plans and the Lucena position"
 - level: Elite
-  ratings: "1900+"
+  ratings: "2000+"
   icon: fa-chess-king
   quizzes:
     - id: elite-1

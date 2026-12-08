@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-06",
+ "fen": "r1b1k2r/pp1nqpp1/4p2p/3pP1N1/8/3BQ3/PP3PPP/2R2RK1 w kq - 0 1",
+ "move": "Qxa7",
+ "mark": "!!",
+ "line": [
+  "Rxa7",
+  "Rxc8+",
+  "Qd8",
+  "Rxd8+",
+  "Kxd8",
+  "Nxf7+"
+ ],
+ "white": "Magnus Carlsen",
+ "black": "Tor Gulbrandsen",
+ "event": "Norwegian league, Asker 2002",
+ "explain": "The queen sacrifice lures the rook away from a8, where it was the only defender of the bishop on c8. After 1...Rxa7 2.Rxc8+ Qd8 3.Rxd8+ Kxd8 4.Nxf7+ the knight forks king and rook, and White ends up a piece and a pawn ahead. Carlsen won the game.",
+ "idea": "Look for checks first: a queen sacrifice can open the way for your rook."
+}

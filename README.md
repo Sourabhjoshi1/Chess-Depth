@@ -44,7 +44,7 @@ This repository is the whole website: a Jekyll site built and deployed to GitHub
 
 | Page | What it covers | Source |
 | --- | --- | --- |
-| **Live Classes** | One-to-one (from ₹5,600 / US$90 a month) and group classes of 2 to 4 (₹2,999 / US$60), four levels, how to pay | `pages/courses.html` |
+| **Live Classes** | One-to-one (from ₹5,600 / US$90 a month) and group classes of 2 to 4 (₹2,999 / US$60), nine levels in four groups, how to pay | `pages/courses.html` |
 | **Curriculum** | Beginner, Intermediate, Advanced and Elite, three stages each, every topic and quiz | `pages/curriculum.html`, `_data/curriculum.yml` |
 | **Classes for kids** | A parents' guide: ages, the free demo class, FAQ | `pages/kids.html` |
 | **Country pages** | USA and Canada, UK and Europe, UAE, Saudi Arabia, Qatar, Singapore: local class times, US$ fees, hreflang | `pages/regions/`, `_data/regions.yml` |

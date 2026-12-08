@@ -1,7 +1,7 @@
 # Free blindfold practice workbooks: three books per level (Book 1: _tools/blindfold-pdfs/build.py, Books 2-3: build2.py).
 # Shown on /blindfold/ and in the Student Area.
 - level: Beginner
-  range: Up to 1000
+  range: Up to 800
   icon: fa-chess-pawn
   desc: "Square colours, knight jumps, short openings and first mates in one."
   books:
@@ -18,7 +18,7 @@
       pages: 7
       desc: "Diagonals square by square, spotting checks, six more openings and a fresh set of mates in one."
 - level: Intermediate
-  range: 1000 to 1500
+  range: 800 to 1400
   icon: fa-chess-knight
   desc: "Bishop diagonals, knight routes, longer openings, mates in one and two."
   books:
@@ -35,7 +35,7 @@
       pages: 8
       desc: "Diagonals, longer knight routes, opening traps, six more openings and new mates in two."
 - level: Advanced
-  range: 1500 to 1900
+  range: 1400 to 2000
   icon: fa-chess-rook
   desc: "Hold a full position, count legal moves, follow main lines, busy mates in two."
   books:
@@ -52,7 +52,7 @@
       pages: 5
       desc: "Count every check, hold the position, four more main lines and a fresh set of mates in two."
 - level: Elite
-  range: 1900 and above
+  range: 2000 and above
   icon: fa-chess-king
   desc: "Famous finishes in your head, long main lines, crowded mates in two and three."
   books:

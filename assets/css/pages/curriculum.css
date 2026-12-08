@@ -66,3 +66,8 @@ html.dark .cu-tint { background: #111827; }
 html.dark .cu-level:nth-of-type(even) { background: #0b1220; }
 html.dark .cu-level { border-color: #1f2937; }
 html.dark .cu-jump a small { color: #94a3b8; }
+
+.cu-lv-subs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 0; }
+.cu-lv-subs span { font-size: .8rem; padding: .25rem .6rem; border-radius: 999px; background: color-mix(in srgb, var(--lv) 12%, #fff); color: #4b5068; }
+.cu-lv-subs b { color: #1f2340; font-weight: 600; }
+html.dark .cu-lv-subs span { background: color-mix(in srgb, var(--lv) 20%, #0f172a); color: #cbd5e1; } html.dark .cu-lv-subs b { color: #f1f5f9; }

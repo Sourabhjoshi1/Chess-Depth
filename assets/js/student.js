@@ -154,7 +154,7 @@ async function start() {
       c.textContent = n; c.classList.remove("hidden");
     });
     const ready = document.querySelectorAll(".qz-panel .qz-btn").length;
-    ov("ov-quiz", ready ? `<b class="st-num">${ready}</b> ${ready === 1 ? "quiz" : "quizzes"} ready to take, at four levels.` : "New quizzes are coming soon.");
+    ov("ov-quiz", ready ? `<b class="st-num">${ready}</b> ${ready === 1 ? "quiz" : "quizzes"} ready to take, at four level groups.` : "New quizzes are coming soon.");
     // Open on the first level that has a quiz ready.
     const firstReady = [...document.querySelectorAll(".qz-tab")].find((t) => document.querySelector(`.qz-panel[data-panel="${t.dataset.level}"] .qz-btn`));
     if (firstReady && firstReady.getAttribute("aria-selected") !== "true") firstReady.click();

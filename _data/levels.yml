@@ -1,8 +1,11 @@
-# The four class levels shown on the Courses page. Names and rating bands match the quiz levels
-# in _data/quizzes.yml (Student Area), so a student sees the same level everywhere.
+# The four level groups shown on the Courses page, each split into the nine ChessDepth levels (sublevels).
+# Rating bands match the quiz levels in _data/quizzes.yml (Student Area), so a student sees the same level everywhere.
 - id: beginner
   name: Beginner
-  ratings: "Up to 1000"
+  ratings: "Up to 800"
+  sublevels:
+    - { name: "Beginner", ratings: "0 to 600" }
+    - { name: "Advanced Beginner", ratings: "600 to 800" }
   icon: fa-chess-pawn
   color: "#10b981"
   for: "For players who are learning the game or have just started playing full games."
@@ -16,7 +19,11 @@
   outcome: "Plays complete games with a plan for the opening, and stops giving pieces away."
 - id: intermediate
   name: Intermediate
-  ratings: "1000 to 1500"
+  ratings: "800 to 1400"
+  sublevels:
+    - { name: "Intermediate 1", ratings: "800 to 1000" }
+    - { name: "Intermediate 2", ratings: "1000 to 1200" }
+    - { name: "Intermediate 3", ratings: "1200 to 1400" }
   icon: fa-chess-knight
   color: "#3b82f6"
   for: "For players who know the basic tactics and want to stop losing games they were winning."
@@ -30,7 +37,11 @@
   outcome: "Calculates short lines accurately and knows what to do in the common endgames."
 - id: advanced
   name: Advanced
-  ratings: "1500 to 1900"
+  ratings: "1400 to 2000"
+  sublevels:
+    - { name: "Advanced 1", ratings: "1400 to 1600" }
+    - { name: "Advanced 2", ratings: "1600 to 1800" }
+    - { name: "Advanced 3", ratings: "1800 to 2000" }
   icon: fa-chess-rook
   color: "#8b5cf6"
   for: "For club and tournament players who want to understand positions, not only tactics."
@@ -44,7 +55,9 @@
   outcome: "Forms a plan from the pawn structure and converts advantages against strong club players."
 - id: elite
   name: Elite
-  ratings: "1900+"
+  ratings: "2000+"
+  sublevels:
+    - { name: "Elite", ratings: "2000+" }
   icon: fa-chess-king
   color: "#ef4444"
   for: "For strong tournament players working towards titles and rating norms."

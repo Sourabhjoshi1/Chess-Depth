@@ -126,7 +126,7 @@ PRINCIPLES = [
 ]
 
 CHOOSE = [
- ("Beginner (up to 1000)", "Italian Game, London System", "Italian Game (1.e4 e5), Queen's Gambit Declined"),
+ ("Beginner (up to 800)", "Italian Game, London System", "Italian Game (1.e4 e5), Queen's Gambit Declined"),
  ("Like solid, safe positions", "London System, Queen's Gambit", "Caro-Kann, Queen's Gambit Declined, Slav"),
  ("Like sharp, attacking chess", "King's Gambit, Scotch Game", "Sicilian, King's Indian, Dutch"),
  ("Want little theory", "London System, Réti", "Scandinavian, Caro-Kann"),

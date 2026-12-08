@@ -237,8 +237,8 @@ def load(f, k): return json.load(open(f))[:k]
 # ---------------- the four books ----------------
 def beginner():
     r = random.Random(101)
-    bk = Book('Beginner', 'rating up to 1000')
-    bk.intro('Blindfold Practice for Beginners', 'BEGINNER · UP TO 1000',
+    bk = Book('Beginner', 'rating up to 800')
+    bk.intro('Blindfold Practice for Beginners', 'BEGINNER · UP TO 800',
              'Strong players can see the board in their head. That skill is trained, not born, and it starts with knowing every square by name and colour. This workbook takes you from square colours to your first blindfold checkmates, all without looking at a board.', STEPS)
     sq = r.sample(range(64), 20)
     bk.section('Light or dark?', 'Is the square light or dark? Tip: a1 is dark, and the colours change every time you move one square sideways or up.')
@@ -259,8 +259,8 @@ def beginner():
 
 def intermediate():
     r = random.Random(202)
-    bk = Book('Intermediate', 'rating 1000 to 1500')
-    bk.intro('Blindfold Practice: Intermediate', 'INTERMEDIATE · 1000 TO 1500',
+    bk = Book('Intermediate', 'rating 800 to 1400')
+    bk.intro('Blindfold Practice: Intermediate', 'INTERMEDIATE · 800 TO 1400',
              'Now we move pieces in your head over several moves. You will trace diagonals, plan knight routes, follow longer opening lines and solve two-move mates, all from the written position alone.', STEPS)
     bk.section('Bishop diagonals', 'A bishop stands alone on an empty board. How many squares can it reach in one move? Bishops in the centre see more.')
     bs = [chess.parse_square(s) for s in ['d4', 'a1', 'c1', 'f5', 'h3', 'b7', 'e6', 'g2']]
@@ -284,8 +284,8 @@ def intermediate():
 
 def advanced():
     r = random.Random(303)
-    bk = Book('Advanced', 'rating 1500 to 1900')
-    bk.intro('Blindfold Practice: Advanced', 'ADVANCED · 1500 TO 1900',
+    bk = Book('Advanced', 'rating 1400 to 2000')
+    bk.intro('Blindfold Practice: Advanced', 'ADVANCED · 1400 TO 2000',
              'At this level blindfold work becomes calculation training. You will hold a whole position in your head, count every legal move of a piece, and solve two-move mates with many pieces on the board.', STEPS)
     bk.section('Long knight routes', 'Fewest knight moves from the first square to the second, and one route. Picture each jump.')
     kr = [('a1', 'h8'), ('a1', 'b2'), ('h1', 'g2'), ('b1', 'h7'), ('a8', 'h1'), ('c3', 'c4'), ('d1', 'e8'), ('h4', 'a5')]
@@ -312,8 +312,8 @@ def advanced():
 
 def elite():
     r = random.Random(404)
-    bk = Book('Elite', 'rating 1900 and above')
-    bk.intro('Blindfold Practice: Elite', 'ELITE · 1900 AND ABOVE',
+    bk = Book('Elite', 'rating 2000 and above')
+    bk.intro('Blindfold Practice: Elite', 'ELITE · 2000 AND ABOVE',
              'Elite players calculate long forcing lines without moving a piece. Here you play through famous games in your head and find the winning blow, follow full opening main lines, and solve mates in three from the written position.', STEPS)
     bk.section('Famous finishes', 'Play the game in your head from the start, without a board. Then find the winning continuation and write the whole line.')
     qa = []

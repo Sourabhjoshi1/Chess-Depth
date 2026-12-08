@@ -151,8 +151,8 @@ def openings(bk, r, lst, n_q, extra, cols):
         txt, qs = opening_questions(name, mv, r, n_q, extra)
         bk.P('<b>%s:</b> %s' % (name, txt), 'body'); bk.items(qs, cols=cols)
 
-LEVELS = {'Beginner': ('rating up to 1000', 'BEGINNER · UP TO 1000', 'beginner'), 'Intermediate': ('rating 1000 to 1500', 'INTERMEDIATE · 1000 TO 1500', 'intermediate'),
-          'Advanced': ('rating 1500 to 1900', 'ADVANCED · 1500 TO 1900', 'advanced'), 'Elite': ('rating 1900 and above', 'ELITE · 1900 AND ABOVE', 'elite')}
+LEVELS = {'Beginner': ('rating up to 800', 'BEGINNER · UP TO 800', 'beginner'), 'Intermediate': ('rating 800 to 1400', 'INTERMEDIATE · 800 TO 1400', 'intermediate'),
+          'Advanced': ('rating 1400 to 2000', 'ADVANCED · 1400 TO 2000', 'advanced'), 'Elite': ('rating 2000 and above', 'ELITE · 2000 AND ABOVE', 'elite')}
 def new_book(level, v, lead):
     sub, rng, slug = LEVELS[level]
     bk = Book(level + ' · Book %d' % v, sub)

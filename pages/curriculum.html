@@ -1,13 +1,13 @@
 ---
 title: "Chess Curriculum: Beginner to Elite, Stage by Stage | ChessDepth Academy"
 crumb: "Curriculum"
-description: "The full ChessDepth Academy chess curriculum: four levels from Beginner to Elite, twelve stages of about eight sessions, every topic covered, quizzes, study material and how students move up."
+description: "The full ChessDepth Academy chess curriculum: nine levels from Beginner (0 to 600) to Elite (2000+), in four groups, twelve stages of about eight sessions, every topic covered, quizzes, study material and how students move up."
 permalink: /curriculum/
 page_css: curriculum
 last_modified_at: 2026-11-20
 faq:
   - q: "Is the curriculum the same for one-to-one and group classes?"
-    a: "Yes. Both follow the same four levels and the same stages. In one-to-one classes the coach adjusts the pace and adds work on the student's own games and openings; in a group, the students move through each stage together."
+    a: "Yes. Both follow the same nine levels and the same stages. In one-to-one classes the coach adjusts the pace and adds work on the student's own games and openings; in a group, the students move through each stage together."
   - q: "How does my child know which level to start at?"
     a: "The coach decides in the free demo class, with a few friendly questions and puzzles. You don't need to choose a level yourself, and a rating is not required."
   - q: "How long does each level take?"
@@ -17,7 +17,7 @@ faq:
   - q: "Can a student skip a stage?"
     a: "Yes. If a student already knows a stage well, the coach can check it quickly and move on. Older students and adults often move faster through the Beginner level."
 ---
-{% include page-hero.html eyebrow="ChessDepth Academy" title="Our chess curriculum" lead="Four levels, twelve stages and one clear path, from your first move to tournament preparation with a titled coach. Here is everything we teach, and how." %}
+{% include page-hero.html eyebrow="ChessDepth Academy" title="Our chess curriculum" lead="Nine levels in four groups, twelve stages and one clear path, from your first move to tournament preparation with a titled coach. Here is everything we teach, and how." %}
 
 <nav class="cu-jump" aria-label="Jump to a level">
   {%- for l in site.data.levels %}
@@ -30,7 +30,7 @@ faq:
     <p class="cu-kicker">How it works</p>
     <h2 class="cu-h2">One path, in small steps</h2>
     <div class="cu-how">
-      <div><i class="fas fa-layer-group"></i><h3>4 levels</h3><p>Beginner, Intermediate, Advanced and Elite, matched to rating bands, from first moves to 1900 and above.</p></div>
+      <div><i class="fas fa-layer-group"></i><h3>9 levels</h3><p>Beginner, Advanced Beginner, Intermediate 1 to 3, Advanced 1 to 3 and Elite, about 200 rating points each, from first moves to 2000 and above.</p></div>
       <div><i class="fas fa-signal"></i><h3>3 stages per level</h3><p>Each stage is about eight sessions on a few connected ideas, so nothing is rushed.</p></div>
       <div><i class="fas fa-clipboard-check"></i><h3>A quiz every 8 sessions</h3><p>Each stage ends with a quiz in the Student Area, so you and the coach see what has stuck.</p></div>
       <div><i class="fas fa-user-graduate"></i><h3>Move up when ready</h3><p>The coach moves a student on when quizzes, games and results show they're ready, not on a fixed date.</p></div>
@@ -46,9 +46,12 @@ faq:
     <header class="cu-lv-head">
       <span class="cu-lv-ic"><i class="fas {{ l.icon }}"></i></span>
       <div>
-        <p class="cu-lv-k">Level {{ forloop.index }} · Rating {{ l.ratings }}</p>
+        <p class="cu-lv-k">Group {{ forloop.index }} · Rating {{ l.ratings }}</p>
         <h2 class="cu-lv-h">{{ l.name }}</h2>
         <p class="cu-lv-for">{{ l.for }}</p>
+        {%- if l.sublevels %}
+        <p class="cu-lv-subs">{% for s in l.sublevels %}<span><b>{{ s.name }}</b> {{ s.ratings }}</span>{% endfor %}</p>
+        {%- endif %}
       </div>
       <p class="cu-lv-time"><i class="far fa-clock"></i> {{ c.months }}</p>
     </header>

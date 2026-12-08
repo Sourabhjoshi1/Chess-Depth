@@ -4,7 +4,7 @@ import { award, saveProgress, track } from "./lab-core.js";
 import { makeBoard, uciToSan, PIECE_NAMES } from "./board.js";
 import { puzzlesNear } from "./puzzles.js";
 
-const BANDS = [["beginner", 0, 1000], ["intermediate", 1000, 1500], ["advanced", 1500, 2000], ["expert", 2000, 9999]];
+const BANDS = [["beginner", 0, 800], ["intermediate", 800, 1400], ["advanced", 1400, 2000], ["expert", 2000, 9999]];
 const THEME_LABELS = { fork: "Fork", pin: "Pin", skewer: "Skewer", discoveredAttack: "Discovered attack", doubleCheck: "Double check", deflection: "Deflection", attraction: "Decoy", hangingPiece: "Hanging piece", trappedPiece: "Trapped piece", backRankMate: "Back-rank mate", smotheredMate: "Smothered mate", mateIn1: "Mate in 1", mateIn2: "Mate in 2", mateIn3: "Mate in 3", sacrifice: "Sacrifice", intermezzo: "Zwischenzug", xRayAttack: "X-ray", clearance: "Clearance", interference: "Interference", quietMove: "Quiet move", defensiveMove: "Defensive move", promotion: "Promotion", advancedPawn: "Advanced pawn", endgame: "Endgame", rookEndgame: "Rook endgame", pawnEndgame: "Pawn endgame", opening: "Opening", middlegame: "Middlegame", kingsideAttack: "Kingside attack", capturingDefender: "Capture the defender", exposedKing: "Exposed king" };
 const FILTER_THEMES = ["fork", "pin", "skewer", "discoveredAttack", "deflection", "attraction", "hangingPiece", "sacrifice", "mateIn1", "mateIn2", "mateIn3", "backRankMate", "promotion", "rookEndgame", "pawnEndgame", "defensiveMove", "quietMove", "intermezzo"];
 export const themeLabel = (t) => THEME_LABELS[t] || t;
