@@ -133,7 +133,7 @@ COURSES = [
          folder="Beginner I", file="ChessDepth_Beginner_I_Syllabus",
          goal="Learn every rule of chess, the basic checkmates, the first tactics and a simple opening, and play a full game with a plan.",
          prereq="None. For complete beginners and children who know a few moves."),
-    dict(key="beg2", name="Beginner II (Advanced Beginner)", short="Beginner II", band="600 to 800", n=20,
+    dict(key="beg2", name="Beginner II", short="Beginner II", band="600 to 800", n=20,
          folder="Advanced Beginner, Beginner II", file="ChessDepth_Beginner_II_Syllabus",
          goal="Play safer and sharper chess: stop giving away pieces, find mates in one and two, learn the main mating patterns and tactics, and play the opening with a plan.",
          prereq="Beginner I, or a rating of about 600."),

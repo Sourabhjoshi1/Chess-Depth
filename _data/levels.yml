@@ -5,8 +5,8 @@
   name: Beginner
   ratings: "Up to 800"
   sublevels:
-    - { name: "Beginner", ratings: "0 to 600", sessions: 20, syllabus: "/downloads/syllabus/ChessDepth_Beginner_I_Syllabus.pdf" }
-    - { name: "Advanced Beginner", ratings: "600 to 800", sessions: 20, syllabus: "/downloads/syllabus/ChessDepth_Beginner_II_Syllabus.pdf" }
+    - { name: "Beginner I", ratings: "0 to 600", sessions: 20, syllabus: "/downloads/syllabus/ChessDepth_Beginner_I_Syllabus.pdf" }
+    - { name: "Beginner II", ratings: "600 to 800", sessions: 20, syllabus: "/downloads/syllabus/ChessDepth_Beginner_II_Syllabus.pdf" }
   icon: fa-chess-pawn
   color: "#10b981"
   for: "For players who are learning the game or have just started playing full games."

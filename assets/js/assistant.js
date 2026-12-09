@@ -188,7 +188,7 @@
       l: [{ label: "Meet the coaches", href: "/coaches/", icon: "fas fa-user-tie" }] },
     { k: /group|batch|one.?to.?one|1.?on.?1|private|personal|individual|difference|which is better/, a: "<b>One-to-one</b> is built entirely around one student's games, openings and pace. <b>Group classes</b> have 2 to 4 students at a similar level and cost less. Both follow the same nine levels.",
       l: [{ label: "Compare the two", href: "/courses/#compare", icon: "fas fa-scale-balanced" }] },
-    { k: /level|beginner|intermediate|advanced|elite|rating|elo|syllabus|curriculum|learn|cover/, a: "There are nine levels in four groups: Beginner (0 to 600) and Advanced Beginner (600 to 800); Intermediate 1, 2 and 3 (800 to 1400, in steps of 200); Advanced 1, 2 and 3 (1400 to 2000); and Elite (2000+). You don't need to choose: the coach places you in the free demo.",
+    { k: /level|beginner|intermediate|advanced|elite|rating|elo|syllabus|curriculum|learn|cover/, a: "There are nine levels in four groups: Beginner I (0 to 600) and Beginner II (600 to 800); Intermediate 1, 2 and 3 (800 to 1400, in steps of 200); Advanced 1, 2 and 3 (1400 to 2000); and Elite (2000+). You don't need to choose: the coach places you in the free demo.",
       l: [{ label: "What each level covers", href: "/courses/#levels", icon: "fas fa-layer-group" }] },
     { k: /age|old|kid|child|son|daughter|young|year/, a: "Most children can start from about 5 years old, as long as they can sit with a short game or puzzle for 20 to 30 minutes. We teach adults too.",
       l: [{ label: "Classes for kids", href: "/chess-classes-for-kids/", icon: "fas fa-child" }] },
