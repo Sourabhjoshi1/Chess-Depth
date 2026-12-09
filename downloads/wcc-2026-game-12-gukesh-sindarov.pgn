@@ -1,0 +1,14 @@
+[Event "FIDE World Chess Championship 2026"]
+[Site "Geneva, Switzerland"]
+[Date "2026.12.08"]
+[Round "12"]
+[White "Gukesh D"]
+[Black "Sindarov, Javokhir"]
+[Result "0-1"]
+[WhiteElo "2710"]
+[BlackElo "2782"]
+[ECO "C42"]
+[Opening "Petrov Defence, Nimzowitsch Attack"]
+[Annotator "Sourabh Joshi, ChessDepth (checked with Stockfish)"]
+
+1. e4 { [%clk 1:59:56] } 1... e5 { [%clk 1:59:55] } 2. Nf3 { [%clk 1:59:49] } 2... Nf6 { [%clk 1:59:50] } 3. Nxe5 { [%clk 1:59:44] } 3... d6 { [%clk 1:59:44] } 4. Nf3 { [%clk 1:59:38] } 4... Nxe4 { [%clk 1:59:39] } 5. Nc3 { [%clk 1:59:34] } 5... Nxc3 { [%clk 1:59:34] } 6. dxc3 { [%clk 1:59:29] } 6... Nc6 { [%clk 1:59:23] } 7. Be3 { [%clk 1:57:35] } 7... Bf5 { [%clk 1:59:13] } 8. Qd5 { [%clk 1:53:14] } 8... Qd7 { [%clk 1:58:26] } 9. O-O-O { [%clk 1:52:27] } 9... Be7 { [%clk 1:53:00] } 10. h4 { [%clk 1:50:56] } 10... a6 { [%clk 1:41:21] } 11. Kb1 { [%clk 1:30:51] } 11... h6 { [%clk 1:36:46] } 12. Re1 { [%clk 1:28:32] } 12... Be6 { [%clk 1:34:55] } 13. Qd2 { [%clk 1:26:42] } 13... O-O-O { [%clk 1:33:32] } 14. Nd4 { [%clk 1:17:46] } 14... Nxd4 { [%clk 1:33:13] } 15. Bxd4 { [%clk 1:17:36] } 15... Rhg8 { [%clk 1:31:56] } 16. c4 { [%clk 1:15:41] } 16... h5 { [%clk 1:28:00] } 17. b3 { [%clk 1:04:50] } 17... g6 { [%clk 1:27:03] } 18. f3 { [%clk 1:01:07] } 18... Rde8 { [%clk 1:26:01] } 19. Qf2 { [%clk 0:54:49] } 19... Kb8 { [%clk 1:19:23] } 20. Be2 { [%clk 0:52:03] } 20... Qd8 { [%clk 1:14:48] } 21. g4 { [%clk 0:43:40] } 21... Bf6 { [%clk 1:14:06] } 22. Bd3 { [%clk 0:35:40] } 22... Bd7 { [%clk 1:09:01] } 23. Reg1 { [%clk 0:35:34] } 23... Bc6 { [%clk 1:04:09] } 24. Rh3 { [%clk 0:35:24] } 24... Qe7 { [%clk 1:02:09] } 25. Kc1 { [%clk 0:31:27] ?! The king starts walking. 25.g5 kept the balance. } 25... Qe6 { [%clk 0:59:31] } 26. Kd2 { [%clk 0:24:33] ? 26.Kb1 was safer. Now ...Be5 and ...Bf4+ hit the king on d2. } 26... Be5 { [%clk 0:57:47] ! Heading for f4 with check. } 27. c3 { [%clk 0:22:14] } 27... Bf4+ { [%clk 0:52:19] } 28. Kc2 { [%clk 0:21:51] } 28... Re7 { [%clk 0:52:03] } 29. Rhh1 { [%clk 0:16:59] } 29... Rge8 { [%clk 0:46:59] } 30. gxh5 { [%clk 0:14:19] } 30... gxh5 { [%clk 0:46:41] } 31. Rg7 { [%clk 0:13:45] ?! 31.Rd1 kept White in the game (about -1.3). } 31... Bd7 { [%clk 0:36:52] } 32. Qg2 { [%clk 0:07:55] ? Now the bishop on d4 has no retreat. 32.c5 was more stubborn. } 32... c5 { [%clk 0:36:08] ! Attacks the bishop on d4, which cannot stay and cannot go back safely. } 33. Bf2 { [%clk 0:07:45] } 33... Qe2+ { [%clk 0:31:24] ! A queen sacrifice: after 34.Bxe2 Rxe2+ 35.Kd1 Bf5 Black wins the white queen back and stays a piece up. 34.Kb1 Qxd3+ leads to mate. White resigned. } 0-1
