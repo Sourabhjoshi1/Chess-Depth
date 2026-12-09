@@ -1,11 +1,12 @@
 # The four level groups shown on the Courses page, each split into the nine ChessDepth levels (sublevels).
+# syllabus: free PDF in downloads/syllabus/ (built by _tools/syllabus). Levels without one show "Syllabus coming soon".
 # Rating bands match the quiz levels in _data/quizzes.yml (Student Area), so a student sees the same level everywhere.
 - id: beginner
   name: Beginner
   ratings: "Up to 800"
   sublevels:
-    - { name: "Beginner", ratings: "0 to 600" }
-    - { name: "Advanced Beginner", ratings: "600 to 800" }
+    - { name: "Beginner", ratings: "0 to 600", sessions: 20, syllabus: "/downloads/syllabus/ChessDepth_Beginner_I_Syllabus.pdf" }
+    - { name: "Advanced Beginner", ratings: "600 to 800", sessions: 20, syllabus: "/downloads/syllabus/ChessDepth_Beginner_II_Syllabus.pdf" }
   icon: fa-chess-pawn
   color: "#10b981"
   for: "For players who are learning the game or have just started playing full games."
@@ -21,9 +22,9 @@
   name: Intermediate
   ratings: "800 to 1400"
   sublevels:
-    - { name: "Intermediate 1", ratings: "800 to 1000" }
-    - { name: "Intermediate 2", ratings: "1000 to 1200" }
-    - { name: "Intermediate 3", ratings: "1200 to 1400" }
+    - { name: "Intermediate 1", ratings: "800 to 1000", sessions: 24, syllabus: "/downloads/syllabus/ChessDepth_Intermediate_1_Syllabus.pdf" }
+    - { name: "Intermediate 2", ratings: "1000 to 1200", sessions: 24, syllabus: "/downloads/syllabus/ChessDepth_Intermediate_2_Syllabus.pdf" }
+    - { name: "Intermediate 3", ratings: "1200 to 1400", sessions: 24, syllabus: "/downloads/syllabus/ChessDepth_Intermediate_3_Syllabus.pdf" }
   icon: fa-chess-knight
   color: "#3b82f6"
   for: "For players who know the basic tactics and want to stop losing games they were winning."

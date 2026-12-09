@@ -215,3 +215,8 @@ html.dark .cs-reg-notice { background: #2a2416; border-color: #5c4a26; border-le
 .cs-subs span { font-size: .78rem; color: #5b6080; }
 html.dark .cs-subs li { background: color-mix(in srgb, var(--lv) 18%, #0f172a); border-color: color-mix(in srgb, var(--lv) 40%, #0f172a); }
 html.dark .cs-subs b { color: #f1f5f9; } html.dark .cs-subs span { color: #cbd5e1; }
+
+.cs-syl { margin-top: .3rem; font-size: .78rem; font-weight: 600; color: #c2410c; text-decoration: none; }
+.cs-syl:hover, .cs-syl:focus-visible { text-decoration: underline; }
+.cs-syl-soon { margin-top: .3rem; font-size: .75rem; color: #8a8fa8; font-style: normal; }
+html.dark .cs-syl { color: #fdba74; } html.dark .cs-syl-soon { color: #94a3b8; }

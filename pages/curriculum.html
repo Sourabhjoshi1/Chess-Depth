@@ -50,7 +50,7 @@ faq:
         <h2 class="cu-lv-h">{{ l.name }}</h2>
         <p class="cu-lv-for">{{ l.for }}</p>
         {%- if l.sublevels %}
-        <p class="cu-lv-subs">{% for s in l.sublevels %}<span><b>{{ s.name }}</b> {{ s.ratings }}</span>{% endfor %}</p>
+        <p class="cu-lv-subs">{% for s in l.sublevels %}<span><b>{{ s.name }}</b> {{ s.ratings }}{% if s.syllabus %} · <a href="{{ s.syllabus }}" download data-pdf="syllabus-{{ s.name | slugify }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Syllabus</a>{% endif %}</span>{% endfor %}</p>
         {%- endif %}
       </div>
       <p class="cu-lv-time"><i class="far fa-clock"></i> {{ c.months }}</p>

@@ -99,7 +99,7 @@ faq:
     <div class="cs-wrap">
       <p class="cs-eyebrow">Step 2</p>
       <h2 class="cs-h">We place you at the right level</h2>
-      <p class="cs-lead">There are nine levels, in four groups, the same ones you will see in your quizzes. You do not have to pick one: the coach checks your level in the free demo class. See every topic, stage by stage, in our <a href="/curriculum/">full curriculum</a>.</p>
+      <p class="cs-lead">There are nine levels, in four groups, the same ones you will see in your quizzes. You do not have to pick one: the coach checks your level in the free demo class. See every topic, stage by stage, in our <a href="/curriculum/">full curriculum</a>, or download the syllabus for each level below.</p>
 
       <div class="cs-tabs" role="tablist" aria-label="Class levels">
         {%- for l in site.data.levels %}
@@ -115,7 +115,7 @@ faq:
           <p>{{ l.for }}</p>
           {%- if l.sublevels %}
           <ul class="cs-subs" aria-label="Levels in {{ l.name }}">
-            {%- for s in l.sublevels %}<li><b>{{ s.name }}</b><span>{{ s.ratings }}</span></li>{%- endfor %}
+            {%- for s in l.sublevels %}<li><b>{{ s.name }}</b><span>{{ s.ratings }}{% if s.sessions %} · {{ s.sessions }} sessions{% endif %}</span>{% if s.syllabus %}<a class="cs-syl" href="{{ s.syllabus }}" download data-pdf="syllabus-{{ s.name | slugify }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Syllabus</a>{% else %}<em class="cs-syl-soon">Syllabus coming soon</em>{% endif %}</li>{%- endfor %}
           </ul>
           {%- endif %}
         </div>
