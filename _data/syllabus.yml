@@ -1,0 +1,498 @@
+# Session-by-session plans for each level, shown on /curriculum/. Generated from _tools/syllabus/curricula.py
+# (Beginner I and II come from their curriculum workbooks). Keys match the sublevel names in _data/levels.yml.
+Beginner I:
+  sessions: 20
+  goal: Learn every rule of chess, the basic checkmates, the first tactics and a simple opening, and play a full game with a plan.
+  parts:
+  - name: The rules
+    letter: A
+    focus: How every piece moves, special moves, check, mate and draws
+    range: Sessions 1 to 7
+    sessions:
+    - n: 1
+      title: The board
+      learn: Ranks, files, diagonals, square names, light/dark squares, setting up the board
+    - n: 2
+      title: Rook, bishop and queen
+      learn: How the long-range pieces move and capture
+    - n: 3
+      title: King, knight and pawn
+      learn: Moves and captures, the pawn's double step, the knight's jump
+    - n: 4
+      title: Special moves
+      learn: Castling (both sides and when it's not allowed), en passant, promotion
+    - n: 5
+      title: Check and checkmate
+      learn: What check means, the three ways out of check, recognising mate
+    - n: 6
+      title: How games are drawn
+      learn: Stalemate, insufficient material, threefold repetition, the 50-move rule, agreed draws
+    - n: 7
+      title: Notation and tournament manners
+      learn: Writing and reading moves, recording a game, touch-move, using a clock
+  - name: Safe play
+    letter: B
+    focus: Piece values, safe trades and the basic checkmates
+    range: Sessions 8 to 11
+    sessions:
+    - n: 8
+      title: Piece values and safe trades
+      learn: 1-3-3-5-9 values, hanging pieces, counting attackers and defenders
+    - n: 9
+      title: Checkmate with queen and king
+      learn: Boxing the king in, avoiding stalemate
+    - n: 10
+      title: Checkmate with rook (or two rooks)
+      learn: The ladder mate with two rooks, then king and rook vs king
+    - n: 11
+      title: Mating patterns
+      learn: Back-rank mate, Scholar's and Fool's mate, smothered mate, mating with the queen next to the king
+  - name: The opening
+    letter: C
+    focus: Opening principles, first openings and traps
+    range: Sessions 12 to 13
+    sessions:
+    - n: 12
+      title: Opening principles
+      learn: Control the centre, develop pieces, castle early, don't bring the queen out too soon
+    - n: 13
+      title: First openings and traps
+      learn: A simple plan with 1.e4 (Italian Game) and one reply to 1.e4 for Black; avoiding Scholar's mate and Legal's trap
+  - name: Tactics
+    letter: D
+    focus: Forks, pins, skewers, discoveries and a thinking routine
+    range: Sessions 14 to 17
+    sessions:
+    - n: 14
+      title: Forks
+      learn: Knight, pawn and queen forks; double attacks
+    - n: 15
+      title: Pins and skewers
+      learn: Absolute and relative pins, skewers along lines
+    - n: 16
+      title: Discovered attacks and removing the defender
+      learn: Discovered check, double check, capturing or chasing away a defender
+    - n: 17
+      title: Thinking before you move
+      learn: Checks-captures-threats routine and a blunder check before every move
+  - name: Endgame and the whole game
+    letter: E
+    focus: Pawn endgames, simple plans and a full game
+    range: Sessions 18 to 20
+    sessions:
+    - n: 18
+      title: King and pawn endgames
+      learn: Rule of the square, opposition, promoting a pawn with king support
+    - n: 19
+      title: Simple middlegame plans
+      learn: Piece activity, rooks on open files, king safety, attacking weak pawns
+    - n: 20
+      title: Putting it all together
+      learn: Playing a full game with a plan, reviewing your own games, final test
+Beginner II:
+  sessions: 20
+  goal: 'Play safer and sharper chess: stop giving away pieces, find mates in one and two, learn the main mating patterns and tactics, and play the opening with a plan.'
+  parts:
+  - name: Seeing the board clearly
+    letter: A
+    focus: Safe moves, counting exchanges, mate in one and mate in two
+    range: Sessions 1 to 4
+    sessions:
+    - n: 1
+      title: Level check and loose pieces
+      learn: A short test on Beginner I; loose and hanging pieces on both sides; the "is it safe?" question before every move
+    - n: 2
+      title: Counting exchanges
+      learn: Counting attackers and defenders in longer sequences, capturing with the cheapest piece first, when a trade wins or loses material
+    - n: 3
+      title: 'Mate in one: find every check'
+      learn: Listing every check in a position, quiet mating moves, escape squares and how to cover them
+    - n: 4
+      title: Mate in two
+      learn: 'Forcing moves first: check, then check or a quiet move; finding the defender''s only reply'
+  - name: Mating patterns
+    letter: B
+    focus: Back-rank, knight, rook, queen and bishop mates, and how to defend against them
+    range: Sessions 5 to 7
+    sessions:
+    - n: 5
+      title: The back rank
+      learn: Back-rank mates with rook and queen, overloaded back-rank defenders, making luft for your own king
+    - n: 6
+      title: Knight and rook mates
+      learn: Smothered mate, Anastasia's mate, the Arabian mate, and the knight and rook working together
+    - n: 7
+      title: Queen and bishop mates
+      learn: Boden's mate, the queen and bishop battery, the weak f7 and f2 squares, mating with the queen supported by a bishop
+  - name: Tactics, step two
+    letter: C
+    focus: Double attacks, winning pinned pieces, discoveries, trapped pieces, decoys, and a mid-course test
+    range: Sessions 8 to 13
+    sessions:
+    - n: 8
+      title: Double attacks everywhere
+      learn: Queen double attacks, a check that also attacks a loose piece, the pawn fork trick in the opening
+    - n: 9
+      title: Winning pinned pieces
+      learn: Attacking a pinned piece again, piling up on it, using pawns against it; how to break or escape a pin
+    - n: 10
+      title: Discoveries and double check
+      learn: Setting up a discovered attack, double check and why the king must move, the windmill idea
+    - n: 11
+      title: Trapped pieces
+      learn: Trapping a bishop on a7 or h7, the knight on the rim, the queen that grabs b2; leaving your own pieces escape squares
+    - n: 12
+      title: 'Decoy and deflection: a first look'
+      learn: Luring a piece to a bad square, chasing a defender away from its job; simple two-move combinations
+    - n: 13
+      title: Mid-course arena and checkpoint
+      learn: Coached games with a blunder check on every move, plus a 30-problem test on sessions 1 to 12
+  - name: Openings with a plan
+    letter: D
+    focus: Italian Game plans, a setup against 1.d4, and opening traps for both colours
+    range: Sessions 14 to 16
+    sessions:
+    - n: 14
+      title: Italian Game plans
+      learn: The Giuoco Piano with c3 and d4, the Two Knights Defence, the danger on f7 and the Fried Liver idea
+    - n: 15
+      title: A setup against 1.d4
+      learn: A simple ...d5, ...Nf6, ...e6 setup for Black, why grabbing the c4 pawn can be risky, the Elephant trap
+    - n: 16
+      title: Opening traps for both colours
+      learn: Blackburne Shilling, Englund and Légal traps; punishing early queen moves and pawn grabs, and how to avoid falling into traps yourself
+  - name: Endgames and the whole game
+    letter: E
+    focus: Passed pawns, saving lost games, playing with a plan and the clock, final test
+    range: Sessions 17 to 20
+    sessions:
+    - n: 17
+      title: Passed pawns
+      learn: Creating a passed pawn, pawn races, the outside passed pawn, a first pawn breakthrough
+    - n: 18
+      title: Saving lost games
+      learn: Stalemate tricks and perpetual check when losing, and avoiding them when winning
+    - n: 19
+      title: Playing with a plan and the clock
+      learn: Asking "what does my opponent want?", trading pieces when ahead, using time sensibly in a 15+10 game
+    - n: 20
+      title: 'Graduation: final test and arena'
+      learn: Final 30-problem test, coached tournament games and a review of each student's games, with a roadmap to Intermediate I
+Intermediate 1:
+  sessions: 24
+  goal: Build a reliable thinking system, deepen tactics, play a complete opening repertoire, and learn the foundations of middlegame play, attack, defence and endgames.
+  parts:
+  - name: A thinking system
+    letter: A
+    focus: Checks, captures and attacks for both sides, candidate moves, calculating and visualising
+    range: Sessions 1 to 4
+    sessions:
+    - n: 1
+      title: Level check and the CCA scanner
+      learn: A short test on Beginner II; the Checks, Captures, Attacks scan for both sides before every move
+    - n: 2
+      title: Candidate moves and the blunder check
+      learn: Choosing two or three candidate moves, comparing them, and a final blunder check before playing
+    - n: 3
+      title: Calculating forcing lines
+      learn: Calculating checks and captures two moves deep, counting the material at the end of a line
+    - n: 4
+      title: Visualisation
+      learn: Holding the position in your head, blindfold drills, seeing where pieces stand after three moves
+  - name: Tactics in depth
+    letter: B
+    focus: Removing the guard, overloading, deflection, decoy, skewers, x-rays and combining two ideas
+    range: Sessions 5 to 8
+    sessions:
+    - n: 5
+      title: Removing the guard and overloading
+      learn: Capturing or chasing a defender, spotting overloaded pieces with two jobs
+    - n: 6
+      title: Deflection and decoy in depth
+      learn: Two-move and three-move combinations that pull a piece away or onto a bad square
+    - n: 7
+      title: Skewers and x-rays
+      learn: Skewers with check, x-ray attacks and defence through a piece
+    - n: 8
+      title: Combining two ideas
+      learn: Combinations that join two motifs, such as a deflection followed by a fork
+  - name: An opening repertoire
+    letter: C
+    focus: 'A complete repertoire: the Italian with White, ...e5 and the Queen''s Gambit Declined with Black, plus a checkpoint'
+    range: Sessions 9 to 12
+    sessions:
+    - n: 9
+      title: 'White: Italian Game repertoire'
+      learn: The Giuoco Pianissimo with d3, c3 and a slow d4; typical plans for both sides
+    - n: 10
+      title: 'Black against 1.e4: ...e5 in practice'
+      learn: Meeting the Scotch, Four Knights, Vienna and King's Gambit with simple, principled moves
+    - n: 11
+      title: 'Black against 1.d4: the Queen''s Gambit Declined'
+      learn: The QGD with ...c5 and ...e5 breaks; a plan against the London System
+    - n: 12
+      title: Mid-course arena and checkpoint
+      learn: Coached 15+10 games with the CCA scan, plus a 30-problem test on sessions 1 to 11
+  - name: Middlegame foundations
+    letter: D
+    focus: Active pieces, pawn weaknesses, open files and good and bad trades
+    range: Sessions 13 to 16
+    sessions:
+    - n: 13
+      title: Piece activity
+      learn: Good and bad squares for each piece, improving your worst piece, first outposts
+    - n: 14
+      title: Pawn weaknesses
+      learn: Doubled, isolated and backward pawns; how they become targets
+    - n: 15
+      title: Open files and rooks
+      learn: Taking open files, doubling rooks, the 7th rank
+    - n: 16
+      title: Good and bad trades
+      learn: Which pieces to trade, trading when ahead, avoiding trades when behind
+  - name: Attack and defence
+    letter: E
+    focus: Attacking the king in the centre and after castling, prophylaxis and counterattack
+    range: Sessions 17 to 20
+    sessions:
+    - n: 17
+      title: Attacking the king in the centre
+      learn: Opening lines against an uncastled king, sacrifices on e6 and f7
+    - n: 18
+      title: Attacking the castled king
+      learn: Bringing pieces to the kingside, the Greek gift (Bxh7+) idea, attacking with pawns
+    - n: 19
+      title: 'Prophylaxis: what does my opponent want?'
+      learn: Finding the opponent's threat and plan, and stopping it before it happens
+    - n: 20
+      title: Defence and counterattack
+      learn: Defending calmly, trading attackers, counterattacking when attacked
+  - name: Endgames and the finish
+    letter: F
+    focus: Opposition and key squares, first rook endgames, converting an advantage, final test
+    range: Sessions 21 to 24
+    sessions:
+    - n: 21
+      title: 'Pawn endgames: opposition and key squares'
+      learn: Direct opposition, the key squares of a pawn, outflanking
+    - n: 22
+      title: First rook endgames
+      learn: Active rook, cutting off the king, the rook behind a passed pawn
+    - n: 23
+      title: Converting a winning position
+      learn: 'Winning with an extra piece or pawn: trade pieces, push passed pawns, stay safe'
+    - n: 24
+      title: 'Graduation: final test and arena'
+      learn: A 30-problem final test, coached tournament games, game review and a roadmap to Intermediate 2
+Intermediate 2:
+  sessions: 24
+  goal: Calculate deeper, attack the king with confidence, expand the repertoire, and make plans based on bishops, knights, weak squares and pawn structure; master the key theoretical endgames.
+  parts:
+  - name: Deeper calculation
+    letter: A
+    focus: Candidate trees, in-between moves, desperados, clearance and interference
+    range: Sessions 1 to 4
+    sessions:
+    - n: 1
+      title: Level check and candidate move trees
+      learn: A short test on Intermediate 1; building a small tree of candidate moves and replies
+    - n: 2
+      title: The in-between move (zwischenzug)
+      learn: Inserting a check or threat before recapturing; spotting your opponent's in-between moves
+    - n: 3
+      title: Desperados and counting combinations
+      learn: Pieces that are lost anyway and sell themselves dearly; counting material to the end of a combination
+    - n: 4
+      title: Clearance and interference
+      learn: Clearing a square or line for another piece; cutting the line between two enemy pieces
+  - name: Mating attacks
+    letter: B
+    focus: The Greek gift, pawn storms with opposite castling, rook lifts and typical sacrifices
+    range: Sessions 5 to 8
+    sessions:
+    - n: 5
+      title: The Greek gift sacrifice
+      learn: 'Bxh7+ followed by Ng5+ and Qh5: when it works and when it does not'
+    - n: 6
+      title: Opposite-side castling and pawn storms
+      learn: Racing pawn storms, opening files towards the king, balancing attack and defence
+    - n: 7
+      title: Heavy pieces in the attack
+      learn: Rook lifts, queen and rook batteries, attacking along open files
+    - n: 8
+      title: Typical sacrifices against the king
+      learn: Sacrifices on f7, g7 and h6; clearing the way to the king
+  - name: Repertoire expansion
+    letter: C
+    focus: Italian main lines and the Evans Gambit, a 1.d4 system, the Caro-Kann or deeper ...e5, plus a checkpoint
+    range: Sessions 9 to 12
+    sessions:
+    - n: 9
+      title: 'White: Italian main lines and the Evans Gambit'
+      learn: Deeper Italian plans, the Evans Gambit for active play, the Two Knights in depth
+    - n: 10
+      title: 'White: a 1.d4 system'
+      learn: The core ideas of the Queen's Gambit and the London System as a second weapon
+    - n: 11
+      title: 'Black against 1.e4: the Caro-Kann or deeper ...e5'
+      learn: 'One solid defence studied in depth: plans, pawn breaks and typical endgames'
+    - n: 12
+      title: Mid-course arena and opening diagnostics
+      learn: Coached games that test the new repertoire under time pressure, plus a 30-problem checkpoint
+  - name: Strategy
+    letter: D
+    focus: Good and bad bishops, knight outposts, weak squares and pawn majorities
+    range: Sessions 13 to 16
+    sessions:
+    - n: 13
+      title: Good and bad bishops
+      learn: Bishops and pawn chains, improving a bad bishop, trading the right bishop
+    - n: 14
+      title: Knights and outposts
+      learn: Creating and occupying outposts, the knight against a bad bishop
+    - n: 15
+      title: Weak squares and holes
+      learn: Squares that pawns can no longer protect, and how to use or fix them
+    - n: 16
+      title: Pawn majorities and passed pawns
+      learn: Using a queenside majority, creating a passed pawn in the middlegame
+  - name: Planning
+    letter: E
+    focus: Evaluating a position, making a plan, prophylaxis and space
+    range: Sessions 17 to 20
+    sessions:
+    - n: 17
+      title: Evaluating a position
+      learn: 'Imbalances: material, king safety, piece activity, pawn structure, space'
+    - n: 18
+      title: Making a plan
+      learn: Choosing a target, finding the best squares for each piece, a multi-move plan
+    - n: 19
+      title: Prophylaxis II
+      learn: Stopping the opponent's best plan, restricting pieces, improving your position quietly
+    - n: 20
+      title: Space and restriction
+      learn: Using a space advantage, cramping the opponent, the right moment to open the position
+  - name: Endgames
+    letter: F
+    focus: Key squares and triangulation, Lucena and Philidor, minor piece endgames, final test
+    range: Sessions 21 to 24
+    sessions:
+    - n: 21
+      title: 'Pawn endgames: key squares and triangulation'
+      learn: Key squares, triangulation and zugzwang, outside and protected passed pawns
+    - n: 22
+      title: 'Rook endgames: Lucena and Philidor'
+      learn: Building a bridge to win (Lucena) and the third-rank defence to draw (Philidor)
+    - n: 23
+      title: Minor piece endgames
+      learn: Bishop against knight, same-coloured and opposite-coloured bishops, guiding a passed pawn
+    - n: 24
+      title: 'Graduation: final test and arena'
+      learn: A 30-problem final test, coached games, review of recurring mistakes and a roadmap to Intermediate 3
+Intermediate 3:
+  sessions: 24
+  goal: Calculate under pressure, play dynamic chess with sacrifices for the initiative, understand the main opening structures, learn from the great masters, and handle technical endgames.
+  parts:
+  - name: Calculation under pressure
+    letter: A
+    focus: A thinking process for real games, longer forcing lines, only-move defence, endgame counting
+    range: Sessions 1 to 4
+    sessions:
+    - n: 1
+      title: Level check and a thinking process
+      learn: A short test on Intermediate 2; a step-by-step thinking process and time management for 15+10 and classical games
+    - n: 2
+      title: Longer forcing lines
+      learn: Calculating three and four moves deep, quiet moves inside combinations, checking the final position
+    - n: 3
+      title: Only moves in defence
+      learn: Finding the one move that holds, calculating the opponent's threats first
+    - n: 4
+      title: Endgame calculation
+      learn: Counting pawn races, king routes and tempo moves precisely
+  - name: Dynamic play
+    letter: B
+    focus: Exchange sacrifices, pawn sacrifices for the initiative, opposite-coloured bishops, defending attacks
+    range: Sessions 5 to 8
+    sessions:
+    - n: 5
+      title: The exchange sacrifice
+      learn: Giving a rook for a minor piece to win squares, pawns or attacking chances
+    - n: 6
+      title: Pawn sacrifices and the initiative
+      learn: Gambits in the middlegame, opening lines, keeping the initiative
+    - n: 7
+      title: Attacking with opposite-coloured bishops
+      learn: Why opposite-coloured bishops favour the attacker, attacking on your bishop's colour
+    - n: 8
+      title: Defending difficult positions
+      learn: Simplifying, giving back material, building a defensive line, counter-sacrifices
+  - name: Opening structures
+    letter: C
+    focus: Isolated queen's pawn, Carlsbad and minority attack, Sicilian-type structures, plus a checkpoint
+    range: Sessions 9 to 12
+    sessions:
+    - n: 9
+      title: The isolated queen's pawn
+      learn: 'Playing with and against the IQP: activity, the d5 break, blockading on d4 or d5'
+    - n: 10
+      title: The Carlsbad structure and minority attack
+      learn: 'Typical plans from the Queen''s Gambit Exchange: b4-b5 for White, kingside play for Black'
+    - n: 11
+      title: Sicilian-type structures
+      learn: 'Open Sicilian ideas for both sides: the d5 square, ...d5 and ...b5 breaks, attacking on opposite wings'
+    - n: 12
+      title: Mid-course arena and checkpoint
+      learn: Coached classical games, plus a 30-problem test on sessions 1 to 11
+  - name: Advanced strategy
+    letter: D
+    focus: Blockade and overprotection, the two bishops, transitions to the endgame, heavy pieces
+    range: Sessions 13 to 16
+    sessions:
+    - n: 13
+      title: Blockade and overprotection
+      learn: 'Nimzowitsch''s ideas: blockading passed pawns, overprotecting key squares'
+    - n: 14
+      title: The two bishops
+      learn: Using the bishop pair, opening the position, when to give one up
+    - n: 15
+      title: Transitions to the endgame
+      learn: Choosing the right moment and the right pieces to trade into a winning or drawing endgame
+    - n: 16
+      title: Heavy pieces in the middlegame
+      learn: Doubling on files, the 7th rank, queen and rook coordination
+  - name: Learning from the masters
+    letter: E
+    focus: Capablanca, Morphy and Tal, Petrosian and Karpov, and modern World Championship games
+    range: Sessions 17 to 20
+    sessions:
+    - n: 17
+      title: 'Capablanca: simplicity and the endgame'
+      learn: Clear plans, small advantages and smooth endgame technique
+    - n: 18
+      title: 'Morphy and Tal: development and attack'
+      learn: Rapid development, open lines, sacrifices for the initiative
+    - n: 19
+      title: 'Petrosian and Karpov: prophylaxis'
+      learn: Restricting the opponent, positional squeezes, prophylactic exchanges
+    - n: 20
+      title: Modern masters and the 2026 World Championship
+      learn: Ideas from Carlsen, Gukesh and Sindarov, with ChessDepth's game reports
+  - name: Technical endgames
+    letter: F
+    focus: Practical rook endgames, queen endgames, fortresses and drawing technique, final test
+    range: Sessions 21 to 24
+    sessions:
+    - n: 21
+      title: Practical rook endgames
+      learn: Rook against pawns, three against two on one side, the active rook
+    - n: 22
+      title: Queen endgames
+      learn: Queen against pawn on the 7th rank, perpetual check, centralising the queen
+    - n: 23
+      title: Fortresses and drawing technique
+      learn: Wrong-coloured bishop and rook's pawn, fortresses, saving a worse endgame
+    - n: 24
+      title: 'Graduation: final test and arena'
+      learn: A 30-problem final test, coached classical games, personal review and a roadmap to Advanced 1

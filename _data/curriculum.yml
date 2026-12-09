@@ -1,8 +1,9 @@
-# ChessDepth Academy curriculum (shown on /curriculum/). Each level has three stages of about eight
+# Older stage-by-stage topics. Only used on /curriculum/ for levels without a detailed syllabus in _data/syllabus.yml
+# (Advanced and Elite). Each level has three stages of about eight
 # sessions; each stage ends with one of the level's quizzes (_data/quizzes.yml). Level names, rating
 # bands and outcomes come from _data/levels.yml.
 beginner:
-  months: "About 3 to 6 months"
+  months: "Beginner I and II: about 4 to 6 months"
   stages:
     - name: "The pieces and the goal of the game"
       sessions: "Sessions 1 to 8"
@@ -30,7 +31,7 @@ beginner:
         - "Simple king and pawn endgames"
       quiz: "Beginner Quiz 3"
 intermediate:
-  months: "About 6 to 9 months"
+  months: "Intermediate 1 to 3: about 7 to 10 months"
   stages:
     - name: "Calculation and the first key endgames"
       sessions: "Sessions 1 to 8"
