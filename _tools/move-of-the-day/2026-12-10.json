@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-10",
+ "fen": "1k2r3/1p1brpR1/p2pq3/2p4p/2P2b1P/1PPB1P2/P1K2BQ1/7R b - - 1 1",
+ "move": "Qe2+",
+ "mark": "!!",
+ "line": ["Bxe2", "Rxe2+", "Kd1", "Bf5", "Be3", "Rxg2"],
+ "white": "Gukesh D",
+ "black": "Javokhir Sindarov",
+ "event": "World Championship 2026, Game 12",
+ "explain": "A queen sacrifice with check. After 1...Qe2+ 2.Bxe2 Rxe2+ 3.Kd1 Bf5 the rook on the second rank and the two bishops tear White apart: 4.Be3 Rxg2 and Black is winning. If White declines with 2.Kb1, then 2...Qxd3+ leads to mate. Gukesh resigned at once.",
+ "idea": "Look for checks first, even when it means giving up your queen."
+}
