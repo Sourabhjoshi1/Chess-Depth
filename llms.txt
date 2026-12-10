@@ -16,9 +16,9 @@ Tagline: {{ site.tagline }}
 - Fees (per month, all taxes included): one-to-one from ₹5,600 in India or US$90 outside India, depending on the coach; group classes ₹2,999 or US$60. Each month has 8 to 10 live classes of 60 to 70 minutes.
 - Free demo: the first class (30 minutes) is free. The coach checks the student's level and suggests a format. Book at {{ site.url }}/#inquiry or on WhatsApp.
 - Joining: filling in the registration form does not guarantee a place; admission is confirmed once the coach has agreed the level and class times and the first month's fee is paid.
-- Levels: Beginner (rated up to about 1000), Intermediate (1000 to 1500), Advanced (1500 to 1900) and Elite (1900+). Each level has three stages with a quiz at the end of each stage.
+- Levels: nine levels in four groups. Beginner I (rated 0 to 600) and Beginner II (600 to 800), 20 sessions each; Intermediate 1 (800 to 1000), Intermediate 2 (1000 to 1200) and Intermediate 3 (1200 to 1400), 24 sessions each; Advanced 1 (1400 to 1600), Advanced 2 (1600 to 1800) and Advanced 3 (1800 to 2000); Elite (2000+). Each level has a theory book and a practice file for every session, a checkpoint test halfway and a 30-problem final test. The full syllabus of each level from Beginner I to Intermediate 3 is a free PDF; the Advanced and Elite syllabi are coming soon.
 - Ages: children from about 5, teenagers and adults.
-- Coaches: GM Daniel Gormally, IM Deboushnik De, CM Rajarishi Karthi and founder AFM Sourabh Joshi, plus FIDE-rated specialist coaches.
+- Coaches: GM Daniel Gormally, IM Deboushnik De, CM Rajarishi Karthi, founder AFM Sourabh Joshi, AGM Agnivo Ghosh (FIDE Arena Grandmaster), senior coach Lomesh Joshi, Navodaya Kanojia and co-founder Anunad Singh.
 - Time zones: classes are scheduled in the family's own time zone (India, USA and Canada, UK and Europe, UAE and the Gulf, Singapore and South-East Asia).
 - Payment: UPI or bank transfer in India; Wise in the family's own currency from abroad.
 - Contact: WhatsApp or phone {{ site.contact.phone_display }}, email {{ site.contact.email }}. Contact page: {{ site.url }}/contact/
@@ -33,9 +33,10 @@ Tagline: {{ site.tagline }}
 
 ## Classes and coaching
 
-- [Live classes and fees]({{ site.url }}/courses/): one-to-one and group formats, the four levels, monthly fees, how to pay, FAQ.
+- [Live classes and fees]({{ site.url }}/courses/): one-to-one and group formats, the nine levels with their syllabus PDFs, monthly fees, how to pay, FAQ.
 - [Online chess classes for kids]({{ site.url }}/chess-classes-for-kids/): parents' guide: ages, what children learn, how the free demo works, FAQ.
-- [Curriculum]({{ site.url }}/curriculum/): every level and stage, topic by topic, with the quiz at the end of each stage.
+- [Curriculum]({{ site.url }}/curriculum/): every session of Beginner I and II and Intermediate 1 to 3 (what each session teaches), the main topics of Advanced and Elite, how tests work and how students move up.
+- Syllabus PDFs (free):{% for g in site.data.levels %}{% for s in g.sublevels %}{% if s.syllabus %} [{{ s.name }}]({{ site.url }}{{ s.syllabus }}){% endif %}{% endfor %}{% endfor %}
 - [Coaches]({{ site.url }}/coaches/): the coaching team with titles, FIDE ratings and profile links.
 - [Register]({{ site.url }}/register/): the form to join classes (after or before the free demo).
 - [About]({{ site.url }}/about/): mission, teaching method, student reviews and future plans (including iOS and Android apps).
@@ -51,7 +52,7 @@ Class times in local time, fees in US$ and payment in local currency:
 ## Free tools
 
 - [Chess Lab]({{ site.url }}/lab/): free for ChessDepth Academy students; for everyone else free until 31 Dec 2026, then US$5 a month or US$50 a year. 68 interactive courses (from the rules to rook endgames), a positional-play path ({{ site.url }}/lab/positional/), a tactics trainer (26,000+ Lichess puzzles plus 290 ChessDepth Originals, our own composed puzzles), Depth Dive (puzzles get harder until the first mistake), Depth Sprint (timed puzzles), 26 opening courses with 63 branches and a "Whole opening" practice mode ({{ site.url }}/lab/openings/), an endgame trainer against Stockfish, play vs computer at 8 levels with a post-game review ({{ site.url }}/lab/play/), a coordinates trainer, a daily 15-minute training plan with streaks and 28 badges, and a progress page with a weekly summary and a printable report for parents and coaches.
-- [Blindfold chess trainer]({{ site.url }}/blindfold/): 10 visualisation drills, a 28-day plan, a daily blindfold puzzle, games against Stockfish without seeing the pieces, and four free printable workbooks.
+- [Blindfold chess trainer]({{ site.url }}/blindfold/): 10 visualisation drills, a 28-day plan, a daily blindfold puzzle, games against Stockfish without seeing the pieces, and 12 free printable workbooks (three for each level group).
 - [Daily chess puzzle]({{ site.url }}/#daily): a new puzzle from a real game every day, easier on Monday and harder by Sunday.
 - [ChessDepth AI]({{ site.url }}/ai/): free best move finder from a chess picture (beta). Turns a screenshot, book diagram or photo of a printed board into a board, FEN and Stockfish's best move. See the ChessDepth AI section below.
 - [Free chess resources]({{ site.url }}/lab/resources/): study roadmap, printable score sheet (A4 and US Letter), Lichess game analyser, board editor, opening guide, endgame checklist and book list.

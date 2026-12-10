@@ -9,7 +9,7 @@ sitemap: false
 
 ## Summary
 
-ChessDepth Academy is an online chess academy from {{ site.contact.address }}. It teaches live online classes, one-to-one or in groups of 2 to 4, to children from about age 5 and to adults, from beginners to tournament players. Fees per month, all taxes included: one-to-one from ₹5,600 or US$90 depending on the coach; group classes ₹2,999 or US$60. Each month has 8 to 10 classes of 60 to 70 minutes. The first 30-minute demo class is free. Filling in the registration form does not guarantee a place: admission is confirmed once the coach has agreed the level and class times and the first month's fee is paid. Coaches include GM Daniel Gormally, IM Deboushnik De, CM Rajarishi Karthi and founder AFM Sourabh Joshi. Contact: WhatsApp or phone {{ site.contact.phone_display }}, {{ site.url }}/contact/.
+ChessDepth Academy is an online chess academy from {{ site.contact.address }}. It teaches live online classes, one-to-one or in groups of 2 to 4, to children from about age 5 and to adults, from beginners to tournament players. Fees per month, all taxes included: one-to-one from ₹5,600 or US$90 depending on the coach; group classes ₹2,999 or US$60. Each month has 8 to 10 classes of 60 to 70 minutes. The first 30-minute demo class is free. Filling in the registration form does not guarantee a place: admission is confirmed once the coach has agreed the level and class times and the first month's fee is paid. Coaches: GM Daniel Gormally, IM Deboushnik De, CM Rajarishi Karthi, founder AFM Sourabh Joshi, AGM Agnivo Ghosh, senior coach Lomesh Joshi, Navodaya Kanojia and co-founder Anunad Singh ({{ site.url }}/coaches/). Nine levels from Beginner I (0 to 600) to Elite (2000+), each with a free syllabus PDF where ready (see Curriculum below). Contact: WhatsApp or phone {{ site.contact.phone_display }}, {{ site.url }}/contact/.
 
 ## Free tools and technology at a glance
 
@@ -65,7 +65,9 @@ Free to download, no sign-up. Each has its own page with a full description.
 {%- endfor %}
 
 ### Other free downloads
-- Blindfold practice workbooks (beginner, intermediate, advanced, elite): {{ site.url }}/downloads/chessdepth-blindfold-practice-beginner.pdf, {{ site.url }}/downloads/chessdepth-blindfold-practice-intermediate.pdf, {{ site.url }}/downloads/chessdepth-blindfold-practice-advanced.pdf, {{ site.url }}/downloads/chessdepth-blindfold-practice-elite.pdf
+- Blindfold practice workbooks, three per level group ({{ site.url }}/blindfold/#pdfs):{% for l in site.data.blindfold_pdfs %}
+    - {{ l.level }} ({{ l.range }}):{% for b in l.books %} Book {{ b.n }} {{ site.url }}{{ b.file }} ({{ b.desc }}){% unless forloop.last %};{% endunless %}{% endfor %}{% endfor %}
+- Syllabus PDFs:{% for g in site.data.levels %}{% for s in g.sublevels %}{% if s.syllabus %} {{ s.name }} {{ site.url }}{{ s.syllabus }}{% unless forloop.last and forloop.parentloop.last %};{% endunless %}{% endif %}{% endfor %}{% endfor %}
 - Chess score sheet: A4 {{ site.url }}/downloads/chessdepth-score-sheet-a4.pdf and US Letter {{ site.url }}/downloads/chessdepth-score-sheet-letter.pdf
 
 ## Shop: full catalogue
@@ -112,15 +114,34 @@ A: {{ f.a | strip_html | strip_newlines }}
 
 ## Curriculum
 
-Four levels, each with three stages of 8 sessions and a quiz at the end of each stage. Students are placed after the free demo class and move up after the quizzes and their coach's review. Full page: {{ site.url }}/curriculum/
-{% for lv in site.data.curriculum %}
+Nine levels in four groups. Students are placed after the free demo class and move up when their coach says they are ready, usually after a score of 25 out of 30 or more in the level's final test. Every session has a theory book and a practice file (six problems a day for five days, with an answer key). Each level has a checkpoint test halfway and a 30-problem final test, plus short quizzes in the Student Area. With 8 to 10 classes a month, a level takes about two to three months. Full page: {{ site.url }}/curriculum/
+{% for g in site.data.levels %}
+### {{ g.name }} ({{ g.ratings }})
+{%- for sl in g.sublevels %}{% assign d = site.data.syllabus[sl.name] %}
 
-### {{ lv[0] | capitalize }}
-{% for s in lv[1].stages %}
-- {{ s.name }} ({{ s.sessions }}): {{ s.topics | join: "; " }}. Ends with {{ s.quiz }}.
+#### {{ sl.name }} (rating {{ sl.ratings }}{% if sl.sessions %}, {{ sl.sessions }} sessions{% endif %})
+{%- if sl.syllabus %}
+Syllabus PDF: {{ site.url }}{{ sl.syllabus }}
+{%- endif %}
+{%- if d %}
+Goal: {{ d.goal }}
+{% for pt in d.parts %}
+- Part {{ pt.letter }}, {{ pt.name }} ({{ pt.range }}): {{ pt.focus }}
+{%- for x in pt.sessions %}
+    - Session {{ x.n }}, {{ x.title }}: {{ x.learn }}
 {%- endfor %}
 {%- endfor %}
+{%- endif %}
+{%- endfor %}
+{%- assign c = site.data.curriculum[g.id] %}{% assign has = false %}{% for sl in g.sublevels %}{% if site.data.syllabus[sl.name] %}{% assign has = true %}{% endif %}{% endfor %}
+{%- if c and has == false %}
 
+Detailed session-by-session syllabus coming soon. Main topics:
+{% for s in c.stages %}
+- {{ s.name }}: {{ s.topics | join: "; " }}.
+{%- endfor %}
+{%- endif %}
+{% endfor %}
 ## Openings covered on the free Resources page
 {% for side in site.data.openings %}{% if side[1].first %}{% for o in side[1] %}
 - {{ o.name }} ({{ o.moves }}): {{ o.idea }}
