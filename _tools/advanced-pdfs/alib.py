@@ -30,3 +30,17 @@ def threat(fen, depth=18):
     s = r[1]; strong = (s.is_mate() and s.mate() > 0) or (not s.is_mate() and s.score() >= 150)
     if not strong: return None
     return (r[0] if b.turn else "..." + r[0]), r[2]
+def ln(x): return line_text(x["fen"], x["sol"])
+def item(x, q, lines=2):
+    return dict(fen=x["fen"], q=q.format(s=S(x["fen"])), a=rf"\textbf{{{X(x['sol'][0])}}}. {ln(x)}.", lines=lines)
+def thr_item(x, q="{s} to move. First find your opponent's threat, then the best move."):
+    d = item(x, q); th = threat(x["fen"])
+    if th: d["a"] = rf"Threat: \textbf{{{X(th[0])}}}. Best: " + d["a"]
+    elif chess.Board(x["fen"]).is_check(): d["a"] = r"You are in check, so first find the safest way out. Best: " + d["a"]
+    return d
+def cmp_item(x, k=2):
+    fen = x["fen"]; r = analyse(fen, 18, k); ms = sorted(m for m, _, _ in r)
+    q = rf"{S(fen)} to move. Compare " + ", ".join(rf"\textbf{{{X(m)}}}" for m in ms[:-1]) + rf" and \textbf{{{X(ms[-1])}}}. Which one is best, and why?"
+    others = "; ".join(rf"\textbf{{{X(m)}}} {ev(s)}" for m, s, _ in r[1:])
+    return dict(fen=fen, q=q, lines=2, a=rf"\textbf{{{X(r[0][0])}}} is best ({ev(r[0][1])}): {ln(x)}. Others: {others}.")
+def longer(n): return lambda st, so, p=None: len(so) >= n
