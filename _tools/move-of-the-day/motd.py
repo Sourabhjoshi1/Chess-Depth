@@ -77,12 +77,13 @@ else:
 datestr = d.strftime("%A, %-d %B %Y")
 ROOK = "M8 5h3v3h2.5V5h5v3H21V5h3v7.2l-2.4 1.8.9 9H9.5l.9-9L8 12.2zM8.5 24.5h15l1.5 2.5H7zM6 28h20v2.5H6z"
 
-# numbered from 1, as in puzzle books: 1...Qg2+! 2.Rxg2 Nh3+ 3.Kh1 ...
-n, white_to_move, parts = 1, board0.turn == chess.WHITE, []
+# numbered from the FEN's move number: 31...Kf7!! 32.h4 Rg6+ ...
+white_to_move, parts = board0.turn == chess.WHITE, []
 n0 = board0.fullmove_number
+n = n0
 big = f"{n0}.{star_san}{DAY['mark']}" if white_to_move else f"{n0}…{star_san}{DAY['mark']}"
 wtm = not white_to_move
-if not white_to_move: n = 2
+if not white_to_move: n = n0 + 1
 for i, m in enumerate(line_san):
     parts.append(f"{n}.{m}" if wtm else (f"{n0}...{m}" if i == 0 else m))
     if not wtm: n += 1

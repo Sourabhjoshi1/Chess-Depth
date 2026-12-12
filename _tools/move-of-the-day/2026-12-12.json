@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-12",
+ "fen": "3r2k1/p1Rp2pp/1p1Pp2r/5pK1/5P2/1P4P1/4Q1RP/5q2 b - - 0 31",
+ "move": "Kf7",
+ "mark": "!!",
+ "line": [
+  "h4",
+  "Rg6+",
+  "Kh5",
+  "Qxe2+",
+  "Rxe2",
+  "Kf6"
+ ],
+ "white": "Diego Quillas",
+ "black": "Javokhir Sindarov",
+ "event": "Chess Olympiad 2026, Samarkand",
+ "explain": "A quiet king move in the middle of an attack. The white king on g5 is boxed in, and 31...Kf7 guards g6 so the rook can check there, with the king joining the hunt. After 32.h4 Rg6+ 33.Kh5 Qxe2+ 34.Rxe2 Kf6 Black threatens 35...Rh6 mate, and White can only delay it.",
+ "idea": "Against a trapped king, a quiet move can beat a check."
+}
