@@ -10,7 +10,7 @@ class ABook(Book):
         self.head = self.head.replace("Beginner II Session", course + " Session").replace("Beginner II Course", course + " Course")
     def build(self, name):
         cdb2.OUT = OUT; return super().build(name)
-SRC = r" \textit{(Positions from real games, Lichess puzzle database, checked with Stockfish.)}"
+SRC = ""
 def second(fen, depth=18):
     r = analyse(fen, depth, 2); return r
 def ev(s):
