@@ -146,7 +146,7 @@ ADV1 = P(ADV1_PARTS, [
     ("B", "Attacking the fianchettoed king", "Pushing the h-pawn, trading the fianchetto bishop with Qd2 and Bh6, opening the h-file", "New theme"),
     ("B", "Mating nets with minor pieces", "Anastasia's, Boden's, the Arabian and Greco mates inside real attacking games", "Builds on Beginner II mating patterns"),
     ("B", "Defensive technique", "Trading the strongest attacker, giving back material at the right moment, finding the quiet defensive move", "Builds on Intermediate 3 S8"),
-    ("C", "Building your repertoire file", "Choosing openings that fit your style, organising lines in a Lichess Study, learning plans and model games, not only moves", "New skill"),
+    ("C", "Building your repertoire file", "Choosing openings that fit your style, organising your lines in a study file, learning plans and model games, not only moves", "New skill"),
     ("C", "White: Ruy Lopez structures", "The Closed Ruy Lopez: the strong centre with c3 and d4, the Nbd2-f1-g3 manoeuvre, play on both wings", "Builds on Intermediate 2 S9"),
     ("C", "Black against 1.d4: Nimzo-Indian and Queen's Indian ideas", "Fighting for e4, the bishop pair against doubled c-pawns, ...b6 and ...Bb7 set-ups", "New repertoire"),
     ("C", "Mid-course arena and checkpoint", "Coached classical games with the new repertoire, plus a 30-problem test on sessions 1 to 11", "Checkpoint test"),
