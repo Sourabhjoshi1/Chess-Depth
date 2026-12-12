@@ -39,7 +39,7 @@ t.para(r"Notice how short this calculation is when you only look at forcing move
 t.newpage()
 t.section("3. Your Opponent's Forcing Moves")
 t.diag(E2, r"White to move. Black's bishop on d4 is attacked by the rook on d2, and it looks natural to take it at once with \textbf{27.Rxd4?}.\par"
-       r"But look at Black's forcing replies. After \textbf{27.Rxd4? Rde8!} the bishop on e2 is attacked by the rook and the knight, and it cannot move because of the pin to the king. Black wins it back, and Stockfish rates Black as clearly better (about \textbf{-3}).\par"
+       r"But look at Black's forcing replies. After \textbf{27.Rxd4? Rde8!} the bishop on e2 is attacked by the rook and the knight, and it cannot move because of the pin to the king. Black wins it back and is clearly better (evaluation about \textbf{-3}).\par"
        r"The right move is the in-between move \textbf{27.Bxg4+!}: the bishop escapes \emph{with check} and wins a pawn. Only after \textbf{27...Kb8} does White take the bishop with \textbf{28.Rxd4}, and White is winning (about \textbf{+4.8}).",
        arrows=[("e2", "g4")], red=["d4", "g4"])
 t.box("Remember.", r"Before you recapture, ask whether \emph{your opponent} has a check, capture or threat to insert first. In-between moves are easy to miss because we expect the game to continue ``normally''.")
@@ -94,7 +94,7 @@ def two_good(st, so, p=None):
     r = analyse(st, 16, 2); return len(r) > 1 and (r[1][2].count(" ") > 0)
 C = [cmp_item(x) for x in pickc("a1s01-3", "fork", 3, rmin=1500, rmax=1850, maxlen=5, used=USED)]
 C += [cmp_item(x) for x in pickc("a1s01-4", "pin", 3, rmin=1500, rmax=1850, maxlen=5, used=USED)]
-p.day(3, "Compare Two Candidates", r"Two moves are given. Calculate both before you decide. The evaluations in the answers are Stockfish scores from the side to move's point of view (+1.0 is about a pawn)." + SRC, C)
+p.day(3, "Compare Two Candidates", r"Two moves are given. Calculate both before you decide. The evaluations in the answers are computer evaluations from the side to move's point of view (+1.0 is about a pawn)." + SRC, C)
 # Day 4 what is the threat
 def thr_item(x):
     d = item(x, "{s} to move. First find your opponent's threat, then the best move."); th = threat(x["fen"])

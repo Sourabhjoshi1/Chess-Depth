@@ -29,14 +29,14 @@ t.diag(E1, r"White to move. Black's rook on a3 is loose, but it is not attacked.
        r"\textbf{41.Qd8+ Bf8 42.Rh8+!! Kxh8 43.Qxf8+ Kh7 44.Qxa3}.\par"
        r"Landmarks: after 41...Bf8 the bishop blocks the check; 42.Rh8+ deflects the king; 43.Qxf8+ takes the bishop \emph{with check}, so Black has no time; 44.Qxa3 picks up the loose rook.",
        arrows=[("g5", "d8"), ("h2", "h8")], red=["a3", "f8"])
-t.para(r"\textbf{Count:} White gave a rook (5) and won a bishop (3) and a rook (5), so White is a \textbf{piece up}. Stockfish rates it about \textbf{%s}. A quieter move like 41.%s is only about %s." % (ev(r1[0][1]), r1[1][0], ev(r1[1][1])))
+t.para(r"\textbf{Count:} White gave a rook (5) and won a bishop (3) and a rook (5), so White is a \textbf{piece up}. The evaluation is about \textbf{%s}. A quieter move like 41.%s is only about %s." % (ev(r1[0][1]), r1[1][0], ev(r1[1][1])))
 t.newpage()
 t.section("3. Check the Final Position")
 t.diag(E2, r"Black to move. White's rook on h3 aims at the king, but White's queen on c2 and king on g1 are on squares a black knight can reach.\par"
        r"\textbf{25...Rxf1+ 26.Kxf1 Qxh3! 27.gxh3 Ne3+ 28.Ke2 Nxc2}.\par"
        r"Landmarks: the rook trade drags the king to f1; the queen sacrifice removes the h3 rook and opens the way; the knight forks king and queen from e3.",
        arrows=[("e6", "h3"), ("d5", "e3")], red=["f1", "c2"])
-t.para(r"\textbf{Count:} the rooks were exchanged, Black gave the queen for a rook and then won White's queen. Black is a \textbf{rook up} (Stockfish about %s). Before playing 25...Rxf1+, Black must check the final position: is the knight on c2 trapped after 29.Kd3? No: 29...Nb4+ comes with check, and the knight is protected by the c5 pawn. The combination works." % ev(r2[0][1]))
+t.para(r"\textbf{Count:} the rooks were exchanged, Black gave the queen for a rook and then won White's queen. Black is a \textbf{rook up} (evaluation about %s). Before playing 25...Rxf1+, Black must check the final position: is the knight on c2 trapped after 29.Kd3? No: 29...Nb4+ comes with check, and the knight is protected by the c5 pawn. The combination works." % ev(r2[0][1]))
 t.box("Remember.", r"A combination is only finished when the final position is safe. Check for a trapped piece, a back-rank mate or a desperado before you start.")
 t.section("4. Level Check")
 t.para(r"Day 1 of your practice file is a test on Advanced 2. Write the full line for each problem, with landmarks, and count the material at the end.")

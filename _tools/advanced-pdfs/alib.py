@@ -15,6 +15,7 @@ def second(fen, depth=18):
     r = analyse(fen, depth, 2); return r
 def ev(s):
     if s.is_mate(): return ("mate in %d" % abs(s.mate())) if s.mate() > 0 else ("mated in %d" % abs(s.mate()))
+    if abs(s.score()) >= 900: return "winning" if s.score() > 0 else "losing"
     return "%+.1f" % (s.score() / 100)
 import json as _j, os as _os
 _CF = "/home/claude/adv/pickcache.json"

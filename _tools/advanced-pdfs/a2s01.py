@@ -28,7 +28,7 @@ t.section("2. A Tree in Practice")
 t.diag(E1, r"White to move. Three captures and checks catch the eye: \textbf{Qxf6+}, \textbf{Nd5} and \textbf{Ne6+}. Build the tree before you choose.\par"
        r"The black king on g7 and queen on c7 are on squares a knight can fork from \textbf{d5} and \textbf{e6}. The knight on f6 guards d5, so how can White remove it?",
        red=["g7", "c7", "f6"])
-t.table(r"|l|>{\raggedright\arraybackslash}X|c|", ["Branch", "Main line", "Stockfish"],
+t.table(r"|l|>{\raggedright\arraybackslash}X|c|", ["Branch", "Main line", "Evaluation"],
         [[r"\textbf{21.Qxf6+!}", r"21...Kxf6 22.Nd5+ Kf5 23.Nxc7: the queen sacrifice removes the defender and the knight forks king and queen. White gets the queen back and ends up a piece ahead.", ev(ev1["Qxf6+"])],
          [r"21.Nd5?", r"21...Nxd5! 22.Qxd5 Red8: the f6 knight takes on d5, and the fork never happens.", ev(ev1["Nd5"])],
          [r"21.Ne6+?", r"21...Rxe6: the rook simply takes the knight.", ev(ev1["Ne6+"])]])
@@ -66,7 +66,7 @@ for th, q in [("sacrifice", "{s} to move. Find the strongest line."), ("defensiv
 p.day(1, "Level Check", r"A test on Advanced 1. For each problem write your candidate moves, then your main line." + SRC, C)
 C = [cmp_item(x, 3) for x in pickc(f"{K}-2a", "fork", 3, rmin=1650, rmax=1950, maxlen=7, used=USED)]
 C += [cmp_item(x, 3) for x in pickc(f"{K}-2b", "attraction", 3, rmin=1650, rmax=1950, maxlen=7, used=USED)]
-p.day(2, "Build the Tree", r"Three candidate moves are given. Calculate each branch once, write its evaluation, then choose. Evaluations in the answers are Stockfish scores for the side to move (+1.0 is about a pawn)." + SRC, C)
+p.day(2, "Build the Tree", r"Three candidate moves are given. Calculate each branch once, write its evaluation, then choose. Evaluations in the answers are computer scores for the side to move (+1.0 is about a pawn)." + SRC, C)
 C = [thr_item(x) for x in pickc(f"{K}-3", "defensiveMove", 6, rmin=1650, rmax=1950, maxlen=7, used=USED)]
 p.day(3, "The Best Reply", r"Your opponent is threatening something. Find the threat, then the move that meets it best." + SRC, C)
 C = [item(x, "{s} to move. Calculate the whole line.") for x in pickc(f"{K}-4", "middlegame", 6, rmin=1700, rmax=1950, maxlen=9, need=longer(5), used=USED)]
