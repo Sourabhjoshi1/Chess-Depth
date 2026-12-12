@@ -58,15 +58,15 @@
   name: Elite
   ratings: "2000+"
   sublevels:
-    - { name: "Elite", ratings: "2000+" }
+    - { name: "Elite", ratings: "2000+", sessions: 36, syllabus: "/downloads/syllabus/ChessDepth_Elite_Syllabus.pdf" }
   icon: fa-chess-king
   color: "#ef4444"
   for: "For strong tournament players working towards titles and rating norms."
   learn:
-    - "Deep calculation and Kotov's tree of analysis"
-    - "Material imbalances and positional exchange sacrifices"
-    - "Hypermodern ideas, and Berlin and Benko strategy"
-    - "Advanced endgames: rook against bishop, corresponding squares and the Troitzky line"
-    - "Personal opening preparation with a titled coach"
-    - "Tournament planning and deep analysis of your own games"
+    - "Master-level calculation: Kotov's tree, evaluating the final position and calculating for the opponent"
+    - "Material imbalances, positional exchange sacrifices and long-term piece sacrifices"
+    - "Learning from AlphaZero: rook-pawn pushes, activity over material and restriction"
+    - "Berlin, Benko, Hedgehog and King's Indian strategy"
+    - "Endgames for title players: queen against rook, the Troitzky line and expert rook endgames"
+    - "Professional preparation, title norms, clock strategy, psychology and a mock tournament"
   outcome: "Prepares for specific opponents and events, and handles complex positions with confidence."

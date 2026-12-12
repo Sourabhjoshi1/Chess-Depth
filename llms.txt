@@ -16,7 +16,7 @@ Tagline: {{ site.tagline }}
 - Fees (per month, all taxes included): one-to-one from ₹5,600 in India or US$90 outside India, depending on the coach; group classes ₹2,999 or US$60. Each month has 8 to 10 live classes of 60 to 70 minutes.
 - Free demo: the first class (30 minutes) is free. The coach checks the student's level and suggests a format. Book at {{ site.url }}/#inquiry or on WhatsApp.
 - Joining: filling in the registration form does not guarantee a place; admission is confirmed once the coach has agreed the level and class times and the first month's fee is paid.
-- Levels: nine levels in four groups. Beginner I (rated 0 to 600) and Beginner II (600 to 800), 20 sessions each; Intermediate 1 (800 to 1000), Intermediate 2 (1000 to 1200) and Intermediate 3 (1200 to 1400), 24 sessions each; Advanced 1 (1400 to 1600), Advanced 2 (1600 to 1800) and Advanced 3 (1800 to 2000), 24 sessions each; Elite (2000+). Each level has a theory book and a practice file for every session, a checkpoint test halfway and a 30-problem final test. The full syllabus of each level from Beginner I to Advanced 3 is a free PDF; the Elite syllabus is coming soon.
+- Levels: nine levels in four groups. Beginner I (rated 0 to 600) and Beginner II (600 to 800), 20 sessions each; Intermediate 1 (800 to 1000), Intermediate 2 (1000 to 1200) and Intermediate 3 (1200 to 1400), 24 sessions each; Advanced 1 (1400 to 1600), Advanced 2 (1600 to 1800) and Advanced 3 (1800 to 2000), 24 sessions each; Elite (2000+), 36 sessions in three terms of 12, including tournament preparation and lessons from AlphaZero. Each level has a theory book and a practice file for every session, a checkpoint test halfway and a 30-problem final test. The full syllabus of every level, Beginner I to Elite, is a free PDF.
 - Ages: children from about 5, teenagers and adults.
 - Coaches: GM Daniel Gormally, IM Deboushnik De, CM Rajarishi Karthi, founder AFM Sourabh Joshi, AGM Agnivo Ghosh (FIDE Arena Grandmaster), senior coach Lomesh Joshi, Navodaya Kanojia and co-founder Anunad Singh.
 - Time zones: classes are scheduled in the family's own time zone (India, USA and Canada, UK and Europe, UAE and the Gulf, Singapore and South-East Asia).
@@ -35,7 +35,7 @@ Tagline: {{ site.tagline }}
 
 - [Live classes and fees]({{ site.url }}/courses/): one-to-one and group formats, the nine levels with their syllabus PDFs, monthly fees, how to pay, FAQ.
 - [Online chess classes for kids]({{ site.url }}/chess-classes-for-kids/): parents' guide: ages, what children learn, how the free demo works, FAQ.
-- [Curriculum]({{ site.url }}/curriculum/): every session of Beginner I to Advanced 3 (what each session teaches), the main topics of Elite, how tests work and how students move up.
+- [Curriculum]({{ site.url }}/curriculum/): every session of Beginner I to Elite (what each session teaches), how tests work and how students move up.
 - Syllabus PDFs (free):{% for g in site.data.levels %}{% for s in g.sublevels %}{% if s.syllabus %} [{{ s.name }}]({{ site.url }}{{ s.syllabus }}){% endif %}{% endfor %}{% endfor %}
 - [Coaches]({{ site.url }}/coaches/): the coaching team with titles, FIDE ratings and profile links.
 - [Register]({{ site.url }}/register/): the form to join classes (after or before the free demo).

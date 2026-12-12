@@ -1,4 +1,4 @@
-"""ChessDepth Academy course plans: Beginner I, Beginner II, Intermediate 1-3, Advanced 1-3."""
+"""ChessDepth Academy course plans: Beginner I, Beginner II, Intermediate 1-3, Advanced 1-3, Elite."""
 from openpyxl import load_workbook
 
 def from_xlsx(path):
@@ -236,6 +236,54 @@ ADV3 = P(ADV3_PARTS, [
     ("F", "Graduation: final test and arena", "A 30-problem final test, coached classical games, personal review and a roadmap to Elite", "Final test"),
 ])
 
+# ---------------- Elite (2000+) ----------------
+ELITE_PARTS = [
+    ("A: Calculation at master level", "Kotov's tree, evaluating the final position, hidden resources, calculating for the opponent, master-level studies and practical decisions", "1-6"),
+    ("B: Imbalances and sacrifices", "Unusual material balances, the positional exchange sacrifice, long-term piece sacrifices and turning the initiative into a lasting edge, plus Term 1 test", "7-12"),
+    ("C: AlphaZero and modern strategy", "What AlphaZero taught chess: rook-pawn pushes, activity over material, restriction and king walks; the Berlin, Benko, Hedgehog and King's Indian", "13-18"),
+    ("D: Professional preparation", "A complete repertoire, an opening preparation method, deep opponent scouting, the game-day routine and analysing your own games, plus Term 2 test", "19-24"),
+    ("E: Endgames for title players", "Queen against rook, the Troitzky line, expert rook endgames, bishop against knight, Shereshevsky's technique and endgames on the clock", "25-30"),
+    ("F: Tournament mastery", "Planning a season for rating and title norms, clock strategy, competition psychology, a full mock tournament and the final test", "31-36"),
+]
+ELITE = P(ELITE_PARTS, [
+    ("A", "Level check and Kotov's tree of analysis", "A test on Advanced 3; building a clean tree of candidate moves, checking each branch once and avoiding going round in circles", "Builds on Advanced 3 S1"),
+    ("A", "Evaluating the final position", "Judging the position at the end of a line: material, king safety, activity and structure; the most common evaluation mistakes", "New theme"),
+    ("A", "Hidden resources deep in a line", "Quiet moves, in-between moves, backward moves and underpromotions that change the result three or four moves deep", "Builds on Advanced 3 S3"),
+    ("A", "Calculating for the opponent", "Finding the opponent's best defence before you commit; prophylactic thinking in sharp positions", "New theme"),
+    ("A", "Master-level studies", "Studies by Troitzky, Kasparyan and modern composers to train precise, creative calculation", "Builds on Advanced 3 S2"),
+    ("A", "Practical decisions", "Intuition against calculation, when to stop calculating, and choosing risk according to the tournament situation", "New skill"),
+    ("B", "Material imbalances I: the queen", "Queen against rook and minor piece, queen against two rooks, and queen against three minor pieces", "Builds on Advanced 2 S5"),
+    ("B", "Material imbalances II: minor pieces against rook", "Two minor pieces against rook and pawns, and how pawns, coordination and king safety decide these positions", "Builds on Advanced 2 S5"),
+    ("B", "The positional exchange sacrifice", "Petrosian, Kasparov and modern masters: giving the exchange for dark squares, a strong knight or a lasting bind", "Builds on Intermediate 3 S5"),
+    ("B", "Long-term piece sacrifices", "Sacrifices with no forced win: judging compensation by development, king safety and piece activity", "Builds on Advanced 3 S7"),
+    ("B", "From initiative to lasting advantage", "Converting short-term pressure into a better structure, a better minor piece or a winning endgame before the initiative runs out", "Builds on Advanced 3 S13"),
+    ("B", "Term 1 arena and test", "Coached classical games plus a 30-problem test on sessions 1 to 11", "Term test"),
+    ("C", "Learning from AlphaZero I: the rook pawn", "Early h4-h5 and ...h5 pushes to gain space, fix the opponent's king and create targets, from AlphaZero's games to top-level practice", "New theme"),
+    ("C", "Learning from AlphaZero II: activity over material", "Giving pawns and pieces for long-term mobility, and restricting the opponent's pieces until the position collapses", "New theme"),
+    ("C", "Learning from AlphaZero III: restriction and the king", "Squeezing with space, the king as a fighting piece in the middlegame, and how top players have used these ideas since", "New theme"),
+    ("C", "Berlin and Benko strategy", "Plans in the Berlin endgame for both sides, and the Benko Gambit's long-term queenside pressure", "New theme"),
+    ("C", "Hedgehog and King's Indian structures", "The Hedgehog's ...b5 and ...d5 breaks, and King's Indian plans: kingside attack against queenside play", "Builds on Advanced 3 S14"),
+    ("C", "Changing the structure on purpose", "Pawn breaks that turn one structure into another, and choosing the structure that suits your pieces", "Builds on Advanced 2 S13"),
+    ("D", "A complete repertoire", "A master-level repertoire for both colours: main lines, plans, model games and a repertoire file you keep up to date", "Builds on Advanced 3 S11"),
+    ("D", "An opening preparation method", "Finding new ideas, checking them with the computer, understanding instead of memorising, and revising before events", "Builds on Advanced 3 S10"),
+    ("D", "Deep opponent scouting", "Profiling an opponent's openings, style, time use and weaknesses; choosing lines for the result you need", "Builds on Advanced 3 S9"),
+    ("D", "The game-day routine", "Using the hours between rounds: what to prepare, what to leave, rest, food and arriving calm at the board", "New skill"),
+    ("D", "Analysing your games at master level", "Annotating to a master standard, finding recurring errors and keeping a personal database of mistakes", "Builds on Advanced 2 S17"),
+    ("D", "Term 2 arena and test", "Coached classical games with full preparation plus a 30-problem test on sessions 13 to 23", "Term test"),
+    ("E", "Queen against rook", "Winning method from the third-rank defence, and queen against rook and pawn", "New technique"),
+    ("E", "Two knights against pawn: the Troitzky line", "When two knights win against a pawn, the Troitzky line and the winning plan", "New technique"),
+    ("E", "Rook endgames for experts", "Four against three and three against two on one side, rook and two pawns against rook, and active defence", "Builds on Advanced 3 S21"),
+    ("E", "Bishop against knight endgames", "Good bishop against bad knight and the reverse, opposite-coloured bishops with many pawns, and breakthroughs", "Builds on Intermediate 2 S23"),
+    ("E", "Shereshevsky's technique", "The two weaknesses principle, not hurrying, and improving every piece before the decisive break", "Builds on Intermediate 2 S18"),
+    ("E", "Endgames on the clock", "Converting and saving endgames with only the increment left: simple methods and safe moves", "New skill"),
+    ("F", "Planning a season and title norms", "Choosing events, FIDE rating and title norm requirements, norm events, and a training calendar", "New skill"),
+    ("F", "Clock strategy", "Spending time where it matters, avoiding time trouble, and playing the clock in the opponent's time trouble", "Builds on Advanced 3 S4"),
+    ("F", "Competition psychology", "Nerves, tilt after a loss, must-win and must-draw games, draw offers and staying objective", "New skill"),
+    ("F", "Mock tournament I", "Full preparation for named opponents, then classical games under tournament conditions", "Mock event"),
+    ("F", "Mock tournament II", "Reviewing the mock event: preparation, decisions, clock use and lessons for real events", "Mock event"),
+    ("F", "Graduation: final test and roadmap to titles", "A 30-problem final test, a personal review with a titled coach and a plan for rating and title goals", "Final test"),
+])
+
 COURSES = [
     dict(key="beg1", name="Beginner I", short="Beginner", band="0 to 600", n=20,
          folder="Beginner I", file="ChessDepth_Beginner_I_Syllabus",
@@ -269,12 +317,16 @@ COURSES = [
          folder="Advanced 3", file="ChessDepth_Advanced_3_Syllabus",
          goal="Prepare for strong tournaments: calculate deeply and decide well under the clock, prepare for opponents with databases and engines, apply expert strategy, learn from World Champions and master technical endgames.",
          prereq="Advanced 2, or a rating of about 1800."),
+    dict(key="elite", name="Elite", short="Elite", band="2000 and above", n=36,
+         folder="Elite", file="ChessDepth_Elite_Syllabus",
+         goal="Play at title level: calculate like a master, handle imbalances and sacrifices, learn the ideas AlphaZero brought to chess, prepare openings and opponents like a professional, master the endgames title players need, and plan and play tournaments for rating and title norms.",
+         prereq="Advanced 3, or a rating of about 2000."),
 ]
 
 def load():
     b1 = from_xlsx("/mnt/user-data/uploads/Syllabus/Beginner I/ChessDepth_Beginner_Curriculum.xlsx")
     b2 = from_xlsx("/home/claude/b2/ChessDepth_Beginner_II_Curriculum.xlsx")
-    data = {"beg1": b1, "beg2": b2, "int1": (INT1_PARTS, INT1), "int2": (INT2_PARTS, INT2), "int3": (INT3_PARTS, INT3), "adv1": (ADV1_PARTS, ADV1), "adv2": (ADV2_PARTS, ADV2), "adv3": (ADV3_PARTS, ADV3)}
+    data = {"beg1": b1, "beg2": b2, "int1": (INT1_PARTS, INT1), "int2": (INT2_PARTS, INT2), "int3": (INT3_PARTS, INT3), "adv1": (ADV1_PARTS, ADV1), "adv2": (ADV2_PARTS, ADV2), "adv3": (ADV3_PARTS, ADV3), "elite": (ELITE_PARTS, ELITE)}
     for k, (parts, s) in data.items():
-        n = {"beg1": 20, "beg2": 20}.get(k, 24); assert len(s) == n, (k, len(s))
+        n = {"beg1": 20, "beg2": 20, "elite": 36}.get(k, 24); assert len(s) == n, (k, len(s))
     return data

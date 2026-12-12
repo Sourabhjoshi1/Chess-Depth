@@ -814,3 +814,145 @@ Advanced 3:
     - n: 24
       title: 'Graduation: final test and arena'
       learn: A 30-problem final test, coached classical games, personal review and a roadmap to Elite
+Elite:
+  sessions: 36
+  goal: 'Play at title level: calculate like a master, handle imbalances and sacrifices, learn the ideas AlphaZero brought to chess, prepare openings and opponents like a professional, master the endgames title players need, and plan and play tournaments for rating and title norms.'
+  parts:
+  - name: Calculation at master level
+    letter: A
+    focus: Kotov's tree, evaluating the final position, hidden resources, calculating for the opponent, master-level studies and practical decisions
+    range: Sessions 1 to 6
+    sessions:
+    - n: 1
+      title: Level check and Kotov's tree of analysis
+      learn: A test on Advanced 3; building a clean tree of candidate moves, checking each branch once and avoiding going round in circles
+    - n: 2
+      title: Evaluating the final position
+      learn: 'Judging the position at the end of a line: material, king safety, activity and structure; the most common evaluation mistakes'
+    - n: 3
+      title: Hidden resources deep in a line
+      learn: Quiet moves, in-between moves, backward moves and underpromotions that change the result three or four moves deep
+    - n: 4
+      title: Calculating for the opponent
+      learn: Finding the opponent's best defence before you commit; prophylactic thinking in sharp positions
+    - n: 5
+      title: Master-level studies
+      learn: Studies by Troitzky, Kasparyan and modern composers to train precise, creative calculation
+    - n: 6
+      title: Practical decisions
+      learn: Intuition against calculation, when to stop calculating, and choosing risk according to the tournament situation
+  - name: Imbalances and sacrifices
+    letter: B
+    focus: Unusual material balances, the positional exchange sacrifice, long-term piece sacrifices and turning the initiative into a lasting edge, plus Term 1 test
+    range: Sessions 7 to 12
+    sessions:
+    - n: 7
+      title: 'Material imbalances I: the queen'
+      learn: Queen against rook and minor piece, queen against two rooks, and queen against three minor pieces
+    - n: 8
+      title: 'Material imbalances II: minor pieces against rook'
+      learn: Two minor pieces against rook and pawns, and how pawns, coordination and king safety decide these positions
+    - n: 9
+      title: The positional exchange sacrifice
+      learn: 'Petrosian, Kasparov and modern masters: giving the exchange for dark squares, a strong knight or a lasting bind'
+    - n: 10
+      title: Long-term piece sacrifices
+      learn: 'Sacrifices with no forced win: judging compensation by development, king safety and piece activity'
+    - n: 11
+      title: From initiative to lasting advantage
+      learn: Converting short-term pressure into a better structure, a better minor piece or a winning endgame before the initiative runs out
+    - n: 12
+      title: Term 1 arena and test
+      learn: Coached classical games plus a 30-problem test on sessions 1 to 11
+  - name: AlphaZero and modern strategy
+    letter: C
+    focus: 'What AlphaZero taught chess: rook-pawn pushes, activity over material, restriction and king walks; the Berlin, Benko, Hedgehog and King''s Indian'
+    range: Sessions 13 to 18
+    sessions:
+    - n: 13
+      title: 'Learning from AlphaZero I: the rook pawn'
+      learn: Early h4-h5 and ...h5 pushes to gain space, fix the opponent's king and create targets, from AlphaZero's games to top-level practice
+    - n: 14
+      title: 'Learning from AlphaZero II: activity over material'
+      learn: Giving pawns and pieces for long-term mobility, and restricting the opponent's pieces until the position collapses
+    - n: 15
+      title: 'Learning from AlphaZero III: restriction and the king'
+      learn: Squeezing with space, the king as a fighting piece in the middlegame, and how top players have used these ideas since
+    - n: 16
+      title: Berlin and Benko strategy
+      learn: Plans in the Berlin endgame for both sides, and the Benko Gambit's long-term queenside pressure
+    - n: 17
+      title: Hedgehog and King's Indian structures
+      learn: 'The Hedgehog''s ...b5 and ...d5 breaks, and King''s Indian plans: kingside attack against queenside play'
+    - n: 18
+      title: Changing the structure on purpose
+      learn: Pawn breaks that turn one structure into another, and choosing the structure that suits your pieces
+  - name: Professional preparation
+    letter: D
+    focus: A complete repertoire, an opening preparation method, deep opponent scouting, the game-day routine and analysing your own games, plus Term 2 test
+    range: Sessions 19 to 24
+    sessions:
+    - n: 19
+      title: A complete repertoire
+      learn: 'A master-level repertoire for both colours: main lines, plans, model games and a repertoire file you keep up to date'
+    - n: 20
+      title: An opening preparation method
+      learn: Finding new ideas, checking them with the computer, understanding instead of memorising, and revising before events
+    - n: 21
+      title: Deep opponent scouting
+      learn: Profiling an opponent's openings, style, time use and weaknesses; choosing lines for the result you need
+    - n: 22
+      title: The game-day routine
+      learn: 'Using the hours between rounds: what to prepare, what to leave, rest, food and arriving calm at the board'
+    - n: 23
+      title: Analysing your games at master level
+      learn: Annotating to a master standard, finding recurring errors and keeping a personal database of mistakes
+    - n: 24
+      title: Term 2 arena and test
+      learn: Coached classical games with full preparation plus a 30-problem test on sessions 13 to 23
+  - name: Endgames for title players
+    letter: E
+    focus: Queen against rook, the Troitzky line, expert rook endgames, bishop against knight, Shereshevsky's technique and endgames on the clock
+    range: Sessions 25 to 30
+    sessions:
+    - n: 25
+      title: Queen against rook
+      learn: Winning method from the third-rank defence, and queen against rook and pawn
+    - n: 26
+      title: 'Two knights against pawn: the Troitzky line'
+      learn: When two knights win against a pawn, the Troitzky line and the winning plan
+    - n: 27
+      title: Rook endgames for experts
+      learn: Four against three and three against two on one side, rook and two pawns against rook, and active defence
+    - n: 28
+      title: Bishop against knight endgames
+      learn: Good bishop against bad knight and the reverse, opposite-coloured bishops with many pawns, and breakthroughs
+    - n: 29
+      title: Shereshevsky's technique
+      learn: The two weaknesses principle, not hurrying, and improving every piece before the decisive break
+    - n: 30
+      title: Endgames on the clock
+      learn: 'Converting and saving endgames with only the increment left: simple methods and safe moves'
+  - name: Tournament mastery
+    letter: F
+    focus: Planning a season for rating and title norms, clock strategy, competition psychology, a full mock tournament and the final test
+    range: Sessions 31 to 36
+    sessions:
+    - n: 31
+      title: Planning a season and title norms
+      learn: Choosing events, FIDE rating and title norm requirements, norm events, and a training calendar
+    - n: 32
+      title: Clock strategy
+      learn: Spending time where it matters, avoiding time trouble, and playing the clock in the opponent's time trouble
+    - n: 33
+      title: Competition psychology
+      learn: Nerves, tilt after a loss, must-win and must-draw games, draw offers and staying objective
+    - n: 34
+      title: Mock tournament I
+      learn: Full preparation for named opponents, then classical games under tournament conditions
+    - n: 35
+      title: Mock tournament II
+      learn: 'Reviewing the mock event: preparation, decisions, clock use and lessons for real events'
+    - n: 36
+      title: 'Graduation: final test and roadmap to titles'
+      learn: A 30-problem final test, a personal review with a titled coach and a plan for rating and title goals
