@@ -40,19 +40,19 @@
   name: Advanced
   ratings: "1400 to 2000"
   sublevels:
-    - { name: "Advanced 1", ratings: "1400 to 1600" }
-    - { name: "Advanced 2", ratings: "1600 to 1800" }
-    - { name: "Advanced 3", ratings: "1800 to 2000" }
+    - { name: "Advanced 1", ratings: "1400 to 1600", sessions: 24, syllabus: "/downloads/syllabus/ChessDepth_Advanced_1_Syllabus.pdf" }
+    - { name: "Advanced 2", ratings: "1600 to 1800", sessions: 24, syllabus: "/downloads/syllabus/ChessDepth_Advanced_2_Syllabus.pdf" }
+    - { name: "Advanced 3", ratings: "1800 to 2000", sessions: 24, syllabus: "/downloads/syllabus/ChessDepth_Advanced_3_Syllabus.pdf" }
   icon: fa-chess-rook
   color: "#8b5cf6"
   for: "For club and tournament players who want to understand positions, not only tactics."
   learn:
-    - "Positional play: prophylaxis, good and bad exchanges, and space"
-    - "Plans in typical structures: the isolated queen's pawn, Hedgehog, Stonewall, Benoni and Catalan"
-    - "Attacking patterns: the Greek gift and exchange sacrifices"
-    - "Fortresses, blockades and pawn levers"
-    - "Rook endgame technique, including the Vančura defence"
-    - "A full opening repertoire and tournament preparation"
+    - "Calculation training: a calculation routine, Kotov's tree of analysis and deep calculation"
+    - "Attack and defence: double bishop sacrifices, the initiative, material imbalances and defending worse positions"
+    - "Pawn structures: hanging pawns, the Stonewall, French, King's Indian, Benoni, Hedgehog and Maroczy bind"
+    - "Positional play: two weaknesses, pawn levers, restriction and colour complexes"
+    - "A tournament repertoire, then preparing for opponents with databases and engines"
+    - "Endgames: the bishop and knight mate, the Vančura defence, queen against rook and rook against minor pieces"
   outcome: "Forms a plan from the pawn structure and converts advantages against strong club players."
 - id: elite
   name: Elite

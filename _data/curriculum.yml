@@ -1,5 +1,5 @@
 # Older stage-by-stage topics. Only used on /curriculum/ for levels without a detailed syllabus in _data/syllabus.yml
-# (Advanced and Elite). Each level has three stages of about eight
+# (now only Elite). Each level has three stages of about eight
 # sessions; each stage ends with one of the level's quizzes (_data/quizzes.yml). Level names, rating
 # bands and outcomes come from _data/levels.yml.
 beginner:
@@ -60,7 +60,7 @@ intermediate:
         - "Turning a winning position into a win"
       quiz: "Intermediate Quiz 3"
 advanced:
-  months: "About 9 to 12 months"
+  months: "Advanced 1 to 3: about 7 to 10 months"
   stages:
     - name: "Attacking patterns and the isolated pawn"
       sessions: "Sessions 1 to 8"

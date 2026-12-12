@@ -4,21 +4,27 @@ from cdb2 import PRE
 import curricula
 OUT = "/home/claude/syl/out"
 LEVELS = [("Beginner I", "0--600", "beg1"), ("Beginner II", "600--800", "beg2"), ("Intermediate 1", "800--1000", "int1"), ("Intermediate 2", "1000--1200", "int2"),
-          ("Intermediate 3", "1200--1400", "int3"), ("Advanced 1", "1400--1600", ""), ("Advanced 2", "1600--1800", ""), ("Advanced 3", "1800--2000", ""), ("Elite", "2000+", "")]
-NEXT = {"beg1": "Beginner II (600--800)", "beg2": "Intermediate 1 (800--1000)", "int1": "Intermediate 2 (1000--1200)", "int2": "Intermediate 3 (1200--1400)", "int3": "Advanced 1 (1400--1600)"}
+          ("Intermediate 3", "1200--1400", "int3"), ("Advanced 1", "1400--1600", "adv1"), ("Advanced 2", "1600--1800", "adv2"), ("Advanced 3", "1800--2000", "adv3"), ("Elite", "2000+", "")]
+NEXT = {"beg1": "Beginner II (600--800)", "beg2": "Intermediate 1 (800--1000)", "int1": "Intermediate 2 (1000--1200)", "int2": "Intermediate 3 (1200--1400)", "int3": "Advanced 1 (1400--1600)", "adv1": "Advanced 2 (1600--1800)", "adv2": "Advanced 3 (1800--2000)", "adv3": "Elite (2000+)"}
 TESTS = {"beg1": "Session 20 includes the final test and a full game.", "beg2": "Session 13 is a mid-course arena with a 30-problem checkpoint test; Session 20 is the final test and graduation arena.",
          "int1": "Session 12 is a mid-course arena with a 30-problem checkpoint test; Session 24 is the final test and graduation arena.",
          "int2": "Session 12 is a mid-course arena with opening diagnostics and a 30-problem checkpoint; Session 24 is the final test and graduation arena.",
-         "int3": "Session 12 is a mid-course classical arena with a 30-problem checkpoint; Session 24 is the final test and graduation arena."}
+         "int3": "Session 12 is a mid-course classical arena with a 30-problem checkpoint; Session 24 is the final test and graduation arena.",
+         "adv1": "Session 12 is a mid-course classical arena with a 30-problem checkpoint; Session 24 is the final test and graduation arena.",
+         "adv2": "Session 12 is a mid-course classical arena with a 30-problem checkpoint; Session 24 is the final test and graduation arena.",
+         "adv3": "Session 12 is a mid-course classical arena with full preparation and a 30-problem checkpoint; Session 24 is the final test and graduation arena."}
 ROUTINE = {"beg": [r"\textbf{Every day:} one or two pages of the practice file, or a short puzzle set in the Chess Lab.",
                    r"\textbf{Every week:} one or two games against a friend, family member or online (10+5 or longer).",
                    r"\textbf{After each game:} find one good move and one mistake, and tell your coach."],
            "int": [r"\textbf{Every day:} three puzzle streaks (Chess Lab, Lichess or Chess.com) and one day of the practice file.",
                    r"\textbf{Every week:} two or three rapid games (15+10), using the repertoire from this course.",
-                   r"\textbf{Every week:} one deep review of your own game, without an engine first; write down what you were thinking, then check with the engine."]}
+                   r"\textbf{Every week:} one deep review of your own game, without an engine first; write down what you were thinking, then check with the engine."],
+           "adv": [r"\textbf{Every day:} 30 to 45 minutes of calculation (puzzles solved without moving the pieces) and one day of the practice file.",
+                   r"\textbf{Every week:} at least one classical game (60+30 or longer) and a few rapid games with your repertoire.",
+                   r"\textbf{Every week:} annotate one of your own games in full, update your repertoire file, and study one master game from this course."]}
 def esc(s): return s.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#").replace("...", r"\ldots{}").replace("'", "'")
 def build(c, parts, sessions):
-    n = len(sessions); key = c["key"]; lvl = "beg" if key.startswith("beg") else "int"
+    n = len(sessions); key = c["key"]; lvl = key[:3]
     t = PRE + r"""\fancyhead[L]{\textbf{ChessDepth Academy} -- \emph{%s Syllabus}}
 \fancyhead[R]{\thepage}
 \fancyfoot[L]{\small www.chessdepth.in}

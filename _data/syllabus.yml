@@ -496,3 +496,321 @@ Intermediate 3:
     - n: 24
       title: 'Graduation: final test and arena'
       learn: A 30-problem final test, coached classical games, personal review and a roadmap to Advanced 1
+Advanced 1:
+  sessions: 24
+  goal: 'Turn tactical strength into tournament results: calculate long lines accurately, attack and defend with a plan, build a tournament repertoire, understand the main pawn structures and win the key technical endgames.'
+  parts:
+  - name: Calculation training
+    letter: A
+    focus: A calculation routine, quiet moves inside combinations, visualisation to five moves, judging the final position
+    range: Sessions 1 to 4
+    sessions:
+    - n: 1
+      title: Level check and a calculation routine
+      learn: A short test on Intermediate 3; forcing moves first, candidate moves for both sides, and a final check of the end position before you play
+    - n: 2
+      title: Quiet moves inside combinations
+      learn: Finding the quiet move in the middle of a combination; threats that are stronger than checks
+    - n: 3
+      title: Visualisation to five moves
+      learn: Holding the board in your head for five moves, blindfold exercises, seeing where every piece will stand
+    - n: 4
+      title: Judging the final position
+      learn: 'Stopping a line at the right moment and evaluating it: material, king safety, activity and pawn structure'
+  - name: Attack and defence
+    letter: B
+    focus: Double bishop sacrifices, attacking the fianchettoed king, mating nets with minor pieces, defensive technique
+    range: Sessions 5 to 8
+    sessions:
+    - n: 5
+      title: The double bishop sacrifice
+      learn: Lasker's double bishop sacrifice on h7 and g7, and when the attack has enough pieces to follow up
+    - n: 6
+      title: Attacking the fianchettoed king
+      learn: Pushing the h-pawn, trading the fianchetto bishop with Qd2 and Bh6, opening the h-file
+    - n: 7
+      title: Mating nets with minor pieces
+      learn: Anastasia's, Boden's, the Arabian and Greco mates inside real attacking games
+    - n: 8
+      title: Defensive technique
+      learn: Trading the strongest attacker, giving back material at the right moment, finding the quiet defensive move
+  - name: A tournament repertoire
+    letter: C
+    focus: Building a repertoire file, Ruy Lopez structures with White, Nimzo- and Queen's Indian ideas with Black, plus a checkpoint
+    range: Sessions 9 to 12
+    sessions:
+    - n: 9
+      title: Building your repertoire file
+      learn: Choosing openings that fit your style, organising lines in a Lichess Study, learning plans and model games, not only moves
+    - n: 10
+      title: 'White: Ruy Lopez structures'
+      learn: 'The Closed Ruy Lopez: the strong centre with c3 and d4, the Nbd2-f1-g3 manoeuvre, play on both wings'
+    - n: 11
+      title: 'Black against 1.d4: Nimzo-Indian and Queen''s Indian ideas'
+      learn: Fighting for e4, the bishop pair against doubled c-pawns, ...b6 and ...Bb7 set-ups
+    - n: 12
+      title: Mid-course arena and checkpoint
+      learn: Coached classical games with the new repertoire, plus a 30-problem test on sessions 1 to 11
+  - name: Pawn structures II
+    letter: D
+    focus: Hanging pawns, the Stonewall, French pawn chains and King's Indian structures
+    range: Sessions 13 to 16
+    sessions:
+    - n: 13
+      title: Hanging pawns
+      learn: 'Pawns on c and d with no neighbours: when they are strong, when they are weak, the d5 and c5 advances'
+    - n: 14
+      title: The Stonewall structure
+      learn: Outposts on e4 and e5, the bad light-squared bishop, kingside attacks with f4-f5 or ...g5
+    - n: 15
+      title: 'French structures: attacking the pawn chain'
+      learn: Attacking the base of the chain, the ...c5 and ...f6 breaks, good and bad bishops in the French
+    - n: 16
+      title: King's Indian structures
+      learn: The closed centre, pawn storms on opposite wings, the ...f5 and c5 breaks and when to play them
+  - name: Positional play
+    letter: E
+    focus: Improving the worst piece, the principle of two weaknesses, space and the Hedgehog, positional pawn sacrifices
+    range: Sessions 17 to 20
+    sessions:
+    - n: 17
+      title: Improving your worst piece
+      learn: Finding the worst piece and moving it to a better square, slow manoeuvres when nothing is happening
+    - n: 18
+      title: The principle of two weaknesses
+      learn: Creating a second weakness, switching from one wing to the other, stretching the defence
+    - n: 19
+      title: Space and the Hedgehog
+      learn: 'Playing with more space, and the Hedgehog for Black: waiting moves and the ...b5 and ...d5 breaks'
+    - n: 20
+      title: Positional pawn sacrifices
+      learn: Giving a pawn for open files, a passive opponent and long-term pressure
+  - name: Endgames
+    letter: F
+    focus: The bishop and knight mate, the trébuchet and breakthroughs, the Vančura defence, final test
+    range: Sessions 21 to 24
+    sessions:
+    - n: 21
+      title: The bishop and knight checkmate
+      learn: Driving the king to the right corner with the W-manoeuvre of the knight
+    - n: 22
+      title: 'Pawn endgames: trébuchet and breakthroughs'
+      learn: Mutual zugzwang, the trébuchet, pawn breakthroughs and races with queening checks
+    - n: 23
+      title: 'Rook endgames: the Vančura defence and rook against pawns'
+      learn: Defending against a rook's pawn with the Vančura position; rook against two connected pawns
+    - n: 24
+      title: 'Graduation: final test and arena'
+      learn: A 30-problem final test, coached classical games, personal review and a roadmap to Advanced 2
+Advanced 2:
+  sessions: 24
+  goal: 'Play like a strong tournament player: handle material imbalances and the initiative, use pawn levers and restriction, add a second opening weapon, analyse your own games like a master, and master more complex endgames.'
+  parts:
+  - name: Advanced calculation
+    letter: A
+    focus: Kotov's tree of analysis, defensive resources, the opponent's best reply, practical decisions
+    range: Sessions 1 to 4
+    sessions:
+    - n: 1
+      title: Level check and Kotov's tree of analysis
+      learn: A short test on Advanced 1; calculating a tree of candidate moves once, without going back and forth
+    - n: 2
+      title: Defensive resources in calculation
+      learn: Stalemate tricks, perpetual check and fortress ideas that save lost positions, for both sides
+    - n: 3
+      title: The opponent's best reply
+      learn: 'Blind spots in calculation: backward moves, long moves, quiet replies and in-between moves'
+    - n: 4
+      title: Practical decisions and the clock
+      learn: When to calculate and when to trust your intuition, time budgets for classical games
+  - name: Dynamics and imbalances
+    letter: B
+    focus: Material imbalances, positional exchange sacrifices, piece sacrifices in the centre, the initiative
+    range: Sessions 5 to 8
+    sessions:
+    - n: 5
+      title: Material imbalances
+      learn: Rook against two minor pieces, queen against two rooks, three pieces against a queen
+    - n: 6
+      title: Positional exchange sacrifices
+      learn: Giving the exchange for squares, a strong knight or a ruined pawn structure, in the style of Petrosian
+    - n: 7
+      title: Piece sacrifices in the centre
+      learn: Typical sacrifices on d5, e6 and f5 that open lines against a king in the centre
+    - n: 8
+      title: The initiative
+      learn: Keeping the initiative with threats and tempo moves, and how to take it away from your opponent
+  - name: Repertoire expansion
+    letter: C
+    focus: The Catalan as a second weapon, Benoni and Benko structures, Najdorf and Scheveningen structures, plus a checkpoint
+    range: Sessions 9 to 12
+    sessions:
+    - n: 9
+      title: 'White: the Catalan as a second weapon'
+      learn: The fianchettoed bishop against b7, pressure on the queenside, typical pawn sacrifices on c4
+    - n: 10
+      title: Benoni and Benko structures
+      learn: 'Plans for both sides: the e5 break, the queenside majority, pressure on the a- and b-files'
+    - n: 11
+      title: Najdorf and Scheveningen structures
+      learn: The small centre with ...d6 and ...e6, the ...d5 and ...b5 breaks, attacks with g4 and f4
+    - n: 12
+      title: Mid-course arena and checkpoint
+      learn: Coached classical games with the expanded repertoire, plus a 30-problem test on sessions 1 to 11
+  - name: Strategy II
+    letter: D
+    focus: Pawn levers, restriction and domination, exchanges in depth, colour complexes
+    range: Sessions 13 to 16
+    sessions:
+    - n: 13
+      title: Pawn levers
+      learn: When and how to open the position with a pawn break, and preparing the lever first
+    - n: 14
+      title: Restriction and domination
+      learn: Taking squares from enemy pieces, dominating a knight, the good knight against the bad bishop
+    - n: 15
+      title: Exchanges in depth
+      learn: Trading defenders, keeping the right minor piece, exchanging into a favourable structure
+    - n: 16
+      title: Colour complexes
+      learn: Weak light or dark squares around the king and in the centre, and the bishop that controls them
+  - name: Thinking like a master
+    letter: E
+    focus: Annotating your own games, Botvinnik and Smyslov, Fischer and Kasparov, practical play in worse positions
+    range: Sessions 17 to 20
+    sessions:
+    - n: 17
+      title: Annotating your own games
+      learn: 'A method for analysing your games: your thoughts first, then the engine, then a list of lessons'
+    - n: 18
+      title: 'Botvinnik and Smyslov: plans and harmony'
+      learn: Long-term planning, preparation and smooth piece play from two World Champions
+    - n: 19
+      title: 'Fischer and Kasparov: energy and preparation'
+      learn: Clear opening plans, dynamic piece play and relentless pressure
+    - n: 20
+      title: Practical play in worse positions
+      learn: Creating problems for a stronger opponent, swindles, and holding on when the evaluation is bad
+  - name: Endgames II
+    letter: F
+    focus: Rook endgames with pawns on one side, bishop against knight, queen against rook, final test
+    range: Sessions 21 to 24
+    sessions:
+    - n: 21
+      title: Rook endgames with pawns on one side
+      learn: Four against three and three against two on one side, the checking distance, defending actively
+    - n: 22
+      title: Bishop against knight
+      learn: Pawns on both wings, the good bishop against the knight, the knight against a bad bishop
+    - n: 23
+      title: Queen against rook
+      learn: Winning with the queen against a rook, the Philidor position for the stronger side
+    - n: 24
+      title: 'Graduation: final test and arena'
+      learn: A 30-problem final test, coached classical games, personal review and a roadmap to Advanced 3
+Advanced 3:
+  sessions: 24
+  goal: 'Prepare for strong tournaments: calculate deeply and decide well under the clock, prepare for opponents with databases and engines, apply expert strategy, learn from World Champions and master technical endgames.'
+  parts:
+  - name: Calculation for experts
+    letter: A
+    focus: Deep calculation, famous endgame studies, zugzwang in the middlegame, calculating in time trouble
+    range: Sessions 1 to 4
+    sessions:
+    - n: 1
+      title: Level check and deep calculation
+      learn: A short test on Advanced 2; calculating six to eight half-moves accurately and checking the final position
+    - n: 2
+      title: Endgame studies for calculation
+      learn: 'The Saavedra, Réti and other famous studies: underpromotion, hidden resources and precise move orders'
+    - n: 3
+      title: Zugzwang and quiet moves in the middlegame
+      learn: Positions where the best move is a waiting move, and how to recognise them
+    - n: 4
+      title: Calculation in time trouble
+      learn: Practical shortcuts, safe moves and simple decisions when the clock is low
+  - name: Modern dynamics
+    letter: B
+    focus: Hypermodern play, pawn storms in modern openings, long-term sacrifices, defending the worst positions
+    range: Sessions 5 to 8
+    sessions:
+    - n: 5
+      title: Hypermodern play
+      learn: Controlling the centre from a distance with pieces, then attacking the opponent's centre
+    - n: 6
+      title: Pawn storms in modern openings
+      learn: Early h4-h5 and g4 ideas in closed positions, and how to meet them
+    - n: 7
+      title: Long-term sacrifices and compensation
+      learn: Sacrifices for development, the initiative and king safety, and how to judge the compensation
+    - n: 8
+      title: Defending the worst positions
+      learn: Building fortresses in the middlegame, finding counterplay and making the opponent prove it
+  - name: Professional preparation
+    letter: C
+    focus: Preparing for an opponent, using engines well, closing repertoire gaps, plus a checkpoint
+    range: Sessions 9 to 12
+    sessions:
+    - n: 9
+      title: Preparing for an opponent
+      learn: Using databases to scout an opponent, choosing the type of position, preparing a surprise
+    - n: 10
+      title: Using engines well
+      learn: Analysing with an engine without copying it, checking your preparation, understanding the moves you prepare
+    - n: 11
+      title: Closing repertoire gaps
+      learn: Sidelines, move-order tricks and a surprise weapon for each colour
+    - n: 12
+      title: Mid-course arena and checkpoint
+      learn: Coached classical games with full preparation, plus a 30-problem test on sessions 1 to 11
+  - name: Expert strategy
+    letter: D
+    focus: Static and dynamic advantages, the Maroczy bind, activity against structure, choosing the right endgame
+    range: Sessions 13 to 16
+    sessions:
+    - n: 13
+      title: Static and dynamic advantages
+      learn: Long-term pluses (structure, the better minor piece) against short-term ones (development, initiative), and choosing the right plan
+    - n: 14
+      title: The Maroczy bind
+      learn: Playing with the c4 and e4 bind, and Black's plans against it with ...b5, ...d5 and piece play
+    - n: 15
+      title: Activity against structure
+      learn: When to accept weak pawns for active pieces, and when structure matters more
+    - n: 16
+      title: Choosing the right endgame
+      learn: Which pieces to keep and which to trade before the endgame, with examples from top games
+  - name: Lessons from World Champions
+    letter: E
+    focus: Carlsen, Kramnik and Anand, Gukesh and Sindarov, and training like a professional
+    range: Sessions 17 to 20
+    sessions:
+    - n: 17
+      title: 'Carlsen: squeezing small advantages'
+      learn: Playing on in equal positions, small improvements and pressure until the opponent cracks
+    - n: 18
+      title: 'Kramnik and Anand: preparation and precision'
+      learn: Deep opening preparation, solid structures and accurate calculation in critical games
+    - n: 19
+      title: 'Gukesh and Sindarov: lessons from World Championship 2026'
+      learn: Attack, defence and nerves in the 2026 match, using ChessDepth's game reports
+    - n: 20
+      title: Training like a professional
+      learn: A weekly training plan, tournament routine, physical and mental preparation
+  - name: Endgame mastery
+    letter: F
+    focus: Rook endgames in depth, complex pawn endgames, rook against minor pieces, final test
+    range: Sessions 21 to 24
+    sessions:
+    - n: 21
+      title: Rook endgames in depth
+      learn: Lucena and Philidor with the f- and h-pawns, the short side defence, rook and two pawns against rook
+    - n: 22
+      title: Complex pawn endgames
+      learn: Distant opposition, corresponding squares and breakthroughs with many pawns
+    - n: 23
+      title: Rook against minor pieces
+      learn: Rook against bishop and rook against knight, the right and wrong corner, drawing methods
+    - n: 24
+      title: 'Graduation: final test and arena'
+      learn: A 30-problem final test, coached classical games, personal review and a roadmap to Elite

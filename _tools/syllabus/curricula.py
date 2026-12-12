@@ -1,4 +1,4 @@
-"""ChessDepth Academy course plans: Beginner I, Beginner II, Intermediate 1-3."""
+"""ChessDepth Academy course plans: Beginner I, Beginner II, Intermediate 1-3, Advanced 1-3."""
 from openpyxl import load_workbook
 
 def from_xlsx(path):
@@ -128,6 +128,114 @@ INT3 = P(INT3_PARTS, [
     ("F", "Graduation: final test and arena", "A 30-problem final test, coached classical games, personal review and a roadmap to Advanced 1", "Final test"),
 ])
 
+# ---------------- Advanced 1 (1400-1600) ----------------
+ADV1_PARTS = [
+    ("A: Calculation training", "A calculation routine, quiet moves inside combinations, visualisation to five moves, judging the final position", "1-4"),
+    ("B: Attack and defence", "Double bishop sacrifices, attacking the fianchettoed king, mating nets with minor pieces, defensive technique", "5-8"),
+    ("C: A tournament repertoire", "Building a repertoire file, Ruy Lopez structures with White, Nimzo- and Queen's Indian ideas with Black, plus a checkpoint", "9-12"),
+    ("D: Pawn structures II", "Hanging pawns, the Stonewall, French pawn chains and King's Indian structures", "13-16"),
+    ("E: Positional play", "Improving the worst piece, the principle of two weaknesses, space and the Hedgehog, positional pawn sacrifices", "17-20"),
+    ("F: Endgames", "The bishop and knight mate, the trébuchet and breakthroughs, the Vančura defence, final test", "21-24"),
+]
+ADV1 = P(ADV1_PARTS, [
+    ("A", "Level check and a calculation routine", "A short test on Intermediate 3; forcing moves first, candidate moves for both sides, and a final check of the end position before you play", "Builds on Intermediate 3 S1"),
+    ("A", "Quiet moves inside combinations", "Finding the quiet move in the middle of a combination; threats that are stronger than checks", "Builds on Intermediate 3 S2"),
+    ("A", "Visualisation to five moves", "Holding the board in your head for five moves, blindfold exercises, seeing where every piece will stand", "Uses the free blindfold workbooks"),
+    ("A", "Judging the final position", "Stopping a line at the right moment and evaluating it: material, king safety, activity and pawn structure", "New skill"),
+    ("B", "The double bishop sacrifice", "Lasker's double bishop sacrifice on h7 and g7, and when the attack has enough pieces to follow up", "Builds on Intermediate 2 S5"),
+    ("B", "Attacking the fianchettoed king", "Pushing the h-pawn, trading the fianchetto bishop with Qd2 and Bh6, opening the h-file", "New theme"),
+    ("B", "Mating nets with minor pieces", "Anastasia's, Boden's, the Arabian and Greco mates inside real attacking games", "Builds on Beginner II mating patterns"),
+    ("B", "Defensive technique", "Trading the strongest attacker, giving back material at the right moment, finding the quiet defensive move", "Builds on Intermediate 3 S8"),
+    ("C", "Building your repertoire file", "Choosing openings that fit your style, organising lines in a Lichess Study, learning plans and model games, not only moves", "New skill"),
+    ("C", "White: Ruy Lopez structures", "The Closed Ruy Lopez: the strong centre with c3 and d4, the Nbd2-f1-g3 manoeuvre, play on both wings", "Builds on Intermediate 2 S9"),
+    ("C", "Black against 1.d4: Nimzo-Indian and Queen's Indian ideas", "Fighting for e4, the bishop pair against doubled c-pawns, ...b6 and ...Bb7 set-ups", "New repertoire"),
+    ("C", "Mid-course arena and checkpoint", "Coached classical games with the new repertoire, plus a 30-problem test on sessions 1 to 11", "Checkpoint test"),
+    ("D", "Hanging pawns", "Pawns on c and d with no neighbours: when they are strong, when they are weak, the d5 and c5 advances", "Builds on Intermediate 3 S9"),
+    ("D", "The Stonewall structure", "Outposts on e4 and e5, the bad light-squared bishop, kingside attacks with f4-f5 or ...g5", "New structure"),
+    ("D", "French structures: attacking the pawn chain", "Attacking the base of the chain, the ...c5 and ...f6 breaks, good and bad bishops in the French", "New structure"),
+    ("D", "King's Indian structures", "The closed centre, pawn storms on opposite wings, the ...f5 and c5 breaks and when to play them", "New structure"),
+    ("E", "Improving your worst piece", "Finding the worst piece and moving it to a better square, slow manoeuvres when nothing is happening", "Builds on Intermediate 1 S13"),
+    ("E", "The principle of two weaknesses", "Creating a second weakness, switching from one wing to the other, stretching the defence", "New theme"),
+    ("E", "Space and the Hedgehog", "Playing with more space, and the Hedgehog for Black: waiting moves and the ...b5 and ...d5 breaks", "Builds on Intermediate 2 S20"),
+    ("E", "Positional pawn sacrifices", "Giving a pawn for open files, a passive opponent and long-term pressure", "Builds on Intermediate 3 S6"),
+    ("F", "The bishop and knight checkmate", "Driving the king to the right corner with the W-manoeuvre of the knight", "New technique"),
+    ("F", "Pawn endgames: trébuchet and breakthroughs", "Mutual zugzwang, the trébuchet, pawn breakthroughs and races with queening checks", "Builds on Intermediate 2 S21"),
+    ("F", "Rook endgames: the Vančura defence and rook against pawns", "Defending against a rook's pawn with the Vančura position; rook against two connected pawns", "Builds on Intermediate 3 S21"),
+    ("F", "Graduation: final test and arena", "A 30-problem final test, coached classical games, personal review and a roadmap to Advanced 2", "Final test"),
+])
+
+# ---------------- Advanced 2 (1600-1800) ----------------
+ADV2_PARTS = [
+    ("A: Advanced calculation", "Kotov's tree of analysis, defensive resources, the opponent's best reply, practical decisions", "1-4"),
+    ("B: Dynamics and imbalances", "Material imbalances, positional exchange sacrifices, piece sacrifices in the centre, the initiative", "5-8"),
+    ("C: Repertoire expansion", "The Catalan as a second weapon, Benoni and Benko structures, Najdorf and Scheveningen structures, plus a checkpoint", "9-12"),
+    ("D: Strategy II", "Pawn levers, restriction and domination, exchanges in depth, colour complexes", "13-16"),
+    ("E: Thinking like a master", "Annotating your own games, Botvinnik and Smyslov, Fischer and Kasparov, practical play in worse positions", "17-20"),
+    ("F: Endgames II", "Rook endgames with pawns on one side, bishop against knight, queen against rook, final test", "21-24"),
+]
+ADV2 = P(ADV2_PARTS, [
+    ("A", "Level check and Kotov's tree of analysis", "A short test on Advanced 1; calculating a tree of candidate moves once, without going back and forth", "Builds on Advanced 1 S1"),
+    ("A", "Defensive resources in calculation", "Stalemate tricks, perpetual check and fortress ideas that save lost positions, for both sides", "Builds on Intermediate 3 S3"),
+    ("A", "The opponent's best reply", "Blind spots in calculation: backward moves, long moves, quiet replies and in-between moves", "New skill"),
+    ("A", "Practical decisions and the clock", "When to calculate and when to trust your intuition, time budgets for classical games", "New skill"),
+    ("B", "Material imbalances", "Rook against two minor pieces, queen against two rooks, three pieces against a queen", "New theme"),
+    ("B", "Positional exchange sacrifices", "Giving the exchange for squares, a strong knight or a ruined pawn structure, in the style of Petrosian", "Builds on Intermediate 3 S5"),
+    ("B", "Piece sacrifices in the centre", "Typical sacrifices on d5, e6 and f5 that open lines against a king in the centre", "Builds on Intermediate 1 S17"),
+    ("B", "The initiative", "Keeping the initiative with threats and tempo moves, and how to take it away from your opponent", "Builds on Intermediate 3 S6"),
+    ("C", "White: the Catalan as a second weapon", "The fianchettoed bishop against b7, pressure on the queenside, typical pawn sacrifices on c4", "New repertoire"),
+    ("C", "Benoni and Benko structures", "Plans for both sides: the e5 break, the queenside majority, pressure on the a- and b-files", "New structure"),
+    ("C", "Najdorf and Scheveningen structures", "The small centre with ...d6 and ...e6, the ...d5 and ...b5 breaks, attacks with g4 and f4", "Builds on Intermediate 3 S11"),
+    ("C", "Mid-course arena and checkpoint", "Coached classical games with the expanded repertoire, plus a 30-problem test on sessions 1 to 11", "Checkpoint test"),
+    ("D", "Pawn levers", "When and how to open the position with a pawn break, and preparing the lever first", "New theme"),
+    ("D", "Restriction and domination", "Taking squares from enemy pieces, dominating a knight, the good knight against the bad bishop", "Builds on Intermediate 2 S14"),
+    ("D", "Exchanges in depth", "Trading defenders, keeping the right minor piece, exchanging into a favourable structure", "Builds on Intermediate 1 S16"),
+    ("D", "Colour complexes", "Weak light or dark squares around the king and in the centre, and the bishop that controls them", "Builds on Intermediate 2 S15"),
+    ("E", "Annotating your own games", "A method for analysing your games: your thoughts first, then the engine, then a list of lessons", "New skill"),
+    ("E", "Botvinnik and Smyslov: plans and harmony", "Long-term planning, preparation and smooth piece play from two World Champions", "Master games"),
+    ("E", "Fischer and Kasparov: energy and preparation", "Clear opening plans, dynamic piece play and relentless pressure", "Master games"),
+    ("E", "Practical play in worse positions", "Creating problems for a stronger opponent, swindles, and holding on when the evaluation is bad", "New theme"),
+    ("F", "Rook endgames with pawns on one side", "Four against three and three against two on one side, the checking distance, defending actively", "Builds on Advanced 1 S23"),
+    ("F", "Bishop against knight", "Pawns on both wings, the good bishop against the knight, the knight against a bad bishop", "Builds on Intermediate 2 S23"),
+    ("F", "Queen against rook", "Winning with the queen against a rook, the Philidor position for the stronger side", "New technique"),
+    ("F", "Graduation: final test and arena", "A 30-problem final test, coached classical games, personal review and a roadmap to Advanced 3", "Final test"),
+])
+
+# ---------------- Advanced 3 (1800-2000) ----------------
+ADV3_PARTS = [
+    ("A: Calculation for experts", "Deep calculation, famous endgame studies, zugzwang in the middlegame, calculating in time trouble", "1-4"),
+    ("B: Modern dynamics", "Hypermodern play, pawn storms in modern openings, long-term sacrifices, defending the worst positions", "5-8"),
+    ("C: Professional preparation", "Preparing for an opponent, using engines well, closing repertoire gaps, plus a checkpoint", "9-12"),
+    ("D: Expert strategy", "Static and dynamic advantages, the Maroczy bind, activity against structure, choosing the right endgame", "13-16"),
+    ("E: Lessons from World Champions", "Carlsen, Kramnik and Anand, Gukesh and Sindarov, and training like a professional", "17-20"),
+    ("F: Endgame mastery", "Rook endgames in depth, complex pawn endgames, rook against minor pieces, final test", "21-24"),
+]
+ADV3 = P(ADV3_PARTS, [
+    ("A", "Level check and deep calculation", "A short test on Advanced 2; calculating six to eight half-moves accurately and checking the final position", "Builds on Advanced 2 S1"),
+    ("A", "Endgame studies for calculation", "The Saavedra, Réti and other famous studies: underpromotion, hidden resources and precise move orders", "New theme"),
+    ("A", "Zugzwang and quiet moves in the middlegame", "Positions where the best move is a waiting move, and how to recognise them", "Builds on Advanced 1 S22"),
+    ("A", "Calculation in time trouble", "Practical shortcuts, safe moves and simple decisions when the clock is low", "Builds on Advanced 2 S4"),
+    ("B", "Hypermodern play", "Controlling the centre from a distance with pieces, then attacking the opponent's centre", "New theme"),
+    ("B", "Pawn storms in modern openings", "Early h4-h5 and g4 ideas in closed positions, and how to meet them", "Builds on Advanced 1 S6"),
+    ("B", "Long-term sacrifices and compensation", "Sacrifices for development, the initiative and king safety, and how to judge the compensation", "Builds on Advanced 2 S6 to S8"),
+    ("B", "Defending the worst positions", "Building fortresses in the middlegame, finding counterplay and making the opponent prove it", "Builds on Advanced 2 S20"),
+    ("C", "Preparing for an opponent", "Using databases to scout an opponent, choosing the type of position, preparing a surprise", "New skill"),
+    ("C", "Using engines well", "Analysing with an engine without copying it, checking your preparation, understanding the moves you prepare", "New skill"),
+    ("C", "Closing repertoire gaps", "Sidelines, move-order tricks and a surprise weapon for each colour", "Builds on Advanced 1 S9"),
+    ("C", "Mid-course arena and checkpoint", "Coached classical games with full preparation, plus a 30-problem test on sessions 1 to 11", "Checkpoint test"),
+    ("D", "Static and dynamic advantages", "Long-term pluses (structure, the better minor piece) against short-term ones (development, initiative), and choosing the right plan", "Builds on Intermediate 2 S17"),
+    ("D", "The Maroczy bind", "Playing with the c4 and e4 bind, and Black's plans against it with ...b5, ...d5 and piece play", "Builds on Advanced 1 S19"),
+    ("D", "Activity against structure", "When to accept weak pawns for active pieces, and when structure matters more", "New theme"),
+    ("D", "Choosing the right endgame", "Which pieces to keep and which to trade before the endgame, with examples from top games", "Builds on Intermediate 3 S15"),
+    ("E", "Carlsen: squeezing small advantages", "Playing on in equal positions, small improvements and pressure until the opponent cracks", "Master games"),
+    ("E", "Kramnik and Anand: preparation and precision", "Deep opening preparation, solid structures and accurate calculation in critical games", "Master games"),
+    ("E", "Gukesh and Sindarov: lessons from World Championship 2026", "Attack, defence and nerves in the 2026 match, using ChessDepth's game reports", "Uses chessdepth.in blog reports"),
+    ("E", "Training like a professional", "A weekly training plan, tournament routine, physical and mental preparation", "New skill"),
+    ("F", "Rook endgames in depth", "Lucena and Philidor with the f- and h-pawns, the short side defence, rook and two pawns against rook", "Builds on Advanced 2 S21"),
+    ("F", "Complex pawn endgames", "Distant opposition, corresponding squares and breakthroughs with many pawns", "Builds on Advanced 1 S22"),
+    ("F", "Rook against minor pieces", "Rook against bishop and rook against knight, the right and wrong corner, drawing methods", "New technique"),
+    ("F", "Graduation: final test and arena", "A 30-problem final test, coached classical games, personal review and a roadmap to Elite", "Final test"),
+])
+
 COURSES = [
     dict(key="beg1", name="Beginner I", short="Beginner", band="0 to 600", n=20,
          folder="Beginner I", file="ChessDepth_Beginner_I_Syllabus",
@@ -149,12 +257,24 @@ COURSES = [
          folder="Intermediate 3", file="ChessDepth_Intermediate_3_Syllabus",
          goal="Calculate under pressure, play dynamic chess with sacrifices for the initiative, understand the main opening structures, learn from the great masters, and handle technical endgames.",
          prereq="Intermediate 2, or a rating of about 1200."),
+    dict(key="adv1", name="Advanced 1", short="Advanced 1", band="1400 to 1600", n=24,
+         folder="Advanced 1", file="ChessDepth_Advanced_1_Syllabus",
+         goal="Turn tactical strength into tournament results: calculate long lines accurately, attack and defend with a plan, build a tournament repertoire, understand the main pawn structures and win the key technical endgames.",
+         prereq="Intermediate 3, or a rating of about 1400."),
+    dict(key="adv2", name="Advanced 2", short="Advanced 2", band="1600 to 1800", n=24,
+         folder="Advanced 2", file="ChessDepth_Advanced_2_Syllabus",
+         goal="Play like a strong tournament player: handle material imbalances and the initiative, use pawn levers and restriction, add a second opening weapon, analyse your own games like a master, and master more complex endgames.",
+         prereq="Advanced 1, or a rating of about 1600."),
+    dict(key="adv3", name="Advanced 3", short="Advanced 3", band="1800 to 2000", n=24,
+         folder="Advanced 3", file="ChessDepth_Advanced_3_Syllabus",
+         goal="Prepare for strong tournaments: calculate deeply and decide well under the clock, prepare for opponents with databases and engines, apply expert strategy, learn from World Champions and master technical endgames.",
+         prereq="Advanced 2, or a rating of about 1800."),
 ]
 
 def load():
     b1 = from_xlsx("/mnt/user-data/uploads/Syllabus/Beginner I/ChessDepth_Beginner_Curriculum.xlsx")
     b2 = from_xlsx("/home/claude/b2/ChessDepth_Beginner_II_Curriculum.xlsx")
-    data = {"beg1": b1, "beg2": b2, "int1": (INT1_PARTS, INT1), "int2": (INT2_PARTS, INT2), "int3": (INT3_PARTS, INT3)}
+    data = {"beg1": b1, "beg2": b2, "int1": (INT1_PARTS, INT1), "int2": (INT2_PARTS, INT2), "int3": (INT3_PARTS, INT3), "adv1": (ADV1_PARTS, ADV1), "adv2": (ADV2_PARTS, ADV2), "adv3": (ADV3_PARTS, ADV3)}
     for k, (parts, s) in data.items():
         n = {"beg1": 20, "beg2": 20}.get(k, 24); assert len(s) == n, (k, len(s))
     return data
