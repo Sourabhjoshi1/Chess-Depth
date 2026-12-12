@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-16",
+ "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+ "move": "Qxh7+",
+ "mark": "!!",
+ "line": [
+  "Kxh7",
+  "Nxf6+",
+  "Kh6",
+  "Neg4+",
+  "Kg5",
+  "h4+"
+ ],
+ "white": "Edward Lasker",
+ "black": "George Thomas",
+ "event": "London, 1912",
+ "explain": "One of the most famous king hunts. After 11.Qxh7+!! Kxh7 12.Nxf6+ Kh6 13.Neg4+ Kg5 14.h4+ Kf4 15.g3+ Kf3 16.Be2+ Kg2 17.Rh2+ Kg1, White finishes with 18.Kd2 mate. Black's king is chased from h8 to g1.",
+ "idea": "Knights and checks can walk a king across the board."
+}

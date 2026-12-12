@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-14",
+ "fen": "rnb1k1nr/p2p1ppp/8/1pbN1N1P/4PBP1/3P1Q2/PqP5/R4KR1 w kq - 0 18",
+ "move": "Bd6",
+ "mark": "!!",
+ "line": [
+  "Bxg1",
+  "e5",
+  "Qxa1+",
+  "Ke2",
+  "Na6",
+  "Nxg7+"
+ ],
+ "white": "Adolf Anderssen",
+ "black": "Lionel Kieseritzky",
+ "event": "London, 1851 (The Immortal Game)",
+ "explain": "The Immortal Game. Anderssen ignores his hanging rooks and plays 18.Bd6!!, cutting off Black's king. After 18...Bxg1 19.e5 Qxa1+ 20.Ke2 Na6 21.Nxg7+ Kd8 22.Qf6+ Nxf6 23.Be7 is mate with three minor pieces. Modern engines prefer 18.Re1, but Bd6 also wins.",
+ "idea": "Count the attackers near the king, not the material."
+}

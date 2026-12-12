@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-15",
+ "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+ "move": "Qd8+",
+ "mark": "!!",
+ "line": [
+  "Kxd8",
+  "Bg5+",
+  "Kc7",
+  "Bd8#"
+ ],
+ "white": "Richard R\u00e9ti",
+ "black": "Savielly Tartakower",
+ "event": "Vienna, 1910",
+ "explain": "R\u00e9ti sacrifices his queen with check. Black must take: 9...Kxd8 10.Bg5+, and the discovered check from the rook on d1 is deadly. If 10...Kc7 11.Bd8 is mate, and if 10...Ke8 11.Rd8 is mate. Black's king had stayed in the centre too long.",
+ "idea": "A king in the centre on an open file is a target."
+}

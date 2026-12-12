@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-13",
+ "fen": "b2r3r/k4p1p/p2q1np1/NppP4/3p1Q2/P4PPB/1PP4P/1K1RR3 w - - 1 24",
+ "move": "Rxd4",
+ "mark": "!!",
+ "line": [
+  "cxd4",
+  "Re7+",
+  "Kb6",
+  "Qxd4+",
+  "Kxa5",
+  "b4+",
+  "Ka4"
+ ],
+ "white": "Garry Kasparov",
+ "black": "Veselin Topalov",
+ "event": "Wijk aan Zee, 1999",
+ "explain": "Kasparov gives up a whole rook to drag Black's king out. After 24...cxd4 25.Re7+ Kb6 26.Qxd4+ Kxa5 27.b4+ Ka4 the king is hunted all the way to a3, and White won a famous game. Computers later found that 24...Kb6 holds, but over the board it was almost impossible to defend.",
+ "idea": "An exposed king is worth more than a rook."
+}

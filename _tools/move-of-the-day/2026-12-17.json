@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-17",
+ "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
+ "move": "Qg3",
+ "mark": "!!",
+ "line": [
+  "hxg3",
+  "Ne2#"
+ ],
+ "white": "Stefan Levitsky",
+ "black": "Frank Marshall",
+ "event": "Breslau, 1912",
+ "explain": "Legend says spectators threw gold coins onto the board after this move. Marshall puts his queen where three white pieces can take it. 24.hxg3 Ne2 is mate, 24.Qxg3 Ne2+ wins the queen back with interest, and 24.fxg3 Ne2+ 25.Kh1 Rxf1 is mate. Levitsky resigned.",
+ "idea": "A queen sacrifice can attack two mates at once."
+}

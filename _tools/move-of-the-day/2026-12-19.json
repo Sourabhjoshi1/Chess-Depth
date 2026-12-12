@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-19",
+ "fen": "1r2k1r1/pbppnp1p/1bn2P2/7q/Q7/B1PB1N2/P4PPP/R3R1K1 w - - 1 19",
+ "move": "Rad1",
+ "mark": "!!",
+ "line": [
+  "Qxf3",
+  "Rxe7+",
+  "Nxe7",
+  "Qxd7+",
+  "Kxd7",
+  "Bf5+"
+ ],
+ "white": "Adolf Anderssen",
+ "black": "Jean Dufresne",
+ "event": "Berlin, 1852 (The Evergreen Game)",
+ "explain": "The Evergreen Game. Anderssen lets his knight go and brings the last rook into play. After 19...Qxf3 20.Rxe7+ Nxe7 21.Qxd7+!! Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24.Bxe7 is mate. Engines later found the defence 19...Bd4!, but the finish is pure art.",
+ "idea": "Bring your last piece into the attack before striking."
+}

@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-18",
+ "fen": "r3qr1k/pp3pbp/2pn4/7Q/3pP3/2NB3P/PPP3P1/R4RK1 w - - 0 19",
+ "move": "Rf6",
+ "mark": "!!",
+ "line": [
+  "Kg8",
+  "e5",
+  "h6",
+  "Ne2"
+ ],
+ "white": "Bobby Fischer",
+ "black": "Pal Benko",
+ "event": "US Championship, New York 1963",
+ "explain": "Fischer puts his rook on f6, where the g7 bishop can take it, so that e4-e5 can open the d3 bishop's path to h7. If 19...Bxf6 20.e5 and White mates within three moves. Benko played 19...Kg8 20.e5 h6 21.Ne2 and resigned soon after, with the attack on h7 unstoppable.",
+ "idea": "A quiet rook move can carry a deadly threat."
+}
