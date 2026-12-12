@@ -1,0 +1,281 @@
+from gen import *
+from a1spec import struct_session, concept, checkpoint, TAC
+from i1spec import tac
+C = "Intermediate 3"
+S = []
+
+S.append(tac(1, "Level Check and a Thinking Process", "A Thinking Process",
+  [r"what Intermediate 3 is about, and a short \textbf{level check} on Intermediate 2;", r"a step-by-step \textbf{thinking process} for real games;", r"\textbf{time management} for 15+10 and classical games;", r"how to avoid the most common practical mistakes."],
+  [("Thinking process", "A fixed order of questions you ask before choosing a move."), ("Time management", "Planning how to use your clock."), ("Critical moment", "A position where the decision really matters."), ("Blunder check", "A last look at the opponent's forcing moves.")],
+  r"Strong players follow the same process in every important position: \textbf{1. What did my opponent's move change? 2. What are the forcing moves for both sides? 3. What are my candidates? 4. Calculate and compare. 5. Blunder-check.} In quiet positions, they move faster and save time for critical moments.",
+  [r"Opponent's last move: what does it attack or prepare?", r"Forcing moves for both sides (checks, captures, threats).", r"Candidates: two or three, including a quiet move.", r"Calculate, compare, blunder-check; spend time only where it matters."],
+  [("Use the Process", ("middlegame", r"Use the five steps. Find the strongest move.", {})), ("Forcing Moves First", ("sacrifice", r"Find the forcing line.", {"need": minlen(3)}))],
+  [r"Use a fixed thinking process in important positions.", r"Look at the opponent's last move first.", r"Scan forcing moves for both sides.", r"Save time for critical moments."],
+  [("What is the first step?", "Ask what the opponent's last move changed"), ("Which moves do you scan for both sides?", "Checks, captures and threats"), ("When should you spend most time?", "In critical moments"), ("What is the last step?", "The blunder check")],
+  [("Level Check", "A test on Intermediate 2. Work alone.", [("intermezzo", 2, "item"), ("clearance", 2, "item"), ("rookEndgame", 2, "item")]), ("Forcing Lines", TAC, [("sacrifice", 6, "item", None, {"need": minlen(3)})]), ("Opponent's Threats", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Compare Moves", "Evaluations are computer scores (+1.0 is about a pawn).", [("middlegame", 6, "cmp2")]), ("Mixed Review", TAC, [("fork", 3, "item"), ("mateIn3", 3, "item", "{s} to move. Mate in three.")])],
+  "Longer Forcing Lines",
+  intro=("Welcome to Intermediate 3.", r"This is the last Intermediate level before Advanced. You will learn to calculate under pressure, play dynamic chess with sacrifices, understand the main opening structures, learn from the great masters and handle technical endgames.")))
+
+S.append(tac(2, "Longer Forcing Lines", "Longer Forcing Lines",
+  [r"calculating \textbf{three and four moves} deep;", r"\textbf{quiet moves} inside combinations;", r"checking the \textbf{final position};", r"keeping track of the pieces."],
+  [("Forcing line", "A sequence of checks, captures and threats."), ("Depth", "How many moves ahead you calculate."), ("Final position", "The position at the end of your calculation."), ("Quiet move", "A non-forcing move that keeps a strong threat.")],
+  r"Longer combinations are made of the same pieces as short ones: checks, captures and threats, sometimes with one quiet move in the middle. Calculate one move at a time, keep track of where the pieces are, and check the \textbf{final position} carefully.",
+  [r"Follow one line at a time to the end.", r"After each capture, update the board in your head.", r"Look for a quiet move when the forcing moves run out.", r"At the end: count material and check for the opponent's tricks."],
+  [("A Three-Move Combination", (None, r"Calculate the full line.", {"need": minlen(5)})), ("Deeper Still", (None, r"Calculate four moves deep.", {"need": minlen(7)}))],
+  [r"Calculate one line at a time to the end.", r"Update the board in your head after every move.", r"Look for quiet moves inside combinations.", r"Check the final position before you play."],
+  [("How do you calculate long lines?", "One line at a time, to the end"), ("What should you do after each capture?", "Update the board in your head"), ("What can appear inside a combination?", "A quiet move"), ("What do you check at the end?", "Material and the opponent's tricks")],
+  [("Three-Move Lines", TAC, [(None, 6, "item", "{s} to move. Calculate the whole line.", {"need": minlen(5)})]), ("Four-Move Lines", TAC, [(None, 6, "item", "{s} to move. Calculate the whole line.", {"need": minlen(7)})]), ("Mate in Three", TAC, [("mateIn3", 6, "item", "{s} to move. Mate in three.")]), ("Count at the End", TAC, [("fork", 6, "count", None, {"need": minlen(5)})]), ("Mixed Review", TAC, [("quietMove", 3, "item"), ("sacrifice", 3, "item")])],
+  "Only Moves in Defence"))
+
+S.append(tac(3, "Only Moves in Defence", "Only Moves",
+  [r"finding the \textbf{only move} that holds;", r"calculating the \textbf{opponent's threats first};", r"defensive resources: checks, counter-threats, blocks;", r"staying calm under pressure."],
+  [("Only move", "The single move that does not lose."), ("Threat", "What the opponent will do next if allowed."), ("Counter-threat", "A threat of your own that forces the opponent to react."), ("Resource", "A hidden defensive idea.")],
+  r"Sometimes only one move saves the game. To find it, first understand the \textbf{opponent's threat} exactly. Then check every defence: moving, blocking, capturing the attacker, giving a check, or making a bigger counter-threat.",
+  [r"Write down the threat first.", r"List all defences, even strange ones.", r"Look for checks and counter-threats: they may change everything.", r"Calculate each defence until you find the one that holds."],
+  [("The Only Move", ("defensiveMove", r"Only one move holds. Find it.", {})), ("A Hidden Defence", ("defensiveMove", r"Find the defensive resource.", {"need": under_attack}))],
+  [r"Understand the threat first.", r"List all possible defences.", r"Checks and counter-threats can save the game.", r"Stay calm and calculate each defence."],
+  [("What is an only move?", "The single move that does not lose"), ("What do you find first?", "The opponent's threat"), ("Name three ways to defend.", "Move, block, capture the attacker"), ("What can a check do?", "Change the situation and save the game")],
+  [("Only Moves", "Only one move holds.", [("defensiveMove", 6, "thr", "{s} to move. Find the only move that holds.")]), ("Find the Threat", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Endgame Defence", "Find the threat first.", [("endgame", 6, "thr", None, {"need": under_attack})]), ("Counterattack", TAC, [("exposedKing", 6, "item")]), ("Mixed Review", TAC, [("intermezzo", 3, "item"), ("defensiveMove", 3, "thr")])],
+  "Endgame Calculation"))
+
+S.append(tac(4, "Endgame Calculation", "Endgame Calculation",
+  [r"counting \textbf{pawn races} exactly;", r"\textbf{king routes} and the rule of the square;", r"\textbf{tempo moves} and zugzwang;", r"precise calculation in simple endgames."],
+  [("Pawn race", "Both sides pushing passed pawns to promote first."), ("Rule of the square", "A quick way to see if a king can catch a pawn."), ("Tempo move", "A spare move used to pass the turn."), ("Zugzwang", "Any move makes the position worse.")],
+  r"Endgames with few pieces can be calculated exactly. Count the moves in pawn races, check whether the king can catch a pawn (the rule of the square), and use spare tempo moves to put your opponent in zugzwang.",
+  [r"Count the moves each pawn needs to queen.", r"Use the rule of the square for king against pawn.", r"Check whether a pawn queens with check.", r"Save tempo moves for the critical moment."],
+  [("A Pawn Race", ("pawnEndgame", r"Count every move. Find the winning or saving move.", {})), ("Exact Calculation", ("endgame", r"Calculate to the end.", {"need": all_of(minlen(3), few(12))}))],
+  [r"Count pawn races exactly.", r"Use the rule of the square.", r"Watch for queening with check.", r"Save tempo moves for zugzwang."],
+  [("What do you count in a pawn race?", "The moves each pawn needs to queen"), ("What does the rule of the square tell you?", "Whether a king can catch a pawn"), ("What is a tempo move?", "A spare move used to pass the turn"), ("What is zugzwang?", "Any move makes the position worse")],
+  [("Pawn Endgames", TAC, [("pawnEndgame", 6, "item")]), ("Pawn Races", TAC, [("promotion", 6, "item", None, {"need": few(12)})]), ("King Moves", TAC, [("endgame", 6, "item", None, {"need": all_of(first_king, few(14))})]), ("Rook Endgames", TAC, [("rookEndgame", 6, "item")]), ("Mixed Review", TAC, [("pawnEndgame", 3, "item"), ("endgame", 3, "item")])],
+  "The Exchange Sacrifice"))
+
+S.append(tac(5, "The Exchange Sacrifice", "The Exchange Sacrifice",
+  [r"giving a \textbf{rook for a minor piece};", r"winning \textbf{squares, pawns or attacking chances};", r"exchange sacrifices that \textbf{remove a defender};", r"judging whether the sacrifice is sound."],
+  [("The exchange", "The difference between a rook and a bishop or knight (about two points)."), ("Exchange sacrifice", "Giving a rook for a minor piece."), ("Compensation", "What you get in return."), ("Key defender", "A piece that holds the opponent's position together.")],
+  r"Sometimes a rook is worth less than a minor piece: when the rook has no open files, or when the minor piece is a key attacker or defender. Giving the \textbf{exchange} can win squares, pawns or a strong attack.",
+  [r"Take a key defender with your rook.", r"Win a pawn or two for the exchange.", r"Get a dominant minor piece or open the enemy king.", r"Check: does the opponent's extra rook have open files?"],
+  [("Rook for a Minor Piece", ("sacrifice", r"A rook sacrifice changes the game. Find it.", {"need": first_piece(chess.ROOK)})), ("Removing a Defender", ("capturingDefender", r"Capture the key defender.", {}))],
+  [r"A rook is not always worth more than a minor piece.", r"Exchange sacrifices win squares, pawns or attacks.", r"Removing a key defender is a common reason.", r"Check whether the opponent's rook will be active."],
+  [("What is the exchange worth?", "About two points"), ("When is a rook weaker than a minor piece?", "When it has no open files"), ("Name a reason to sacrifice the exchange.", "To remove a key defender"), ("What should you check?", "Whether the opponent's rook will be active")],
+  [("Rook Sacrifices", TAC, [("sacrifice", 6, "res", "{s} to move. Find the best line and judge the final position.", {"need": first_piece(chess.ROOK)})]), ("Remove the Defender", TAC, [("capturingDefender", 6, "item")]), ("Attacks", TAC, [("kingsideAttack", 6, "item")]), ("Defend", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Mixed Review", TAC, [("deflection", 3, "item"), ("sacrifice", 3, "item")])],
+  "Pawn Sacrifices and the Initiative"))
+
+S.append(tac(6, "Pawn Sacrifices and the Initiative", "Pawn Sacrifices",
+  [r"giving a pawn to \textbf{open lines};", r"what the \textbf{initiative} is;", r"keeping the initiative with \textbf{tempo moves};", r"when to stop and take material back."],
+  [("Initiative", "Making threats the opponent must answer."), ("Gambit", "Giving a pawn, often in the opening, for activity."), ("Tempo", "A move gained by making a threat."), ("Open lines", "Files and diagonals without pawns.")],
+  r"A pawn is a small price for a big lead in activity. After a pawn sacrifice, keep making \textbf{threats}: each threat costs your opponent a move, and they never get time to use the extra pawn.",
+  [r"Sacrifice a pawn to open lines towards the king or to gain development.", r"Follow up with threats and bring new pieces.", r"Avoid exchanges that ease the opponent's position.", r"When the initiative fades, win the material back."],
+  [("Open the Lines", ("advancedPawn", r"A pawn move opens the position. Find the strongest line.", {"need": first_pawn})), ("Keep the Initiative", ("attraction", r"Find the forcing line.", {}))],
+  [r"A pawn is a small price for activity.", r"Keep making threats after the sacrifice.", r"Avoid exchanges that help the defender.", r"Win the material back when the initiative fades."],
+  [("What is the initiative?", "Making threats the opponent must answer"), ("What does a pawn sacrifice usually buy?", "Open lines or development"), ("What must you do after the sacrifice?", "Keep making threats"), ("When do you win material back?", "When the initiative fades")],
+  [("Pawn Sacrifices", TAC, [("advancedPawn", 6, "item", None, {"need": first_pawn})]), ("Forcing Lines", TAC, [("attraction", 6, "item")]), ("Opening Gambits", TAC, [("opening", 6, "item")]), ("Defend", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Mixed Review", TAC, [("sacrifice", 3, "item"), ("exposedKing", 3, "item")])],
+  "Attacking with Opposite-Coloured Bishops"))
+
+S.append(tac(7, "Attacking with Opposite-Coloured Bishops", "Opposite-Coloured Bishops",
+  [r"why \textbf{opposite-coloured bishops} favour the \textbf{attacker} in the middlegame;", r"attacking on \textbf{your bishop's colour};", r"why they are \textbf{drawish} in endgames;", r"examples of attacks with these bishops."],
+  [("Opposite-coloured bishops", "Each side has one bishop, on different colours."), ("Colour complex", "Squares of one colour that one side controls."), ("Attacker", "The side making threats against the king."), ("Drawish", "Likely to end in a draw.")],
+  r"With \textbf{opposite-coloured bishops}, each bishop controls squares the other can never defend. In the middlegame this helps the attacker: on the colour of your bishop, you are effectively a piece up. In the endgame it helps the defender, who can blockade on their own colour.",
+  [r"Attack on the colour of your bishop.", r"Bring the queen and rooks to support the bishop.", r"In the endgame, the defender blockades on their bishop's colour.", r"So: attack in the middlegame, avoid simplifying if you are the attacker."],
+  [("Attack on Your Colour", ("kingsideAttack", r"Find the strongest attacking move.", {})), ("Bishop and Queen", (None, r"The bishop or queen decides. Find the strongest move.", {"need": first_piece(chess.BISHOP, chess.QUEEN)}))],
+  [r"Opposite-coloured bishops favour the attacker in the middlegame.", r"Attack on your bishop's colour.", r"They are drawish in endgames.", r"The attacker should keep queens and rooks on."],
+  [("Who do opposite-coloured bishops favour in the middlegame?", "The attacker"), ("On which colour should you attack?", "Your bishop's colour"), ("Why are they drawish in endgames?", "The defender can blockade on their colour"), ("What should the attacker avoid?", "Simplifying into an endgame")],
+  [("Attacks", TAC, [("kingsideAttack", 6, "item")]), ("Bishop Moves", TAC, [(None, 6, "item", "{s} to move. Find the strongest bishop move.", {"need": first_piece(chess.BISHOP)})]), ("Mates", TAC, [("mateIn2", 6, "item", "{s} to move. Mate in two.")]), ("Defend", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Mixed Review", TAC, [("mateIn3", 3, "item", "{s} to move. Mate in three."), ("exposedKing", 3, "item")])],
+  "Defending Difficult Positions"))
+
+S.append(tac(8, "Defending Difficult Positions", "Difficult Positions",
+  [r"\textbf{simplifying} to reduce the attack;", r"\textbf{giving back material} to break the initiative;", r"building a \textbf{defensive line};", r"\textbf{counter-sacrifices}."],
+  [("Simplify", "Trade pieces to reduce the opponent's attacking power."), ("Give back material", "Return extra material to stop the opponent's initiative."), ("Defensive line", "Pieces and pawns placed to block the attack."), ("Counter-sacrifice", "A sacrifice by the defender to break the attack.")],
+  r"In difficult positions, the defender has four main tools: \textbf{simplify} by trading attackers, \textbf{give back material}, build a \textbf{defensive line}, or make a \textbf{counter-sacrifice}. Choose the one that removes the opponent's most dangerous idea.",
+  [r"Trade the opponent's best attacking pieces.", r"If you are ahead in material, give some back to kill the initiative.", r"Bring defenders near your king.", r"Look for counter-threats and counter-sacrifices."],
+  [("Hold the Position", ("defensiveMove", r"The position is difficult. Find the best defence.", {})), ("Fight Back", ("exposedKing", r"Find the counterattack.", {}))],
+  [r"Trade the opponent's attackers.", r"Give back material to stop the initiative.", r"Build a defensive line.", r"Counter-sacrifices can turn the game."],
+  [("Name the four defensive tools.", "Simplify, give back material, defensive line, counter-sacrifice"), ("Which pieces should you trade?", "The opponent's best attackers"), ("Why give back material?", "To stop the initiative"), ("What can a counter-sacrifice do?", "Break the attack")],
+  [("Find the Defence", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Only Moves", "Only one move holds.", [("defensiveMove", 6, "thr", "{s} to move. Find the only move that holds.")]), ("Counterattack", TAC, [("exposedKing", 6, "item")]), ("Endgame Defence", "Find the threat first.", [("endgame", 6, "thr", None, {"need": under_attack})]), ("Mixed Review", TAC, [("intermezzo", 3, "item"), ("defensiveMove", 3, "thr")])],
+  "The Isolated Queen's Pawn"))
+
+S.append(struct_session(9, "The Isolated Queen's Pawn", "The Isolated Queen's Pawn",
+  [r"what the \textbf{isolated queen's pawn} (IQP) is;", r"playing \textbf{with} the IQP: activity and the d5 break;", r"playing \textbf{against} it: blockade on d4 or d5;", r"why exchanges favour the side against the IQP."],
+  [("Isolated queen's pawn", "A pawn on d4 (or d5) with no pawns on the c- and e-files."), ("Blockade", "A piece placed in front of the pawn to stop it."), ("d5 break", "Pushing the IQP to open lines."), ("Outpost", "The square in front of the IQP, ideal for a knight.")],
+  "d4 d5 c4 e6 Nc3 Nf6 Nf3 c5 cxd5 Nxd5 e3 Nc6 Bd3 cxd4 exd4 Be7 O-O O-O Re1",
+  r"White has an \textbf{isolated queen's pawn} on d4. It gives White space, open files and good outposts on e5 and c5; it is also a long-term weakness that cannot be defended by a pawn.\par White plays for activity and attack; Black blockades on \textbf{d5} and trades pieces.",
+  [r"\textbf{With the IQP:} active pieces, a knight on e5, a kingside attack, and the \textbf{d5 break} at the right moment.", r"\textbf{Against the IQP:} blockade on d5 with a knight, trade pieces, attack the pawn in the endgame.", r"Every exchange makes the IQP weaker.", r"The side with the IQP should avoid passive play."],
+  ("Rule.", r"With the IQP, play actively in the middlegame. Against it, trade pieces and head for the endgame."),
+  "middlegame", r"Find the strongest move.", None,
+  [r"The IQP gives activity but is a long-term weakness.", r"With it: attack and break with d5.", r"Against it: blockade on d5 and trade pieces.", r"Exchanges favour the side against the IQP."],
+  [("What is an IQP?", "A d-pawn with no pawns on the c- and e-files"), ("Where does Black blockade?", "On d5"), ("What is White's freeing break?", "d4-d5"), ("Who do exchanges favour?", "The side against the IQP")],
+  [("IQP Tactics", TAC, [("middlegame", 6, "item")]), ("Kingside Attacks", TAC, [("kingsideAttack", 6, "item")]), ("Central Breaks", TAC, [("advancedPawn", 6, "item", None, {"need": first_pawn})]), ("Endgames", TAC, [("endgame", 6, "item")]), ("Mixed Review", TAC, [("pin", 3, "item"), ("discoveredAttack", 3, "item")])],
+  "The Carlsbad Structure and Minority Attack"))
+
+S.append(struct_session(10, "The Carlsbad Structure and Minority Attack", "Carlsbad and Minority Attack",
+  [r"the \textbf{Carlsbad} structure from the Queen's Gambit Exchange;", r"White's \textbf{minority attack} with b4-b5;", r"Black's plans on the \textbf{kingside};", r"weak pawns created by the minority attack."],
+  [("Carlsbad structure", "White pawns a2, b2, d4, e3 against Black pawns a7, b7, c6, d5."), ("Minority attack", "Advancing fewer pawns (b4-b5) against more to create a weakness."), ("Backward pawn", "A pawn left behind that cannot advance safely, often on c6."), ("Kingside play", "Black's attack with pieces and pawns on the king's wing.")],
+  "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Qc2 O-O Nge2 Re8 O-O",
+  r"A Carlsbad structure. White plans the \textbf{minority attack}: b4 and b5 to attack c6, creating a weak pawn on c6 or d5. Black often answers with play on the \textbf{kingside} (...Nf8-g6, ...Ne4) or with ...a5 to slow White down.",
+  [r"\textbf{White:} Rb1, b4, a4 and b5 to create a weak c-pawn; then attack it with rooks and knights.", r"\textbf{Black:} kingside play with ...Ne4, ...Nf8-g6 and ...f5, or ...a5 against b4.", r"Another White plan: f3 and e4 to open the centre.", r"After the minority attack, play against the weak pawn."],
+  ("Remember.", r"The minority attack does not win material directly. It creates a weakness that you attack later."),
+  "middlegame", r"Find the strongest move.", None,
+  [r"The Carlsbad structure comes from the Queen's Gambit Exchange.", r"White's minority attack with b4-b5 creates weak pawns.", r"Black looks for kingside play.", r"Attack the weakness after the minority attack."],
+  [("Which pawns advance in the minority attack?", "The b-pawn (and a-pawn), b4-b5"), ("What does it create?", "A weak pawn, often on c6"), ("Where does Black usually play?", "On the kingside"), ("Does the minority attack win material directly?", "No, it creates a weakness")],
+  [("Middlegame Tactics", TAC, [("middlegame", 6, "item")]), ("Pawn Breaks", TAC, [("advancedPawn", 6, "item", None, {"need": first_pawn})]), ("Kingside Attacks", TAC, [("kingsideAttack", 6, "item")]), ("Defend", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Mixed Review", TAC, [("fork", 3, "item"), ("pin", 3, "item")])],
+  "Sicilian-Type Structures"))
+
+S.append(struct_session(11, "Sicilian-Type Structures", "Sicilian Structures",
+  [r"Open Sicilian ideas for \textbf{both sides};", r"the \textbf{d5 square};", r"Black's breaks \textbf{...d5} and \textbf{...b5};", r"attacks on \textbf{opposite wings}."],
+  [("Open Sicilian", "1.e4 c5 2.Nf3 and 3.d4, opening the centre."), ("d5 square", "A key central square in many Sicilian lines."), ("Half-open c-file", "Black's main route for counterplay."), ("Pawn storm", "Pawns advancing towards the enemy king.")],
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4 Nc6 Be3",
+  r"An Open Sicilian (Scheveningen type). White has more space in the centre and attacks on the kingside with \textbf{f4, Qe1-g3} or g4. Black has a solid small centre (d6, e6) and counterplay on the \textbf{c-file} and with \textbf{...b5}.\par Black's ideal break is \textbf{...d5}, which frees the position.",
+  [r"\textbf{White:} kingside attack with f4-f5, g4-g5 or Qe1-g3; control d5.", r"\textbf{Black:} queenside play with ...a6, ...b5, ...Rc8 and pressure on c3 and e4.", r"\textbf{...d5} is Black's freeing break when it works tactically.", r"With castling on opposite sides, it becomes a race."],
+  ("Remember.", r"In the Sicilian, Black accepts less space for counterplay. Black must stay active, or White's attack will arrive first."),
+  "middlegame", r"Find the strongest move in this Sicilian position.", None,
+  [r"The Open Sicilian gives White space and Black counterplay.", r"White attacks on the kingside; Black on the queenside and c-file.", r"...d5 frees Black's game.", r"Black must stay active."],
+  [("What gives Black counterplay?", "The half-open c-file and ...b5"), ("What is Black's freeing break?", "...d5"), ("Where does White usually attack?", "On the kingside"), ("What must Black do?", "Stay active")],
+  [("Sicilian Tactics", TAC, [("middlegame", 6, "item")]), ("Sacrifices", TAC, [("sacrifice", 6, "item")]), ("Attacks", TAC, [("kingsideAttack", 6, "item")]), ("Defend", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Mixed Review", TAC, [("discoveredAttack", 3, "item"), ("attraction", 3, "item")])],
+  "Mid-Course Arena and Checkpoint"))
+
+S.append(checkpoint(12, "Mid-Course Arena and Checkpoint", C, "1 to 11",
+  [["Calculation (S1--S4)", "Thinking process, longer forcing lines, only moves, endgame calculation."],
+   ["Dynamic play (S5--S8)", "Exchange sacrifice, pawn sacrifices, opposite-coloured bishops, defence."],
+   ["Structures (S9--S11)", "The IQP, the Carlsbad structure, Sicilian structures."]], "Blockade and Overprotection"))
+
+S.append(tac(13, "Blockade and Overprotection", "Blockade",
+  [r"Nimzowitsch's idea of the \textbf{blockade};", r"why a \textbf{knight} is the best blockader;", r"\textbf{overprotection} of key squares;", r"stopping passed pawns."],
+  [("Blockade", "Placing a piece directly in front of an enemy pawn."), ("Blockader", "The piece that blockades, ideally a knight."), ("Overprotection", "Defending a key square or pawn more times than needed."), ("Passed pawn", "A pawn no enemy pawn can stop.")],
+  r"Aron Nimzowitsch taught that a passed pawn must be \textbf{blockaded}: put a piece directly in front of it. A knight is the ideal blockader because it still attacks squares around it. He also recommended \textbf{overprotecting} key squares so the pieces defending them stay flexible.",
+  [r"Blockade passed pawns, especially in the centre.", r"Use a knight as the blockader when possible.", r"Overprotect your strong points.", r"A blockaded pawn becomes a target."],
+  [("Stop the Pawn", ("promotion", r"A pawn is close to promoting. Find the best move for the side to move.", {})), ("Passed Pawns", ("advancedPawn", r"Find the strongest move.", {}))],
+  [r"Blockade passed pawns.", r"A knight is the best blockader.", r"Overprotect your strong points.", r"A blockaded pawn becomes a target."],
+  [("What is a blockade?", "A piece directly in front of an enemy pawn"), ("Which piece is the best blockader?", "A knight"), ("What is overprotection?", "Defending a key point more than needed"), ("Who taught these ideas?", "Aron Nimzowitsch")],
+  [("Passed Pawns", TAC, [("promotion", 6, "item")]), ("Pawn Moves", TAC, [("advancedPawn", 6, "item")]), ("Endgames", TAC, [("endgame", 6, "item")]), ("Defend", "Find the threat first.", [("endgame", 6, "thr", None, {"need": under_attack})]), ("Mixed Review", TAC, [("rookEndgame", 3, "item"), ("pawnEndgame", 3, "item")])],
+  "The Two Bishops"))
+
+S.append(tac(14, "The Two Bishops", "The Two Bishops",
+  [r"why the \textbf{bishop pair} is an advantage;", r"\textbf{opening the position} for the bishops;", r"when to \textbf{give up} one bishop;", r"the bishop pair in the endgame."],
+  [("Bishop pair", "Having both bishops when the opponent does not."), ("Open position", "A position with open files and diagonals."), ("Long diagonal", "a1--h8 or a8--h1."), ("Trade", "Exchanging one piece for another.")],
+  r"Two bishops cover squares of both colours and work beautifully together in open positions. With the \textbf{bishop pair}, open the position and avoid trading one of them cheaply. Against it, keep the position closed and trade one bishop when you can.",
+  [r"With the bishops: open lines with pawn breaks.", r"Avoid trading a bishop for a knight without a reason.", r"Against the bishops: keep pawns blocked and trade one bishop.", r"In the endgame, two bishops are often very strong."],
+  [("The Bishops at Work", (None, r"A bishop decides the game. Find the strongest move.", {"need": first_piece(chess.BISHOP)})), ("Long Diagonals", ("discoveredAttack", r"Find the strongest move.", {}))],
+  [r"The bishop pair is strong in open positions.", r"Open the position when you have the bishops.", r"Against them, keep it closed and trade one.", r"Two bishops are strong in the endgame."],
+  [("What is the bishop pair?", "Both bishops against an opponent without them"), ("Which positions suit the bishops?", "Open positions"), ("What should the opponent do?", "Keep the position closed and trade one bishop"), ("Are two bishops good in the endgame?", "Often very strong")],
+  [("Bishop Moves", TAC, [(None, 6, "item", "{s} to move. Find the strongest bishop move.", {"need": first_piece(chess.BISHOP)})]), ("Discovered Attacks", TAC, [("discoveredAttack", 6, "item")]), ("Endgames", TAC, [("endgame", 6, "item", None, {"need": is_minor_end})]), ("Pins", TAC, [("pin", 6, "item")]), ("Mixed Review", TAC, [("skewer", 3, "item"), ("middlegame", 3, "item")])],
+  "Transitions to the Endgame"))
+
+S.append(tac(15, "Transitions to the Endgame", "Transitions to the Endgame",
+  [r"choosing the \textbf{right moment} to trade into an endgame;", r"which pieces to \textbf{keep} and which to \textbf{trade};", r"\textbf{pawn endgames} are irreversible: calculate first;", r"winning and drawing endgames."],
+  [("Transition", "Moving from middlegame to endgame by trading pieces."), ("Irreversible", "Cannot be undone, like trading into a pawn endgame."), ("Drawish", "Likely to end in a draw, like opposite-coloured bishops."), ("Simplify", "Trade pieces to reach a simpler position.")],
+  r"Trading into an endgame is a big decision. Ask: \emph{is the endgame better for me than the middlegame?} When ahead, trade into endgames that are easy to win; when behind, aim for drawish ones. Calculate pawn endgames carefully, because you cannot go back.",
+  [r"Ahead: trade pieces into a clear endgame.", r"Behind: aim for rook endgames or opposite-coloured bishops.", r"Before trading into a pawn endgame, count everything.", r"Keep the piece that suits the structure."],
+  [("Trade into a Win", ("endgame", r"The right exchange wins. Find it.", {"need": first_capture})), ("A Pawn Endgame", ("pawnEndgame", r"Calculate carefully. Find the best move.", {}))],
+  [r"Trade into the endgame only if it is better for you.", r"Ahead: clear endgames. Behind: drawish ones.", r"Pawn endgames are irreversible: calculate first.", r"Keep the piece that suits the structure."],
+  [("What should you ask before trading into an endgame?", "Is it better for me than the middlegame?"), ("Which endgames should the defender aim for?", "Rook endgames or opposite-coloured bishops"), ("Why calculate pawn endgames carefully?", "They are irreversible"), ("What should you keep?", "The piece that suits the structure")],
+  [("Winning Trades", TAC, [("endgame", 6, "count", None, {"need": first_capture})]), ("Pawn Endgames", TAC, [("pawnEndgame", 6, "item")]), ("Rook Endgames", TAC, [("rookEndgame", 6, "item")]), ("Defend", "Find the threat first.", [("endgame", 6, "thr", None, {"need": under_attack})]), ("Mixed Review", TAC, [("endgame", 6, "item")])],
+  "Heavy Pieces in the Middlegame"))
+
+S.append(tac(16, "Heavy Pieces in the Middlegame", "Heavy Pieces",
+  [r"\textbf{doubling rooks} on files;", r"the \textbf{seventh rank};", r"\textbf{queen and rook} coordination;", r"heavy-piece tactics."],
+  [("Heavy pieces", "Queens and rooks."), ("Doubling", "Placing two rooks (or queen and rook) on one file."), ("Seventh rank", "The opponent's second rank."), ("Coordination", "Pieces working together.")],
+  r"Queens and rooks need open lines. Double them on open files, invade the \textbf{seventh rank}, and combine queen and rook against the king or weak pawns. Two rooks on the seventh are often decisive.",
+  [r"Take the open file and double your rooks.", r"Invade the seventh rank.", r"Use queen and rook together against the king.", r"Watch your own back rank."],
+  [("Heavy Pieces at Work", (None, r"A rook or queen decides. Find the strongest move.", {"need": first_piece(chess.ROOK, chess.QUEEN)})), ("Back Rank", ("backRankMate", r"Find the strongest move.", {}))],
+  [r"Double heavy pieces on open files.", r"Invade the seventh rank.", r"Coordinate queen and rook.", r"Watch your own back rank."],
+  [("Where do heavy pieces belong?", "On open files"), ("Why is the seventh rank strong?", "Rooks attack pawns and trap the king"), ("What are two rooks on the seventh?", "Often decisive"), ("What must you watch?", "Your own back rank")],
+  [("Heavy Pieces", TAC, [(None, 6, "item", "{s} to move. Find the strongest move.", {"need": first_piece(chess.ROOK, chess.QUEEN)})]), ("Back-Rank Mates", TAC, [("backRankMate", 6, "item")]), ("Rook Endgames", TAC, [("rookEndgame", 6, "item")]), ("Skewers", TAC, [("skewer", 6, "item")]), ("Mixed Review", TAC, [("mateIn2", 3, "item", "{s} to move. Mate in two."), ("pin", 3, "item")])],
+  "Capablanca: Simplicity and the Endgame"))
+
+S.append(tac(17, "Capablanca: Simplicity and the Endgame", "Capablanca",
+  [r"\textbf{José Raúl Capablanca}, World Champion 1921--1927;", r"\textbf{clear plans} and small advantages;", r"smooth \textbf{endgame technique};", r"what you can learn from his style."],
+  [("Simplicity", "Choosing clear, easy-to-play moves."), ("Technique", "The skill of winning won positions."), ("Small advantage", "A minor plus, like a better pawn structure."), ("Clarity", "Positions where the plan is obvious.")],
+  r"José Raúl Capablanca of Cuba was famous for making chess look easy. He chose \textbf{clear plans}, turned small advantages into endgames, and played the endgame almost perfectly. He advised players to study endgames first.",
+  [r"Choose clear, simple moves when you are better.", r"Turn small advantages into a good endgame.", r"Activate the king in the endgame.", r"Study endgames: they teach you how pieces work."],
+  [("Clear Technique", ("endgame", r"An endgame in Capablanca's style. Find the clean move.", {})), ("Rook Endgame", ("rookEndgame", r"Find the strongest move.", {}))],
+  [r"Capablanca made chess look simple.", r"Clear plans and small advantages.", r"Superb endgame technique.", r"Study endgames to understand the pieces."],
+  [("When was Capablanca World Champion?", "1921--1927"), ("Which country was he from?", "Cuba"), ("What was he famous for?", "Simplicity and endgame technique"), ("What did he advise studying first?", "Endgames")],
+  [("Endgame Technique", TAC, [("endgame", 6, "item")]), ("Rook Endgames", TAC, [("rookEndgame", 6, "item")]), ("Pawn Endgames", TAC, [("pawnEndgame", 6, "item")]), ("Promotion", TAC, [("promotion", 6, "item")]), ("Mixed Review", TAC, [("endgame", 6, "item")])],
+  "Morphy and Tal: Development and Attack"))
+
+MORPHY = "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16"
+S.append(concept(18, "Morphy and Tal: Development and Attack", "Morphy and Tal",
+  [r"\textbf{Paul Morphy}: rapid development and open lines;", r"\textbf{Mikhail Tal}: sacrifices for the initiative;", r"Morphy's famous \textbf{Opera Game} finish;", r"what attackers can learn from them."],
+  [("Development", "Bringing pieces into play quickly."), ("Open lines", "Files and diagonals without pawns."), ("Initiative", "Making threats the opponent must answer."), ("Sacrifice", "Giving material for an attack.")],
+  [("Morphy: Development First",
+    ("p", r"Paul Morphy of the USA was the best player of the 1850s. He showed the power of \textbf{quick development} and \textbf{open lines}: his pieces were out while his opponents' were still at home."),
+    ("fen", MORPHY, r"Paul Morphy -- Duke of Brunswick and Count Isouard, Paris 1858 (the ``Opera Game''). White to move. Morphy finished with \textbf{16.Qb8+!! Nxb8 17.Rd8\#}. The queen sacrifice deflects the knight, and the rook mates, supported by the bishop on g5.", {"arrows": [("b3", "b8")]})),
+   ("Tal: the Magician from Riga",
+    ("p", r"Mikhail Tal, World Champion 1960--1961, was famous for daring sacrifices. He created complications where his opponents had to find many difficult moves. Even when a sacrifice was not completely correct, the practical problems often decided the game."),
+    ("pz", "sacrifice", r"A sacrifice in the spirit of Tal. Find the strongest line.", {"need": minlen(3)})),
+   ("What to Learn",
+    ("items", [r"Develop all your pieces before you attack.", r"Open lines against a king that is still in the centre.", r"Sacrifices work when your pieces are more active.", r"Create problems your opponent must solve."], True))],
+  [r"Morphy: quick development and open lines.", r"Tal: sacrifices and complications.", r"In the Opera Game, 16.Qb8+!! Nxb8 17.Rd8 mate.", r"Develop first, then attack."],
+  [("Who played the Opera Game?", "Paul Morphy, Paris 1858"), ("How did it end?", "16.Qb8+ Nxb8 17.Rd8 mate"), ("What was Tal famous for?", "Daring sacrifices"), ("What should you do before attacking?", "Develop all your pieces")],
+  [("Sacrifices", TAC, [("sacrifice", 6, "item")]), ("Exposed Kings", TAC, [("exposedKing", 6, "item")]), ("Opening Attacks", TAC, [("opening", 6, "item")]), ("Mate in Two", TAC, [("mateIn2", 6, "item", "{s} to move. Mate in two.")]), ("Mixed Review", TAC, [("attraction", 3, "item"), ("doubleCheck", 3, "item")])],
+  "Petrosian and Karpov: Prophylaxis"))
+
+S.append(tac(19, "Petrosian and Karpov: Prophylaxis", "Petrosian and Karpov",
+  [r"\textbf{Tigran Petrosian}: prophylaxis and the exchange sacrifice;", r"\textbf{Anatoly Karpov}: positional squeezes;", r"\textbf{restricting} the opponent;", r"what you can copy from their style."],
+  [("Prophylaxis", "Stopping the opponent's ideas before they happen."), ("Squeeze", "Slowly taking away the opponent's good moves."), ("Restriction", "Limiting the squares of enemy pieces."), ("Exchange sacrifice", "Giving a rook for a minor piece.")],
+  r"Tigran Petrosian (World Champion 1963--1969) and Anatoly Karpov (1975--1985) were masters of \textbf{prophylaxis}. They first stopped their opponent's ideas, then slowly improved their own position until the opponent ran out of good moves.",
+  [r"Ask: what does my opponent want? Stop it.", r"Take away squares from enemy pieces.", r"Improve your position slowly; do not rush.", r"Petrosian often gave the exchange to kill the opponent's activity."],
+  [("Stop the Idea", ("defensiveMove", r"Stop the opponent's idea. Find the best move.", {})), ("A Squeeze", ("quietMove", r"A quiet move tightens the grip.", {}))],
+  [r"Petrosian and Karpov were masters of prophylaxis.", r"Stop the opponent's ideas first.", r"Restrict enemy pieces and improve slowly.", r"The exchange sacrifice can kill activity."],
+  [("When was Petrosian World Champion?", "1963--1969"), ("When was Karpov World Champion?", "1975--1985"), ("What is a squeeze?", "Slowly taking away the opponent's good moves"), ("What did Petrosian often sacrifice?", "The exchange")],
+  [("Prophylaxis", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Quiet Moves", TAC, [("quietMove", 6, "item")]), ("Trapped Pieces", TAC, [("trappedPiece", 6, "item")]), ("Endgames", TAC, [("endgame", 6, "item")]), ("Mixed Review", TAC, [("defensiveMove", 3, "thr"), ("middlegame", 3, "item")])],
+  "Modern Masters and the 2026 World Championship"))
+
+G12 = "1k2r3/1p1brpR1/p2pq3/2p4p/2P2b1P/1PPB1P2/P1K2BQ1/7R b - - 1 33"
+S.append(concept(20, "Modern Masters and the 2026 World Championship", "Modern Masters",
+  [r"ideas from \textbf{Magnus Carlsen}, \textbf{Gukesh D} and \textbf{Javokhir Sindarov};", r"the \textbf{2026 World Championship} in Geneva;", r"Sindarov's queen sacrifice in \textbf{Game 12};", r"lessons from modern top chess."],
+  [("World Champion", "The winner of the World Championship match."), ("Match", "A series of games between two players."), ("Queen sacrifice", "Giving the queen for a winning attack."), ("King safety", "Keeping your king protected.")],
+  [("Modern Chess",
+    ("p", r"Magnus Carlsen (World Champion 2013--2023) showed how to win equal-looking positions with patience and endgame skill. Gukesh D became World Champion in 2024 at 18. In December 2026, Javokhir Sindarov of Uzbekistan beat Gukesh \textbf{7.5--5.5} in Geneva to become the new World Champion. ChessDepth covered every game on its blog."),
+    ("fen", G12, r"Game 12, Gukesh -- Sindarov. Black to move. White's king has walked to c2. Sindarov played \textbf{33...Qe2+!}: after \textbf{34.Bxe2 Rxe2+ 35.Kd1} Black's rook and bishops attack everything, and after \textbf{34.Kb1 Qxd3+} Black mates. Gukesh resigned.", {"arrows": [("e6", "e2")]})),
+   ("Lessons",
+    ("items", [r"\textbf{King safety:} a king walk in the middlegame can be punished at once.", r"\textbf{Patience:} top players keep playing in equal positions.", r"\textbf{Fighting spirit:} Gukesh fought for 69 moves in the final game.", r"\textbf{Calculation:} sacrifices must be calculated to the end."], True),
+    ("pz", "sacrifice", r"A modern attacking position. Find the strongest line.", {}))],
+  [r"Carlsen: patience and endgame skill.", r"Sindarov won the 2026 World Championship 7.5--5.5.", r"Game 12 ended with the queen sacrifice 33...Qe2+.", r"King safety, patience and calculation decide top games."],
+  [("Who won the 2026 World Championship?", "Javokhir Sindarov"), ("What was the score?", "7.5--5.5"), ("Which move ended Game 12?", "33...Qe2+"), ("What was Carlsen famous for?", "Patience and endgame skill")],
+  [("Queen Sacrifices", TAC, [("sacrifice", 6, "item", None, {"need": first_piece(chess.QUEEN)})]), ("King Safety", TAC, [("exposedKing", 6, "item")]), ("Endgames", TAC, [("endgame", 6, "item")]), ("Defend", "Find the threat first.", [("defensiveMove", 6, "thr")]), ("Mixed Review", TAC, [("kingsideAttack", 3, "item"), ("quietMove", 3, "item")])],
+  "Practical Rook Endgames"))
+
+S.append(tac(21, "Practical Rook Endgames", "Practical Rook Endgames",
+  [r"\textbf{rook against pawns};", r"\textbf{three against two} on one side;", r"the \textbf{active rook};", r"common rook endgame tactics."],
+  [("Active rook", "A rook that attacks or cuts off the king."), ("Rook against pawns", "A rook fighting one or more passed pawns."), ("Three against two", "Three pawns against two on the same side."), ("Skewer", "A rook attack through the king to a piece behind.")],
+  r"Rook endgames are the most common endgames in practice. The golden rule is \textbf{activity}: an active rook is worth a pawn. Against passed pawns, the rook belongs \textbf{behind} them; the king must come back quickly.",
+  [r"Activate your rook before grabbing pawns.", r"Put the rook behind passed pawns.", r"With rook against pawns, count the king's moves.", r"Watch for skewer tricks along ranks and files."],
+  [("Rook Endgame", ("rookEndgame", r"Find the strongest move.", {"need": is_rook_end})), ("Another Rook Endgame", ("rookEndgame", r"Find the strongest move.", {"need": is_rook_end}))],
+  [r"Activity is the golden rule.", r"Rooks belong behind passed pawns.", r"Count the king's moves against pawns.", r"Watch for skewers."],
+  [("What is the golden rule of rook endgames?", "Activity"), ("Where should the rook be against passed pawns?", "Behind them"), ("What do you count against pawns?", "The king's moves"), ("Which tactic is common in rook endgames?", "The skewer")],
+  [("Rook Endgames", TAC, [("rookEndgame", 6, "item", None, {"need": is_rook_end})]), ("Active Rooks", TAC, [("rookEndgame", 6, "item", None, {"need": first_piece(chess.ROOK)})]), ("King Moves", TAC, [("rookEndgame", 6, "item", None, {"need": first_king})]), ("Defend", "Find the threat first.", [("rookEndgame", 6, "thr", None, {"need": under_attack})]), ("Mixed Review", TAC, [("rookEndgame", 6, "item")])],
+  "Queen Endgames"))
+
+S.append(tac(22, "Queen Endgames", "Queen Endgames",
+  [r"\textbf{queen against a pawn} on the seventh rank;", r"\textbf{perpetual check} and how to avoid it;", r"\textbf{centralising} the queen;", r"tactics with queens."],
+  [("Perpetual check", "Endless checks that force a draw."), ("Centralise", "Bring the queen to the centre."), ("Seventh rank", "A pawn one step from promotion."), ("Shelter", "Pawns or pieces that protect the king from checks.")],
+  r"Queen endgames are full of checks. The side with the extra pawn must find \textbf{shelter} for the king; the defender looks for \textbf{perpetual check}. A centralised queen controls many squares and is hard to escape.",
+  [r"Centralise your queen.", r"Find shelter for your king before pushing the pawn.", r"As the defender, keep checking from far away.", r"Queen against a pawn on the seventh: bring your king closer with checks and pins."],
+  [("Queen Power", (None, r"A queen endgame. Find the strongest move.", {"need": is_queen_end})), ("Promotion", ("promotion", r"Find the strongest move.", {}))],
+  [r"Queen endgames are full of checks.", r"Centralise the queen.", r"Find shelter for your king.", r"The defender looks for perpetual check."],
+  [("What does the defender look for?", "Perpetual check"), ("Where should the queen be?", "In the centre"), ("What does the stronger side need?", "Shelter for the king"), ("What is perpetual check?", "Endless checks that force a draw")],
+  [("Queen Endgames", TAC, [(None, 6, "item", "{s} to move. Find the strongest move.", {"need": is_queen_end})]), ("Promotion", TAC, [("promotion", 6, "item")]), ("Queen Tactics", TAC, [(None, 6, "item", "{s} to move. Find the strongest queen move.", {"need": all_of(first_piece(chess.QUEEN), few(16))})]), ("Defend", "Find the threat first.", [(None, 6, "thr", None, {"need": all_of(is_queen_end, under_attack)})]), ("Mixed Review", TAC, [("endgame", 6, "item")])],
+  "Fortresses and Drawing Technique"))
+
+S.append(concept(23, "Fortresses and Drawing Technique", "Fortresses",
+  [r"the \textbf{wrong-coloured bishop} with a rook's pawn;", r"\textbf{fortresses} the stronger side cannot break;", r"\textbf{saving} worse endgames;", r"practical drawing ideas."],
+  [("Fortress", "A defensive set-up the stronger side cannot break."), ("Wrong-coloured bishop", "A bishop that does not control the promotion square of a rook's pawn."), ("Rook's pawn", "A pawn on the a- or h-file."), ("Draw", "A game with no winner.")],
+  [("The Wrong-Coloured Bishop",
+    ("fen", "7k/8/6K1/7P/8/8/8/5B2 w - - 0 1", r"White is a bishop and a pawn up, but the h-pawn queens on \textbf{h8, a dark square}, and the bishop is light-squared. If the black king reaches the corner, White cannot drive it out. This is a \textbf{draw}: a classic fortress.", {"red": ["h8"]})),
+   ("Building a Fortress",
+    ("p", r"When you are worse, look for a set-up the opponent cannot break: a king in the right corner, a blockade on the right colour, or pawns that cannot be attacked. Opposite-coloured bishops and rook endgames often give drawing chances."),
+    ("pz", "endgame", r"An endgame where precise defence matters. Find the best move.", {"need": under_attack})),
+   ("Saving Worse Endgames",
+    ("items", [r"Head for the right corner with a rook's pawn and the wrong bishop.", r"Trade pawns when you are behind: fewer pawns, more drawing chances.", r"Keep your rook active in rook endgames.", r"Look for stalemate and perpetual check."], True))],
+  [r"Rook's pawn plus the wrong-coloured bishop is often a draw.", r"A fortress is a set-up the stronger side cannot break.", r"When behind, trade pawns and look for fortresses.", r"Stalemate and perpetual check are drawing weapons."],
+  [("When is a bishop wrong-coloured?", "When it does not control the rook's pawn's promotion square"), ("What is a fortress?", "A set-up the stronger side cannot break"), ("When behind, what should you trade?", "Pawns"), ("Name two drawing weapons.", "Stalemate and perpetual check")],
+  [("Endgame Defence", "Find the threat first.", [("endgame", 6, "thr", None, {"need": under_attack})]), ("Pawn Endgames", TAC, [("pawnEndgame", 6, "item")]), ("Rook Endgames", TAC, [("rookEndgame", 6, "item")]), ("Only Moves", "Only one move holds.", [("defensiveMove", 6, "thr", "{s} to move. Find the only move that holds.")]), ("Mixed Review", TAC, [("endgame", 6, "item")])],
+  "Graduation: Final Test and Arena"))
+
+S.append(checkpoint(24, "Graduation: Final Test and Arena", C, "1 to 23",
+  [["Calculation (S1--S4)", "Thinking process, longer lines, only moves, endgame calculation."],
+   ["Dynamic play (S5--S8)", "Exchange and pawn sacrifices, opposite-coloured bishops, defence."],
+   ["Structures (S9--S11)", "IQP, Carlsbad, Sicilian structures."],
+   ["Strategy (S13--S16)", "Blockade, two bishops, transitions, heavy pieces."],
+   ["Masters (S17--S20)", "Capablanca, Morphy and Tal, Petrosian and Karpov, modern masters."],
+   ["Endgames (S21--S23)", "Practical rook endgames, queen endgames, fortresses."]], None, final=True))

@@ -4,8 +4,8 @@ from alib import *
 import chess, chess.engine
 from cdb2 import puzzles, pz_prepare, _used_now, _mark, SEENF
 
-BANDS = {"Advanced 1": (1450, 1850), "Advanced 2": (1650, 2050), "Advanced 3": (1850, 2250)}
-PREF = {"Advanced 1": "A1", "Advanced 2": "A2", "Advanced 3": "A3"}
+BANDS = {"Intermediate 1": (950, 1300), "Intermediate 2": (1100, 1450), "Intermediate 3": (1250, 1600), "Advanced 1": (1450, 1850), "Advanced 2": (1650, 2050), "Advanced 3": (1850, 2250)}
+PREF = {"Intermediate 1": "I1", "Intermediate 2": "I2", "Intermediate 3": "I3", "Advanced 1": "A1", "Advanced 2": "A2", "Advanced 3": "A3"}
 
 # ---------- material / type filters ----------
 def kinds(fen):
@@ -43,17 +43,24 @@ def bishop_pair(st, so, p=None):
 def material_imb(st, so, p=None):
     b = chess.Board(st); w = {t: len(b.pieces(t, True)) for t in (1, 2, 3, 4, 5)}; k = {t: len(b.pieces(t, False)) for t in (1, 2, 3, 4, 5)}
     return w[5] != k[5] or w[4] != k[4] or (w[2] + w[3]) != (k[2] + k[3])
+def greek_gift(st, so, p=None):
+    b = chess.Board(st); m = b.parse_san(so[0])
+    return b.piece_type_at(m.from_square) == chess.BISHOP and chess.square_name(m.to_square) in ("h7", "h2") and b.is_capture(m)
 def under_attack(st, so, p=None):
     b = chess.Board(st); return b.is_check() or threat(st, 14) is not None
 
 # ---------- picking (shuffled within band, shared used list) ----------
 _CF = "/home/claude/adv/pickcache.json"
 def _cache():
-    return json.load(open(_CF)) if os.path.exists(_CF) else {}
+    import time
+    for _ in range(20):
+        try: return json.load(open(_CF)) if os.path.exists(_CF) else {}
+        except ValueError: time.sleep(0.2)
+    return json.load(open(_CF))
 def _save(key, val):
     with open(_CF + ".lock", "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
-        c = _cache(); c[key] = val; json.dump(c, open(_CF, "w")); fcntl.flock(lk, fcntl.LOCK_UN)
+        c = _cache(); c[key] = val; json.dump(c, open(_CF + ".tmp", "w")); os.replace(_CF + ".tmp", _CF); fcntl.flock(lk, fcntl.LOCK_UN)
 _ENG = None
 def eng():
     global _ENG
