@@ -4,8 +4,8 @@ from alib import *
 import chess, chess.engine
 from cdb2 import puzzles, pz_prepare, _used_now, _mark, SEENF
 
-BANDS = {"Intermediate 1": (950, 1300), "Intermediate 2": (1100, 1450), "Intermediate 3": (1250, 1600), "Advanced 1": (1450, 1850), "Advanced 2": (1650, 2050), "Advanced 3": (1850, 2250)}
-PREF = {"Intermediate 1": "I1", "Intermediate 2": "I2", "Intermediate 3": "I3", "Advanced 1": "A1", "Advanced 2": "A2", "Advanced 3": "A3"}
+BANDS = {"Intermediate 1": (950, 1300), "Intermediate 2": (1100, 1450), "Intermediate 3": (1250, 1600), "Advanced 1": (1450, 1850), "Advanced 2": (1650, 2050), "Advanced 3": (1850, 2250), "Elite": (2050, 2500)}
+PREF = {"Intermediate 1": "I1", "Intermediate 2": "I2", "Intermediate 3": "I3", "Advanced 1": "A1", "Advanced 2": "A2", "Advanced 3": "A3", "Elite": "E"}
 
 # ---------- material / type filters ----------
 def kinds(fen):

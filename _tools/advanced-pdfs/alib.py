@@ -10,6 +10,30 @@ class ABook(Book):
         self.head = self.head.replace("Beginner II Session", course + " Session").replace("Beginner II Course", course + " Course")
     def build(self, name):
         cdb2.OUT = OUT; return super().build(name)
+class EBook(ABook):
+    """Elite: four deeper problems a day, two boards per row, more room to write."""
+    def practice_cover(self, days):
+        self.headbox("How to use this practice file")
+        self.add(r"""\begin{itemize}\item Do \textbf{one day at a time}: four deep problems a day for five days.
+\item Solve without moving the pieces. Write your candidate moves first, then the main line of each one to the end.
+\item Write your evaluation of the final position (winning, better, equal or worse) before you check the answer key.
+\item If a line goes wrong, find the exact move where your calculation broke down.\end{itemize}\vspace{8pt}""")
+        rows = "".join(f"{i+1} & {d} & \\hfill/ 4\\\\\\hline " for i, d in enumerate(days))
+        self.add(r"\noindent\begin{tabular}{|l|p{4.6cm}|p{2cm}|}\hline\textbf{Day}&\textbf{Topic}&\textbf{Score}\\\hline " + rows + r"\textbf{Total} & & \hfill/ 20\\\hline\end{tabular}")
+    def day(self, i, title, intro, probs):
+        assert len(probs) == 4, (title, len(probs))
+        self.newpage()
+        self.add(r"\section*{Day %d: %s}" % (i, title))
+        self.add(r"\noindent\textbf{Date:} \rule{2.8cm}{0.4pt}\hfill\textbf{Score:} \rule{1.4cm}{0.4pt} \ / 4\par\smallskip " + intro + r"\par\medskip")
+        cells = []
+        for k, p in enumerate(probs):
+            cdb2.check_fen(p["fen"], p.get("kings", True))
+            kw = {x: p[x] for x in ("green", "red", "letters", "yellow", "arrows", "flip") if x in p}
+            cells.append(r"\begin{minipage}[t]{0.47\linewidth}\centering %s\\[3pt]\raggedright\small\textbf{%d.} %s%s\end{minipage}" % (
+                cdb2.board(p["fen"], 21, **kw), k + 1, p["q"], r"\answerrule" * 3))
+        self.add(r"\noindent" + r"\hfill".join(cells[:2]) + r"\par\vspace{14pt}\noindent" + r"\hfill".join(cells[2:]) + r"\par")
+        self.answers = getattr(self, "answers", [])
+        self.answers.append((i, title, [p["a"] for p in probs]))
 SRC = ""
 def second(fen, depth=18):
     r = analyse(fen, depth, 2); return r
