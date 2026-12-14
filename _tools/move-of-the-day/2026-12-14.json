@@ -1,19 +1,17 @@
 {
  "date": "2026-12-14",
- "fen": "rnb1k1nr/p2p1ppp/8/1pbN1N1P/4PBP1/3P1Q2/PqP5/R4KR1 w kq - 0 18",
- "move": "Bd6",
- "mark": "!!",
+ "fen": "8/6bk/8/p3q1p1/P5P1/1P5P/5PK1/3Q4 b - - 0 56",
+ "move": "Bf8",
+ "mark": "!",
  "line": [
-  "Bxg1",
-  "e5",
-  "Qxa1+",
-  "Ke2",
-  "Na6",
-  "Nxg7+"
+  "Qd3+",
+  "Kg7",
+  "Qd7+",
+  "Be7"
  ],
- "white": "Adolf Anderssen",
- "black": "Lionel Kieseritzky",
- "event": "London, 1851 (The Immortal Game)",
- "explain": "The Immortal Game. Anderssen ignores his hanging rooks and plays 18.Bd6!!, cutting off Black's king. After 18...Bxg1 19.e5 Qxa1+ 20.Ke2 Na6 21.Nxg7+ Kd8 22.Qf6+ Nxf6 23.Be7 is mate with three minor pieces. Modern engines prefer 18.Re1, but Bd6 also wins.",
- "idea": "Count the attackers near the king, not the material."
+ "white": "Javokhir Sindarov",
+ "black": "Gukesh D",
+ "event": "World Championship 2026, Game 13",
+ "explain": "The move that could have changed the World Championship. Gukesh played 56...Qe4+ and Sindarov held the draw to take the title. The quiet 56...Bf8! wins: after 57.Qd3+ Kg7 58.Qd7+ Be7 White runs out of checks. Sesse only confirmed the win at depth 81.",
+ "idea": "In a winning position, first stop your opponent's checks."
 }
