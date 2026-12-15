@@ -23,42 +23,52 @@ faq:
   - q: "How strong is the best move?"
     a: "It comes from Stockfish, the strongest chess engine, running in your browser. The first answer appears in about a second; press **Think longer** for a deeper search, or open the position on Lichess for full analysis."
   - q: "What if a piece is read wrongly?"
-    a: "Drag the piece to the right square, drag a new piece on from the side, or drag a wrong piece off the board. The best move updates by itself after every change. If the picture shows the board from Black's side, press the flip button."
+    a: "Drag the piece to the right square, drag a new piece on from the side, or drag a wrong piece off the board. The best move updates by itself after every change. If the picture shows the board from Black's side, press **Flip board**."
   - q: "Can I copy the FEN or open the position on Lichess?"
-    a: "Yes. The FEN, the Lichess board editor and a shareable link are under the board, and the **Analyse on Lichess** button opens the position in Lichess analysis."
+    a: "Yes. **Copy FEN** and **Share link** are right under the board, the Lichess board editor is under **FEN and board editor**, and the **Analyse on Lichess** button opens the position in Lichess analysis."
 ---
 
-  <section class="ai-hero cd-hero-bg">
+  <section class="ai-hero cd-hero-bg ai-v2-hero">
     <div class="ai-hero-in max-w-6xl mx-auto px-4 text-center">
-      <p class="ai-status"><span class="ai-dot" aria-hidden="true"></span>Beta · free</p>
+      <p class="ai-status"><span class="ai-dot" aria-hidden="true"></span>Free · no sign-up · beta</p>
       <h1 class="ai-title"><span class="ai-brand"><i class="fas fa-chess-knight" aria-hidden="true"></i>ChessDepth AI</span><span class="ai-tag">Find the best move from any chess picture</span></h1>
-      <p class="ai-lead ai-lead-c">Drop in a screenshot or a book diagram. ChessDepth AI sets up the board and Stockfish shows you the best move, in a few seconds.</p>
-      <ol class="ai-how" aria-label="How it works">
-        <li><span>1</span>Add an image</li>
-        <li><span>2</span>Check the board</li>
-        <li><span>3</span>See the best move</li>
-      </ol>
+      <p class="ai-lead ai-lead-c">Add a screenshot, a book diagram or a photo of a printed board. You get the board and the best move in a few seconds.</p>
     </div>
   </section>
 
-  <section class="ai-tool-wrap">
+  <section class="ai-tool-wrap ai-v2" id="tool">
     <div class="max-w-6xl mx-auto px-4">
-      <div id="ai-drop" class="ai-drop" tabindex="0">
-        <i class="fas fa-chess-board ai-drop-ic" aria-hidden="true"></i>
-        <p class="ai-drop-h">Drop a chess image here or paste it (Ctrl+V)</p>
-        <div class="ai-drop-btns">
-          <label class="ai-btn ai-btn-lg"><input id="ai-file" type="file" accept="image/*" class="sr-only"><i class="fas fa-upload"></i> Choose an image</label>
-          <label class="ai-ghost-btn ai-cam"><input id="ai-cam" type="file" accept="image/*" capture="environment" class="sr-only"><i class="fas fa-camera"></i> Take a photo of a diagram</label>
-        </div>
-        <p class="ai-examples">No image handy? Try one: <button type="button" data-example="/assets/ai/examples/example-1.png">Screenshot</button> <button type="button" data-example="/assets/ai/examples/example-2.png">Book diagram</button> <button type="button" data-example="/assets/ai/examples/example-3.jpg">Wood-style board</button></p>
-        <p class="ai-drop-small"><i class="fas fa-lock" aria-hidden="true"></i> Your image never leaves your device. Everything runs in your browser.</p>
-      </div>
+      <div class="ai-v2-card">
+        <ol class="ai-stepper" id="ai-stepper" data-step="1" aria-label="Progress">
+          <li data-s="1"><span>1</span>Add a picture</li>
+          <li data-s="2"><span>2</span>Check the board</li>
+          <li data-s="3"><span>3</span>See the best move</li>
+        </ol>
 
-      <div id="ai-work" class="ai-work hidden">
-        <p id="ai-status" class="ai-status-line" role="status" aria-live="polite"></p>
-        <div class="ai-cols">
-          <div class="ai-col ai-col-result">
-            <div id="ai-bm" class="ai-bm is-idle" aria-live="polite">
+        <div id="ai-drop" class="ai-drop" tabindex="0">
+          <i class="fas fa-chess-board ai-drop-ic" aria-hidden="true"></i>
+          <p class="ai-drop-h">Add a chess picture</p>
+          <p class="ai-drop-sub ai-desk-only">Drag it here, or paste a screenshot with Ctrl+V</p>
+          <div class="ai-drop-btns">
+            <label class="ai-btn ai-btn-lg"><input id="ai-file" type="file" accept="image/*" class="sr-only"><i class="fas fa-image"></i> Choose a picture</label>
+            <label class="ai-ghost-btn ai-btn-lg ai-cam"><input id="ai-cam" type="file" accept="image/*" capture="environment" class="sr-only"><i class="fas fa-camera"></i> Take a photo</label>
+          </div>
+          <div class="ai-examples"><span>No picture? Try an example:</span>
+            <button type="button" data-example="/assets/ai/examples/example-1.png"><i class="fas fa-desktop" aria-hidden="true"></i> Screenshot</button>
+            <button type="button" data-example="/assets/ai/examples/example-2.png"><i class="fas fa-book" aria-hidden="true"></i> Book diagram</button>
+            <button type="button" data-example="/assets/ai/examples/example-3.jpg"><i class="fas fa-chess-board" aria-hidden="true"></i> Wooden board</button>
+          </div>
+          <p class="ai-drop-small"><i class="fas fa-lock" aria-hidden="true"></i> Your picture stays on your device. Everything runs in your browser.</p>
+        </div>
+
+        <div id="ai-work" class="ai-work hidden">
+          <div class="ai-v2-bar">
+            <p id="ai-status" class="ai-status-line" role="status" aria-live="polite"></p>
+            <button type="button" id="ai-again" class="ai-btn ai-btn-sm"><i class="fas fa-plus"></i> New picture</button>
+          </div>
+
+          <div class="ai-v2-grid">
+            <div id="ai-bm" class="ai-bm is-idle ai-v2-bm" aria-live="polite">
               <div class="ai-bm-top">
                 <span class="ai-bm-label"><i class="fas fa-bolt" aria-hidden="true"></i> Best move</span>
                 <div class="ai-turn" role="group" aria-label="Side to move"><button type="button" id="ai-turn-w" aria-pressed="true">White to move</button><button type="button" id="ai-turn-b" aria-pressed="false">Black to move</button></div>
@@ -76,39 +86,69 @@ faq:
               </div>
             </div>
 
-            <div class="ai-board-wrap">
-              <chess-board id="ai-board" class="ai-board" draggable-pieces spare-pieces drop-off-board="trash"></chess-board>
-              <svg id="ai-arrow" class="ai-arrow" viewBox="0 0 800 800" aria-hidden="true"><defs><marker id="ai-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker></defs><line id="ai-arrow-line" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="22" stroke-linecap="round" marker-end="url(#ai-ah)" opacity="0"/></svg>
+            <div class="ai-v2-board">
+              <div class="ai-board-wrap">
+                <chess-board id="ai-board" class="ai-board" draggable-pieces spare-pieces drop-off-board="trash"></chess-board>
+                <svg id="ai-arrow" class="ai-arrow" viewBox="0 0 800 800" aria-hidden="true"><defs><marker id="ai-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker></defs><line id="ai-arrow-line" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="22" stroke-linecap="round" marker-end="url(#ai-ah)" opacity="0"/></svg>
+              </div>
+              <p id="ai-unsure" class="ai-unsure"></p>
+              <p id="ai-issue" class="ai-issue hidden" role="status"></p>
+              <div class="ai-v2-tools">
+                <button type="button" id="ai-flip" class="ai-ghost-btn" title="Use this if the picture showed the board from Black's side"><i class="fas fa-sync-alt"></i> Flip board</button>
+                <button type="button" id="ai-copy" class="ai-ghost-btn"><i class="far fa-copy"></i> Copy FEN</button>
+                <button type="button" id="ai-link" class="ai-ghost-btn"><i class="fas fa-link"></i> Share link</button>
+              </div>
+              <p class="ai-board-tip"><i class="fas fa-hand-pointer" aria-hidden="true"></i> <b>Something wrong?</b> Drag a piece to move it, drag one in from the row above or below the board, or drag it off the board to remove it. The best move updates by itself.</p>
             </div>
-            <p class="ai-board-tip"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Wrong piece? Drag it to fix, or drag it off the board to remove it. The best move updates by itself.</p>
-            <p id="ai-unsure" class="ai-unsure"></p>
-            <p id="ai-issue" class="ai-issue hidden" role="status"></p>
-            <div class="ai-row"><button type="button" id="ai-flip" class="ai-ghost-btn" title="If the picture showed the board from Black's side"><i class="fas fa-sync-alt"></i> Picture was from Black's side</button><button type="button" id="ai-again" class="ai-ghost-btn"><i class="fas fa-redo"></i> New image</button></div>
 
-            <details class="ai-more">
-              <summary><i class="fas fa-share-alt" aria-hidden="true"></i> FEN, board editor and sharing</summary>
-              <label class="ai-fen-l" for="ai-fen">FEN</label>
-              <div class="ai-fen-row"><input id="ai-fen" readonly spellcheck="false"><button type="button" id="ai-copy" class="ai-ghost-btn"><i class="far fa-copy"></i> Copy FEN</button></div>
-              <div class="ai-row"><a id="ai-editor" class="ai-ghost-btn" target="_blank" rel="noopener"><i class="fas fa-pen"></i> Lichess board editor</a><button type="button" id="ai-link" class="ai-ghost-btn"><i class="fas fa-link"></i> Copy link</button></div>
-            </details>
+            <div class="ai-v2-side">
+              <p id="ai-feedback" class="ai-feedback"><span>Did it read the position correctly?</span> <button type="button" id="ai-good">Yes</button> <button type="button" id="ai-bad">No</button></p>
+              <div id="ai-send" class="ai-send hidden">
+                <p><b>Help train ChessDepth AI.</b> Fix the board so it matches your picture, then send it. We receive only 64 small grey squares cut from the board and the corrected position, with no name or account details.</p>
+                <button type="button" id="ai-send-btn" class="ai-btn"><i class="fas fa-paper-plane"></i> Send the corrected position</button>
+                <p id="ai-send-msg" class="ai-send-msg" aria-live="polite"></p>
+              </div>
 
-            <p id="ai-feedback" class="ai-feedback"><span>Did it read the position correctly?</span> <button type="button" id="ai-good">Yes</button> <button type="button" id="ai-bad">No</button></p>
-            <div id="ai-send" class="ai-send hidden">
-              <p><b>Help train ChessDepth AI.</b> Fix the board above so it matches your image, then send it. We receive only 64 small grey squares cut from the board and the corrected position, with no name or account details.</p>
-              <button type="button" id="ai-send-btn" class="ai-btn"><i class="fas fa-paper-plane"></i> Send the corrected position</button>
-              <p id="ai-send-msg" class="ai-send-msg" aria-live="polite"></p>
+              <details class="ai-more ai-v2-src" id="ai-src-col" open>
+                <summary><i class="far fa-image" aria-hidden="true"></i> Your picture <span>· the green box is the board we found</span></summary>
+                <div class="ai-src-wrap"><canvas id="ai-src" class="ai-src"></canvas></div>
+                <div class="ai-row"><button type="button" id="ai-adjust" class="ai-ghost-btn"><i class="fas fa-crop-alt"></i> Wrong area? Draw the box</button></div>
+              </details>
+
+              <details class="ai-more">
+                <summary><i class="fas fa-code" aria-hidden="true"></i> FEN and board editor</summary>
+                <label class="ai-fen-l" for="ai-fen">FEN</label>
+                <div class="ai-fen-row"><input id="ai-fen" readonly spellcheck="false"></div>
+                <div class="ai-row"><a id="ai-editor" class="ai-ghost-btn" target="_blank" rel="noopener"><i class="fas fa-pen"></i> Open in Lichess board editor</a></div>
+              </details>
             </div>
-          </div>
-          <div class="ai-col ai-col-src" id="ai-src-col">
-            <p class="ai-col-h">Your image <span>· the green box is the board we found</span></p>
-            <div class="ai-src-wrap"><canvas id="ai-src" class="ai-src"></canvas></div>
-            <div class="ai-row"><button type="button" id="ai-adjust" class="ai-ghost-btn"><i class="fas fa-crop-alt"></i> Wrong area? Draw the box</button></div>
           </div>
         </div>
       </div>
-      <p class="ai-beta-note"><i class="fas fa-flask"></i> Beta v0.7: trained on hundreds of board and piece designs, book diagrams, phone photos of printed pages and wooden boards. Works best with clear, flat 2D boards. Photos of real boards are coming next.</p>
+
+      <nav class="ai-v2-jump" aria-label="On this page">
+        <a href="#how-it-works">How it works</a>
+        <a href="#ai-faq">Questions</a>
+        <a href="#report">Report a wrong read</a>
+      </nav>
+      <p class="ai-beta-note"><i class="fas fa-flask"></i> Beta v0.7: works best with clear, flat 2D boards (screenshots, book diagrams and photos of printed pages). Photos of real 3D boards are coming next.</p>
     </div>
   </section>
+  <script>
+  (function () {
+    var st = document.getElementById("ai-stepper"), work = document.getElementById("ai-work"), status = document.getElementById("ai-status"), bm = document.getElementById("ai-bm");
+    function upd() {
+      var t = status.textContent || "", step = 1;
+      if (!work.classList.contains("hidden")) step = /Step [12] of 3/.test(t) ? 2 : (bm.classList.contains("is-done") ? 4 : 3);
+      st.setAttribute("data-step", step);
+      st.querySelectorAll("li").forEach(function (li) { var n = +li.getAttribute("data-s"); li.className = n < step ? "is-done" : n === step ? "is-now" : ""; if (n === step) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); });
+    }
+    new MutationObserver(upd).observe(status, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(upd).observe(work, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(upd).observe(bm, { attributes: true, attributeFilter: ["class"] });
+    upd();
+  })();
+  </script>
   <script type="module" src="/assets/js/ai/app.js?v={{ site.time | date: "%s" }}"></script>
 
   <section class="max-w-6xl mx-auto px-4 py-16">
@@ -119,7 +159,7 @@ faq:
       <div class="ai-feature"><i class="fas fa-code"></i><h3>The FEN</h3><p>The position in standard notation, ready to copy into Lichess, Chess.com or any chess program.</p></div>
       <div class="ai-feature"><i class="fas fa-microscope"></i><h3>The best move</h3><p>Stockfish's best move appears by itself, with an arrow on the board and who is better. Open Lichess to go deeper.</p></div>
     </div>
-    <p class="ai-fen-example">Example FEN for the position above: <code>{{ "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6" }}</code></p>
+    <p class="ai-fen-example">Example FEN: <code>{{ "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6" }}</code></p>
   </section>
 
   <section id="how-it-works" class="ai-band">
@@ -143,13 +183,13 @@ faq:
     <div class="ai-note"><h3>Made for coaches and students</h3><p>Turn positions from books, worksheets and games into boards you can study, share and practise from.</p></div>
   </section>
 
-  <div class="cd-faq-section max-w-4xl mx-auto px-4 pb-12">{% include faq.html title="ChessDepth AI: frequently asked questions" %}</div>
+  <div id="ai-faq" class="cd-faq-section max-w-4xl mx-auto px-4 pb-12">{% include faq.html title="ChessDepth AI: frequently asked questions" %}</div>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","@id":"{{ '/ai/' | absolute_url }}#app","name":"ChessDepth AI","alternateName":["ChessDepth AI best move finder","Chess screenshot to FEN"],"url":"{{ '/ai/' | absolute_url }}","description":{{ page.description | jsonify }},"applicationCategory":"GameApplication","applicationSubCategory":"Chess analysis","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"0.7 (beta)","image":"{{ '/assets/images/og-ai.jpg' | absolute_url }}","featureList":["Reads chess positions from screenshots, book diagrams and photos of printed boards","Shows Stockfish's best move automatically, with an evaluation and the main line","Board editor to fix any piece","FEN export and one-click Lichess analysis","Runs in the browser; images are not uploaded"],"publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en"}
   </script>
 
-  <section class="px-4 pb-8">
+  <section class="px-4 pb-8" id="report">
     <div class="max-w-4xl mx-auto ai-cta">
       <h2>Found a position it read wrongly?</h2>
       <p>Tap "No" under the result, fix the board and send us the corrected position, or send the image on WhatsApp. Every example helps us train a better model.</p>
