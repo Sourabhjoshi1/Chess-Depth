@@ -258,7 +258,7 @@ html.dark .ai-hero .ai-brand { color: #fff; } html.dark .ai-hero .ai-tag { color
 .ai-v2-hero .ai-lead { font-size: clamp(1rem, 1.3vw, 1.15rem); margin-top: .9rem; line-height: 1.6; }
 .ai-tool-wrap.ai-v2 { padding-top: 0; }
 .ai-tool-wrap.ai-v2 > div { margin-top: -4.25rem; position: relative; }
-.ai-v2-card { background: #fff; border-radius: 1.1rem; box-shadow: 0 18px 40px -18px rgba(30,27,75,.45); padding: 1.1rem 1.25rem 1.4rem; }
+.ai-v2-card { scroll-margin-top: 92px; background: #fff; border-radius: 1.1rem; box-shadow: 0 18px 40px -18px rgba(30,27,75,.45); padding: 1.1rem 1.25rem 1.4rem; }
 .ai-v2 .ai-drop { box-shadow: none; padding: 1.75rem 1.25rem 1.5rem; }
 
 /* stepper */
