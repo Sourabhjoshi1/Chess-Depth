@@ -1,5 +1,6 @@
 ---
 title: "Rook Endgames You Must Know: The Lucena and Philidor Positions"
+seo_title: "Rook Endgames: The Lucena and Philidor Positions"
 description: "Rook endgames are the most common endgames in chess. These two positions show how to win with an extra pawn, and how to draw without one."
 category: Endgames
 level: Intermediate to Advanced
