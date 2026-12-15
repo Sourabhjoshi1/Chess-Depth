@@ -287,7 +287,7 @@ html.dark .ai-hero .ai-brand { color: #fff; } html.dark .ai-hero .ai-tag { color
 .ai-v2-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .9rem; }
 .ai-v2-bar .ai-status-line { margin: 0; font-size: .92rem; }
 .ai-btn-sm { padding: .5rem .9rem; font-size: .88rem; white-space: nowrap; }
-.ai-v2-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-areas: "board bm" "board side"; gap: 1rem 1.75rem; align-items: start; }
+.ai-v2-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-areas: "board bm" "board side"; grid-template-rows: auto 1fr; gap: 1rem 1.75rem; align-items: start; }
 .ai-v2-bm { grid-area: bm; margin-bottom: 0; }
 .ai-v2-board { grid-area: board; }
 .ai-v2-side { grid-area: side; display: flex; flex-direction: column; gap: .75rem; }

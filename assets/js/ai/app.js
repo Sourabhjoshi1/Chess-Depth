@@ -31,7 +31,7 @@ document.addEventListener("paste", (e) => {
   if (it) { e.preventDefault(); readFile(it.getAsFile(), "paste"); }
 });
 document.querySelectorAll("[data-example]").forEach((b) => b.addEventListener("click", () => loadUrl(b.dataset.example, "example")));
-ui.again.addEventListener("click", () => { runId++; history.replaceState(null, "", location.pathname); ui.work.classList.add("hidden"); ui.drop.classList.remove("hidden"); ui.drop.scrollIntoView({ block: "center", behavior: "smooth" }); });
+ui.again.addEventListener("click", () => { runId++; history.replaceState(null, "", location.pathname); ui.work.classList.add("hidden"); ui.drop.classList.remove("hidden"); (ui.drop.closest(".ai-v2-card") || ui.drop).scrollIntoView({ block: "start", behavior: "smooth" }); });
 
 function readFile(f, how) {
   if (!f || !f.type.startsWith("image/")) return say("Please choose an image file (PNG, JPG or WebP).", "bad");
@@ -51,7 +51,7 @@ async function run(manualBox) {
   ui.drop.classList.add("hidden"); ui.work.classList.remove("hidden"); ui.srcCol.classList.remove("hidden"); edited = false; ui.fb.classList.remove("hidden");
   ui.good.disabled = false; ui.bad.disabled = false; ui.fb.querySelector("span").textContent = "Did it read the position correctly?";
   ui.send.classList.add("hidden"); clearMarks(); bmState("idle", "Reading the board first…");
-  ui.work.scrollIntoView({ block: "start", behavior: "smooth" });
+  (ui.work.closest(".ai-v2-card") || ui.work).scrollIntoView({ block: "start", behavior: "smooth" });
   say("Step 1 of 3 · Finding the board…");
   await new Promise((r) => setTimeout(r, 20));
   // work on a copy at most 900px wide for detection
