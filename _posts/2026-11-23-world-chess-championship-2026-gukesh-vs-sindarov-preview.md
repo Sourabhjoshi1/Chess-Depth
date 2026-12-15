@@ -1,5 +1,7 @@
 ---
 title: "World Chess Championship 2026: Gukesh vs Sindarov, the Complete Preview"
+seo_description: "Gukesh vs Sindarov in Geneva: how both got here, the format and prize fund, their head-to-head record, and what Carlsen, Caruana and Kasparov predict."
+seo_title: "World Chess Championship 2026 Preview: Gukesh vs Sindarov"
 headline: "Gukesh vs Sindarov: The Complete World Championship 2026 Preview"
 crumb: "World Championship 2026 preview"
 description: "Everything about the 2026 World Chess Championship in Geneva: Gukesh D vs Javokhir Sindarov, how both players got here, the format and prize fund, the head-to-head record, what Carlsen, Caruana, Kasparov, Nakamura and others predict, and ChessDepth's own view."

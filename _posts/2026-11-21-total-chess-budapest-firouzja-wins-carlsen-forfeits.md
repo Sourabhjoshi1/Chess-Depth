@@ -1,5 +1,7 @@
 ---
 title: "Total Chess Budapest: Firouzja Wins the Pilot, and Carlsen's Forfeits Start a Debate"
+seo_description: "Firouzja won the first Total Chess World Championship Tour event after an Armageddon against Giri. Results, the format, India's players and the forfeits."
+seo_title: "Total Chess Budapest: Firouzja Wins, Carlsen's Forfeits"
 headline: "Firouzja Wins Total Chess Budapest, Carlsen's Forfeits Start a Debate"
 crumb: "Total Chess Budapest 2026: Results and the Carlsen Forfeits"
 description: "Alireza Firouzja won the first Total Chess World Championship Tour event in Budapest after an Armageddon against Anish Giri. Full results, how the format works, how the Indian players did, and why Magnus Carlsen's forfeits split the chess world."

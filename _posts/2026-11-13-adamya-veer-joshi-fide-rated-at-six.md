@@ -1,5 +1,7 @@
 ---
 title: "Six-Year-Old Adamya Veer Joshi Earns a FIDE Rating of 1586, One of the Youngest in Rajasthan"
+seo_description: "ChessDepth student Adamya Veer Joshi of Kota, aged 6, is one of Rajasthan's youngest FIDE-rated players: 1586 in rapid at the Kota International Open."
+seo_title: "Adamya Veer Joshi, 6, Earns a FIDE Rating of 1586"
 description: "ChessDepth student Adamya Veer Joshi of Kota, aged 6, is one of the youngest players in Rajasthan to get a FIDE rating: 1586 in rapid, earned at the 1st Kota International Open, after a Top-10 finish in the Under-9 section of the MRG Chess Cup in Jaipur."
 category: News
 level: All levels

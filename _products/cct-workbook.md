@@ -2,7 +2,7 @@
 title: Checks, Captures and Threats Workbook (Free)
 stages: "beginner club"
 image: "/assets/images/shop/cct-workbook.jpg"
-seo_title: "Checks, Captures and Threats (CCT) Chess Workbook: Free PDF | ChessDepth"
+seo_title: "Checks, Captures and Threats Workbook: Free PDF"
 category: puzzles
 order: 2
 level: Beginners to club players

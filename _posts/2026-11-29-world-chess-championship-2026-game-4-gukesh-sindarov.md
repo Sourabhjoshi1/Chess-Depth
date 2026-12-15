@@ -1,5 +1,7 @@
 ---
 title: "World Championship 2026 Game 4: Gukesh's 9.Qb1 Idea, Sindarov Holds, Score 2–2"
+seo_description: "Gukesh vs Sindarov, Game 4: a 34-move Petroff draw with Gukesh's 5.Be2 and 9.Qb1 surprises and the 9...O-O trap. The critical moments explained."
+seo_title: "WCC 2026 Game 4: Gukesh's 9.Qb1 Idea, Score 2–2"
 headline: "Game 4: Gukesh Surprises, Sindarov Holds"
 crumb: "World Championship 2026, Game 4"
 description: "Game 4 of the 2026 World Chess Championship, Gukesh vs Sindarov, was a 34-move draw in the Petroff. Gukesh's 5.Be2 and 9.Qb1 surprises, the 9...O-O trap, three critical moments checked with Stockfish, and what it means for the match."

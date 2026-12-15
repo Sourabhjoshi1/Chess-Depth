@@ -1,8 +1,9 @@
 ---
 title: "Beginner's Complete Pack (Free)"
+seo_description: "A thinking routine that stops blunders, opening principles, mating patterns, forks, pins and pawn endgames: 60 exercises and a 4-week plan. Free PDF."
 stages: "beginner"
 image: "/assets/images/shop/beginners-complete-pack.jpg"
-seo_title: "Free Chess Workbook for Beginners: Tactics, Openings and Endgames (PDF) | ChessDepth"
+seo_title: "Free Chess Workbook for Beginners: Tactics and Openings"
 category: worksheets
 order: -1
 level: Knows the rules · roughly 400–1100 rating

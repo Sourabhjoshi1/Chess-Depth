@@ -1,8 +1,9 @@
 ---
 title: "The Young Chess Mind: Psychology of Young Chess Players (Free)"
+seo_description: "How young players think at the board, with simple tools for losses, tournament nerves, focus, motivation, online tilt and burnout. Free PDF guide."
 stages: "new beginner club tournament"
 image: "/assets/images/shop/young-chess-mind.jpg"
-seo_title: "Psychology of Young Chess Players: Nerves, Losing and Focus, Free Guide (PDF) | ChessDepth"
+seo_title: "Psychology of Young Chess Players: Free Parent Guide"
 category: "guides"
 order: 0
 level: "Students aged 6 to 16, parents and coaches"

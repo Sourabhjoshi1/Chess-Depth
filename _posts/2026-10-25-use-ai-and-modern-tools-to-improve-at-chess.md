@@ -1,5 +1,6 @@
 ---
 title: "How to Use AI and Modern Tools to Improve at Chess Faster"
+seo_description: "Engines, game reviews, AI chatbots and puzzle trainers can speed up your chess progress or slow it down. How to use each one well, with a weekly plan."
 description: "Engines, game reviews, human-like AI, chatbots and puzzle trainers can speed up your progress, or slow it down. Here is how to use each one the right way, with a simple weekly plan."
 category: Training
 level: All levels

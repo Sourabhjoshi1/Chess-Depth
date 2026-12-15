@@ -1,5 +1,7 @@
 ---
 title: "Introducing ChessDepth AI: Turn Any Chess Screenshot into a Board"
+seo_description: "ChessDepth AI turns a screenshot or book diagram into a board you can edit and analyse, with the FEN and the best move. How to use it and how it works."
+seo_title: "Introducing ChessDepth AI: Chess Screenshot to Board"
 description: "ChessDepth AI is free and in beta. Drop in a screenshot or a book diagram and get a board you can edit, the FEN, and a one-click Lichess analysis. Here is how to use it, how it works and what comes next."
 category: Training
 level: All levels

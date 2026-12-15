@@ -1,5 +1,7 @@
 ---
 title: "Revaan Ranjan, 8, Wins a Golden Ticket to the London Junior Chess Championships Finals"
+seo_description: "ChessDepth student Revaan Ranjan, 8, scored 3.5/6 at the Ealing qualifier and earned a place in the London Junior Chess Championships Under-10 Finals."
+seo_title: "Revaan Ranjan, 8, Qualifies for the LJCC Finals in London"
 headline: "Revaan Ranjan Qualifies for the London Junior Chess Championships Finals"
 crumb: "Revaan Qualifies for the LJCC Finals"
 description: "ChessDepth student Revaan Ranjan, aged 8, scored 3.5 points from 6 games at the Ealing LJCC Qualifier in London on 14 November 2026 and qualified for the Under-10 Minor Finals of the London Junior Chess Championships in December."

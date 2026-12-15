@@ -1,8 +1,9 @@
 ---
 title: "ChessDepth's Opening Principles Guidebook (Free)"
+seo_description: "The rules for the first ten moves: control the centre, develop and castle early. Common mistakes, three traps, a model opening, a checklist and a quiz."
 stages: "new beginner club"
 image: "/assets/images/shop/opening-principles.jpg"
-seo_title: "Chess Opening Principles for Beginners: Centre, Development, Castling, Free Guide (PDF) | ChessDepth"
+seo_title: "Chess Opening Principles for Beginners: Free PDF Guide"
 category: "guides"
 order: 0
 level: "Beginners and improving players up to about 1400"

@@ -1,8 +1,9 @@
 ---
 title: "A Parent's Guide to Chess and Tournaments (Free)"
+seo_description: "Everything a chess parent needs: choosing a coach, FIDE and online ratings, tournament types, tournament-day tips, key rules and a home practice plan."
 stages: "new beginner club tournament"
 image: "/assets/images/shop/parents-guide.jpg"
-seo_title: "Parent's Guide to Chess Tournaments, Ratings and Coaches: Free (PDF) | ChessDepth"
+seo_title: "Parent's Guide to Chess Tournaments and Ratings: Free"
 category: "guides"
 order: 0
 level: "Parents of young players"

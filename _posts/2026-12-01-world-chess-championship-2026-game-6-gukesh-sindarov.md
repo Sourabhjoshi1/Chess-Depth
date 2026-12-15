@@ -1,5 +1,7 @@
 ---
 title: "World Championship 2026 Game 6: Sindarov Wins Again with Black, Leads 4–2"
+seo_description: "Sindarov beat Gukesh with Black in 25 moves: an exchange sacrifice, a clock crisis and two knights against the white king. The critical moments explained."
+seo_title: "WCC 2026 Game 6: Sindarov Wins Again with Black, Leads 4–2"
 headline: "Game 6: Sindarov Wins Again"
 crumb: "World Championship 2026, Game 6"
 description: "Game 6 of the 2026 World Chess Championship: Sindarov beat Gukesh with Black in only 25 moves to lead 4–2. An exchange sacrifice, a clock crisis and two knights against the white king. Three critical moments checked with Stockfish."

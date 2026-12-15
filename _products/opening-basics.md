@@ -1,8 +1,9 @@
 ---
 title: "Opening Basics: Every Major Opening from Both Sides (Free)"
+seo_description: "The basics of 21 major chess openings, each explained for both sides: the main moves, a diagram, the ideas for White and Black, and a trap to know."
 stages: "beginner club"
 image: "/assets/images/shop/opening-basics.jpg"
-seo_title: "Chess Openings for Beginners: 21 Openings Explained Free (PDF) | ChessDepth"
+seo_title: "Chess Openings for Beginners: 21 Openings, Free PDF"
 category: "openings"
 order: 0
 level: "All levels · beginners to club players"

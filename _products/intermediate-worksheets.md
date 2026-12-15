@@ -1,8 +1,9 @@
 ---
 title: Intermediate Worksheets (Free)
+seo_description: "The Level 2 lessons from our classes: the CCT thinking method, double attacks, pins, zwischenzug, desperados and half-open files, with 18 puzzles."
 stages: "beginner club"
 image: "/assets/images/shop/intermediate-worksheets.jpg"
-seo_title: "Free Intermediate Chess Worksheets: Forks, Pins and CCT (PDF) | ChessDepth"
+seo_title: "Free Intermediate Chess Worksheets: Forks and Pins"
 category: worksheets
 order: 2
 level: Level 2 · 900–1500 rating

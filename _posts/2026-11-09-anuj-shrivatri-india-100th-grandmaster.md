@@ -1,5 +1,6 @@
 ---
 title: "Anuj Shrivatri Becomes India's 100th Grandmaster, and Madhya Pradesh's First"
+seo_title: "Anuj Shrivatri: India's 100th Grandmaster, MP's First"
 description: "Bhopal's Anuj Shrivatri won the ASEAN Plus Championship on Diwali to become India's 100th chess Grandmaster and the first from Madhya Pradesh."
 category: News
 level: All levels

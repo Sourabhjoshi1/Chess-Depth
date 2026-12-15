@@ -1,8 +1,9 @@
 ---
 title: "Chess from Zero: Absolute Beginner's Pack (Free)"
+seo_description: "Everything a complete beginner needs: the board, how each piece moves, check and checkmate, castling, first checkmates and 62 exercises. Free PDF."
 stages: "new"
 image: "/assets/images/shop/chess-from-zero.jpg"
-seo_title: "Chess from Zero: Free Chess Workbook for Absolute Beginners (PDF) | ChessDepth"
+seo_title: "Chess from Zero: Free Workbook for Absolute Beginners"
 category: worksheets
 order: -2
 level: Complete beginners · no rating needed

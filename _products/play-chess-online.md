@@ -1,8 +1,9 @@
 ---
 title: "How to Play Chess Online: A Safe and Smart Start (Free)"
+seo_description: "Choose a site, set up a safe account, pick a time control and learn from online games: Chess.com, Lichess, ChessKid, ratings and safety for children."
 stages: "new beginner club"
 image: "/assets/images/shop/play-chess-online.jpg"
-seo_title: "How to Play Chess Online: Chess.com, Lichess, Ratings and Safety, Free Guide (PDF) | ChessDepth"
+seo_title: "How to Play Chess Online Safely: Free PDF Guide"
 category: "guides"
 order: 0
 level: "Beginners to club players, and parents"

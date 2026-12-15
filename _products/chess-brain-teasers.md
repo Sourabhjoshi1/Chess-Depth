@@ -1,8 +1,9 @@
 ---
 title: "Chess Brain Teasers: 25 Puzzles Beyond the Game"
+seo_description: "Knight's tours, the eight queens, peaceful pieces and record-breaking games: 25 logic puzzles on the chessboard, from warm-ups to real challenges."
 stages: "beginner club tournament"
 image: "/assets/images/shop/chess-brain-teasers.jpg"
-seo_title: "Chess Brain Teasers: Knight's Tours, Eight Queens and Logic Puzzles (PDF) | ChessDepth"
+seo_title: "Chess Brain Teasers: Knight's Tours and Logic Puzzles"
 category: "puzzles"
 order: 5
 level: "Curious players aged 8 and up · any rating"

@@ -1,5 +1,7 @@
 ---
 title: "How to Play Blindfold Chess: Step-by-Step Visualization Guide"
+seo_description: "Train chess visualization with blindfold chess: a six-step method from learning the squares to full blindfold games, a 4-week plan and free drills."
+seo_title: "How to Play Blindfold Chess: Step-by-Step Guide"
 headline: "How to Play Blindfold Chess, Step by Step"
 description: "Blindfold chess trains chess visualization like nothing else. A six-step method from learning the squares to full blindfold games, with a 4-week plan and free drills."
 category: Training

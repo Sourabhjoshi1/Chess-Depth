@@ -2,7 +2,7 @@
 title: "Essential Endgames Workbook"
 stages: "club tournament"
 image: "/assets/images/shop/endgame-workbook.jpg"
-seo_title: "Essential Chess Endgames Workbook with Exercises (PDF) | ChessDepth"
+seo_title: "Essential Chess Endgames Workbook with Exercises"
 category: "puzzles"
 order: 4
 level: "Club players, roughly 1000–1800"

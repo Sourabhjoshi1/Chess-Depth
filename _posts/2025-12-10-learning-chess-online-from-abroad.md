@@ -1,5 +1,7 @@
 ---
 title: "Learning Chess Online from Abroad: A Guide for Families Across Time Zones"
+seo_description: "How families in the USA, UK, Gulf and Singapore learn chess online with a coach abroad: class times across time zones, choosing a coach, and practice."
+seo_title: "Learning Chess Online from Abroad: A Family Guide"
 headline: "Learning Chess Online from Abroad"
 crumb: "Learning Chess Online from Abroad"
 description: "How families in the USA, UK, Europe, the Gulf and Singapore can learn chess online with a coach in another country: finding a class time across time zones, choosing a coach, setting up at home and keeping up practice."

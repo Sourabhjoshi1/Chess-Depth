@@ -1,8 +1,9 @@
 ---
 title: "Understanding Pawn Structures (Free)"
+seo_description: "How pawns decide your plans: passed, isolated, doubled and backward pawns, chains and holes, plus 11 classic structures with plans for both sides."
 stages: "club tournament"
 image: "/assets/images/shop/pawn-structures.jpg"
-seo_title: "Chess Pawn Structures Explained: Free Guide (PDF) | ChessDepth"
+seo_title: "Chess Pawn Structures Explained: Free PDF Guide"
 category: "openings"
 order: 1
 level: "Improving players · roughly 800 to 1800"

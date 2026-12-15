@@ -1,5 +1,7 @@
 ---
 title: "Why Study the Chess Classics? Great Players of the Past, Their Styles and Famous Positions"
+seo_description: "Why old master games still make you stronger: the greats from Philidor to Fischer, India's Sultan Khan and Anand, four famous positions and a study plan."
+seo_title: "Why Study Classic Chess Games? Great Players and Positions"
 headline: "Why Study the Chess Classics?"
 crumb: "Why Study the Chess Classics?"
 description: "Why old master games still make you stronger today: the great players from Philidor to Fischer, India's legends Mir Sultan Khan and Viswanathan Anand, four famous positions to solve, and a simple way to study classic games."

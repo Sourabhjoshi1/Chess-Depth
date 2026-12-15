@@ -1,8 +1,9 @@
 ---
 title: "Tournament Ready: The Chess Player's Toolkit (Free)"
+seo_description: "Everything for your next tournament: checklists, a move routine, clock management, key rules, tiebreaks, preparation and review sheets, score sheets."
 stages: "beginner club tournament"
 image: "/assets/images/shop/tournament-toolkit.jpg"
-seo_title: "Chess Tournament Checklist, Rules and Score Sheets: Free Toolkit (PDF) | ChessDepth"
+seo_title: "Chess Tournament Checklist and Score Sheets: Free PDF"
 category: "plans"
 order: 0
 level: "Every level · players and parents"

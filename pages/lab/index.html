@@ -1,5 +1,6 @@
 ---
 title: "Chess Lab: Tactics, Openings & Progress | ChessDepth"
+seo_description: "Free online chess training: a daily plan, tactics trainer, play vs computer with review, opening courses, an endgame trainer and progress reports."
 description: "The ChessDepth Chess Lab: online chess training with a daily training plan, a tactics trainer, play vs computer with game review, Depth Dive and Depth Sprint, opening courses, an endgame trainer and progress reports."
 permalink: /lab/
 page_css: lab
@@ -143,3 +144,7 @@ crumb: Chess Lab
   <details><summary>Is my child's information safe?</summary><p>We only store the name and email from Google sign-in and your Lab progress. The leaderboard shows first names only. See our <a href="/privacy/">privacy policy</a>.</p></details>
 </section>
 <script type="module" src="/assets/js/lab/lab-home.js?v={{ site.time | date: "%s" }}"></script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ChessDepth Chess Lab","url":"{{ '/lab/' | absolute_url }}","description":{{ page.description | jsonify }},"applicationCategory":"EducationalApplication","applicationSubCategory":"Chess training","operatingSystem":"Any (runs in a web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Daily training plan","Tactics trainer with puzzle rating","Play against the computer at eight levels with game review","Opening courses","Endgame trainer","Positional chess course","Coordinates trainer","Progress reports"],"publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en"}
+</script>

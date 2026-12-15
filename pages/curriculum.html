@@ -1,5 +1,7 @@
 ---
 title: "Chess Curriculum: Every Session, Beginner to Elite | ChessDepth Academy"
+seo_description: "The full ChessDepth chess curriculum: nine levels from Beginner I (0–600) to Elite (2000+), every session listed, with free syllabus PDFs to download."
+seo_title: "Chess Curriculum, Beginner to Elite | ChessDepth Academy"
 crumb: "Curriculum"
 description: "The full ChessDepth Academy chess curriculum: nine levels from Beginner I (0 to 600) to Elite (2000+). Every session from Beginner I to Elite, with free syllabus PDFs, theory books, practice files and tests."
 permalink: /curriculum/
@@ -139,3 +141,7 @@ faq:
     </div>
   </div>
 </section>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"ChessDepth Academy chess curriculum","numberOfItems":{{ site.data.syllabus.size }},"itemListElement":[{% for kv in site.data.syllabus %}{% assign lv = kv[1] %}{% assign hrs = lv.sessions | times: 1 %}{"@type":"ListItem","position":{{ forloop.index }},"item":{"@type":"Course","name":{{ kv[0] | prepend: "ChessDepth " | append: " chess course" | jsonify }},"description":{{ lv.goal | strip_html | jsonify }},"url":"{{ '/curriculum/' | absolute_url }}","provider":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en","numberOfCredits":{{ hrs }},"educationalLevel":{{ kv[0] | jsonify }},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT{{ hrs }}H"},"offers":{"@type":"Offer","category":"Paid","price":"2999","priceCurrency":"INR"}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>

@@ -1,5 +1,7 @@
 ---
 title: "Teaching Chess Is Harder Than It Looks: Why Every Lesson Is an Optimisation Problem"
+seo_description: "An engineer and chess coach on why a good lesson balances understanding, confidence, results and fun, with two positions and tips for parents and coaches."
+seo_title: "Why Every Chess Lesson Is an Optimisation Problem"
 headline: "Teaching Chess Is Harder Than It Looks"
 crumb: "Why Every Chess Lesson Is an Optimisation Problem"
 description: "An engineer and chess coach explains why a good chess lesson balances many competing goals at once: understanding, confidence, results and enjoyment. With two positions that show the trade-off, and takeaways for students, parents and coaches."

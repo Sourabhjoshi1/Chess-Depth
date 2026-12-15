@@ -1,5 +1,7 @@
 ---
 title: "World Championship 2026 Game 10: Gukesh's Real Chance, and the Quiet Move Only an Engine Found, 6–4"
+seo_description: "Gukesh sacrificed the exchange and had real chances in Game 10, but missed the quiet 25.a4. A perpetual check after 43 moves left Sindarov 6–4 up."
+seo_title: "WCC 2026 Game 10: Gukesh's Chance and the Missed 25.a4"
 headline: "Game 10: The Quiet Move Gukesh Missed"
 crumb: "World Championship 2026, Game 10"
 description: "Game 10 of the 2026 World Chess Championship: Gukesh sacrificed the exchange, got real chances after Sindarov's slow 23...Qe5, but missed the engine move 25.a4. The game ended in a perpetual check after 43 moves. Sindarov leads 6–4. Critical moments checked with Stockfish."

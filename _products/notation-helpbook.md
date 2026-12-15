@@ -1,8 +1,9 @@
 ---
 title: "ChessDepth's Notation Helpbook (Free)"
+seo_description: "Learn to read and write chess moves: squares, piece letters, captures, checks, castling, promotion and score sheets, with exercises and answers."
 stages: "new beginner"
 image: "/assets/images/shop/notation-helpbook.jpg"
-seo_title: "Chess Notation for Beginners: Read and Write Chess Moves, Free Helpbook (PDF) | ChessDepth"
+seo_title: "Chess Notation for Beginners: Free Helpbook (PDF)"
 category: "guides"
 order: 0
 level: "Beginners and young players"

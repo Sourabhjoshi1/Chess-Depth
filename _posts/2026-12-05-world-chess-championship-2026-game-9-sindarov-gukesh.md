@@ -1,5 +1,7 @@
 ---
 title: "World Championship 2026 Game 9: Gukesh Escapes After Sindarov Misses a Big Chance, 5½–3½"
+seo_description: "Sindarov was close to a 3-point lead but played 32.e5?? in time trouble, and Game 9 ended in a 41-move draw. He leads Gukesh 5½–3½. Key moments."
+seo_title: "WCC 2026 Game 9: Gukesh Escapes as Sindarov Misses a Win"
 headline: "Game 9: Gukesh Escapes"
 crumb: "World Championship 2026, Game 9"
 description: "Game 9 of the 2026 World Chess Championship: Sindarov was close to +3 against Gukesh, then played 32.e5?? in a time scramble and the game ended in a draw after 41 moves. He leads 5½–3½. Three critical moments checked with Stockfish."

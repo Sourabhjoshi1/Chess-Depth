@@ -1,5 +1,7 @@
 ---
 title: "World Championship 2026 Game 5: Sindarov Wins the First Game, Leads 3–2"
+seo_description: "Sindarov beat Gukesh in 47 moves to lead the 2026 World Championship 3–2. How one queen move, 31...Qd2?, turned an equal game into a lost rook endgame."
+seo_title: "WCC 2026 Game 5: Sindarov Wins the First Game, Leads 3–2"
 headline: "Game 5: Sindarov Strikes First"
 crumb: "World Championship 2026, Game 5"
 description: "Game 5 of the 2026 World Chess Championship: Sindarov beat Gukesh in 47 moves to lead 3–2. One queen move, 31...Qd2?, turned an equal position into a lost rook endgame. Three critical moments checked with Stockfish, the clock battle, and lessons for students."

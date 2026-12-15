@@ -1,8 +1,9 @@
 ---
 title: Foundation Worksheets (Free)
+seo_description: "The Level 1 lessons from our classes: notation, castling and special moves, attack and defence, checkmate and the back rank, with 24 puzzles and answers."
 stages: "new beginner"
 image: "/assets/images/shop/foundation-worksheets.jpg"
-seo_title: "Free Chess Worksheets for Kids and Beginners (PDF) | ChessDepth"
+seo_title: "Free Chess Worksheets for Kids and Beginners (PDF)"
 category: worksheets
 order: 1
 level: Level 1 · 0–1100 rating

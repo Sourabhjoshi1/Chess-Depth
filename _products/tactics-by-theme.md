@@ -2,7 +2,7 @@
 title: "150 Tactics by Theme"
 stages: "club"
 image: "/assets/images/shop/tactics-by-theme.jpg"
-seo_title: "150 Chess Tactics Puzzles by Theme with Solutions (PDF) | ChessDepth"
+seo_title: "150 Chess Tactics Puzzles by Theme with Solutions"
 category: "puzzles"
 order: 3
 level: "Club players, roughly 1000–1800"

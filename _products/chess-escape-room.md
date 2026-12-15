@@ -2,7 +2,7 @@
 title: "Chess Escape Room: The Mystery of the Missing Crown"
 stages: "new beginner"
 image: "/assets/images/shop/chess-escape-room.jpg"
-seo_title: "Chess Escape Room for Kids: Printable Puzzle Adventure (PDF) | ChessDepth"
+seo_title: "Chess Escape Room for Kids: Printable Puzzles (PDF)"
 category: "puzzles"
 order: 0
 level: "Children aged 7 to 12 who know how the pieces move"
