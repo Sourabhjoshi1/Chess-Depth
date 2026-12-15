@@ -330,3 +330,67 @@ html.dark .ai-stepper li + li::before { background: #334155; }
 html.dark .ai-examples button { background: rgba(99,102,241,.15); border-color: #3730a3; color: #c7d2fe; }
 html.dark .ai-drop-sub, html.dark .ai-examples, html.dark .ai-v2-src summary span { color: #a8b3c4; }
 html.dark .ai-v2-jump a { color: #a5b4fc; }
+
+/* ---------- Set up tools + Analyse mode (Dec 2026) ---------- */
+#ai-board::part(spare-pieces) { display: none; }
+#ai-setup-ui.hidden, #ai-play-ui.hidden, .ai-apanel.hidden, .ai-v2-bm.hidden { display: none; }
+.ai-modes { display: flex; max-width: 520px; margin: 0 auto .7rem; border: 1px solid #c7d2fe; border-radius: .7rem; overflow: hidden; background: #fff; }
+.ai-modes button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .6rem .5rem; font-weight: 700; font-size: .92rem; color: #4338ca; background: transparent; border: 0; cursor: pointer; }
+.ai-modes button + button { border-left: 1px solid #c7d2fe; }
+.ai-modes button[aria-pressed="true"] { background: #4f46e5; color: #fff; }
+.ai-modes button:focus-visible, .ai-palette button:focus-visible, .ai-lines button:focus-visible, .ai-moves button:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+
+.ai-palette { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .5rem; max-width: 520px; margin: 0 auto .35rem; padding: .4rem; background: #f3f4f6; border-radius: .7rem; }
+.ai-pal-group { display: inline-flex; gap: 2px; background: #fff; border-radius: .5rem; padding: 2px; }
+.ai-palette button { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-width: 2.35rem; height: 2.35rem; padding: 0 .3rem; border-radius: .4rem; border: 2px solid transparent; background: #fff; color: #374151; cursor: pointer; font-weight: 700; font-size: .85rem; }
+.ai-palette button svg { width: 1.9rem; height: 1.9rem; }
+.ai-palette button:hover { background: #eef2ff; }
+.ai-palette button[aria-pressed="true"] { border-color: #4f46e5; background: #e0e7ff; }
+.ai-pal-hand { padding: 0 .65rem !important; }
+.ai-pal-hint { display: none; text-align: center; font-size: .82rem; color: #4338ca; margin: 0 0 .4rem; }
+#ai-board.ai-placing ~ * { }
+#ai-setup-ui:has(#ai-board.ai-placing) .ai-pal-hint { display: block; }
+#ai-board.ai-placing, #ai-board.ai-placing::part(square), #ai-board.ai-placing::part(piece) { cursor: copy; }
+#ai-board[data-tool="erase"], #ai-board[data-tool="erase"]::part(square), #ai-board[data-tool="erase"]::part(piece) { cursor: not-allowed; }
+
+.ai-go-play { display: flex; width: 100%; align-items: center; justify-content: center; gap: .45rem; margin-top: .7rem; padding: .55rem; border-radius: .55rem; border: 1px dashed #16a34a; background: #fff; color: #15803d; font-weight: 700; font-size: .9rem; cursor: pointer; }
+.ai-go-play:hover { background: #dcfce7; }
+
+.ai-anav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .75rem; }
+.ai-anav .ai-ghost-btn { min-width: 2.6rem; justify-content: center; }
+.ai-anav .ai-ghost-btn:disabled { opacity: .4; cursor: default; }
+
+.ai-apanel { border-color: #6366f1; background: #eef2ff; }
+.ai-apanel .ai-bm-label { color: #4338ca; }
+.ai-apanel .ai-bm-eval { font-size: 1.05rem; }
+.ai-lines-h { font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #4b5563; margin: .9rem 0 .35rem; }
+.ai-lines-h small { text-transform: none; letter-spacing: 0; font-weight: 500; color: #6b7280; margin-left: .3rem; }
+.ai-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; transition: opacity .2s; }
+.ai-lines.is-busy { opacity: .45; }
+.ai-lines button { display: flex; width: 100%; align-items: baseline; gap: .6rem; text-align: left; background: #fff; border: 1px solid #e0e7ff; border-radius: .5rem; padding: .45rem .6rem; cursor: pointer; font-size: .88rem; color: #374151; }
+.ai-lines button:hover { border-color: #6366f1; background: #f5f7ff; }
+.ai-lev { flex: none; min-width: 3.2rem; font-weight: 800; color: #111827; font-variant-numeric: tabular-nums; }
+.ai-lsan { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ai-lsan b { color: #15803d; }
+.ai-moves { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .2rem; max-height: 8.5rem; overflow-y: auto; background: #fff; border: 1px solid #e0e7ff; border-radius: .5rem; padding: .5rem .6rem; font-size: .9rem; }
+.ai-moves .ai-mn { color: #9ca3af; font-size: .8rem; margin-left: .25rem; }
+.ai-moves button { border: 0; background: transparent; padding: .1rem .3rem; border-radius: .3rem; font-weight: 600; color: #1f2937; cursor: pointer; }
+.ai-moves button:hover { background: #eef2ff; }
+.ai-moves button.is-cur { background: #4f46e5; color: #fff; }
+.ai-moves-empty { color: #6b7280; font-size: .85rem; margin: 0; }
+.ai-shake { animation: ai-shake .4s; }
+@keyframes ai-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .ai-shake { animation: none; } }
+@media (max-width: 640px) {
+  .ai-modes button { font-size: .82rem; padding: .55rem .3rem; }
+  .ai-palette { gap: .3rem; padding: .3rem; }
+  .ai-palette button { min-width: 2.05rem; height: 2.05rem; }
+  .ai-palette button svg { width: 1.65rem; height: 1.65rem; }
+  .ai-pal-hand span { display: none; }
+}
+html.dark .ai-modes { background: #0f172a; border-color: #3730a3; } html.dark .ai-modes button { color: #c7d2fe; } html.dark .ai-modes button + button { border-color: #3730a3; }
+html.dark .ai-palette { background: #0f172a; } html.dark .ai-pal-group, html.dark .ai-palette button { background: #1e293b; color: #e2e8f0; }
+html.dark .ai-palette button[aria-pressed="true"] { background: #312e81; }
+html.dark .ai-apanel { background: rgba(99,102,241,.12); border-color: #6366f1; }
+html.dark .ai-lines button, html.dark .ai-moves, html.dark .ai-go-play { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+html.dark .ai-lev, html.dark .ai-moves button { color: #f1f5f9; } html.dark .ai-lsan b { color: #86efac; } html.dark .ai-lines-h { color: #a8b3c4; }

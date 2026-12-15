@@ -2,6 +2,7 @@
 import { loadModel, classify, CLASSES } from "./model.js";
 import { toGray, findBoard } from "./detect.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.0.0/dist/esm/chess.js";
+import { initAnalysis } from "./analysis.js";
 
 const $ = (id) => document.getElementById(id);
 const ui = {
@@ -31,9 +32,10 @@ document.addEventListener("paste", (e) => {
   if (it) { e.preventDefault(); readFile(it.getAsFile(), "paste"); }
 });
 document.querySelectorAll("[data-example]").forEach((b) => b.addEventListener("click", () => loadUrl(b.dataset.example, "example")));
-ui.again.addEventListener("click", () => { runId++; history.replaceState(null, "", location.pathname); ui.work.classList.add("hidden"); ui.drop.classList.remove("hidden"); (ui.drop.closest(".ai-v2-card") || ui.drop).scrollIntoView({ block: "start", behavior: "smooth" }); });
+ui.again.addEventListener("click", () => { if (AN.mode === "play") AN.setMode("setup"); runId++; history.replaceState(null, "", location.pathname); ui.work.classList.add("hidden"); ui.drop.classList.remove("hidden"); (ui.drop.closest(".ai-v2-card") || ui.drop).scrollIntoView({ block: "start", behavior: "smooth" }); });
 
 function readFile(f, how) {
+  if (AN.mode === "play") AN.setMode("setup");
   if (!f || !f.type.startsWith("image/")) return say("Please choose an image file (PNG, JPG or WebP).", "bad");
   const url = URL.createObjectURL(f); loadUrl(url, how);
 }
@@ -382,3 +384,8 @@ ui.src.addEventListener("pointerup", () => {
   if (box && box.size * scaleShown > 40) { track("ai_manual_box", {}); run(box); }
 });
 window.addEventListener("resize", () => { if (img && !ui.work.classList.contains("hidden")) drawSource(); });
+
+// ---------- Set up tools and the interactive Analyse board ----------
+const AN = initAnalysis({ getFen: () => ui.fen.value, setTurn: (t) => { turn = t; } });
+const goPlay = document.getElementById("ai-go-play");
+if (goPlay) goPlay.addEventListener("click", () => { if (AN.setMode("play")) track("ai_analyse_mode", { from: "best_move" }); });

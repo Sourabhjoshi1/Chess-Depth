@@ -24,6 +24,10 @@ faq:
     a: "It comes from Stockfish, the strongest chess engine, running in your browser. The first answer appears in about a second; press **Think longer** for a deeper search, or open the position on Lichess for full analysis."
   - q: "What if a piece is read wrongly?"
     a: "Drag the piece to the right square, drag a new piece on from the side, or drag a wrong piece off the board. The best move updates by itself after every change. If the picture shows the board from Black's side, press **Flip board**."
+  - q: "Can I play moves and analyse the position?"
+    a: "Yes. Press **Analyse & play moves** above the board. Then drag a piece, or tap a piece and then a square, to play any legal move. You see the evaluation and the engine's top three moves after every move, and you can tap a suggested move to play it. Step back and forward with the arrow buttons or the ← → keys."
+  - q: "How do I add or remove pieces?"
+    a: "In **Set up position**, use the toolbar above the board. With the hand you drag pieces to move them, or off the board to remove them. Pick a piece to place it with a tap on any square, or pick the eraser to remove pieces. **Clear** empties the board and the chess-piece button sets up the starting position."
   - q: "Can I copy the FEN or open the position on Lichess?"
     a: "Yes. **Copy FEN** and **Share link** are right under the board, the Lichess board editor is under **FEN and board editor**, and the **Analyse on Lichess** button opens the position in Lichess analysis."
 ---
@@ -84,21 +88,67 @@ faq:
                 <a id="ai-lichess" class="ai-btn" target="_blank" rel="noopener"><i class="fas fa-chess-knight"></i> Analyse on Lichess</a>
                 <button type="button" id="ai-best" class="ai-ghost-btn"><i class="fas fa-hourglass-half"></i> Think longer</button>
               </div>
+              <button type="button" id="ai-go-play" class="ai-go-play"><i class="fas fa-play" aria-hidden="true"></i> Play moves from this position</button>
             </div>
 
             <div class="ai-v2-board">
-              <div class="ai-board-wrap">
-                <chess-board id="ai-board" class="ai-board" draggable-pieces spare-pieces drop-off-board="trash"></chess-board>
-                <svg id="ai-arrow" class="ai-arrow" viewBox="0 0 800 800" aria-hidden="true"><defs><marker id="ai-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker></defs><line id="ai-arrow-line" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="22" stroke-linecap="round" marker-end="url(#ai-ah)" opacity="0"/></svg>
+              <div class="ai-modes" role="group" aria-label="Board mode">
+                <button type="button" id="ai-mode-setup" aria-pressed="true"><i class="fas fa-pen" aria-hidden="true"></i> Set up position</button>
+                <button type="button" id="ai-mode-play" aria-pressed="false"><i class="fas fa-play" aria-hidden="true"></i> Analyse &amp; play moves</button>
               </div>
-              <p id="ai-unsure" class="ai-unsure"></p>
-              <p id="ai-issue" class="ai-issue hidden" role="status"></p>
-              <div class="ai-v2-tools">
-                <button type="button" id="ai-flip" class="ai-ghost-btn" title="Use this if the picture showed the board from Black's side"><i class="fas fa-sync-alt"></i> Flip board</button>
-                <button type="button" id="ai-copy" class="ai-ghost-btn"><i class="far fa-copy"></i> Copy FEN</button>
-                <button type="button" id="ai-link" class="ai-ghost-btn"><i class="fas fa-link"></i> Share link</button>
+
+              <div id="ai-setup-ui">
+                <div id="ai-palette" class="ai-palette" role="toolbar" aria-label="Board tools">
+                  <button type="button" data-tool="hand" class="ai-pal-hand" title="Hand: drag pieces to move them"><i class="fas fa-hand-paper" aria-hidden="true"></i><span>Hand</span></button>
+                  <span class="ai-pal-group" aria-label="White pieces"><button type="button" data-tool="wK" title="White king"></button><button type="button" data-tool="wQ" title="White queen"></button><button type="button" data-tool="wR" title="White rook"></button><button type="button" data-tool="wB" title="White bishop"></button><button type="button" data-tool="wN" title="White knight"></button><button type="button" data-tool="wP" title="White pawn"></button></span>
+                  <span class="ai-pal-group" aria-label="Black pieces"><button type="button" data-tool="bK" title="Black king"></button><button type="button" data-tool="bQ" title="Black queen"></button><button type="button" data-tool="bR" title="Black rook"></button><button type="button" data-tool="bB" title="Black bishop"></button><button type="button" data-tool="bN" title="Black knight"></button><button type="button" data-tool="bP" title="Black pawn"></button></span>
+                  <span class="ai-pal-group ai-pal-acts">
+                    <button type="button" data-tool="erase" title="Eraser: tap a piece to remove it"><i class="fas fa-eraser" aria-hidden="true"></i><span class="sr-only">Eraser</span></button>
+                    <button type="button" data-act="clear" title="Clear the board"><i class="fas fa-trash-alt" aria-hidden="true"></i><span class="sr-only">Clear the board</span></button>
+                    <button type="button" data-act="start" title="Starting position"><i class="fas fa-chess" aria-hidden="true"></i><span class="sr-only">Starting position</span></button>
+                  </span>
+                </div>
+                <p class="ai-pal-hint" id="ai-pal-hint">Pick a piece, then tap squares to place it. Tap the same piece again to remove it.</p>
+                <div class="ai-board-wrap">
+                  <chess-board id="ai-board" class="ai-board" draggable-pieces spare-pieces drop-off-board="trash"></chess-board>
+                  <svg id="ai-arrow" class="ai-arrow" viewBox="0 0 800 800" aria-hidden="true"><defs><marker id="ai-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker></defs><line id="ai-arrow-line" x1="0" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="22" stroke-linecap="round" marker-end="url(#ai-ah)" opacity="0"/></svg>
+                </div>
+                <p id="ai-unsure" class="ai-unsure"></p>
+                <p id="ai-issue" class="ai-issue hidden" role="status"></p>
+                <div class="ai-v2-tools">
+                  <button type="button" id="ai-flip" class="ai-ghost-btn" title="Use this if the picture showed the board from Black's side"><i class="fas fa-sync-alt"></i> Flip board</button>
+                  <button type="button" id="ai-copy" class="ai-ghost-btn"><i class="far fa-copy"></i> Copy FEN</button>
+                  <button type="button" id="ai-link" class="ai-ghost-btn"><i class="fas fa-link"></i> Share link</button>
+                </div>
+                <p class="ai-board-tip"><i class="fas fa-hand-paper" aria-hidden="true"></i> <b>Something wrong?</b> With the hand, drag a piece to move it or drag it off the board to remove it. To add a piece, pick it above the board and tap a square. The best move updates by itself.</p>
               </div>
-              <p class="ai-board-tip"><i class="fas fa-hand-pointer" aria-hidden="true"></i> <b>Something wrong?</b> Drag a piece to move it, drag one in from the row above or below the board, or drag it off the board to remove it. The best move updates by itself.</p>
+
+              <div id="ai-play-ui" class="hidden">
+                <div class="ai-board-wrap"><chess-board id="ai-aboard" class="ai-board" draggable-pieces></chess-board></div>
+                <div class="ai-anav" role="group" aria-label="Move navigation">
+                  <button type="button" id="ai-nav-first" class="ai-ghost-btn" title="Start (Home)"><i class="fas fa-step-backward"></i><span class="sr-only">Start</span></button>
+                  <button type="button" id="ai-nav-prev" class="ai-ghost-btn" title="Back (←)"><i class="fas fa-chevron-left"></i><span class="sr-only">Back</span></button>
+                  <button type="button" id="ai-nav-next" class="ai-ghost-btn" title="Forward (→)"><i class="fas fa-chevron-right"></i><span class="sr-only">Forward</span></button>
+                  <button type="button" id="ai-nav-last" class="ai-ghost-btn" title="Last move (End)"><i class="fas fa-step-forward"></i><span class="sr-only">Last move</span></button>
+                  <button type="button" id="ai-aflip" class="ai-ghost-btn" title="Flip the board"><i class="fas fa-sync-alt"></i><span class="sr-only">Flip</span></button>
+                  <button type="button" id="ai-nav-reset" class="ai-ghost-btn" title="Clear the moves and go back to your position"><i class="fas fa-undo"></i> Reset</button>
+                </div>
+                <p class="ai-board-tip"><i class="fas fa-chess-pawn" aria-hidden="true"></i> Drag a piece or tap it and then a square to play any legal move. Use the ← → keys to step through. Right-click to draw arrows.</p>
+              </div>
+            </div>
+
+            <div id="ai-apanel" class="ai-bm ai-v2-bm ai-apanel hidden" aria-live="polite">
+              <div class="ai-bm-top"><span class="ai-bm-label"><i class="fas fa-microscope" aria-hidden="true"></i> Analysis</span><span id="ai-aeval" class="ai-bm-eval"></span></div>
+              <div class="ai-bm-bar" aria-hidden="true"><span id="ai-aeval-fill"></span></div>
+              <p id="ai-averdict" class="ai-bm-note">Thinking…</p>
+              <p class="ai-lines-h">Top moves <small>tap one to play it</small></p>
+              <ol id="ai-lines" class="ai-lines"></ol>
+              <p class="ai-lines-h">Moves played</p>
+              <div id="ai-moves" class="ai-moves"></div>
+              <div class="ai-row ai-bm-actions">
+                <a id="ai-alichess" class="ai-btn" target="_blank" rel="noopener"><i class="fas fa-chess-knight"></i> Analyse on Lichess</a>
+                <button type="button" id="ai-adeeper" class="ai-ghost-btn"><i class="fas fa-hourglass-half"></i> Think longer</button>
+              </div>
             </div>
 
             <div class="ai-v2-side">

@@ -26,6 +26,25 @@ export function bestMove(fen, movetime = 500) {
   queue = job.catch(() => {});
   return job;
 }
+// Top lines at full strength (MultiPV). Returns [{ move, score, pv, depth }] best first; score is from the side to move.
+export function topLines(fen, movetime = 1000, lines = 3) {
+  const job = queue.then(() => loadEngine()).then((w) => new Promise((resolve) => {
+    const got = {};
+    w.onmessage = (e) => {
+      const l = String(e.data);
+      if (l.startsWith("info") && / pv /.test(l)) {
+        const k = Number((l.match(/ multipv (\d+)/) || [0, 1])[1]), m = l.match(/ score (cp|mate) (-?\d+)/), d = Number((l.match(/ depth (\d+)/) || [0, 0])[1]);
+        if (m) { const pv = l.split(" pv ")[1].trim().split(/\s+/); got[k] = { move: pv[0], pv, depth: d, score: m[1] === "cp" ? { cp: Number(m[2]) } : { mate: Number(m[2]) } }; }
+      }
+      if (l.startsWith("bestmove")) { w.postMessage("setoption name MultiPV value 1"); resolve(Object.keys(got).sort((a, b) => a - b).map((k) => got[k])); }
+    };
+    w.postMessage("setoption name UCI_LimitStrength value false"); w.postMessage("setoption name Skill Level value 20");
+    w.postMessage(`setoption name MultiPV value ${lines}`);
+    w.postMessage(`position fen ${fen}`); w.postMessage(`go movetime ${movetime}`);
+  }));
+  queue = job.catch(() => {});
+  return job;
+}
 export function newGame() { if (worker) worker.postMessage("ucinewgame"); }
 
 // Play at a chosen strength. opts: { skill (0-20), elo (1320-3190), depth, movetime }. Returns { move, score }.
