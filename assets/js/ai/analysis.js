@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const track = (n, p) => { try { if (typeof window.gtag === "function") window.gtag("event", n, p || {}); } catch (e) { /* ignore */ } };
 const FILES = "abcdefgh";
 
-export function initAnalysis({ getFen, setTurn }) {
+export function initAnalysis({ getFen, setTurn, onSetup }) {
   const ui = {
     board: $("ai-board"), aboard: $("ai-aboard"), setupUi: $("ai-setup-ui"), playUi: $("ai-play-ui"),
     modeSetup: $("ai-mode-setup"), modePlay: $("ai-mode-play"), palette: $("ai-palette"), bm: $("ai-bm"), panel: $("ai-apanel"),
@@ -71,12 +71,12 @@ export function initAnalysis({ getFen, setTurn }) {
       if (!ui.issue.classList.contains("hidden")) { ui.issue.classList.add("ai-shake"); setTimeout(() => ui.issue.classList.remove("ai-shake"), 500); return false; }
       startFen = getFen();
     }
-    mode = m;
+    const was = mode; mode = m;
     ui.modeSetup.setAttribute("aria-pressed", String(m === "setup")); ui.modePlay.setAttribute("aria-pressed", String(m === "play"));
     ui.setupUi.classList.toggle("hidden", m !== "setup"); ui.playUi.classList.toggle("hidden", m !== "play");
     ui.bm.classList.toggle("hidden", m !== "setup"); ui.panel.classList.toggle("hidden", m !== "play");
     document.querySelectorAll(".ai-setup-only").forEach((el) => el.classList.toggle("hidden", m !== "setup"));
-    if (m === "play") startPlay(); else { runId++; clearTimeout(timer); }
+    if (m === "play") startPlay(); else { runId++; clearTimeout(timer); if (was === "play" && onSetup) setTimeout(onSetup, 50); }
     return true;
   }
   ui.modeSetup.addEventListener("click", () => setMode("setup"));

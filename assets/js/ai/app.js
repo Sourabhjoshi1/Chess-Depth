@@ -386,6 +386,6 @@ ui.src.addEventListener("pointerup", () => {
 window.addEventListener("resize", () => { if (img && !ui.work.classList.contains("hidden")) drawSource(); });
 
 // ---------- Set up tools and the interactive Analyse board ----------
-const AN = initAnalysis({ getFen: () => ui.fen.value, setTurn: (t) => { turn = t; } });
+const AN = initAnalysis({ getFen: () => ui.fen.value, setTurn: (t) => { turn = t; }, onSetup: () => updateFen() });
 const goPlay = document.getElementById("ai-go-play");
 if (goPlay) goPlay.addEventListener("click", () => { if (AN.setMode("play")) track("ai_analyse_mode", { from: "best_move" }); });
