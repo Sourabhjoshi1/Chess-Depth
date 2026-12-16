@@ -2,8 +2,7 @@
 <script>
 (function () {
   var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-  var forced = /[?&]region=in\b/.test(location.search), off = /[?&]region=(?!in\b)/.test(location.search);
-  if (off || !(forced || tz === "Asia/Kolkata" || tz === "Asia/Calcutta")) return;
+  if (/[?&]region=/.test(location.search) || !(tz === "Asia/Kolkata" || tz === "Asia/Calcutta")) return;
   var CODE = "INDIAFREE";
   document.documentElement.classList.add("cd-in");
   document.querySelectorAll('a.sp-buy[data-usd]').forEach(function (a) {
