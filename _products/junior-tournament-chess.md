@@ -1,5 +1,4 @@
 ---
-published: false
 title: "Junior Tournament Chess: The 12-Week Course (5-Book Bundle)"
 stages: "beginner club tournament"
 image: "/assets/images/shop/junior-tournament-chess.jpg"
@@ -8,7 +7,7 @@ seo_description: "A complete 12-week chess course for young tournament players r
 category: "plans"
 order: 0
 level: "Young tournament players, about 800–1500, ages 7–16"
-format: "5 PDFs · about 200 pages · A4 and US Letter"
+format: "5 PDFs · about 200 pages"
 size: "12 weeks · 360 puzzles · 4 tests"
 price_inr: ""
 price_usd: "49"
@@ -23,4 +22,4 @@ includes:
   - "Parent Guide and Tracker: how to help, a 12-week tracker and a certificate"
 for: "Young players aged 7 to 16, rated about 800 to 1500, who are playing or about to play in tournaments, in the US, UK, Singapore or anywhere else."
 ---
-Built from what we teach in our own classes: the skills that decide junior games, a routine that stops blunders, and everything a young player needs to know before walking into a tournament hall. Every position has been checked move by move. Both A4 and US Letter versions are included.
+Built from what we teach in our own classes: the skills that decide junior games, a routine that stops blunders, and everything a young player needs to know before walking into a tournament hall. Every position has been checked move by move. The books print on A4 or US Letter paper.
