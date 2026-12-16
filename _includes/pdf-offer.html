@@ -1,0 +1,23 @@
+{%- comment -%}
+  A free PDF offer card. include.p = product file name in _products/ (e.g. "tactics-starter").
+  Optional: include.kicker (small line above the title), include.where (analytics label), include.compact.
+{%- endcomment -%}
+{%- assign pdfo_url = "/shop/" | append: include.p | append: "/" -%}
+{%- assign pdfo = site.products | where: "url", pdfo_url | first -%}
+{%- if pdfo and pdfo.download and pdfo.download != "" -%}
+{%- assign pdfo_title = pdfo.title | remove: " (Free)" | remove: "(Free)" -%}
+<aside class="pdfo{% if include.compact %} pdfo-compact{% endif %}" aria-label="Free PDF">
+  <a href="{{ pdfo.url }}" class="pdfo-cover" tabindex="-1" aria-hidden="true"><img src="{{ pdfo.image }}" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+  <div class="pdfo-body">
+    <p class="pdfo-kicker"><i class="fas fa-file-pdf" aria-hidden="true"></i> {{ include.kicker | default: "Free PDF to practise this" }}</p>
+    <p class="pdfo-title">{{ pdfo_title | strip }}</p>
+    {%- unless include.compact %}<p class="pdfo-desc">{{ pdfo.description }}</p>{% endunless %}
+    <p class="pdfo-meta">{% if pdfo.level %}{{ pdfo.level }} · {% endif %}Printable · No sign-up</p>
+    <div class="pdfo-actions">
+      <a href="{{ pdfo.download }}" class="sp-buy sp-download pdfo-dl" data-product="{{ pdfo.title | escape }}" data-offer="{{ include.where | default: 'pdf-offer' }}" download><i class="fas fa-download" aria-hidden="true"></i> Download free PDF</a>
+      <a href="{{ pdfo.url }}" class="pdfo-more">See what's inside</a>
+      <a href="/shop/#free" class="pdfo-more">All free PDFs</a>
+    </div>
+  </div>
+</aside>
+{%- endif -%}

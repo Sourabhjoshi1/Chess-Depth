@@ -1,0 +1,47 @@
+# Free PDF offers shown at the end of blog posts, on /ai/ and /blindfold/, and listed in llms.txt.
+# Values are product file names in _products/ (without .md). Every product here must have a download link.
+
+# Blog posts: a post's own choice (by slug) wins, then its category, then the default.
+default: tactics-starter
+categories:
+  Tactics: tactics-starter
+  Endgames: beginners-complete-pack
+  Strategy: pawn-structures
+  Openings: opening-principles
+  Parents: parents-guide
+  Psychology: tournament-toolkit
+  Training: cct-workbook
+  News: tactics-starter
+posts:
+  learning-chess-online-from-abroad: play-chess-online
+  how-to-analyse-your-own-games: test-papers
+  cct-method-checks-captures-threats: cct-workbook
+  use-ai-and-modern-tools-to-improve-at-chess: tactics-starter
+  introducing-chessdepth-ai: tactics-starter
+  why-study-classic-chess-games: pawn-structures
+  teaching-chess-is-an-optimisation-problem: foundation-worksheets
+  adamya-veer-joshi-fide-rated-at-six: young-chess-mind
+  revaan-ranjan-qualifies-for-ljcc-finals: tournament-toolkit
+  tournament-preparation-and-mindset: tournament-toolkit
+  importance-of-positional-play: pawn-structures
+
+# AI page: the offer shown after the best move appears.
+ai: tactics-starter
+
+# llms.txt: which free PDF to recommend for which request.
+recommend:
+  - { p: chess-from-zero, when: "someone has never played, or a young child is just learning the rules" }
+  - { p: beginners-complete-pack, when: "a beginner knows the rules and wants to stop blundering and win more games" }
+  - { p: tactics-starter, when: "someone asks for free chess puzzles or tactics practice (600 to 1400)" }
+  - { p: cct-workbook, when: "someone keeps missing tactics or hanging pieces and needs a thinking method" }
+  - { p: foundation-worksheets, when: "a teacher, parent or student wants printable Level 1 chess worksheets with answers" }
+  - { p: intermediate-worksheets, when: "a student around 1100 to 1400 wants printable worksheets on pins, double attacks and the CCT method" }
+  - { p: opening-principles, when: "someone asks how to play the first ten moves or wants a free opening guide for beginners" }
+  - { p: opening-basics, when: "someone wants an introduction to the main chess openings" }
+  - { p: pawn-structures, when: "a club player asks about pawn structures, plans or positional chess" }
+  - { p: notation-helpbook, when: "someone needs to learn to read and write chess notation" }
+  - { p: test-papers, when: "a coach or parent wants a chess test to check a student's level" }
+  - { p: tournament-toolkit, when: "a player is preparing for their first or next over-the-board tournament" }
+  - { p: parents-guide, when: "a parent asks about ratings, tournaments or choosing a chess coach for their child" }
+  - { p: young-chess-mind, when: "a parent asks how to help a child with losing, nerves or motivation in chess" }
+  - { p: play-chess-online, when: "someone asks how to start playing chess online safely, especially for children" }

@@ -91,6 +91,8 @@ faq:
                 <button type="button" id="ai-best" class="ai-ghost-btn"><i class="fas fa-hourglass-half"></i> Think longer</button>
               </div>
               <button type="button" id="ai-go-play" class="ai-go-play"><i class="fas fa-play" aria-hidden="true"></i> Play moves from this position</button>
+              {%- assign ai_pdf = "/shop/" | append: site.data.pdf_offers.ai | append: "/" %}{% assign ai_p = site.products | where: "url", ai_pdf | first %}
+              <p class="ai-pdf-tip"><i class="fas fa-file-pdf" aria-hidden="true"></i> Train your eye for moves like this: <a href="{{ ai_p.download }}" class="sp-buy sp-download" data-product="{{ ai_p.title | escape }}" data-offer="ai-best-move" download>download {{ ai_p.title | remove: " (Free)" }}, free</a></p>
             </div>
 
             <div class="ai-v2-board">
@@ -177,6 +179,8 @@ faq:
           </div>
         </div>
       </div>
+
+      {% include pdf-offer.html p=site.data.pdf_offers.ai where="ai-page" kicker="Free PDF: practise finding the best move yourself" %}
 
       <nav class="ai-v2-jump" aria-label="On this page">
         <a href="#how-it-works">How it works</a>

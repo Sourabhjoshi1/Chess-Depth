@@ -394,3 +394,9 @@ html.dark .ai-palette button[aria-pressed="true"] { background: #312e81; }
 html.dark .ai-apanel { background: rgba(99,102,241,.12); border-color: #6366f1; }
 html.dark .ai-lines button, html.dark .ai-moves, html.dark .ai-go-play { background: #0f172a; border-color: #334155; color: #e2e8f0; }
 html.dark .ai-lev, html.dark .ai-moves button { color: #f1f5f9; } html.dark .ai-lsan b { color: #86efac; } html.dark .ai-lines-h { color: #a8b3c4; }
+/* Free PDF tip under the best move */
+.ai-pdf-tip { margin: .7rem 0 0; font-size: .84rem; line-height: 1.5; color: #374151; }
+.ai-pdf-tip i { color: #16a34a; margin-right: .25rem; }
+.ai-pdf-tip a { color: #15803d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+html.dark .ai-pdf-tip { color: #cbd5e1; } html.dark .ai-pdf-tip a { color: #4ade80; }
+.ai-v2 .pdfo { margin-top: 1.6rem; }
