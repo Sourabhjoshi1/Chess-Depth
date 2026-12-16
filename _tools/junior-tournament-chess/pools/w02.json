@@ -1,0 +1,494 @@
+[
+{
+"id": "DK9KH",
+"fen": "r3k2r/1b1p1pp1/pq2p3/1p5p/3PPPn1/P4N2/BPP3PP/R2QR2K b kq - 0 18",
+"sol": [
+"Nf2+",
+"Kg1",
+"Nxd1"
+],
+"rating": 750,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "3M7ko",
+"fen": "1k2r2r/1p3ppb/pN5p/P1b1P3/2PR1Np1/8/1P5P/5RK1 w - - 1 29",
+"sol": [
+"Nd7+",
+"Ka7",
+"Nxc5"
+],
+"rating": 750,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "Xrk2O",
+"fen": "8/p4k2/2R5/P1b2P2/5P2/8/2b3K1/8 b - - 2 55",
+"sol": [
+"Be4+",
+"Kf1",
+"Bxc6"
+],
+"rating": 751,
+"themes": "endgame fork",
+"topic": "Forks"
+},
+{
+"id": "kVF6T",
+"fen": "r1b3k1/6pp/p1n3q1/1pBNn3/1P6/8/P1P3PP/R2Q2K1 w - - 3 23",
+"sol": [
+"Ne7+",
+"Kh8",
+"Nxg6+"
+],
+"rating": 751,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "BjQm0",
+"fen": "r3r1k1/1p1q1pp1/3p3p/pp1Pp3/2P1Nn2/P2P2QP/1P3PP1/R4RK1 b - - 1 20",
+"sol": [
+"Ne2+",
+"Kh1",
+"Nxg3+"
+],
+"rating": 752,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "fz7NO",
+"fen": "3r2k1/p1p5/6pp/1pP5/1n2p1B1/1r2P3/2R2P1P/2R3K1 w - - 0 32",
+"sol": [
+"Be6+",
+"Kg7",
+"Bxb3"
+],
+"rating": 753,
+"themes": "endgame fork",
+"topic": "Forks"
+},
+{
+"id": "zYAU6",
+"fen": "7k/4pr1p/pr5P/2p2n2/2p2P2/2P5/qP1Q2R1/1NK5 w - - 0 31",
+"sol": [
+"Qd8+",
+"Rf8",
+"Qxf8#"
+],
+"rating": 753,
+"themes": "fork mateIn2 middlegame",
+"topic": "Forks"
+},
+{
+"id": "3GJ9Y",
+"fen": "r1b1r1k1/pp3ppp/8/1P2N3/R2P1P2/1Qn5/5P1P/4KB1q w - - 0 19",
+"sol": [
+"Qxf7+",
+"Kh8",
+"Qxe8#"
+],
+"rating": 753,
+"themes": "backRankMate fork mateIn2 middlegame",
+"topic": "Forks"
+},
+{
+"id": "dCcbR",
+"fen": "5b2/pp1r3p/2n4P/4p2k/4PPN1/1P6/P1P3P1/5RK1 w - - 1 34",
+"sol": [
+"Nf6+",
+"Kxh6",
+"Nxd7"
+],
+"rating": 754,
+"themes": "endgame fork",
+"topic": "Forks"
+},
+{
+"id": "ywbov",
+"fen": "r1b4k/ppp2rpp/3p4/4Q3/4n2q/2P5/P1P1BPPP/R1B2RK1 w - - 0 15",
+"sol": [
+"Qe8+",
+"Rf8",
+"Qxf8#"
+],
+"rating": 754,
+"themes": "fork mateIn2 middlegame",
+"topic": "Forks"
+},
+{
+"id": "Kf7ER",
+"fen": "7k/pp4pp/8/8/4PPP1/1N5P/PP2N2K/5r2 b - - 0 29",
+"sol": [
+"Rf2+",
+"Kg3",
+"Rxe2"
+],
+"rating": 755,
+"themes": "endgame fork",
+"topic": "Forks"
+},
+{
+"id": "9YKo9",
+"fen": "8/4Np2/3b4/7p/7k/4P2P/6K1/8 w - - 12 54",
+"sol": [
+"Nf5+",
+"Kg5",
+"Nxd6"
+],
+"rating": 755,
+"themes": "endgame fork",
+"topic": "Forks"
+},
+{
+"id": "fYoxg",
+"fen": "3rk2r/pp1n1ppp/2p1p3/4P3/3P2P1/2n2N1P/P4P2/R1Q3K1 b k - 1 18",
+"sol": [
+"Ne2+",
+"Kg2",
+"Nxc1"
+],
+"rating": 755,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "Brm87",
+"fen": "6kb/p2q3p/1p2bpp1/2p1p3/2PnP2N/PPQ1B2P/2B2PP1/6K1 b - - 4 30",
+"sol": [
+"Ne2+",
+"Kh2",
+"Nxc3"
+],
+"rating": 756,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "CCN9Y",
+"fen": "2kr2nr/ppp2ppp/2nb4/7q/3Pp1b1/2P5/PP1NBPPP/RNBQ1RK1 w - - 2 10",
+"sol": [
+"Bxg4+",
+"Qxg4",
+"Qxg4+"
+],
+"rating": 757,
+"themes": "fork opening",
+"topic": "Forks"
+},
+{
+"id": "M8rjl",
+"fen": "r2q3r/p3k2p/3pn1p1/2pQp1P1/4N1P1/3P4/PPP2PK1/R4R2 b - - 0 23",
+"sol": [
+"Nf4+",
+"Kg3",
+"Nxd5"
+],
+"rating": 758,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "fvhZ8",
+"fen": "r3k2r/pppq3p/n2p3b/3Ppp2/4N3/P4P2/1PP1Q1PP/R3K1NR w KQkq - 0 14",
+"sol": [
+"Nf6+",
+"Ke7",
+"Nxd7"
+],
+"rating": 759,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "vCjpV",
+"fen": "2rq1rk1/6p1/1p3p1p/1B2n3/P7/2P3P1/2P2P1P/1R2QRK1 b - - 0 23",
+"sol": [
+"Nf3+",
+"Kh1",
+"Nxe1"
+],
+"rating": 760,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "krtJr",
+"fen": "2r5/3n1p1k/1rn1q3/p7/2RpP1p1/P2P1N1P/2Q3P1/2R3K1 w - - 0 33",
+"sol": [
+"Ng5+",
+"Kg7",
+"Nxe6+"
+],
+"rating": 760,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "STnGV",
+"fen": "2k4r/p4prp/1p2p3/q1ppP3/P1nP3R/2P2QP1/2P1NP2/R4K2 b - - 4 21",
+"sol": [
+"Nd2+",
+"Kg2",
+"Nxf3"
+],
+"rating": 760,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "vuLA5",
+"fen": "rn2k2r/4p2p/2ppPn2/p4q1N/1p1P1P2/8/PP4PP/R1B2R1K w kq - 0 20",
+"sol": [
+"Ng7+",
+"Kf8",
+"Nxf5"
+],
+"rating": 761,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "CjZRA",
+"fen": "5n2/p5R1/3k3p/1P1p3P/3K4/8/8/8 b - - 0 49",
+"sol": [
+"Ne6+",
+"Kd3",
+"Nxg7"
+],
+"rating": 763,
+"themes": "endgame fork",
+"topic": "Forks"
+},
+{
+"id": "d4fTN",
+"fen": "r1b1k2r/p1p2pp1/2p1q3/4pN2/6p1/3P3P/PPP1Q1K1/RNB5 w kq - 0 19",
+"sol": [
+"Nxg7+",
+"Kf8",
+"Nxe6+"
+],
+"rating": 763,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "ixPFa",
+"fen": "4rn1k/4q1p1/3b1p1p/5P2/1Pp1n1Q1/p4N1P/P4P2/B3R1RK b - - 5 34",
+"sol": [
+"Nxf2+",
+"Kg2",
+"Nxg4"
+],
+"rating": 763,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "Ee1GQ",
+"fen": "4r2k/2p1bQpp/1p6/4P3/2B2n2/1P3q2/5P1P/B3R1K1 w - - 0 22",
+"sol": [
+"Qxe8+",
+"Bf8",
+"Qxf8#"
+],
+"rating": 764,
+"themes": "fork hangingPiece mateIn2 middlegame",
+"topic": "Forks"
+},
+{
+"id": "55yoz",
+"fen": "r2q1b1r/ppp1k1p1/5n1p/3pp3/3n4/1B1P2QP/PPP2PP1/RNB2RK1 b - - 2 12",
+"sol": [
+"Ne2+",
+"Kh2",
+"Nxg3"
+],
+"rating": 764,
+"themes": "fork opening",
+"topic": "Forks"
+},
+{
+"id": "OGc38",
+"fen": "r1b2rk1/pp3p2/6qp/2pNb1p1/2P1Pp2/1B6/PP3PPP/2RQ1RK1 w - - 2 19",
+"sol": [
+"Ne7+",
+"Kh8",
+"Nxg6+"
+],
+"rating": 765,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "uLHns",
+"fen": "r7/pp4pp/1kp2p2/8/1n6/2P2PBP/PP3KP1/4R3 b - - 0 28",
+"sol": [
+"Nd3+",
+"Ke2",
+"Nxe1"
+],
+"rating": 765,
+"themes": "endgame fork",
+"topic": "Forks"
+},
+{
+"id": "UjLxV",
+"fen": "r2qr2k/pp4pp/2p5/4Nb2/3P4/B1P5/P4PPP/R4QK1 w - - 4 18",
+"sol": [
+"Nf7+",
+"Kg8",
+"Nxd8"
+],
+"rating": 766,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "hqqFW",
+"fen": "r3k2r/pp2b1pp/5p2/2P5/1P1Q1n2/P7/1B3PPP/R5K1 b kq - 0 23",
+"sol": [
+"Ne2+",
+"Kf1",
+"Nxd4"
+],
+"rating": 767,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "JmQpj",
+"fen": "3r2k1/pb3pp1/1pq2n1p/4pN2/2P5/4P2P/P3QPP1/1BR3K1 w - - 2 24",
+"sol": [
+"Ne7+",
+"Kf8",
+"Nxc6"
+],
+"rating": 769,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "rTjAA",
+"fen": "r4rk1/bppq1p2/2npb2p/4p3/2P1N3/PQ1P2PP/4PPB1/1R2K2R w K - 0 16",
+"sol": [
+"Nf6+",
+"Kh8",
+"Nxd7"
+],
+"rating": 769,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "st8Lc",
+"fen": "3r3k/p3b1pn/1pp1Pp1p/5q2/2P2N2/nP2B1R1/PQ4PP/3r2RK w - - 0 31",
+"sol": [
+"Ng6+",
+"Qxg6",
+"Rxg6"
+],
+"rating": 769,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "lwvpu",
+"fen": "7k/1p1b1rp1/2n1p2B/3pP3/3P2Pb/3B4/P2Q2KP/8 b - - 0 29",
+"sol": [
+"Rf2+",
+"Qxf2",
+"Bxf2"
+],
+"rating": 769,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "11SYo",
+"fen": "8/p4pk1/8/2pp1p2/8/6B1/PqP3PP/4R2K w - - 0 30",
+"sol": [
+"Be5+",
+"Qxe5",
+"Rxe5"
+],
+"rating": 770,
+"themes": "endgame fork",
+"topic": "Forks"
+},
+{
+"id": "TqzbI",
+"fen": "r4rk1/2pn2p1/pb1pp1qp/5N2/2P1P3/P6P/RB3PP1/3QK2R w K - 3 20",
+"sol": [
+"Ne7+",
+"Kh7",
+"Nxg6"
+],
+"rating": 770,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "5g9WP",
+"fen": "r2q1r1k/6bp/pP1p4/3BPp2/3n4/N5Q1/PP4PP/3R1RK1 b - - 0 24",
+"sol": [
+"Ne2+",
+"Kh1",
+"Nxg3+"
+],
+"rating": 771,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "Dd9YX",
+"fen": "7k/6pb/p1nr4/1p1p1pNP/1Pn5/1R2P1P1/5PK1/7R w - - 12 42",
+"sol": [
+"Nf7+",
+"Kg8",
+"Nxd6"
+],
+"rating": 772,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "rzaEI",
+"fen": "1rb1kb1r/1p3ppp/p3p3/3pP1B1/3Q2Pn/P1N5/1P3P1P/R3KB1R b KQk - 0 14",
+"sol": [
+"Nf3+",
+"Kd1",
+"Nxd4"
+],
+"rating": 772,
+"themes": "fork middlegame",
+"topic": "Forks"
+},
+{
+"id": "GchRs",
+"fen": "1k3r2/pbp1r3/1p2PN2/2p2Bpp/8/8/PPP3PP/4R1K1 w - - 1 28",
+"sol": [
+"Nd7+",
+"Rxd7",
+"exd7"
+],
+"rating": 773,
+"themes": "advancedPawn endgame fork",
+"topic": "Forks"
+},
+{
+"id": "aBCVx",
+"fen": "3r1k2/7p/6p1/2P1Pp2/8/PP3N2/1B3PPP/1B4K1 b - - 0 32",
+"sol": [
+"Rd1+",
+"Ne1",
+"Rxe1#"
+],
+"rating": 774,
+"themes": "backRankMate endgame fork mateIn2",
+"topic": "Forks"
+}
+]

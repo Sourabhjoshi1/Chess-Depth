@@ -1,0 +1,248 @@
+[
+{
+"id": "GIZap",
+"fen": "8/8/2pn4/2K1p3/4Pk2/2P5/3N4/8 b - - 3 46",
+"sol": [
+"Nxe4+",
+"Nxe4",
+"Kxe4",
+"c4",
+"Kd3"
+],
+"rating": 1006,
+"themes": "endgame",
+"topic": "endgame"
+},
+{
+"id": "EaSWD",
+"fen": "6KQ/4r3/6k1/8/8/8/8/8 b - - 0 64",
+"sol": [
+"Re8#"
+],
+"rating": 1014,
+"themes": "endgame mateIn1",
+"topic": "endgame"
+},
+{
+"id": "hoeRq",
+"fen": "8/2Q1qk1p/6p1/3P1p2/8/6PK/8/8 w - - 7 60",
+"sol": [
+"d6",
+"Qxc7",
+"dxc7"
+],
+"rating": 1017,
+"themes": "advancedPawn endgame",
+"topic": "endgame"
+},
+{
+"id": "V6K7G",
+"fen": "5R2/8/6k1/6pp/5P2/6PK/5r1P/8 b - - 0 43",
+"sol": [
+"g4+",
+"Kh4",
+"Rxh2#"
+],
+"rating": 1020,
+"themes": "deflection endgame mateIn2 rookEndgame",
+"topic": "endgame"
+},
+{
+"id": "scK7L",
+"fen": "8/8/8/p4pk1/8/2P5/5Qpr/4K3 b - - 3 67",
+"sol": [
+"Rh1+",
+"Kd2",
+"g1=Q"
+],
+"rating": 1028,
+"themes": "advancedPawn endgame promotion",
+"topic": "endgame"
+},
+{
+"id": "oK9FE",
+"fen": "R7/3kp3/pp1p4/8/PPPKP3/7r/8/8 b - - 4 43",
+"sol": [
+"e5+",
+"Kd5",
+"Rd3#"
+],
+"rating": 1022,
+"themes": "endgame mateIn2 rookEndgame",
+"topic": "rookEndgame"
+},
+{
+"id": "Ua5LY",
+"fen": "8/5pk1/3Rp1pp/8/8/1p1p3P/5PP1/6K1 b - - 1 46",
+"sol": [
+"b2",
+"Rb6",
+"d2",
+"Rxb2",
+"d1=Q+"
+],
+"rating": 1036,
+"themes": "advancedPawn endgame promotion rookEndgame",
+"topic": "rookEndgame"
+},
+{
+"id": "460Ru",
+"fen": "5k2/1P3p1p/Pr4p1/8/8/8/6PK/8 w - - 1 44",
+"sol": [
+"a7",
+"Rxb7",
+"a8=Q+"
+],
+"rating": 1037,
+"themes": "advancedPawn endgame promotion rookEndgame",
+"topic": "rookEndgame"
+},
+{
+"id": "mqHgO",
+"fen": "5rk1/5p1R/p2p2p1/3P4/3r1P2/1pp2KP1/8/7R w - - 0 39",
+"sol": [
+"Rh8+",
+"Kg7",
+"R1h7+",
+"Kf6",
+"Rxf8"
+],
+"rating": 1045,
+"themes": "deflection endgame rookEndgame",
+"topic": "rookEndgame"
+},
+{
+"id": "kFve6",
+"fen": "r3r1k1/ppp3pp/5p2/8/3P1PNq/Q6P/bP1n2P1/3R1RK1 w - - 0 24",
+"sol": [
+"Qxa2+",
+"Kh8",
+"Rxd2"
+],
+"rating": 1345,
+"themes": "hangingPiece intermezzo middlegame",
+"topic": "intermezzo"
+},
+{
+"id": "MpZTP",
+"fen": "rnbqk1nr/pp3pbp/6p1/2pB4/8/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 7",
+"sol": [
+"Bxc3+",
+"bxc3",
+"Qxd5"
+],
+"rating": 1353,
+"themes": "intermezzo opening",
+"topic": "intermezzo"
+},
+{
+"id": "S3HHK",
+"fen": "2rqr1k1/p4ppp/1p1b1n2/4N3/8/1P1P2P1/PB1Q1PKP/R3R3 b - - 0 19",
+"sol": [
+"Bxe5",
+"Bxe5",
+"Qd5+",
+"Kg1",
+"Rxe5"
+],
+"rating": 1360,
+"themes": "intermezzo middlegame",
+"topic": "intermezzo"
+},
+{
+"id": "1Rb5u",
+"fen": "r7/5p1p/p1R1k1p1/P7/2nB4/P1p2P1P/2P3P1/6K1 b - - 0 26",
+"sol": [
+"Kd5",
+"Rc7",
+"Kxd4"
+],
+"rating": 1187,
+"themes": "defensiveMove endgame",
+"topic": "defensiveMove"
+},
+{
+"id": "7Qlrx",
+"fen": "6k1/1pp5/p6p/4p1p1/1P2Pp1P/1PP2PP1/3rNK2/R2n4 w - - 3 26",
+"sol": [
+"Ke1",
+"Rxe2+",
+"Kxe2"
+],
+"rating": 1206,
+"themes": "defensiveMove endgame",
+"topic": "defensiveMove"
+},
+{
+"id": "U1QcT",
+"fen": "3r3k/1p3Qp1/2p4p/p3P3/Pq6/3r4/6PP/4RRK1 w - - 1 31",
+"sol": [
+"e6",
+"Qc5+",
+"Kh1"
+],
+"rating": 1605,
+"themes": "defensiveMove endgame",
+"topic": "defensiveMove"
+},
+{
+"id": "GjIqa",
+"fen": "r1bq2k1/p1p3rp/2p2b2/3p3Q/8/3B4/PPP2PPP/R3R1K1 w - - 4 18",
+"sol": [
+"Re8+",
+"Qxe8",
+"Qxe8#"
+],
+"rating": 1200,
+"themes": "fork mateIn2 middlegame",
+"topic": "fork"
+},
+{
+"id": "UKP6Z",
+"fen": "8/2q2p2/pkp1p3/1p6/8/P4QP1/3r1P1P/2R2K2 w - - 4 35",
+"sol": [
+"Qe3+",
+"c5",
+"Qxd2"
+],
+"rating": 1202,
+"themes": "endgame fork",
+"topic": "fork"
+},
+{
+"id": "vpPjg",
+"fen": "4r1k1/5R1p/6pP/2p1Np2/3p1Pn1/1P1P2P1/8/6K1 w - - 5 41",
+"sol": [
+"Rg7+",
+"Kh8",
+"Nf7#"
+],
+"rating": 1103,
+"themes": "endgame mateIn2",
+"topic": "mateIn2"
+},
+{
+"id": "u6ErN",
+"fen": "r1br2k1/p3ppbp/2p3p1/q7/N1B1n3/1P3Q2/PBP2PPP/R5K1 w - - 0 16",
+"sol": [
+"Qxf7+",
+"Kh8",
+"Qxg7#"
+],
+"rating": 1105,
+"themes": "kingsideAttack mateIn2 middlegame",
+"topic": "mateIn2"
+},
+{
+"id": "JKzUl",
+"fen": "2r5/1p3nkp/p3p1p1/1q1pP1N1/3P2P1/P1P1P2Q/7P/6K1 w - - 0 27",
+"sol": [
+"Qxh7+",
+"Kf8",
+"Qxf7#"
+],
+"rating": 1106,
+"themes": "endgame mateIn2",
+"topic": "mateIn2"
+}
+]

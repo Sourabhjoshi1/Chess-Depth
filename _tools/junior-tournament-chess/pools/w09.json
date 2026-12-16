@@ -1,0 +1,516 @@
+[
+{
+"id": "cOupO",
+"fen": "8/8/8/2K5/p5k1/1b4P1/8/5N2 b - - 3 50",
+"sol": [
+"a3",
+"Kb4",
+"a2",
+"Kxb3",
+"a1=Q"
+],
+"rating": 909,
+"themes": "advancedPawn endgame promotion",
+"topic": "Passed pawns"
+},
+{
+"id": "O6Ggg",
+"fen": "8/3R4/r6k/4P1p1/5pP1/5K2/8/8 w - - 3 53",
+"sol": [
+"Rd6+",
+"Rxd6",
+"exd6",
+"Kg6",
+"d7"
+],
+"rating": 913,
+"themes": "advancedPawn endgame rookEndgame",
+"topic": "Passed pawns"
+},
+{
+"id": "gijzR",
+"fen": "8/8/8/2B5/k6P/6P1/1Rp2P2/6K1 b - - 0 41",
+"sol": [
+"c1=Q+",
+"Kg2",
+"Qxb2"
+],
+"rating": 915,
+"themes": "advancedPawn endgame fork promotion",
+"topic": "Passed pawns"
+},
+{
+"id": "LAI9p",
+"fen": "8/8/6p1/2k3P1/Npp1K3/8/8/8 b - - 1 72",
+"sol": [
+"Kb5",
+"Nb2",
+"c3",
+"Kd3",
+"cxb2"
+],
+"rating": 917,
+"themes": "advancedPawn defensiveMove endgame",
+"topic": "Passed pawns"
+},
+{
+"id": "mBix5",
+"fen": "3k3r/1Q3p2/2P1pn2/3p4/1P2b3/2P1P1Pp/5P1K/5B2 b - - 2 39",
+"sol": [
+"Ng4+",
+"Kg1",
+"h2#"
+],
+"rating": 919,
+"themes": "advancedPawn endgame mateIn2",
+"topic": "Passed pawns"
+},
+{
+"id": "RQVnA",
+"fen": "2k5/1p5N/ppn1P2n/8/8/1B6/PPP1prPP/4R2K b - - 1 29",
+"sol": [
+"Rf1+",
+"Rxf1",
+"exf1=Q#"
+],
+"rating": 919,
+"themes": "advancedPawn endgame mateIn2 promotion",
+"topic": "Passed pawns"
+},
+{
+"id": "94N09",
+"fen": "2B5/1b2n1k1/p6p/2P1p3/8/P4P2/3Rp1PP/6K1 b - - 0 32",
+"sol": [
+"e1=Q#"
+],
+"rating": 922,
+"themes": "advancedPawn endgame mateIn1 promotion",
+"topic": "Passed pawns"
+},
+{
+"id": "zLAkW",
+"fen": "8/8/4N1Pb/8/pk4K1/8/8/8 b - - 1 60",
+"sol": [
+"a3",
+"Kh5",
+"a2",
+"Kxh6",
+"a1=Q"
+],
+"rating": 925,
+"themes": "advancedPawn endgame promotion",
+"topic": "Passed pawns"
+},
+{
+"id": "PAm27",
+"fen": "r3r1k1/1p3p2/2pp2pP/p3pNNR/4P3/3P4/1b2KP2/8 w - - 2 27",
+"sol": [
+"h7+",
+"Kh8",
+"Nxf7#"
+],
+"rating": 925,
+"themes": "advancedPawn deflection endgame mateIn2",
+"topic": "Passed pawns"
+},
+{
+"id": "Vio16",
+"fen": "r2qkb1r/pQP2ppp/1n3n2/8/6b1/2N5/PP2pPBP/R1B1K1NR b KQkq - 0 10",
+"sol": [
+"Qd1+",
+"Nxd1",
+"exd1=Q#"
+],
+"rating": 935,
+"themes": "advancedPawn mateIn2 opening promotion",
+"topic": "Passed pawns"
+},
+{
+"id": "SaD5I",
+"fen": "R7/p3k3/3p4/6r1/6n1/1B2p3/PPP4P/5R1K b - - 0 27",
+"sol": [
+"Nf2+",
+"Rxf2",
+"exf2"
+],
+"rating": 935,
+"themes": "advancedPawn endgame",
+"topic": "Passed pawns"
+},
+{
+"id": "lULDr",
+"fen": "2r5/kp1Pq3/p1p2b1p/6pP/1RP2n2/8/PP3PP1/2KR4 w - - 0 36",
+"sol": [
+"dxc8=N+",
+"Kb8",
+"Nxe7"
+],
+"rating": 936,
+"themes": "advancedPawn endgame fork promotion",
+"topic": "Passed pawns"
+},
+{
+"id": "gKTfE",
+"fen": "2r3k1/1p2qpb1/p3P1pp/3B1b2/3n1P2/P4PB1/1P2Q2P/4R1K1 w - - 1 33",
+"sol": [
+"exf7+",
+"Qxf7",
+"Bxf7+"
+],
+"rating": 936,
+"themes": "advancedPawn kingsideAttack middlegame",
+"topic": "Passed pawns"
+},
+{
+"id": "k8Nu2",
+"fen": "8/5p1p/p1q3pk/P1Q5/1PpP4/6P1/5P1P/6K1 b - - 3 34",
+"sol": [
+"Qxc5",
+"dxc5",
+"c3",
+"Kf1",
+"c2"
+],
+"rating": 939,
+"themes": "advancedPawn endgame",
+"topic": "Passed pawns"
+},
+{
+"id": "hhK5L",
+"fen": "6k1/p4pp1/5P1p/1p4r1/3B4/P1P4b/1P3K2/4R3 w - - 0 33",
+"sol": [
+"Re8+",
+"Kh7",
+"fxg7"
+],
+"rating": 941,
+"themes": "advancedPawn endgame",
+"topic": "Passed pawns"
+},
+{
+"id": "Nibt2",
+"fen": "5k2/1p4pp/1P2pp2/3p4/P2P1K2/8/5PPP/8 w - - 0 34",
+"sol": [
+"a5",
+"Ke7",
+"a6",
+"bxa6",
+"b7"
+],
+"rating": 943,
+"themes": "advancedPawn endgame pawnEndgame quietMove",
+"topic": "Passed pawns"
+},
+{
+"id": "v1mtC",
+"fen": "3r2k1/2nr1p1p/pp1Pb1p1/6P1/3RB2P/8/PPP5/1K1R4 w - - 0 34",
+"sol": [
+"dxc7",
+"Rxc7",
+"Rxd8+"
+],
+"rating": 945,
+"themes": "advancedPawn discoveredAttack middlegame",
+"topic": "Passed pawns"
+},
+{
+"id": "WYSSU",
+"fen": "8/4Np1k/p2P3p/1p2r1p1/4n3/8/7P/4BK2 w - - 0 37",
+"sol": [
+"d7",
+"Rxe7",
+"d8=Q"
+],
+"rating": 947,
+"themes": "advancedPawn endgame promotion",
+"topic": "Passed pawns"
+},
+{
+"id": "qUkcT",
+"fen": "8/5k2/3R3p/4pPpP/4K1P1/3p4/2b5/8 b - - 9 50",
+"sol": [
+"d2+",
+"Kxe5",
+"d1=Q",
+"Rxd1",
+"Bxd1"
+],
+"rating": 949,
+"themes": "advancedPawn discoveredAttack endgame promotion",
+"topic": "Passed pawns"
+},
+{
+"id": "P1BgM",
+"fen": "r2qbr1k/7P/1p1p1Pp1/3P4/2PQ4/pP3P2/K1B5/7R w - - 0 39",
+"sol": [
+"f7+",
+"Qf6",
+"Qxf6#"
+],
+"rating": 953,
+"themes": "advancedPawn discoveredAttack mateIn2 middlegame",
+"topic": "Passed pawns"
+},
+{
+"id": "SLCoI",
+"fen": "3r3k/6p1/r2PRp1p/pp1p4/2pP4/5P2/PP3P1P/4R1K1 w - - 0 30",
+"sol": [
+"Re8+",
+"Rxe8",
+"Rxe8+",
+"Kh7",
+"d7"
+],
+"rating": 953,
+"themes": "advancedPawn endgame kingsideAttack rookEndgame",
+"topic": "Passed pawns"
+},
+{
+"id": "I7RL3",
+"fen": "r1b2bkr/pp2pnpp/2npP3/q5N1/3P4/8/PP3PPP/RNB2RK1 w - - 0 14",
+"sol": [
+"exf7#"
+],
+"rating": 957,
+"themes": "advancedPawn kingsideAttack mateIn1 opening",
+"topic": "Passed pawns"
+},
+{
+"id": "4QFrl",
+"fen": "8/8/5k2/1R4p1/1P1p1pP1/p2P1P2/2P1K3/5r2 b - - 2 53",
+"sol": [
+"a2",
+"Kxf1",
+"a1=Q+"
+],
+"rating": 959,
+"themes": "advancedPawn endgame promotion rookEndgame",
+"topic": "Promotion"
+},
+{
+"id": "pmt7O",
+"fen": "4r1k1/pp3r2/3q2B1/3p4/3N2Q1/2PP3P/PP2p1P1/4R2K b - - 0 30",
+"sol": [
+"Rf1+",
+"Rxf1",
+"exf1=Q#"
+],
+"rating": 960,
+"themes": "advancedPawn mateIn2 middlegame promotion",
+"topic": "Promotion"
+},
+{
+"id": "Po49a",
+"fen": "3r2k1/3P1ppp/6q1/1pP5/3R4/1P1b4/P5PP/4R2K w - - 0 31",
+"sol": [
+"Re8+",
+"Rxe8",
+"dxe8=Q#"
+],
+"rating": 961,
+"themes": "advancedPawn endgame mateIn2 promotion",
+"topic": "Promotion"
+},
+{
+"id": "Lobtz",
+"fen": "6k1/6P1/5P2/3N2K1/8/8/p6P/r7 w - - 1 62",
+"sol": [
+"Ne7+",
+"Kf7",
+"g8=Q#"
+],
+"rating": 967,
+"themes": "advancedPawn endgame mateIn2 promotion",
+"topic": "Promotion"
+},
+{
+"id": "xFCzb",
+"fen": "4r2k/p2q3p/1p3P2/4Q3/8/2P5/1K6/8 w - - 6 41",
+"sol": [
+"f7+",
+"Rxe5",
+"f8=Q#"
+],
+"rating": 967,
+"themes": "advancedPawn deflection discoveredAttack endgame mateIn2 promotion",
+"topic": "Promotion"
+},
+{
+"id": "q5FrJ",
+"fen": "8/6pk/4p3/8/1r6/p4P2/3N2PP/1R4K1 b - - 7 35",
+"sol": [
+"Rxb1+",
+"Nxb1",
+"a2",
+"Nd2",
+"a1=Q+"
+],
+"rating": 972,
+"themes": "advancedPawn endgame promotion",
+"topic": "Promotion"
+},
+{
+"id": "L4bdu",
+"fen": "3Q4/8/8/8/p1P5/N5p1/5k1p/7K b - - 0 48",
+"sol": [
+"g2+",
+"Kxh2",
+"g1=Q+",
+"Kh3",
+"Qg3#"
+],
+"rating": 974,
+"themes": "advancedPawn endgame exposedKing mateIn3 promotion",
+"topic": "Promotion"
+},
+{
+"id": "QTQNT",
+"fen": "8/6pk/1R5p/8/Q2bpP2/4pbP1/7P/6K1 b - - 2 40",
+"sol": [
+"e2+",
+"Qxd4",
+"e1=Q#"
+],
+"rating": 977,
+"themes": "advancedPawn discoveredAttack endgame mateIn2 promotion",
+"topic": "Promotion"
+},
+{
+"id": "rrdo4",
+"fen": "2r4k/Q1P3pp/8/4pb2/2B2p2/2r4P/Pq4P1/3R2K1 w - - 4 38",
+"sol": [
+"Rd8+",
+"Rxd8",
+"cxd8=Q#"
+],
+"rating": 978,
+"themes": "advancedPawn mateIn2 middlegame promotion",
+"topic": "Promotion"
+},
+{
+"id": "omMZu",
+"fen": "r6k/5P1p/r7/1p3K1N/8/2P5/8/q3R3 w - - 0 51",
+"sol": [
+"Re8+",
+"Rxe8",
+"fxe8=Q#"
+],
+"rating": 979,
+"themes": "advancedPawn endgame mateIn2 promotion",
+"topic": "Promotion"
+},
+{
+"id": "gHm4C",
+"fen": "6r1/1pb5/2n5/p1PR4/4N2k/PP6/5Pp1/4B1K1 b - - 1 36",
+"sol": [
+"Bh2+",
+"Kxh2",
+"g1=Q#"
+],
+"rating": 982,
+"themes": "advancedPawn attraction endgame mateIn2 promotion",
+"topic": "Promotion"
+},
+{
+"id": "8Gf6M",
+"fen": "8/5kp1/8/8/5P1R/1p5P/1r4PK/8 b - - 0 37",
+"sol": [
+"Rxg2+",
+"Kxg2",
+"b2",
+"Rh5",
+"b1=Q"
+],
+"rating": 983,
+"themes": "advancedPawn endgame promotion rookEndgame sacrifice",
+"topic": "Promotion"
+},
+{
+"id": "cVj6r",
+"fen": "8/8/2P5/2Q5/8/1P3rkp/2K3p1/8 b - - 2 47",
+"sol": [
+"Rf2+",
+"Qxf2+",
+"Kxf2",
+"c7",
+"g1=Q"
+],
+"rating": 983,
+"themes": "advancedPawn endgame promotion",
+"topic": "Promotion"
+},
+{
+"id": "XD87m",
+"fen": "2Q5/8/8/8/P1P5/6p1/5k1p/7K b - - 0 58",
+"sol": [
+"g2+",
+"Kxh2",
+"g1=Q+",
+"Kh3",
+"Qg3#"
+],
+"rating": 983,
+"themes": "advancedPawn endgame exposedKing mateIn3 promotion",
+"topic": "Promotion"
+},
+{
+"id": "rfWGY",
+"fen": "8/p5k1/6b1/7R/8/8/P2p2PP/4R1K1 b - - 0 40",
+"sol": [
+"dxe1=Q#"
+],
+"rating": 984,
+"themes": "advancedPawn endgame mateIn1 promotion",
+"topic": "Promotion"
+},
+{
+"id": "SuM4V",
+"fen": "R7/P7/8/6p1/7k/7p/r7/6K1 w - - 0 54",
+"sol": [
+"Rh8+",
+"Kg3",
+"a8=Q",
+"Rxa8",
+"Rxa8"
+],
+"rating": 986,
+"themes": "advancedPawn clearance endgame promotion rookEndgame",
+"topic": "Promotion"
+},
+{
+"id": "k4t2m",
+"fen": "6k1/6p1/6b1/1Rb1p2p/5N2/P1P1pP2/6PP/6K1 b - - 0 39",
+"sol": [
+"e2+",
+"Rxc5",
+"e1=Q#"
+],
+"rating": 994,
+"themes": "advancedPawn discoveredAttack endgame mateIn2 promotion",
+"topic": "Promotion"
+},
+{
+"id": "UWMda",
+"fen": "4r2k/p5p1/3p3p/8/8/PPP2P2/3QpqPP/4R2K b - - 3 31",
+"sol": [
+"Qf1+",
+"Rxf1",
+"exf1=Q#"
+],
+"rating": 995,
+"themes": "advancedPawn endgame mateIn2 promotion",
+"topic": "Promotion"
+},
+{
+"id": "bBbuF",
+"fen": "QR6/7p/1P3k2/8/5p2/2K5/r4p1P/8 b - - 0 39",
+"sol": [
+"Rxa8",
+"Rxa8",
+"f1=Q"
+],
+"rating": 995,
+"themes": "advancedPawn endgame promotion",
+"topic": "Promotion"
+}
+]

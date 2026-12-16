@@ -1,0 +1,510 @@
+[
+{
+"id": "mBSW6",
+"fen": "5k2/8/8/4K2R/2r2p1P/8/8/8 b - - 1 50",
+"sol": [
+"Rc5+",
+"Kxf4",
+"Rxh5"
+],
+"rating": 911,
+"themes": "endgame rookEndgame skewer",
+"topic": "Endgame technique"
+},
+{
+"id": "apmwX",
+"fen": "5k2/8/5Kp1/6Pp/pp5P/8/B7/8 b - - 1 62",
+"sol": [
+"b3",
+"Bb1",
+"a3"
+],
+"rating": 912,
+"themes": "endgame",
+"topic": "Endgame technique"
+},
+{
+"id": "UjWeD",
+"fen": "8/6k1/6pp/8/6PK/r6P/PR6/8 b - - 1 47",
+"sol": [
+"g5+",
+"Kh5",
+"Rxh3#"
+],
+"rating": 915,
+"themes": "deflection endgame mateIn2 rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "J26ym",
+"fen": "8/8/8/5pkp/4R3/5KP1/8/8 b - - 0 57",
+"sol": [
+"fxe4+",
+"Kxe4",
+"Kg4"
+],
+"rating": 918,
+"themes": "endgame",
+"topic": "Endgame technique"
+},
+{
+"id": "pWj3R",
+"fen": "8/8/4p3/2P2b2/8/4nk2/1KPR4/8 b - - 0 54",
+"sol": [
+"Nc4+",
+"Kc1",
+"Nxd2"
+],
+"rating": 924,
+"themes": "endgame fork",
+"topic": "Endgame technique"
+},
+{
+"id": "K9Khh",
+"fen": "8/2b5/3k4/p2P4/Kp4P1/4B3/8/8 w - - 8 64",
+"sol": [
+"Bf4+",
+"Kc5",
+"Bxc7"
+],
+"rating": 928,
+"themes": "deflection endgame skewer",
+"topic": "Endgame technique"
+},
+{
+"id": "Zwdpb",
+"fen": "8/8/3p4/3k3r/8/R7/K7/8 w - - 0 59",
+"sol": [
+"Ra5+",
+"Kd4",
+"Rxh5"
+],
+"rating": 930,
+"themes": "endgame rookEndgame skewer",
+"topic": "Endgame technique"
+},
+{
+"id": "3lsmm",
+"fen": "8/7N/1p6/8/1p4P1/k3P2P/3K4/8 b - - 3 41",
+"sol": [
+"b3",
+"Nf6",
+"b2",
+"Kc2",
+"Ka2"
+],
+"rating": 942,
+"themes": "advancedPawn defensiveMove endgame",
+"topic": "Endgame technique"
+},
+{
+"id": "tXw9K",
+"fen": "8/8/8/5p2/6p1/5p1k/5K1p/5R2 b - - 5 49",
+"sol": [
+"g3+",
+"Kxf3",
+"g2"
+],
+"rating": 944,
+"themes": "advancedPawn endgame rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "unkqN",
+"fen": "8/2p4k/1b4R1/3N1K2/5P2/8/8/2r4q w - - 0 45",
+"sol": [
+"Nf6+",
+"Kh8",
+"Rg8#"
+],
+"rating": 945,
+"themes": "endgame mateIn2",
+"topic": "Endgame technique"
+},
+{
+"id": "hw0sz",
+"fen": "4Q3/3K4/7p/5pk1/4n3/8/8/8 b - - 3 66",
+"sol": [
+"Nf6+",
+"Ke6",
+"Nxe8"
+],
+"rating": 946,
+"themes": "endgame fork",
+"topic": "Endgame technique"
+},
+{
+"id": "4AGvb",
+"fen": "5Q2/8/4P1N1/p7/Pb4K1/8/1pk5/8 b - - 0 56",
+"sol": [
+"Bxf8",
+"Nxf8",
+"b1=Q"
+],
+"rating": 946,
+"themes": "advancedPawn endgame promotion",
+"topic": "Endgame technique"
+},
+{
+"id": "lpQHU",
+"fen": "8/kP5R/8/5p2/8/p7/1B3PKP/8 b - - 0 44",
+"sol": [
+"axb2",
+"b8=Q+",
+"Kxb8",
+"Re7",
+"b1=Q"
+],
+"rating": 947,
+"themes": "advancedPawn endgame promotion",
+"topic": "Endgame technique"
+},
+{
+"id": "UDzyJ",
+"fen": "6k1/8/6p1/6Pp/2r4P/3K4/8/8 w - - 0 55",
+"sol": [
+"Kxc4",
+"Kf8",
+"Kd5",
+"Ke7",
+"Ke5"
+],
+"rating": 948,
+"themes": "defensiveMove endgame",
+"topic": "Endgame technique"
+},
+{
+"id": "xSyyd",
+"fen": "8/3n4/3Pk3/5N1P/5KP1/4P3/4r3/8 w - - 1 49",
+"sol": [
+"Nd4+",
+"Kxd6",
+"Nxe2"
+],
+"rating": 949,
+"themes": "endgame fork",
+"topic": "Endgame technique"
+},
+{
+"id": "WrSED",
+"fen": "8/R7/8/8/4p3/8/3pr3/3k1K2 w - - 0 60",
+"sol": [
+"Ra1+",
+"Kc2",
+"Kxe2"
+],
+"rating": 950,
+"themes": "deflection endgame rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "O4199",
+"fen": "8/3b2R1/3P4/8/8/2pk2K1/8/8 b - - 1 50",
+"sol": [
+"c2",
+"Rxd7",
+"c1=Q"
+],
+"rating": 952,
+"themes": "advancedPawn endgame promotion",
+"topic": "Endgame technique"
+},
+{
+"id": "qcn55",
+"fen": "8/8/P7/8/3b1k2/5Np1/1P2K3/8 b - - 1 51",
+"sol": [
+"g2",
+"Nxd4",
+"g1=Q"
+],
+"rating": 952,
+"themes": "advancedPawn endgame promotion",
+"topic": "Endgame technique"
+},
+{
+"id": "7NJOI",
+"fen": "8/5p2/4rk2/1R1K2p1/6P1/7P/8/8 b - - 0 50",
+"sol": [
+"Re5+",
+"Kc4",
+"Rxb5",
+"Kxb5",
+"Ke5"
+],
+"rating": 953,
+"themes": "defensiveMove endgame rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "iC5vA",
+"fen": "8/8/p7/1p2k3/4rp2/P1PK4/7R/8 w - - 0 40",
+"sol": [
+"Rh5+",
+"Kd6",
+"Kxe4"
+],
+"rating": 953,
+"themes": "deflection endgame rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "y1afm",
+"fen": "8/8/8/3R4/3p2p1/4p3/2Pk4/5K2 b - - 1 47",
+"sol": [
+"e2+",
+"Kg2",
+"e1=Q"
+],
+"rating": 954,
+"themes": "advancedPawn deflection endgame promotion rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "woH0L",
+"fen": "8/8/8/3k4/2p2B1P/2K3n1/8/8 b - - 24 73",
+"sol": [
+"Ne2+",
+"Kd2",
+"Nxf4"
+],
+"rating": 958,
+"themes": "endgame fork",
+"topic": "Endgame technique"
+},
+{
+"id": "6PllX",
+"fen": "8/8/4p3/2p1B2R/4kP2/7p/4K1b1/8 b - - 3 54",
+"sol": [
+"Bf3+",
+"Kd2",
+"Bxh5"
+],
+"rating": 961,
+"themes": "endgame fork",
+"topic": "Endgame technique"
+},
+{
+"id": "Pt8VV",
+"fen": "8/5p2/R6p/6pk/8/2r4P/6PK/8 w - - 4 36",
+"sol": [
+"g4+",
+"Kh4",
+"Rxh6#"
+],
+"rating": 963,
+"themes": "deflection endgame mateIn2 rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "y5Qc6",
+"fen": "4r3/3k4/1Pn3R1/2P3P1/8/3K4/8/8 b - - 2 53",
+"sol": [
+"Ne5+",
+"Ke4",
+"Nxg6+"
+],
+"rating": 965,
+"themes": "discoveredAttack endgame fork",
+"topic": "Endgame technique"
+},
+{
+"id": "HuBL1",
+"fen": "8/8/2r1p2R/2P2p2/3K1k2/8/7P/8 b - - 0 49",
+"sol": [
+"e5+",
+"Kd5",
+"Rxh6"
+],
+"rating": 965,
+"themes": "discoveredAttack endgame rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "Abfnh",
+"fen": "8/2R5/4r3/4k3/8/4K3/8/8 b - - 9 61",
+"sol": [
+"Kd6+",
+"Kf4",
+"Kxc7"
+],
+"rating": 967,
+"themes": "discoveredAttack endgame rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "t7ZhB",
+"fen": "8/8/4K1Q1/7p/5P1P/2r4k/1p6/8 b - - 0 55",
+"sol": [
+"Rc6+",
+"Kf7",
+"Rxg6"
+],
+"rating": 969,
+"themes": "endgame skewer",
+"topic": "Endgame technique"
+},
+{
+"id": "8jeEM",
+"fen": "8/4R3/6p1/8/4k3/4p1PP/6r1/3K4 b - - 9 59",
+"sol": [
+"Kf3",
+"Rf7+",
+"Kxg3"
+],
+"rating": 969,
+"themes": "defensiveMove endgame rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "vD63G",
+"fen": "8/8/4k3/1p1b4/2pK4/2P2p2/1P2N3/8 w - - 0 44",
+"sol": [
+"Nf4+",
+"Kd7",
+"Nxd5",
+"f2",
+"Ne3"
+],
+"rating": 970,
+"themes": "deflection endgame",
+"topic": "Endgame technique"
+},
+{
+"id": "clEOf",
+"fen": "5k2/r7/2p3KP/3pP3/3P2P1/8/8/8 w - - 1 45",
+"sol": [
+"h7",
+"Rg7+",
+"Kh6",
+"Rxh7+",
+"Kxh7"
+],
+"rating": 970,
+"themes": "advancedPawn defensiveMove endgame rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "fYa4A",
+"fen": "8/6kp/6Q1/5K2/1p6/4p2P/1PP5/8 b - - 0 60",
+"sol": [
+"hxg6+",
+"Ke4",
+"e2"
+],
+"rating": 974,
+"themes": "advancedPawn endgame",
+"topic": "Endgame technique"
+},
+{
+"id": "qinMB",
+"fen": "8/1p6/p1b4P/8/6P1/8/2k5/3q1RK1 w - - 0 56",
+"sol": [
+"Rxd1",
+"Kxd1",
+"h7"
+],
+"rating": 975,
+"themes": "advancedPawn endgame",
+"topic": "Endgame technique"
+},
+{
+"id": "aLmtA",
+"fen": "8/1K1k4/7p/P2n3P/5P2/8/8/8 w - - 1 61",
+"sol": [
+"a6",
+"Nxf4",
+"a7"
+],
+"rating": 982,
+"themes": "advancedPawn endgame",
+"topic": "Endgame technique"
+},
+{
+"id": "E4IxV",
+"fen": "8/R6p/6pk/8/5KP1/P7/7r/8 w - - 0 58",
+"sol": [
+"g5+",
+"Kh5",
+"Rxh7#"
+],
+"rating": 983,
+"themes": "deflection endgame mateIn2 rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "DLBMt",
+"fen": "8/3K4/4rk2/8/8/1R6/8/8 w - - 0 67",
+"sol": [
+"Rf3+",
+"Ke5",
+"Re3+",
+"Kd4",
+"Rxe6"
+],
+"rating": 983,
+"themes": "deflection endgame exposedKing rookEndgame skewer",
+"topic": "Endgame technique"
+},
+{
+"id": "I0NJN",
+"fen": "8/6Kp/pR4p1/2k5/8/5P2/6PP/8 b - - 0 50",
+"sol": [
+"Kxb6",
+"Kxh7",
+"a5",
+"h4",
+"a4"
+],
+"rating": 983,
+"themes": "defensiveMove endgame quietMove",
+"topic": "Endgame technique"
+},
+{
+"id": "howKu",
+"fen": "8/8/8/p4PRp/8/1K3kr1/8/8 w - - 0 64",
+"sol": [
+"Rxg3+",
+"Kxg3",
+"f6"
+],
+"rating": 985,
+"themes": "endgame rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "bjDl7",
+"fen": "8/7p/1p3kBP/6p1/1P6/4K1P1/8/8 b - - 0 45",
+"sol": [
+"Kxg6",
+"b5",
+"Kxh6"
+],
+"rating": 986,
+"themes": "endgame",
+"topic": "Endgame technique"
+},
+{
+"id": "HpRXj",
+"fen": "8/8/5Kpk/5p2/6r1/6R1/8/8 w - - 4 59",
+"sol": [
+"Rh3+",
+"Rh4",
+"Rxh4#"
+],
+"rating": 986,
+"themes": "endgame mateIn2 rookEndgame",
+"topic": "Endgame technique"
+},
+{
+"id": "rrNJv",
+"fen": "3r3k/4R3/7P/4K3/3p1PP1/8/8/8 b - - 0 63",
+"sol": [
+"d3",
+"Rb7",
+"d2"
+],
+"rating": 986,
+"themes": "advancedPawn endgame rookEndgame",
+"topic": "Endgame technique"
+}
+]

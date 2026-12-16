@@ -1,0 +1,488 @@
+[
+{
+"id": "qScxQ",
+"fen": "r4rk1/1b1p1ppp/p1n1p3/1p2P3/5P1P/2QBq1P1/PPPN4/2K3RR w - - 3 20",
+"sol": [
+"Bxh7+",
+"Kxh7",
+"Qxe3"
+],
+"rating": 803,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "2xsfq",
+"fen": "2kr3r/ppp2pp1/4p1qp/2Np2bN/3P4/1PP1PP2/P2K2Q1/R6R b - - 0 22",
+"sol": [
+"Bxe3+",
+"Kxe3",
+"Qxg2"
+],
+"rating": 809,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "Gwyd4",
+"fen": "5r2/p6p/1ppk4/5pp1/P2PP3/3K2P1/1P5P/5R2 b - - 0 39",
+"sol": [
+"fxe4+",
+"Ke3",
+"Rxf1"
+],
+"rating": 811,
+"themes": "discoveredAttack endgame rookEndgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "k88NT",
+"fen": "1r1r2k1/5ppp/4p3/4q3/4BnP1/BP3PK1/7P/1R2Q3 w - - 3 34",
+"sol": [
+"Bxh7+",
+"Kxh7",
+"Qxe5"
+],
+"rating": 813,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "ZfQ14",
+"fen": "6k1/pp4pp/2p5/4Qbq1/2P5/3P2P1/PPK1N2P/8 b - - 0 24",
+"sol": [
+"Bxd3+",
+"Kxd3",
+"Qxe5"
+],
+"rating": 814,
+"themes": "discoveredAttack endgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "5eFen",
+"fen": "2r1r1k1/pp3pp1/3Bb2p/5B2/2PR4/P7/1P3PPP/1K2R3 b - - 0 24",
+"sol": [
+"Bxf5+",
+"Kc1",
+"Rxe1+"
+],
+"rating": 815,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "kGYpW",
+"fen": "4rrk1/ppp3pp/3b4/3q1p2/3pN3/3P1Q1P/PPP2PP1/R4RK1 w - - 0 16",
+"sol": [
+"Nf6+",
+"Rxf6",
+"Qxd5+"
+],
+"rating": 817,
+"themes": "discoveredAttack kingsideAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "tr9Ut",
+"fen": "r2q1rk1/p4pp1/1pnb3p/3Q4/8/4BN1P/PP2BPP1/R4RK1 b - - 0 17",
+"sol": [
+"Bh2+",
+"Kxh2",
+"Qxd5"
+],
+"rating": 818,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "6GoOm",
+"fen": "r4rk1/pp2bpp1/4pn1p/8/3q4/P2B3P/1P3PP1/R1BQR1K1 w - - 0 16",
+"sol": [
+"Bh7+",
+"Kxh7",
+"Qxd4"
+],
+"rating": 819,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "bIWFR",
+"fen": "r2n1rk1/7p/p2p3P/5Np1/1p4p1/8/PPP5/2K2RNb w - - 0 27",
+"sol": [
+"Ne7+",
+"Kh8",
+"Rxf8#"
+],
+"rating": 823,
+"themes": "deflection discoveredAttack mateIn2 middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "RUFGI",
+"fen": "6k1/p5pp/8/1p1pP3/2pP2qb/3nBR2/PP2Q2K/8 w - - 4 32",
+"sol": [
+"Rf8+",
+"Kxf8",
+"Qxg4"
+],
+"rating": 824,
+"themes": "discoveredAttack endgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "HHGp8",
+"fen": "r1b3k1/pp1pr1pp/4pp2/1q6/2R1PP2/1N6/P3Q1PP/3R2K1 w - - 0 22",
+"sol": [
+"Rxc8+",
+"Rxc8",
+"Qxb5"
+],
+"rating": 829,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "EFX5U",
+"fen": "8/6p1/1pp1kb2/p3p2p/2P5/1PB1PKP1/P4P2/8 b - - 1 30",
+"sol": [
+"e4+",
+"Kxe4",
+"Bxc3"
+],
+"rating": 829,
+"themes": "discoveredAttack endgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "cbINZ",
+"fen": "8/5k2/5p2/b1p1p1p1/2P4p/4PP1P/r1B1R3/5K2 w - - 2 35",
+"sol": [
+"Bg6+",
+"Kxg6",
+"Rxa2"
+],
+"rating": 830,
+"themes": "discoveredAttack endgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "BjIbU",
+"fen": "2q2rk1/r2p2pp/4p1n1/pPb1Pp2/p1Q5/P4NP1/1P1R1PBP/3R2K1 b - - 1 24",
+"sol": [
+"Bxf2+",
+"Rxf2",
+"Qxc4"
+],
+"rating": 832,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "oZ5ij",
+"fen": "rnbq1bkr/ppp4p/7B/3P3n/2BP3P/6p1/PPP3P1/RN2K2R w KQ - 0 13",
+"sol": [
+"d6+",
+"Be6",
+"Bxe6#"
+],
+"rating": 832,
+"themes": "discoveredAttack kingsideAttack mateIn2 opening",
+"topic": "Discovered attacks"
+},
+{
+"id": "44yjO",
+"fen": "2r5/5p1p/3p2p1/kp6/pr2P1P1/P1PK4/2R4P/8 w - - 0 36",
+"sol": [
+"cxb4+",
+"Ka6",
+"Rxc8"
+],
+"rating": 832,
+"themes": "discoveredAttack endgame rookEndgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "RHqxp",
+"fen": "8/4r1nk/p2pB1p1/1p1P1p2/2p4P/2P2K2/PP6/4R3 w - - 2 42",
+"sol": [
+"Bg8+",
+"Kxg8",
+"Rxe7"
+],
+"rating": 834,
+"themes": "discoveredAttack endgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "8TO95",
+"fen": "r4rk1/pb1n1pp1/3qpn1p/p7/8/2NBP1P1/1P3PP1/R2Q1RK1 w - - 0 18",
+"sol": [
+"Bh7+",
+"Nxh7",
+"Qxd6"
+],
+"rating": 835,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "eV0Go",
+"fen": "r7/3rkp1p/qP1pp1p1/1Qp5/P3P3/5P2/R4KPP/3R4 b - - 1 35",
+"sol": [
+"Qxb5",
+"axb5",
+"Rxa2+"
+],
+"rating": 835,
+"themes": "discoveredAttack endgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "5rsvx",
+"fen": "r7/1p1bppkp/p4np1/8/2n5/3q3P/P2B2P1/R2QR2K w - - 2 22",
+"sol": [
+"Bh6+",
+"Kxh6",
+"Qxd3"
+],
+"rating": 836,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "CgB4B",
+"fen": "r4rk1/p2q2pp/3bp1p1/1pP5/8/3QP3/PP3PPP/R1B2RK1 b - - 0 16",
+"sol": [
+"Bxh2+",
+"Kxh2",
+"Qxd3"
+],
+"rating": 836,
+"themes": "discoveredAttack kingsideAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "1ppXi",
+"fen": "4r1kr/pp3p1p/1n4pB/4q3/3bN3/1B4P1/PP3P1P/R3R1K1 w - - 8 21",
+"sol": [
+"Nf6+",
+"Qxf6",
+"Rxe8#"
+],
+"rating": 837,
+"themes": "deflection discoveredAttack kingsideAttack mateIn2 middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "9Vdf0",
+"fen": "1r6/2pr1kp1/3b1p1p/R3p3/P1p1P3/2P2P1P/1P4P1/2BR2K1 b - - 0 28",
+"sol": [
+"Bc5+",
+"Rxc5",
+"Rxd1+"
+],
+"rating": 838,
+"themes": "discoveredAttack endgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "jQrNt",
+"fen": "4r1k1/ppp1rppp/2n5/3p4/3P1qP1/2P1Rb1P/PP1Q1P2/R4NK1 w - - 0 20",
+"sol": [
+"Rxe7",
+"Rxe7",
+"Qxf4"
+],
+"rating": 838,
+"themes": "discoveredAttack middlegame",
+"topic": "Discovered attacks"
+},
+{
+"id": "2ACN2",
+"fen": "1r3r2/R6p/6pk/p7/8/PPp4P/B1P2nP1/2K2R2 b - - 5 28",
+"sol": [
+"Nd3+",
+"cxd3",
+"Rxf1+"
+],
+"rating": 840,
+"themes": "discoveredAttack endgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "n2Yqy",
+"fen": "3r2k1/pp4bp/5pp1/8/5P1B/P6P/6P1/2rB1R1K w - - 2 27",
+"sol": [
+"Bb3+",
+"Kh8",
+"Rxc1"
+],
+"rating": 840,
+"themes": "discoveredAttack endgame",
+"topic": "Discovered attacks"
+},
+{
+"id": "Z5tBs",
+"fen": "1r1qkb1r/1pp2ppp/p7/3n1p2/3P4/2P2N2/P1P1BPPP/1RB1R1K1 w k - 0 14",
+"sol": [
+"Bb5#"
+],
+"rating": 824,
+"themes": "doubleCheck mateIn1 middlegame",
+"topic": "Double check"
+},
+{
+"id": "2gFzC",
+"fen": "1nkr2r1/1b2qp2/pp2p2p/n3P1p1/P1B5/4B1Q1/3N1PPP/2R3K1 w - - 0 29",
+"sol": [
+"Bxe6#"
+],
+"rating": 836,
+"themes": "doubleCheck mateIn1 middlegame",
+"topic": "Double check"
+},
+{
+"id": "OGeQW",
+"fen": "r1b1k3/ppp2prp/3p4/3n4/8/5N2/P3BPPP/R3R1K1 w q - 0 16",
+"sol": [
+"Bb5+",
+"Kd8",
+"Re8#"
+],
+"rating": 841,
+"themes": "doubleCheck mateIn2 middlegame",
+"topic": "Double check"
+},
+{
+"id": "PSAun",
+"fen": "2kr1b1r/B2b2pp/1p3p2/4p3/2B1P3/1P6/1P2NKPP/2R5 w - - 0 19",
+"sol": [
+"Ba6#"
+],
+"rating": 869,
+"themes": "doubleCheck mateIn1 middlegame",
+"topic": "Double check"
+},
+{
+"id": "t1x7V",
+"fen": "8/7p/1p1p2pk/1P6/1P2P3/4qP2/Q4nPP/R4NK1 b - - 8 30",
+"sol": [
+"Nh3+",
+"Kh1",
+"Qg1#"
+],
+"rating": 876,
+"themes": "doubleCheck endgame mateIn2",
+"topic": "Double check"
+},
+{
+"id": "ZjX7F",
+"fen": "r1bk3r/4ppbp/2p3p1/p3Pn2/8/5N1P/PPPB1P2/2KR3R w - - 0 18",
+"sol": [
+"Bxa5+",
+"Ke8",
+"Rd8#"
+],
+"rating": 881,
+"themes": "doubleCheck mateIn2 middlegame",
+"topic": "Double check"
+},
+{
+"id": "lsRk2",
+"fen": "2k2r2/R1b4Q/4p3/3pn3/8/2p4P/2P2rP1/1R5K b - - 0 27",
+"sol": [
+"Rf1+",
+"Rxf1",
+"Rxf1+",
+"Kh2",
+"Nf3#"
+],
+"rating": 883,
+"themes": "doubleCheck mateIn3 middlegame",
+"topic": "Double check"
+},
+{
+"id": "wL1ZD",
+"fen": "5r1k/pb3q2/1p2p1p1/4P3/1b1Pp2B/4P2R/PP1N3P/2r3RK w - - 0 29",
+"sol": [
+"Bf6+",
+"Kg8",
+"Rh8#"
+],
+"rating": 885,
+"themes": "doubleCheck kingsideAttack mateIn2 middlegame",
+"topic": "Double check"
+},
+{
+"id": "oz1lY",
+"fen": "r5k1/pp1n2pp/1q3r2/5p2/2RP4/1Q3N2/P4PPP/R5K1 w - - 1 18",
+"sol": [
+"Rc8#"
+],
+"rating": 895,
+"themes": "doubleCheck mateIn1 middlegame",
+"topic": "Double check"
+},
+{
+"id": "1pYEx",
+"fen": "rnb1kb1r/ppp2npp/3p1q2/8/8/8/PPPPBPPP/RNBQR1K1 w kq - 2 9",
+"sol": [
+"Bb5+",
+"Kd8",
+"Re8#"
+],
+"rating": 896,
+"themes": "doubleCheck mateIn2 opening",
+"topic": "Double check"
+},
+{
+"id": "aVJ4O",
+"fen": "5N1k/r6P/8/1K1p4/1p6/p1b4R/6r1/5R2 w - - 0 39",
+"sol": [
+"Ng6+",
+"Rxg6",
+"Rf8+",
+"Rg8",
+"hxg8=Q#"
+],
+"rating": 905,
+"themes": "advancedPawn clearance doubleCheck endgame exposedKing mateIn3 promotion sacrifice",
+"topic": "Double check"
+},
+{
+"id": "FL30o",
+"fen": "3qkb1r/r1p2ppp/p4n2/8/4B3/2p5/PPP2PPP/R2QR1K1 w k - 0 16",
+"sol": [
+"Bc6#"
+],
+"rating": 974,
+"themes": "doubleCheck mateIn1 middlegame",
+"topic": "Double check"
+},
+{
+"id": "s0Rax",
+"fen": "6k1/Qbp2ppp/2r5/8/1B1p4/3P2P1/P3PP2/RN3R1K b - - 0 21",
+"sol": [
+"Rh6+",
+"Kg1",
+"Rh1#"
+],
+"rating": 977,
+"themes": "doubleCheck mateIn2 middlegame",
+"topic": "Double check"
+},
+{
+"id": "mMbru",
+"fen": "5r1k/2r3qP/8/3Qppb1/8/1B6/P1P5/K6R w - - 0 40",
+"sol": [
+"Qg8+",
+"Rxg8",
+"hxg8=Q#"
+],
+"rating": 989,
+"themes": "advancedPawn doubleCheck mateIn2 middlegame promotion",
+"topic": "Double check"
+}
+]

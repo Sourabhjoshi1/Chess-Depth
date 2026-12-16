@@ -1,0 +1,248 @@
+[
+{
+"id": "4FRfi",
+"fen": "r1b1k2r/pp1p1ppp/2n5/4p3/1bP2q2/2N5/PPK1Q1PP/R1B2BNR b kq - 3 11",
+"sol": [
+"Nd4+",
+"Kb1",
+"Nxe2"
+],
+"rating": 950,
+"themes": "fork opening",
+"topic": "opening"
+},
+{
+"id": "jsIX2",
+"fen": "r3kb1r/pp1bpppp/2n5/8/Q1B1q3/8/PP1PNPPP/R1B1K2R w KQkq - 6 10",
+"sol": [
+"Bxf7+",
+"Kxf7",
+"Qxe4"
+],
+"rating": 951,
+"themes": "discoveredAttack opening",
+"topic": "opening"
+},
+{
+"id": "Evdrq",
+"fen": "rn1q1r2/pppbk3/4pnB1/6Q1/3P4/P7/1P3PPP/RN2K2R w KQ - 3 21",
+"sol": [
+"Qc5#"
+],
+"rating": 952,
+"themes": "mateIn1 opening",
+"topic": "opening"
+},
+{
+"id": "awaj8",
+"fen": "r3kb1r/ppp2ppp/2n2n2/4q3/8/5B2/PPPPQ1PP/RNB1K2R w KQkq - 2 9",
+"sol": [
+"Bxc6+",
+"bxc6",
+"Qxe5+"
+],
+"rating": 952,
+"themes": "opening",
+"topic": "opening"
+},
+{
+"id": "am0NB",
+"fen": "2rq1rk1/4bpp1/p2p1n1p/np1Pp1N1/4N3/P2Q3P/1PP2PP1/R1B2RK1 w - - 0 16",
+"sol": [
+"Nxf6+",
+"Bxf6",
+"Qh7#"
+],
+"rating": 952,
+"themes": "clearance kingsideAttack mateIn2 opening",
+"topic": "opening"
+},
+{
+"id": "G35cW",
+"fen": "r3r1k1/pppq1pbp/3p2p1/7n/3P2b1/1P1BR1Q1/PBPN1PPP/4R1K1 w - - 6 17",
+"sol": [
+"Rxe8+",
+"Rxe8",
+"Rxe8+",
+"Qxe8",
+"Qxg4"
+],
+"rating": 1001,
+"themes": "kingsideAttack middlegame",
+"topic": "kingsideAttack"
+},
+{
+"id": "sbKDd",
+"fen": "r3nrk1/bbp2ppp/p1n5/1p2N2Q/5q2/2N5/PPB2PPP/R3R1K1 w - - 0 16",
+"sol": [
+"Qxh7#"
+],
+"rating": 1002,
+"themes": "kingsideAttack mateIn1 middlegame",
+"topic": "kingsideAttack"
+},
+{
+"id": "yQFLA",
+"fen": "3r2k1/1b3ppp/p7/2p5/3rqP2/1P6/PBP3PP/R3QRK1 b - - 6 21",
+"sol": [
+"Qxg2#"
+],
+"rating": 1003,
+"themes": "kingsideAttack mateIn1 middlegame",
+"topic": "kingsideAttack"
+},
+{
+"id": "uWIBc",
+"fen": "7r/Rpk1bpp1/2p1p1p1/RqP1N3/3PQ1P1/1P2P2r/5P2/6K1 b - - 2 27",
+"sol": [
+"Rh1+",
+"Qxh1",
+"Rxh1+",
+"Kxh1",
+"Qf1+"
+],
+"rating": 1004,
+"themes": "attraction kingsideAttack middlegame",
+"topic": "kingsideAttack"
+},
+{
+"id": "PN9Dz",
+"fen": "1r2r1k1/1pp2ppp/p1B5/8/8/P1P3QP/1P1q1PP1/R3R1K1 b - - 0 24",
+"sol": [
+"Rxe1+",
+"Rxe1",
+"Qxe1+"
+],
+"rating": 1005,
+"themes": "kingsideAttack middlegame",
+"topic": "kingsideAttack"
+},
+{
+"id": "Cp8yY",
+"fen": "r1b1r1k1/pppp1ppp/1b6/4q3/8/1QP5/PP1NB1PP/R3KR2 w Q - 4 16",
+"sol": [
+"Qxf7+",
+"Kh8",
+"Qf8+",
+"Rxf8",
+"Rxf8#"
+],
+"rating": 1001,
+"themes": "backRankMate mateIn3 middlegame sacrifice",
+"topic": "sacrifice"
+},
+{
+"id": "I9Mm8",
+"fen": "8/1p3p1k/p5pp/7r/4Q3/P1P2PqP/6P1/6RK b - - 0 35",
+"sol": [
+"Rxh3+",
+"gxh3",
+"Qxh3#"
+],
+"rating": 1002,
+"themes": "endgame mateIn2 sacrifice",
+"topic": "sacrifice"
+},
+{
+"id": "AXxyS",
+"fen": "r4rk1/p5pp/2p5/8/3qQ3/2N5/PP3PPP/R1B1R1K1 b - - 0 18",
+"sol": [
+"Qxf2+",
+"Kh1",
+"Qf1+",
+"Rxf1",
+"Rxf1#"
+],
+"rating": 1004,
+"themes": "backRankMate mateIn3 middlegame sacrifice",
+"topic": "sacrifice"
+},
+{
+"id": "vSbxK",
+"fen": "4r1k1/p4ppp/1p6/3pqQ2/8/1P3R2/P5PP/7K w - - 0 28",
+"sol": [
+"Qxf7+",
+"Kh8",
+"Qf8+",
+"Rxf8",
+"Rxf8#"
+],
+"rating": 1007,
+"themes": "backRankMate endgame mateIn3 sacrifice",
+"topic": "sacrifice"
+},
+{
+"id": "mSczF",
+"fen": "8/1Q6/P7/3p4/3Pb3/2P2pk1/8/6K1 b - - 0 48",
+"sol": [
+"f2+",
+"Kf1",
+"Bd3#"
+],
+"rating": 1000,
+"themes": "advancedPawn endgame mateIn2",
+"topic": "advancedPawn"
+},
+{
+"id": "TRYsa",
+"fen": "8/1PRK1p2/5kp1/8/q7/6P1/7P/8 w - - 1 63",
+"sol": [
+"Rc6+",
+"Kg7",
+"b8=Q"
+],
+"rating": 1006,
+"themes": "advancedPawn endgame promotion",
+"topic": "advancedPawn"
+},
+{
+"id": "XcNGT",
+"fen": "3Q4/5ppk/p6p/3P4/3PP2q/4KP2/P7/7r w - - 0 30",
+"sol": [
+"Qxh4",
+"Rxh4",
+"d6",
+"Rh2",
+"d7"
+],
+"rating": 1008,
+"themes": "advancedPawn endgame",
+"topic": "advancedPawn"
+},
+{
+"id": "3fFvS",
+"fen": "8/1P3K2/3R4/8/8/4r3/8/3qk3 w - - 0 66",
+"sol": [
+"Rxd1+",
+"Kxd1",
+"b8=Q"
+],
+"rating": 1014,
+"themes": "advancedPawn endgame promotion",
+"topic": "promotion"
+},
+{
+"id": "T2nEB",
+"fen": "8/P1n3pp/3N1k2/5p2/8/6P1/5K2/8 w - - 1 52",
+"sol": [
+"Ne8+",
+"Nxe8",
+"a8=Q"
+],
+"rating": 1018,
+"themes": "advancedPawn deflection endgame promotion",
+"topic": "promotion"
+},
+{
+"id": "eaUZo",
+"fen": "8/1p6/8/2PK4/5Q2/8/p5r1/2k5 b - - 3 63",
+"sol": [
+"Rd2+",
+"Ke6",
+"a1=Q"
+],
+"rating": 1019,
+"themes": "advancedPawn endgame promotion",
+"topic": "promotion"
+}
+]

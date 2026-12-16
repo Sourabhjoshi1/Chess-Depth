@@ -1,0 +1,226 @@
+[
+{
+"id": "YWa8k",
+"fen": "r3k1r1/pp1n1p1p/2p1Bp2/7q/1b1P4/1QN1PN1P/PP3P1P/2R2R1K b q - 0 14",
+"sol": [
+"Qxf3#"
+],
+"rating": 803,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "hangingPiece"
+},
+{
+"id": "1WqKp",
+"fen": "5r1k/1Q5p/6p1/2PNp3/1P4n1/8/q6P/5R1K w - - 0 31",
+"sol": [
+"Rxf8#"
+],
+"rating": 804,
+"themes": "endgame hangingPiece mateIn1",
+"topic": "hangingPiece"
+},
+{
+"id": "8l2Ti",
+"fen": "4r1kr/p3n1pp/1p2q3/1Qp1P3/3Pp1R1/2P5/PP4PP/R5K1 w - - 4 27",
+"sol": [
+"Qxe8#"
+],
+"rating": 810,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "hangingPiece"
+},
+{
+"id": "3XgFr",
+"fen": "2r1k2r/p2ppp1p/bpnq2p1/8/4P1n1/1B2BN2/PQ1N1PPP/2R3K1 w k - 5 17",
+"sol": [
+"Qxh8#"
+],
+"rating": 811,
+"themes": "hangingPiece mateIn1 middlegame",
+"topic": "hangingPiece"
+},
+{
+"id": "qLp6d",
+"fen": "2k4r/bpp3p1/p2pqn2/P6p/1P1BP3/2NP1P2/2P3PP/R2Q1RK1 b - - 0 18",
+"sol": [
+"Bxd4+",
+"Kh1",
+"Bxc3"
+],
+"rating": 851,
+"themes": "fork middlegame",
+"topic": "fork"
+},
+{
+"id": "5FGpn",
+"fen": "2B3k1/7p/6p1/5p2/2nPpP2/8/5KPP/8 w - - 2 35",
+"sol": [
+"Be6+",
+"Kg7",
+"Bxc4"
+],
+"rating": 853,
+"themes": "endgame fork",
+"topic": "fork"
+},
+{
+"id": "NZnAL",
+"fen": "1r3rk1/2p2pp1/p1N2n1p/3q4/R3p3/Q1PbP2P/1P1N2P1/4K2R w K - 2 20",
+"sol": [
+"Ne7+",
+"Kh7",
+"Nxd5"
+],
+"rating": 854,
+"themes": "fork middlegame",
+"topic": "fork"
+},
+{
+"id": "ZPO0Z",
+"fen": "2krr3/ppp2pp1/2p5/2Q4p/8/P3BbNP/1PP3Pq/R3KB2 w Q - 4 23",
+"sol": [
+"Qf5+",
+"Kb8",
+"Qxf3"
+],
+"rating": 854,
+"themes": "fork middlegame",
+"topic": "fork"
+},
+{
+"id": "s8eiA",
+"fen": "r4k1r/ppN3pp/2n1p3/2q5/5Pn1/5N2/PPP1BbPP/R1B2K1R w - - 0 15",
+"sol": [
+"Nxe6+",
+"Ke7",
+"Nxc5"
+],
+"rating": 854,
+"themes": "fork middlegame",
+"topic": "fork"
+},
+{
+"id": "Bs6k6",
+"fen": "4r1k1/pp4pp/2p5/8/3P4/1P1n1N2/P5PP/3R3K b - - 4 29",
+"sol": [
+"Nf2+",
+"Kg1",
+"Nxd1"
+],
+"rating": 857,
+"themes": "endgame fork",
+"topic": "fork"
+},
+{
+"id": "AIhXa",
+"fen": "5rk1/p4pp1/7p/3R2n1/Q7/2N4P/PP3qPK/8 b - - 6 31",
+"sol": [
+"Nf3+",
+"Kh1",
+"Qe1#"
+],
+"rating": 890,
+"themes": "endgame mateIn2 pin",
+"topic": "pin"
+},
+{
+"id": "3pP6y",
+"fen": "r3k2r/ppp2ppp/3b3q/3P1B1n/3P1P2/4P3/PP2Q2P/RNB2R1K b kq - 0 16",
+"sol": [
+"Ng3+",
+"Kg2",
+"Nxe2"
+],
+"rating": 893,
+"themes": "kingsideAttack middlegame pin",
+"topic": "pin"
+},
+{
+"id": "PZYa2",
+"fen": "3R1B1k/1p5p/6p1/5p2/8/2n5/5PPP/1r3BK1 b - - 2 30",
+"sol": [
+"Ne2+",
+"Kh1",
+"Rxf1#"
+],
+"rating": 893,
+"themes": "backRankMate deflection endgame mateIn2 pin",
+"topic": "pin"
+},
+{
+"id": "Zf3Tv",
+"fen": "4r1k1/q1b2bpp/p2p4/3Q1p2/P2P4/5N2/5PPP/4R1K1 w - - 0 34",
+"sol": [
+"Rxe8#"
+],
+"rating": 897,
+"themes": "mateIn1 middlegame pin",
+"topic": "pin"
+},
+{
+"id": "T69fR",
+"fen": "8/8/7P/4kp2/8/6P1/2R2K2/7r b - - 0 50",
+"sol": [
+"Rh2+",
+"Kg1",
+"Rxc2"
+],
+"rating": 875,
+"themes": "endgame rookEndgame skewer",
+"topic": "skewer"
+},
+{
+"id": "69OmX",
+"fen": "8/1p1R2p1/2p2k2/1p4p1/1P1K2P1/P1P4P/4r3/8 b - - 0 44",
+"sol": [
+"Rd2+",
+"Kc5",
+"Rxd7"
+],
+"rating": 877,
+"themes": "endgame rookEndgame skewer",
+"topic": "skewer"
+},
+{
+"id": "32Wd2",
+"fen": "R3Q3/6pk/7p/5P2/8/1p2K3/p7/1r6 b - - 0 50",
+"sol": [
+"Re1+",
+"Kf4",
+"Rxe8"
+],
+"rating": 880,
+"themes": "endgame skewer",
+"topic": "skewer"
+},
+{
+"id": "BS7u9",
+"fen": "3rk2r/ppp2ppp/1bn2n2/4p3/1PN3PN/2P4P/P1b1PPB1/R1B1K2R b KQk - 2 13",
+"sol": [
+"Rd1#"
+],
+"rating": 801,
+"themes": "mateIn1 middlegame",
+"topic": "mateIn1"
+},
+{
+"id": "Nqlal",
+"fen": "r4r1k/1pp3p1/p1bp1qQp/4b3/8/2NB4/PPP2PPP/R1B3K1 w - - 0 19",
+"sol": [
+"Qh7#"
+],
+"rating": 803,
+"themes": "mateIn1 middlegame",
+"topic": "mateIn1"
+},
+{
+"id": "mhnaC",
+"fen": "r1bq1r1k/2p1bp1p/p2pN3/2p5/6Q1/2n1B3/PPP2PPP/R4RK1 w - - 4 16",
+"sol": [
+"Qg7#"
+],
+"rating": 804,
+"themes": "mateIn1 middlegame",
+"topic": "mateIn1"
+}
+]

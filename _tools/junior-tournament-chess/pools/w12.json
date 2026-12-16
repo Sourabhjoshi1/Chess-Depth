@@ -1,0 +1,492 @@
+[
+{
+"id": "3hJfQ",
+"fen": "r1b2rk1/pp3p1p/2p5/2bB4/N7/5P2/PPP3PP/2KR3R b - - 0 15",
+"sol": [
+"Be3+",
+"Kb1",
+"cxd5"
+],
+"rating": 977,
+"themes": "intermezzo middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "mYdy8",
+"fen": "r1bqk2r/pp3pp1/5b1p/3Q4/8/2N1P3/PP3PPP/R3KB1R b KQkq - 0 12",
+"sol": [
+"Bxc3+",
+"bxc3",
+"Qxd5"
+],
+"rating": 985,
+"themes": "intermezzo middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "zFSpv",
+"fen": "r1b1r1k1/1p2Bp1p/p4p2/4pP2/3qP3/8/PP4PP/n2Q1R1K w - - 0 20",
+"sol": [
+"Qg4+",
+"Kh8",
+"Bxf6#"
+],
+"rating": 1022,
+"themes": "intermezzo kingsideAttack mateIn2 middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "AT9JD",
+"fen": "r4rk1/pp3p1p/2n1pp2/qB6/PbPP3B/8/4QPPP/5RK1 w - - 0 18",
+"sol": [
+"Qg4+",
+"Kh8",
+"Bxf6#"
+],
+"rating": 1024,
+"themes": "intermezzo kingsideAttack mateIn2 middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "zVAdA",
+"fen": "rnb1kbnr/pp1p1ppp/4pq2/8/2PB4/1P6/P3PPPP/RN1QKBNR b KQkq - 0 5",
+"sol": [
+"Bb4+",
+"Nd2",
+"Qxd4"
+],
+"rating": 1088,
+"themes": "interference intermezzo opening",
+"topic": "In-between moves"
+},
+{
+"id": "Cppr1",
+"fen": "r2qk2r/3b1ppp/p1Npp3/8/1p2P1P1/8/PPPbN2P/1K1R1B1R w kq - 0 15",
+"sol": [
+"Nxd8",
+"Rxd8",
+"Rxd2"
+],
+"rating": 1099,
+"themes": "intermezzo middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "6qk0T",
+"fen": "r2qkb1r/2pb3p/p1n1p3/1p1pP1p1/3P1B2/2PB4/P1P2PPP/R2Q1RK1 w kq - 0 13",
+"sol": [
+"Qh5+",
+"Ke7",
+"Bxg5#"
+],
+"rating": 1161,
+"themes": "interference intermezzo mateIn2 middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "MLrMQ",
+"fen": "3r2k1/5pp1/3R3p/pp2q3/n7/4P1P1/P1Q2PBP/R5K1 b - - 0 25",
+"sol": [
+"Qxa1+",
+"Bf1",
+"Rxd6",
+"Qc8+",
+"Kh7"
+],
+"rating": 1168,
+"themes": "hangingPiece intermezzo middlegame pin",
+"topic": "In-between moves"
+},
+{
+"id": "gceQB",
+"fen": "r2k3r/ppp2ppp/5n2/2Q5/3nP3/2NP1P2/PPP2q1P/R1BK1B1R b - - 0 13",
+"sol": [
+"Qxc2+",
+"Ke1",
+"Nxf3#"
+],
+"rating": 1180,
+"themes": "intermezzo mateIn2 middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "VXYmo",
+"fen": "4r3/1p3pkp/1pnpb1p1/6N1/8/2P2N2/rP3PPP/R4RK1 w - - 0 21",
+"sol": [
+"Nxe6+",
+"fxe6",
+"Rxa2"
+],
+"rating": 1187,
+"themes": "intermezzo middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "oqlVc",
+"fen": "3r2k1/6bp/2q1b1p1/1N3pQ1/2P1p3/1P5P/5PP1/1r2R1K1 w - - 0 31",
+"sol": [
+"Qxd8+",
+"Bf8",
+"Rxb1"
+],
+"rating": 1227,
+"themes": "hangingPiece intermezzo middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "gw4Qd",
+"fen": "2kr1r2/pp4pp/2p1bn2/4b1B1/2BPp1P1/7q/PPP1Q2P/2KR1R2 w - - 0 18",
+"sol": [
+"Bxe6+",
+"Kb8",
+"dxe5"
+],
+"rating": 1238,
+"themes": "hangingPiece intermezzo middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "Ze3LK",
+"fen": "2kr4/pp4rp/2n1PB2/3q4/8/8/PP3PPP/3R1RK1 w - - 0 23",
+"sol": [
+"Rxd5",
+"Rxd5",
+"Bxg7"
+],
+"rating": 1337,
+"themes": "intermezzo middlegame",
+"topic": "In-between moves"
+},
+{
+"id": "gxD1T",
+"fen": "5k2/6b1/7p/6p1/4p3/3B1bP1/5K1P/2R5 b - - 0 37",
+"sol": [
+"Bd4+",
+"Ke1",
+"exd3"
+],
+"rating": 1338,
+"themes": "endgame intermezzo",
+"topic": "In-between moves"
+},
+{
+"id": "1xQVf",
+"fen": "4k3/3rP3/8/1PB5/2K5/8/8/8 w - - 1 58",
+"sol": [
+"b6",
+"Rb7",
+"Kb5"
+],
+"rating": 990,
+"themes": "defensiveMove endgame",
+"topic": "Defence"
+},
+{
+"id": "4l9lw",
+"fen": "r5k1/1bpqnpp1/3p3p/1R1P4/5B2/1QP2N1P/5PP1/6K1 w - - 0 24",
+"sol": [
+"Rxb7",
+"Ra1+",
+"Kh2"
+],
+"rating": 991,
+"themes": "defensiveMove hangingPiece middlegame",
+"topic": "Defence"
+},
+{
+"id": "bgVuD",
+"fen": "8/8/3kp1pp/1p2N3/4KPP1/1Pb4P/8/8 b - - 1 38",
+"sol": [
+"Bxe5",
+"fxe5+",
+"Kc5"
+],
+"rating": 1048,
+"themes": "defensiveMove endgame",
+"topic": "Defence"
+},
+{
+"id": "TZtK6",
+"fen": "5rk1/3b2p1/5nQ1/3p1p1P/p1pP4/N3qP2/1rP1B3/1K4RR w - - 0 28",
+"sol": [
+"Kxb2",
+"Rb8+",
+"Ka2"
+],
+"rating": 1051,
+"themes": "defensiveMove hangingPiece middlegame",
+"topic": "Defence"
+},
+{
+"id": "IfxmF",
+"fen": "r3k2r/pp3ppp/2n1pnb1/3p4/3P2P1/PBq1BN1P/2P2P2/R2QK2R w KQkq - 0 14",
+"sol": [
+"Bd2",
+"Qxf3",
+"Qxf3"
+],
+"rating": 1067,
+"themes": "defensiveMove middlegame",
+"topic": "Defence"
+},
+{
+"id": "uPzQX",
+"fen": "2r5/8/Q3k3/3pPp1p/6pP/P1q5/2P2PP1/R4K2 b - - 0 31",
+"sol": [
+"Rc6",
+"Qxc6+",
+"Qxc6"
+],
+"rating": 1071,
+"themes": "defensiveMove endgame",
+"topic": "Defence"
+},
+{
+"id": "5eXTq",
+"fen": "8/1N6/pPp5/P1Pk1b2/3p4/4p3/4K3/8 w - - 1 42",
+"sol": [
+"Nd6",
+"Bg4+",
+"Kd3"
+],
+"rating": 1075,
+"themes": "defensiveMove endgame",
+"topic": "Defence"
+},
+{
+"id": "qJAug",
+"fen": "1r3rk1/5pp1/p2p3p/2pPp3/q1P5/P3R2P/5PPN/3Q2K1 w - - 1 26",
+"sol": [
+"Qxa4",
+"Rb1+",
+"Nf1"
+],
+"rating": 1077,
+"themes": "defensiveMove endgame hangingPiece",
+"topic": "Defence"
+},
+{
+"id": "7MgGe",
+"fen": "8/4K3/4q3/1p6/pP6/P3Pk2/8/8 w - - 0 48",
+"sol": [
+"Kxe6",
+"Kxe3",
+"Kd5"
+],
+"rating": 1087,
+"themes": "defensiveMove endgame",
+"topic": "Defence"
+},
+{
+"id": "68JDv",
+"fen": "8/8/4k1p1/2R1p1N1/3n3p/3PK2P/1r3P2/8 b - - 3 50",
+"sol": [
+"Kf5",
+"Rxe5+",
+"Kxe5"
+],
+"rating": 1090,
+"themes": "defensiveMove endgame",
+"topic": "Defence"
+},
+{
+"id": "A66hp",
+"fen": "1r4k1/5pp1/5n1p/qRQ5/8/p4NPP/4BP2/6K1 b - - 0 45",
+"sol": [
+"Rxb5",
+"Qc8+",
+"Kh7"
+],
+"rating": 1162,
+"themes": "defensiveMove middlegame",
+"topic": "Defence"
+},
+{
+"id": "DsfLQ",
+"fen": "4r2k/ppp2RRp/4q1pB/8/1P6/P2p2PK/7P/8 w - - 8 36",
+"sol": [
+"g4",
+"Qxf7",
+"Rxf7"
+],
+"rating": 1164,
+"themes": "defensiveMove endgame",
+"topic": "Defence"
+},
+{
+"id": "Jcn8H",
+"fen": "r4r2/1p2k1pp/2p1n3/p3R1B1/3pP3/P2P4/1PP3PP/R5K1 b - - 2 19",
+"sol": [
+"Kd6",
+"Rxe6+",
+"Kxe6"
+],
+"rating": 1168,
+"themes": "defensiveMove endgame",
+"topic": "Defence"
+},
+{
+"id": "PvYEg",
+"fen": "5rk1/p5p1/bp3r1p/4N3/3QP3/2P3qP/PP1R2P1/3R2K1 b - - 4 27",
+"sol": [
+"Rf1+",
+"Rxf1",
+"Rxf1#"
+],
+"rating": 1101,
+"themes": "kingsideAttack mateIn2 middlegame",
+"topic": "Tournament mix"
+},
+{
+"id": "YVPef",
+"fen": "4rrk1/1pp2p1p/p2p4/8/3bP1bq/3P2R1/PPBQN1P1/R5K1 w - - 0 26",
+"sol": [
+"Nxd4",
+"Qxg3",
+"Qg5+"
+],
+"rating": 1101,
+"themes": "middlegame sacrifice",
+"topic": "Tournament mix"
+},
+{
+"id": "exMsb",
+"fen": "r3k2r/pp3ppp/1bn5/3B4/3PnP1q/2P4P/PP6/RNBQ1K1R b kq - 0 14",
+"sol": [
+"Qf2#"
+],
+"rating": 1101,
+"themes": "mateIn1 middlegame",
+"topic": "Tournament mix"
+},
+{
+"id": "AUvJB",
+"fen": "r2qr1k1/2p2p1p/p1np1ppQ/6N1/3PP3/2p5/PPP1bPPP/3R1RK1 w - - 0 15",
+"sol": [
+"Qxh7+",
+"Kf8",
+"Qxf7#"
+],
+"rating": 1102,
+"themes": "kingsideAttack mateIn2 middlegame",
+"topic": "Tournament mix"
+},
+{
+"id": "RmGNF",
+"fen": "r1b1r1k1/p1p2ppp/1pn5/8/3Pq3/1Q2P3/PP1B2PP/R4RK1 w - - 0 16",
+"sol": [
+"Qxf7+",
+"Kh8",
+"Qf8+",
+"Rxf8",
+"Rxf8#"
+],
+"rating": 1102,
+"themes": "backRankMate mateIn3 middlegame sacrifice",
+"topic": "Tournament mix"
+},
+{
+"id": "XPfzN",
+"fen": "r6k/1p4n1/2b2QB1/8/4pq2/2P1b3/6PP/1R1R3K w - - 0 35",
+"sol": [
+"Rd8+",
+"Rxd8",
+"Qxd8+"
+],
+"rating": 1103,
+"themes": "middlegame",
+"topic": "Tournament mix"
+},
+{
+"id": "wa9bh",
+"fen": "4r3/1p4kp/pq4p1/3r1b2/2pNpP2/P1P1Q2P/1P4R1/4R1K1 w - - 4 31",
+"sol": [
+"Nxf5+",
+"Rxf5",
+"Qxb6"
+],
+"rating": 1103,
+"themes": "discoveredAttack middlegame pin",
+"topic": "Tournament mix"
+},
+{
+"id": "dlZdo",
+"fen": "8/5pbN/3kp1p1/p1p1p2N/7Q/1r5P/6PK/2Bq4 w - - 5 31",
+"sol": [
+"Qd8+",
+"Kc6",
+"Qxd1"
+],
+"rating": 1104,
+"themes": "middlegame skewer",
+"topic": "Tournament mix"
+},
+{
+"id": "a0JdW",
+"fen": "7k/7r/3q2bQ/2pPp3/Bp2P3/rP5P/6P1/5RK1 w - - 0 38",
+"sol": [
+"Rf8+",
+"Qxf8",
+"Qxf8#"
+],
+"rating": 1104,
+"themes": "mateIn2 middlegame",
+"topic": "Tournament mix"
+},
+{
+"id": "WYAjn",
+"fen": "r6r/2p1kpb1/pp1p1q2/3Pp2p/1PP1P2P/4QpPb/P1B1nP1N/R1BR3K b - - 4 25",
+"sol": [
+"Bg2#"
+],
+"rating": 1104,
+"themes": "mateIn1 middlegame",
+"topic": "Tournament mix"
+},
+{
+"id": "1j6tO",
+"fen": "5rkb/pp6/2p3p1/6N1/8/1q6/5rPQ/5RK1 w - - 0 31",
+"sol": [
+"Qh7#"
+],
+"rating": 1104,
+"themes": "mateIn1 middlegame",
+"topic": "Tournament mix"
+},
+{
+"id": "y0PQY",
+"fen": "r3r1k1/1pp2ppp/2pb4/p7/4P1q1/3PBN2/PPP2P2/R2Q2RK b - - 3 17",
+"sol": [
+"Qh3+",
+"Nh2",
+"Qxh2#"
+],
+"rating": 1104,
+"themes": "kingsideAttack mateIn2 middlegame",
+"topic": "Tournament mix"
+},
+{
+"id": "Vf4aH",
+"fen": "2r2rk1/1q3p1p/pn2pP2/1pbb4/5P2/P1Q4P/1P1B2PK/R4R2 w - - 1 24",
+"sol": [
+"Qg3+",
+"Kh8",
+"Qg7#"
+],
+"rating": 1104,
+"themes": "mateIn2 middlegame",
+"topic": "Tournament mix"
+},
+{
+"id": "e6f6t",
+"fen": "r3kb1r/ppp2ppp/8/3qp3/3nN3/3P1Q2/PPP2PPP/R1B2RK1 w kq - 1 10",
+"sol": [
+"Nf6+",
+"gxf6",
+"Qxd5"
+],
+"rating": 1104,
+"themes": "discoveredAttack middlegame",
+"topic": "Tournament mix"
+}
+]

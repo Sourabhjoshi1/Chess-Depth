@@ -1,0 +1,242 @@
+[
+{
+"id": "pJ5LR",
+"fen": "6k1/1p6/p1p1N1qp/3Pppp1/1PP5/P2Q1PKP/8/8 b - - 0 32",
+"sol": [
+"f4+",
+"Kf2",
+"Qxd3"
+],
+"rating": 902,
+"themes": "discoveredAttack endgame",
+"topic": "discoveredAttack"
+},
+{
+"id": "YGjM1",
+"fen": "r1b3Q1/ppp3Bp/2kp4/8/8/8/P1K3PP/1N6 b - - 0 25",
+"sol": [
+"Bf5+",
+"Kc1",
+"Rxg8"
+],
+"rating": 904,
+"themes": "discoveredAttack endgame",
+"topic": "discoveredAttack"
+},
+{
+"id": "QyexI",
+"fen": "r1b1k2r/p1n1pp1p/3p2p1/1qpP4/1pN5/1Pn2P2/PQP3PP/R3KBNR w KQkq - 3 19",
+"sol": [
+"Nxd6+",
+"exd6",
+"Bxb5+"
+],
+"rating": 904,
+"themes": "discoveredAttack opening",
+"topic": "discoveredAttack"
+},
+{
+"id": "cUP9k",
+"fen": "r2qr1k1/p3bppp/8/8/3PQ3/PP4P1/1BP2P1P/2KRR3 b - - 0 20",
+"sol": [
+"Bg5+",
+"Kb1",
+"Rxe4"
+],
+"rating": 905,
+"themes": "discoveredAttack middlegame",
+"topic": "discoveredAttack"
+},
+{
+"id": "37DHh",
+"fen": "6r1/1q2kp1p/1b2p1p1/1Q2P3/8/1P6/P4PPP/2RR2K1 b - - 0 28",
+"sol": [
+"Bxf2+",
+"Kxf2",
+"Qxb5"
+],
+"rating": 910,
+"themes": "discoveredAttack endgame",
+"topic": "discoveredAttack"
+},
+{
+"id": "BrGBl",
+"fen": "r1b2rk1/pp3ppp/q1n1p3/3pP3/8/3Q1N2/3B1PPP/1RR3K1 w - - 4 17",
+"sol": [
+"Qxa6",
+"bxa6",
+"Rxc6"
+],
+"rating": 1315,
+"themes": "capturingDefender middlegame",
+"topic": "capturingDefender"
+},
+{
+"id": "1NHsB",
+"fen": "r3r1k1/1p3ppp/pPp2n2/3p2q1/1P4b1/P3PB2/1B3PP1/R2Q1RK1 w - - 2 19",
+"sol": [
+"Bxf6",
+"Qxf6",
+"Bxg4"
+],
+"rating": 1351,
+"themes": "capturingDefender middlegame",
+"topic": "capturingDefender"
+},
+{
+"id": "2wHRE",
+"fen": "r4rk1/pbpn1ppp/1p2pn2/q5B1/8/P1PB1N2/1PP1QPPP/3RR1K1 b - - 4 12",
+"sol": [
+"Bxf3",
+"Qxf3",
+"Qxg5"
+],
+"rating": 1352,
+"themes": "capturingDefender middlegame",
+"topic": "capturingDefender"
+},
+{
+"id": "SvXaq",
+"fen": "8/R6p/6pk/2n5/6PP/5PK1/1r6/8 w - - 1 56",
+"sol": [
+"g5+",
+"Kh5",
+"Rxh7#"
+],
+"rating": 912,
+"themes": "deflection endgame mateIn2",
+"topic": "deflection"
+},
+{
+"id": "3EOPj",
+"fen": "8/5R1p/6pk/4p3/3bq1PP/5R1K/8/8 w - - 0 42",
+"sol": [
+"g5+",
+"Kh5",
+"Rxh7#"
+],
+"rating": 916,
+"themes": "deflection endgame mateIn2",
+"topic": "deflection"
+},
+{
+"id": "eSWvZ",
+"fen": "r1b1kbnr/ppqp1p1p/6p1/4p3/2BnP3/5Q2/PPPP1PPP/R1B1K1NR w KQkq - 0 8",
+"sol": [
+"Qxf7+",
+"Kd8",
+"Qxf8#"
+],
+"rating": 919,
+"themes": "deflection mateIn2 opening",
+"topic": "deflection"
+},
+{
+"id": "PkUxE",
+"fen": "r1b1kbnr/pppp2pp/2n2p2/3QP1N1/5B2/2P5/P3PPPP/qN2KB1R w Kkq - 0 8",
+"sol": [
+"Qf7+",
+"Kd8",
+"Qxf8#"
+],
+"rating": 922,
+"themes": "deflection mateIn2 opening",
+"topic": "deflection"
+},
+{
+"id": "IQvKL",
+"fen": "3r2k1/5ppp/b7/p7/4N3/PP6/3R1PPP/2qQ2K1 b - - 0 27",
+"sol": [
+"Qxd1+",
+"Rxd1",
+"Rxd1#"
+],
+"rating": 915,
+"themes": "backRankMate endgame mateIn2 xRayAttack",
+"topic": "backRankMate"
+},
+{
+"id": "sSsjT",
+"fen": "r1k5/ppp1pp2/8/3NP3/8/4bb2/PPP3P1/3RK3 w - - 0 18",
+"sol": [
+"Nxe7+",
+"Kb8",
+"Rd8#"
+],
+"rating": 915,
+"themes": "backRankMate endgame mateIn2",
+"topic": "backRankMate"
+},
+{
+"id": "rbVbc",
+"fen": "5rnk/p1p3p1/1p4Qp/3P4/3nN3/2BP4/PP4PP/6K1 b - - 4 28",
+"sol": [
+"Ne2+",
+"Kh1",
+"Rf1#"
+],
+"rating": 915,
+"themes": "backRankMate endgame mateIn2",
+"topic": "backRankMate"
+},
+{
+"id": "5m8Pu",
+"fen": "3r2k1/1b3ppp/p1q1p3/1p6/1P6/P5bP/5PP1/3RR1K1 w - - 0 29",
+"sol": [
+"Rxd8+",
+"Qe8",
+"Rxe8#"
+],
+"rating": 918,
+"themes": "backRankMate endgame hangingPiece mateIn2",
+"topic": "backRankMate"
+},
+{
+"id": "hHQCh",
+"fen": "2krr3/p1p2ppp/1pn2n2/1QN2q2/3p4/4B3/PPP2PPP/2KR3R w - - 0 16",
+"sol": [
+"Qa6+",
+"Kb8",
+"Qb7#"
+],
+"rating": 950,
+"themes": "mateIn2 middlegame",
+"topic": "mateIn2"
+},
+{
+"id": "UaoCA",
+"fen": "rn6/pp3r2/3Q3p/k1p3p1/2P3P1/P5nq/2B5/4R1K1 w - - 1 40",
+"sol": [
+"Qxc5+",
+"b5",
+"Qxb5#"
+],
+"rating": 950,
+"themes": "mateIn2 middlegame",
+"topic": "mateIn2"
+},
+{
+"id": "AdxFL",
+"fen": "2r1r1k1/5p1p/pp4p1/2p1q1N1/P4QbP/N2P2P1/1P3P2/R5K1 w - - 0 26",
+"sol": [
+"Qxf7+",
+"Kh8",
+"Qxh7#"
+],
+"rating": 951,
+"themes": "kingsideAttack mateIn2 middlegame",
+"topic": "mateIn2"
+},
+{
+"id": "Lb5S6",
+"fen": "r1b1r1k1/ppp2ppp/1b6/3Q4/3Pnn1q/1BP5/PP4PP/RN3R1K w - - 0 16",
+"sol": [
+"Qxf7+",
+"Kh8",
+"Qxe8#"
+],
+"rating": 951,
+"themes": "backRankMate fork mateIn2 opening",
+"topic": "mateIn2"
+}
+]

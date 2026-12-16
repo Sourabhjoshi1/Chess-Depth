@@ -1,0 +1,504 @@
+[
+{
+"id": "HJXVs",
+"fen": "r1b2rk1/pp1q1p1p/2np1pp1/1B6/3NP3/5Q2/PPP2PPP/3R1RK1 b - - 3 13",
+"sol": [
+"Nxd4",
+"Rxd4",
+"Qxb5"
+],
+"rating": 894,
+"themes": "capturingDefender discoveredAttack middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "gwvwN",
+"fen": "1k1r3r/1p1b1p2/pqn1p2p/2RpP1p1/3B4/3B1N2/PP2QPPP/5RK1 b - - 0 17",
+"sol": [
+"Nxd4",
+"Nxd4",
+"Qxc5"
+],
+"rating": 981,
+"themes": "capturingDefender middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "PsWKp",
+"fen": "r1b1k1nr/pp1p1qpp/2p1n3/8/3bP3/1BN5/PPP2PPP/R1BQ1RK1 w kq - 0 11",
+"sol": [
+"Bxe6",
+"dxe6",
+"Qxd4"
+],
+"rating": 982,
+"themes": "capturingDefender intermezzo opening",
+"topic": "Remove the defender"
+},
+{
+"id": "SP5Mx",
+"fen": "8/4k1pp/4p3/1pN2p2/n1rPp3/4P1P1/2R2PKP/8 w - - 2 34",
+"sol": [
+"Rxc4",
+"bxc4",
+"Nxa4"
+],
+"rating": 993,
+"themes": "capturingDefender endgame",
+"topic": "Remove the defender"
+},
+{
+"id": "Hf5EX",
+"fen": "r4rk1/pp2p1b1/6p1/5q1p/3P4/1P1Q1BPb/PB2PP2/2R1R1K1 b - - 1 20",
+"sol": [
+"Qxd3",
+"exd3",
+"Rxf3"
+],
+"rating": 1018,
+"themes": "capturingDefender discoveredAttack middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "R1tla",
+"fen": "6k1/2q3p1/1pPp3p/p2n1p2/P1n1rp1b/1QP5/4R1PP/R1B3K1 w - - 0 31",
+"sol": [
+"Rxe4",
+"fxe4",
+"Qxc4"
+],
+"rating": 1021,
+"themes": "capturingDefender middlegame pin",
+"topic": "Remove the defender"
+},
+{
+"id": "DlAqn",
+"fen": "r4rk1/pp1nppbp/2n3p1/q1pNP3/5Pb1/1P1P1N2/PBPQB1PP/R4RK1 b - - 0 12",
+"sol": [
+"Qxd2",
+"Nxd2",
+"Bxe2"
+],
+"rating": 1025,
+"themes": "capturingDefender middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "ozXp5",
+"fen": "r5k1/1b1p1qpp/p3p3/3nPp2/3Q4/BBr5/5PPP/R4RK1 w - - 7 24",
+"sol": [
+"Bxd5",
+"Bxd5",
+"Qxc3"
+],
+"rating": 1088,
+"themes": "capturingDefender middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "yktzp",
+"fen": "6k1/pp1b1pp1/2n2n1p/2Pp4/3N4/2P1rP2/PB2B1PP/5RK1 b - - 1 19",
+"sol": [
+"Nxd4",
+"cxd4",
+"Rxe2"
+],
+"rating": 1128,
+"themes": "capturingDefender middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "Oqhgk",
+"fen": "2r2rk1/5ppp/3p1b2/p2B4/1P2P3/q2QR1PP/2R2PK1/8 b - - 0 27",
+"sol": [
+"Qxd3",
+"Rxd3",
+"Rxc2"
+],
+"rating": 1144,
+"themes": "capturingDefender middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "v9a8V",
+"fen": "3r2k1/1p3ppp/p5q1/4p3/1P6/2P2PbP/P2r1BP1/1Q2RR1K w - - 7 37",
+"sol": [
+"Qxg6",
+"hxg6",
+"Bxg3"
+],
+"rating": 1240,
+"themes": "capturingDefender middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "gcyfg",
+"fen": "3rr1k1/1p3ppp/p4q2/2b4Q/4nP2/3Bp2P/P1P1N1P1/R4RK1 w - - 6 20",
+"sol": [
+"Bxe4",
+"Rxe4",
+"Qxc5"
+],
+"rating": 1282,
+"themes": "capturingDefender middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "Xb24U",
+"fen": "r4rk1/pb2bppp/1p2pn2/2q3B1/2P5/1P3N2/P1B1QPPP/R2R2K1 b - - 0 16",
+"sol": [
+"Bxf3",
+"Qxf3",
+"Qxg5"
+],
+"rating": 1300,
+"themes": "capturingDefender middlegame",
+"topic": "Remove the defender"
+},
+{
+"id": "vzxGg",
+"fen": "rn3rk1/ppp2ppp/5n2/3qb3/N3pB2/2P4P/PP2BP1P/R2QR1K1 w - - 1 15",
+"sol": [
+"Qxd5",
+"Nxd5",
+"Bxe5"
+],
+"rating": 1311,
+"themes": "capturingDefender opening",
+"topic": "Remove the defender"
+},
+{
+"id": "wgZin",
+"fen": "8/ppp1nk2/3p2r1/5K2/3PR1P1/8/PP6/8 w - - 8 35",
+"sol": [
+"Rxe7+",
+"Kxe7",
+"Kxg6"
+],
+"rating": 855,
+"themes": "deflection endgame",
+"topic": "Deflection"
+},
+{
+"id": "omUeZ",
+"fen": "r2r2k1/pb2np1p/1p2p1pP/2p3N1/P1npN1P1/3P4/1PP2P1R/2KR4 w - - 0 21",
+"sol": [
+"Nf6+",
+"Kh8",
+"Nxf7#"
+],
+"rating": 858,
+"themes": "deflection kingsideAttack mateIn2 middlegame",
+"topic": "Deflection"
+},
+{
+"id": "6YWoB",
+"fen": "8/R3r2p/3p1kp1/3B4/5p1P/5P2/5PKN/2q5 w - - 2 42",
+"sol": [
+"Ng4+",
+"Kg7",
+"Rxe7+"
+],
+"rating": 859,
+"themes": "deflection endgame",
+"topic": "Deflection"
+},
+{
+"id": "nnVP0",
+"fen": "3r2k1/1pR3p1/p4p1p/3p2n1/1P6/P3P1Pq/1B3P1P/5QK1 b - - 2 33",
+"sol": [
+"Nf3+",
+"Kh1",
+"Qxf1#"
+],
+"rating": 859,
+"themes": "deflection endgame kingsideAttack mateIn2",
+"topic": "Deflection"
+},
+{
+"id": "dz5Bl",
+"fen": "4Bbk1/Q4p1p/3p2p1/2pP4/2P1q3/6P1/p4P1P/6K1 w - - 2 40",
+"sol": [
+"Qxf7+",
+"Kh8",
+"Qxf8#"
+],
+"rating": 867,
+"themes": "deflection endgame mateIn2",
+"topic": "Deflection"
+},
+{
+"id": "Z8KIZ",
+"fen": "3r2k1/ppp2ppp/8/2q5/8/1QP1R2P/PP3KP1/R7 b - - 0 23",
+"sol": [
+"Rd2+",
+"Kg1",
+"Qxe3+"
+],
+"rating": 871,
+"themes": "deflection endgame",
+"topic": "Deflection"
+},
+{
+"id": "xv03p",
+"fen": "8/b5p1/1p2p1kp/p3Qp2/3P1P2/4P2P/2rq1BP1/1R4K1 w - - 13 47",
+"sol": [
+"Qxe6+",
+"Kh7",
+"Qxf5+"
+],
+"rating": 871,
+"themes": "deflection endgame",
+"topic": "Deflection"
+},
+{
+"id": "kFVSI",
+"fen": "8/8/p1Np2k1/Pp1P1b1p/3B4/5KP1/3b3P/8 w - - 10 45",
+"sol": [
+"Ne7+",
+"Kf7",
+"Nxf5"
+],
+"rating": 873,
+"themes": "deflection endgame",
+"topic": "Deflection"
+},
+{
+"id": "aF9ZE",
+"fen": "2knQ3/ppp5/5N2/4p1p1/1P4P1/2P4K/P6B/6bq w - - 8 31",
+"sol": [
+"Qd7+",
+"Kb8",
+"Qxd8#"
+],
+"rating": 875,
+"themes": "deflection endgame mateIn2",
+"topic": "Deflection"
+},
+{
+"id": "LJA5o",
+"fen": "8/8/N7/1K1p4/p3k3/PbP5/8/8 b - - 6 49",
+"sol": [
+"Bc4+",
+"Kxa4",
+"Bxa6"
+],
+"rating": 877,
+"themes": "deflection endgame skewer",
+"topic": "Deflection"
+},
+{
+"id": "fTVcW",
+"fen": "r7/pp3ppp/1kpN1n2/5B2/2Qb4/6P1/PPP4P/2KRr3 b - - 0 24",
+"sol": [
+"Be3+",
+"Kb1",
+"Rxd1#"
+],
+"rating": 879,
+"themes": "backRankMate deflection mateIn2 middlegame",
+"topic": "Deflection"
+},
+{
+"id": "nQr4X",
+"fen": "8/1R5p/6pk/8/5KP1/2r4b/8/8 w - - 0 56",
+"sol": [
+"g5+",
+"Kh5",
+"Rxh7#"
+],
+"rating": 879,
+"themes": "deflection endgame mateIn2",
+"topic": "Deflection"
+},
+{
+"id": "J7heG",
+"fen": "rn3rk1/6pp/p1p5/1p1p1pn1/3P4/P3PPPq/1PQ2N1P/R1B2RK1 b - - 1 21",
+"sol": [
+"Nxf3+",
+"Kh1",
+"Qxf1#"
+],
+"rating": 882,
+"themes": "deflection kingsideAttack mateIn2 middlegame",
+"topic": "Deflection"
+},
+{
+"id": "LoNbr",
+"fen": "3kb3/1qp3p1/4Q3/3N3p/1P6/b3P3/5KPP/8 w - - 0 33",
+"sol": [
+"Qe7+",
+"Kc8",
+"Qxe8#"
+],
+"rating": 884,
+"themes": "deflection endgame mateIn2",
+"topic": "Deflection"
+},
+{
+"id": "osS5N",
+"fen": "3r4/8/p1b5/1pPk1pp1/1P1P4/P3K3/1B2B2P/8 w - - 1 33",
+"sol": [
+"Bf3+",
+"Kc4",
+"Bxc6"
+],
+"rating": 891,
+"themes": "deflection endgame skewer",
+"topic": "Deflection"
+},
+{
+"id": "rXM8W",
+"fen": "7r/pp1PR3/5pk1/2P5/8/4R1Pb/P4P1p/7K b - - 0 38",
+"sol": [
+"Bg2+",
+"Kxg2",
+"h1=Q#"
+],
+"rating": 858,
+"themes": "advancedPawn attraction endgame mateIn2 promotion",
+"topic": "Attraction"
+},
+{
+"id": "tZGrp",
+"fen": "6k1/pp6/5p2/6pN/2P1q3/1P5P/P3r3/1Q5K w - - 3 35",
+"sol": [
+"Qxe4",
+"Rxe4",
+"Nxf6+",
+"Kf7",
+"Nxe4"
+],
+"rating": 873,
+"themes": "attraction endgame exposedKing fork",
+"topic": "Attraction"
+},
+{
+"id": "cyvKR",
+"fen": "2r4k/4q1pp/pn3p2/1p2pP2/1P1pP3/PB3R1Q/2P3PP/6K1 w - - 1 25",
+"sol": [
+"Qxh7+",
+"Kxh7",
+"Rh3#"
+],
+"rating": 879,
+"themes": "attraction endgame kingsideAttack mateIn2 sacrifice",
+"topic": "Attraction"
+},
+{
+"id": "9M0xX",
+"fen": "2kr3R/1bp2pr1/1p3p2/p2p1q2/P3p2Q/1P2P3/2PP1PP1/RN2K3 w Q - 0 20",
+"sol": [
+"Rxd8+",
+"Kxd8",
+"Qh8+",
+"Ke7",
+"Qxg7"
+],
+"rating": 914,
+"themes": "attraction fork middlegame",
+"topic": "Attraction"
+},
+{
+"id": "hs79r",
+"fen": "8/ppk3pp/1bpr3r/8/5P2/1BP3P1/PP4PN/R1B2R1K b - - 0 22",
+"sol": [
+"Rxh2+",
+"Kxh2",
+"Rh6#"
+],
+"rating": 920,
+"themes": "attraction kingsideAttack mateIn2 middlegame sacrifice",
+"topic": "Attraction"
+},
+{
+"id": "WKQKN",
+"fen": "3r2rk/pp3p1p/5P2/3pQ3/7R/2P4P/5qP1/6RK w - - 1 30",
+"sol": [
+"Rxh7+",
+"Kxh7",
+"Qh5#"
+],
+"rating": 922,
+"themes": "attraction endgame mateIn2 sacrifice",
+"topic": "Attraction"
+},
+{
+"id": "0TXFh",
+"fen": "4r3/6pp/pp2k3/2p1r3/8/PPR1R1P1/3P1K1P/8 w - - 6 35",
+"sol": [
+"Rxe5+",
+"Kxe5",
+"Re3+",
+"Kd4",
+"Rxe8"
+],
+"rating": 934,
+"themes": "attraction endgame exposedKing rookEndgame skewer",
+"topic": "Attraction"
+},
+{
+"id": "95Iio",
+"fen": "7k/4N1p1/4P2p/2P2Q2/2PP4/8/3q1PPP/2r2RK1 b - - 0 38",
+"sol": [
+"Rxf1+",
+"Kxf1",
+"Qd1#"
+],
+"rating": 938,
+"themes": "attraction endgame mateIn2",
+"topic": "Attraction"
+},
+{
+"id": "FgJ0X",
+"fen": "8/5p2/4pk2/3p2pp/5P1r/4P1K1/R4P2/8 w - - 0 53",
+"sol": [
+"fxg5+",
+"Kxg5",
+"f4+",
+"Rxf4",
+"exf4+"
+],
+"rating": 949,
+"themes": "attraction endgame rookEndgame",
+"topic": "Attraction"
+},
+{
+"id": "mLMv1",
+"fen": "r2r4/pp4kp/2p1p1p1/8/4n3/2P1PN1P/PP3PP1/3RK2R b K - 1 16",
+"sol": [
+"Rxd1+",
+"Kxd1",
+"Nxf2+",
+"Ke2",
+"Nxh1"
+],
+"rating": 949,
+"themes": "attraction endgame fork",
+"topic": "Attraction"
+},
+{
+"id": "kjyZ4",
+"fen": "7k/4p1bp/6p1/3Q4/Rp1P2q1/4P3/5PP1/2r2NK1 b - - 2 33",
+"sol": [
+"Rxf1+",
+"Kxf1",
+"Qd1#"
+],
+"rating": 951,
+"themes": "attraction endgame mateIn2 sacrifice",
+"topic": "Attraction"
+},
+{
+"id": "akgKr",
+"fen": "5rk1/1r3ppp/1p6/p7/1Q1R4/8/PPq2PPP/4R1K1 w - - 0 24",
+"sol": [
+"Qxf8+",
+"Kxf8",
+"Rd8#"
+],
+"rating": 954,
+"themes": "attraction endgame mateIn2 sacrifice",
+"topic": "Attraction"
+}
+]

@@ -1,0 +1,448 @@
+[
+{
+"id": "dEjji",
+"fen": "2rqk2r/p4ppp/4p3/1b2P3/3P4/8/PP3PPP/RNQ3KR b k - 2 18",
+"sol": [
+"Rxc1#"
+],
+"rating": 650,
+"themes": "backRankMate hangingPiece mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "EzfV7",
+"fen": "1k1r3r/npp2p2/p2b1p1p/5Q2/q2N4/2P1P3/PP1N1PPP/1K1R1B1R b - - 5 16",
+"sol": [
+"Qxd1#"
+],
+"rating": 650,
+"themes": "hangingPiece mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "LxlHC",
+"fen": "1rb1r1k1/p5pp/2Q1p3/1p3pq1/2pP4/1PP5/P1B2PPP/R3R1K1 w - - 0 18",
+"sol": [
+"Qxe8#"
+],
+"rating": 651,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "gWBxh",
+"fen": "r2q3k/1bpnbrpB/1p2pn1p/6N1/3P3P/p1P1B3/PPQ2PP1/2KR3R w - - 0 16",
+"sol": [
+"Nxf7#"
+],
+"rating": 651,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "sxVtM",
+"fen": "5r1k/ppp3p1/1n2p2p/7q/2Pb4/1PN5/P5PP/1BQ2R1K w - - 0 25",
+"sol": [
+"Rxf8#"
+],
+"rating": 652,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "bSBVq",
+"fen": "6k1/p1pq1ppp/4bn2/8/4P3/Q2P4/P3rPPP/RN2R1K1 b - - 3 18",
+"sol": [
+"Rxe1#"
+],
+"rating": 652,
+"themes": "backRankMate hangingPiece mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "9mJ4f",
+"fen": "r3nrk1/pp1b3p/n1p1p1BQ/3pP1B1/8/2P5/P4PPP/RNq1R1K1 b - - 2 17",
+"sol": [
+"Qxe1#"
+],
+"rating": 652,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "VwBPi",
+"fen": "r3r3/p3Pp1k/1p2RPpp/3Q4/2q5/2N5/PP4PP/5R1K b - - 0 26",
+"sol": [
+"Qxf1#"
+],
+"rating": 653,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "4IyLT",
+"fen": "4r1k1/pR3ppp/5q2/3p4/QBbbp3/5B2/P4PPP/6K1 w - - 2 25",
+"sol": [
+"Qxe8#"
+],
+"rating": 653,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "dROr3",
+"fen": "6k1/1b2ppBp/np6/p1qP3p/4P3/P4P2/1P2Q1PP/2R4K b - - 0 25",
+"sol": [
+"Qxc1+",
+"Qd1",
+"Qxd1#"
+],
+"rating": 654,
+"themes": "backRankMate endgame hangingPiece mateIn2",
+"topic": "Free pieces"
+},
+{
+"id": "X5Xwf",
+"fen": "k1q2R2/p5Rp/4P3/1r6/1Pp1b1P1/b1P3BP/P2r4/K7 w - - 1 35",
+"sol": [
+"Rxc8+",
+"Rb8",
+"Rxb8#"
+],
+"rating": 654,
+"themes": "hangingPiece mateIn2 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "zJ67g",
+"fen": "2r2rk1/1R3ppp/p3pb2/3p4/2qN1P2/5B2/P1PQ2PP/5R1K b - - 0 20",
+"sol": [
+"Qxf1#"
+],
+"rating": 654,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "iZzyS",
+"fen": "rn3bkr/pp2p1pp/4q3/2p5/2Q5/8/PP1P1PPP/RNB1K2R w KQ - 0 12",
+"sol": [
+"Qxe6#"
+],
+"rating": 656,
+"themes": "hangingPiece kingsideAttack mateIn1 middlegame",
+"topic": "Free pieces"
+},
+{
+"id": "OzWqz",
+"fen": "4r1k1/2R3pp/5p2/3n4/8/r1P5/6PP/4R1K1 w - - 0 28",
+"sol": [
+"Rxe8#"
+],
+"rating": 657,
+"themes": "endgame hangingPiece mateIn1",
+"topic": "Free pieces"
+},
+{
+"id": "PmhjM",
+"fen": "1kbR1R2/p3N3/1p6/2p1Pp1p/2P1q1p1/1P6/P5PP/6K1 b - - 11 38",
+"sol": [
+"Qe1#"
+],
+"rating": 650,
+"themes": "endgame mateIn1",
+"topic": "Checks first"
+},
+{
+"id": "hfRuK",
+"fen": "r2q1rk1/1pp3pp/4R3/p2n4/P2N4/1Q6/6PP/R1B4K b - - 0 18",
+"sol": [
+"Rf1#"
+],
+"rating": 650,
+"themes": "backRankMate mateIn1 middlegame",
+"topic": "Checks first"
+},
+{
+"id": "xECfj",
+"fen": "4rrk1/1p3ppp/p7/q1b1Q3/4n3/1P6/PBP1N1PP/R4R1K w - - 1 19",
+"sol": [
+"Qxg7#"
+],
+"rating": 650,
+"themes": "kingsideAttack mateIn1 middlegame",
+"topic": "Checks first"
+},
+{
+"id": "8Yu1d",
+"fen": "rnb2r2/pp3Npp/5n2/1B1k4/3p4/8/PP1K1PPP/4R2R w - - 1 16",
+"sol": [
+"Re5#"
+],
+"rating": 650,
+"themes": "mateIn1 middlegame",
+"topic": "Checks first"
+},
+{
+"id": "UqqQN",
+"fen": "8/8/5k2/3b1P2/p3pKB1/P1b1B3/8/8 b - - 1 48",
+"sol": [
+"Be5#"
+],
+"rating": 651,
+"themes": "endgame mateIn1",
+"topic": "Checks first"
+},
+{
+"id": "Kj8kG",
+"fen": "r2q1rk1/ppp2pp1/3p4/b3n1P1/8/2P1PP2/PPQN1P2/R3K2R w KQ - 0 18",
+"sol": [
+"Qh7#"
+],
+"rating": 651,
+"themes": "mateIn1 middlegame",
+"topic": "Checks first"
+},
+{
+"id": "pGt2m",
+"fen": "1k6/1P3p1p/PK6/2p2p2/2P5/8/7P/5q2 w - - 0 41",
+"sol": [
+"a7#"
+],
+"rating": 652,
+"themes": "advancedPawn endgame mateIn1",
+"topic": "Checks first"
+},
+{
+"id": "Q0WiE",
+"fen": "7r/1pp1n1p1/p1pbqpk1/4p3/4P3/3PN1KP/PPP1QP2/R4R2 b - - 2 21",
+"sol": [
+"Qxh3#"
+],
+"rating": 653,
+"themes": "mateIn1 middlegame",
+"topic": "Checks first"
+},
+{
+"id": "VFMXL",
+"fen": "r2n1rk1/2pbqppp/pn1bp3/1p6/3P4/PP2PN2/1BQN1PPP/1BR1K2R w K - 4 14",
+"sol": [
+"Qxh7#"
+],
+"rating": 653,
+"themes": "kingsideAttack mateIn1 opening",
+"topic": "Checks first"
+},
+{
+"id": "rFcNN",
+"fen": "3R1b1k/2p3pp/p7/8/8/7P/Pq3PP1/4R1K1 w - - 0 29",
+"sol": [
+"Rxf8#"
+],
+"rating": 654,
+"themes": "backRankMate endgame mateIn1",
+"topic": "Checks first"
+},
+{
+"id": "HuBKN",
+"fen": "r1b2rk1/pp1n1pbp/4p1p1/3pP3/8/3BB3/PqN2PPP/R2QR1K1 w - - 0 16",
+"sol": [
+"Bd4",
+"Qxd4",
+"Nxd4"
+],
+"rating": 1271,
+"themes": "opening trappedPiece",
+"topic": "Captures and traps"
+},
+{
+"id": "5ilcM",
+"fen": "2kr2r1/pppb4/1b1p3p/3Pppp1/3P2Bq/P1P1B2P/1P3PP1/R2QR1K1 w - - 0 18",
+"sol": [
+"g3",
+"fxg4",
+"gxh4"
+],
+"rating": 1274,
+"themes": "middlegame trappedPiece",
+"topic": "Captures and traps"
+},
+{
+"id": "GRk4I",
+"fen": "r5k1/pnQ3p1/4pr1p/1p1qBp2/3P4/2P3P1/PP2RP1P/4R1K1 b - - 1 24",
+"sol": [
+"Rf7",
+"Qxf7+",
+"Kxf7"
+],
+"rating": 1279,
+"themes": "middlegame trappedPiece",
+"topic": "Captures and traps"
+},
+{
+"id": "1ttUB",
+"fen": "r2qkb1r/pQpb1ppp/4p3/8/1n6/1PN5/1PPPNPPP/R1BK3R b kq - 0 10",
+"sol": [
+"Bc6",
+"Qxc6+",
+"Nxc6"
+],
+"rating": 1289,
+"themes": "opening trappedPiece",
+"topic": "Captures and traps"
+},
+{
+"id": "bgaD9",
+"fen": "r1b2bkr/ppQp2p1/2n1q2p/8/8/2P1BN2/PP3PPP/RN2K2R b KQ - 0 12",
+"sol": [
+"Bd6",
+"Qxc8+",
+"Rxc8"
+],
+"rating": 1293,
+"themes": "opening trappedPiece",
+"topic": "Captures and traps"
+},
+{
+"id": "AnZZ7",
+"fen": "8/1pb4k/p1b4p/2N1p2q/3pNp2/P2P1P2/1P3K1P/2R1R3 w - - 3 35",
+"sol": [
+"Nf6+",
+"Kg6",
+"Nxh5"
+],
+"rating": 701,
+"themes": "fork middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "X8UEh",
+"fen": "r3k2r/2p3np/p2b4/1ppq1p2/4p1N1/1P2P2P/P1QP1PP1/2R1KR2 w kq - 0 21",
+"sol": [
+"Nf6+",
+"Kf7",
+"Nxd5"
+],
+"rating": 702,
+"themes": "fork middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "k91GF",
+"fen": "1k2rq1r/pp6/7p/2P1ppp1/2Pn4/6Q1/PB1P1PPP/R4RK1 b - - 1 20",
+"sol": [
+"Ne2+",
+"Kh1",
+"Nxg3+"
+],
+"rating": 703,
+"themes": "fork middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "bqb3B",
+"fen": "4r2k/ppp1r1pp/6q1/5p1b/2BP1p2/2PQ1P1P/PP3NP1/R3R2K b - - 1 22",
+"sol": [
+"Rxe1+",
+"Rxe1",
+"Rxe1+"
+],
+"rating": 706,
+"themes": "kingsideAttack middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "hwhnL",
+"fen": "r3r1k1/1b2qpp1/p2p3p/1p1P4/2pbBP2/P5PP/1PQB2K1/R3R3 w - - 7 29",
+"sol": [
+"Bh7+",
+"Kh8",
+"Rxe7"
+],
+"rating": 710,
+"themes": "discoveredAttack kingsideAttack middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "M5B3J",
+"fen": "3q1rk1/pp2ppb1/3p2p1/7P/1n1NP3/2Q5/PPP5/2KR3R b - - 0 18",
+"sol": [
+"Nxa2+",
+"Kb1",
+"Nxc3+"
+],
+"rating": 710,
+"themes": "fork middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "dtuCC",
+"fen": "1r5r/p2kppb1/q3b1p1/3pP2p/N2P2PP/P3QP2/1PP5/2KR3R w - - 2 23",
+"sol": [
+"Nc5+",
+"Kc8",
+"Nxa6"
+],
+"rating": 712,
+"themes": "fork middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "bR54N",
+"fen": "r1b4r/p1kp3p/2p2p2/8/2PB1n2/8/P1B2PPP/R4RK1 b - - 4 21",
+"sol": [
+"Ne2+",
+"Kh1",
+"Nxd4"
+],
+"rating": 718,
+"themes": "fork middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "LZXuo",
+"fen": "r1b2rk1/pp3p1p/4pp2/3p4/2Pq4/P2B4/4KPPP/R2QR3 w - - 0 15",
+"sol": [
+"Bxh7+",
+"Kg7",
+"Qxd4"
+],
+"rating": 719,
+"themes": "discoveredAttack kingsideAttack middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "IucsQ",
+"fen": "4r1k1/p1p2p2/1p5p/4n3/2Pq1pb1/3B4/P1PQ1PP1/1R2N1K1 w - - 2 23",
+"sol": [
+"Bh7+",
+"Kxh7",
+"Qxd4"
+],
+"rating": 720,
+"themes": "discoveredAttack middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "UPxI2",
+"fen": "5r1k/1p4p1/2p4p/p7/P1N5/2Pb1N1P/BP2r1P1/4R1K1 b - - 7 28",
+"sol": [
+"Rxe1+",
+"Nxe1",
+"Rf1+"
+],
+"rating": 720,
+"themes": "middlegame",
+"topic": "Mixed safety"
+},
+{
+"id": "3a0UO",
+"fen": "4r1k1/2q2ppp/2Nr1b2/pp1P4/5p2/2P2B2/PP3PPP/3RR1K1 w - - 0 25",
+"sol": [
+"Rxe8#"
+],
+"rating": 704,
+"themes": "backRankMate hangingPiece mateIn1 middlegame",
+"topic": "Free pieces"
+}
+]
