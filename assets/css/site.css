@@ -405,7 +405,7 @@ html.dark .hm-do-next { color: #cbd5e1; } html.dark .hm-do-next a { color: #a5b4
 .pdfo-more { font-size: .88rem; font-weight: 600; color: #4338ca; text-decoration: underline; text-underline-offset: 3px; }
 .pdfo-more:hover { color: #3730a3; }
 .cd-prose .pdfo p { margin-top: 0; }
-.pdfo-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1rem; max-width: 64rem; margin: 2rem auto 0; padding: .9rem 1.1rem; border: 1px solid #bbf7d0; border-radius: .9rem; background: #f0fdf4; color: #14532d; font-size: .95rem; text-align: center; }
+.pdfo-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1rem; width: calc(100% - 2rem); max-width: 64rem; margin: 2rem auto 0; padding: .9rem 1.1rem; border: 1px solid #bbf7d0; border-radius: .9rem; background: #f0fdf4; color: #14532d; font-size: .95rem; text-align: center; }
 .pdfo-strip b { color: var(--cd-ink); }
 .pdfo-strip .pdfo-dl { padding: .55rem 1rem; font-size: .9rem; }
 html.dark .pdfo, html.dark .pdfo-strip { background: #102a1f; border-color: #166534; }

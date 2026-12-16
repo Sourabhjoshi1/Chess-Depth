@@ -25,7 +25,7 @@ head_scripts:
   </nav>
 
   {%- assign bf1 = site.data.blindfold_pdfs | first %}{% assign bf1b = bf1.books | first %}
-  <p class="pdfo-strip px-4"><span><i class="fas fa-file-pdf" aria-hidden="true"></i> <b>Prefer paper?</b> 12 free blindfold workbooks, three for each level, with answers.</span>
+  <p class="pdfo-strip"><span><i class="fas fa-file-pdf" aria-hidden="true"></i> <b>Prefer paper?</b> 12 free blindfold workbooks, three for each level, with answers.</span>
     <a href="{{ bf1b.file }}" class="sp-buy sp-download pdfo-dl" data-product="Blindfold workbook {{ bf1.level }} {{ bf1b.n }}" data-offer="blindfold-top" download><i class="fas fa-download" aria-hidden="true"></i> Download the {{ bf1.level | downcase }} workbook</a>
     <a href="#pdfs" class="pdfo-more">See all 12</a></p>
 
