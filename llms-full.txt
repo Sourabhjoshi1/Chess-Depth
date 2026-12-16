@@ -75,7 +75,7 @@ Free to download, no sign-up. Each has its own page with a full description.
 The shop ({{ site.url }}/shop/) sells printable PDF workbooks, puzzle books, 90-day improvement plans and opening repertoires, in US dollars through Gumroad (card, PayPal; instant download). Each PDF is for personal and family use; teachers may print copies for their own class.
 
 Pricing:
-- **India:** every paid PDF is about ₹99. The discount is applied automatically at checkout for buyers in India (the site adds a Gumroad discount code to the Buy link).
+- **India:** every PDF is free for buyers in India. The site adds a 100% Gumroad discount code to the Buy link, so checkout shows ₹0.
 {%- assign now_s = site.time | date: "%s" | plus: 0 %}{% if now_s < 1796111940 %}
 - **Black Friday:** 50% off US-dollar prices until 30 November 2026, 11:59 pm US Pacific time.
 {%- endif %}
@@ -86,7 +86,7 @@ Pricing:
 ### {{ cat.name }}
 {{ cat.blurb }}
 {% for p in items %}{% if p.price_inr != "0" and p.price_usd != "" %}
-- **{{ p.title }}**: US${{ p.price_usd }} (about ₹99 in India). {{ site.url }}{{ p.url }}
+- **{{ p.title }}**: US${{ p.price_usd }} (free in India). {{ site.url }}{{ p.url }}
     - {{ p.description }}
     - Level: {{ p.level }}. Format: {{ p.format }}{% if p.size %}, {{ p.size }}{% endif %}. Stages: {{ p.stages | replace: "new", "new to chess" | replace: " ", ", " | replace: "new, to, chess", "new to chess" }}.
 {%- if p.includes %}

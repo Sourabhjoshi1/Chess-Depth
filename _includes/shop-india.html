@@ -1,26 +1,26 @@
-{%- comment -%} India pricing: visitors in India (by device time zone) see every paid PDF at about ₹99. Each Buy link gets the Gumroad discount code for its price tier (codes set up in Gumroad > Checkout > Discounts). {%- endcomment -%}
+{%- comment -%} India: visitors in India (by device time zone) get every paid PDF free. Each Buy link gets the 100% Gumroad discount code INDIAFREE (all products; Gumroad > Checkout > Discounts). The old ₹99 codes INDIA99A–E are no longer used. {%- endcomment -%}
 <script>
 (function () {
   var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
   var forced = /[?&]region=in\b/.test(location.search), off = /[?&]region=(?!in\b)/.test(location.search);
   if (off || !(forced || tz === "Asia/Kolkata" || tz === "Asia/Calcutta")) return;
-  var CODES = { "4.99": "INDIA99A", "5.99": "INDIA99B", "6.99": "INDIA99C", "7.99": "INDIA99D", "9.99": "INDIA99E" };
+  var CODE = "INDIAFREE";
   document.documentElement.classList.add("cd-in");
   document.querySelectorAll('a.sp-buy[data-usd]').forEach(function (a) {
-    var c = CODES[a.getAttribute("data-usd")]; if (!c) return;
+    var c = CODE;
+    if (/Buy now/i.test(a.textContent)) a.innerHTML = a.innerHTML.replace(/Buy now/i, "Get it free");
     var u = a.getAttribute("href").split("?"); a.setAttribute("href", u[0].replace(/\/$/, "") + "/" + c + (u[1] ? "?" + u[1] : ""));
   });
   document.querySelectorAll('.sp-price[data-usd]').forEach(function (s) {
-    if (!CODES[s.getAttribute("data-usd")]) return;
-    s.innerHTML = '₹99 <s class="sp-was">$' + s.getAttribute("data-usd") + '</s>';
+    s.innerHTML = 'Free <s class="sp-was">$' + s.getAttribute("data-usd") + '</s>';
   });
   var t = document.querySelector('.sp-trust li:nth-child(2) span');
   var ic = document.querySelector('.sp-trust li:nth-child(2) i'); if (ic) ic.className = 'fas fa-rupee-sign';
-  if (t) t.innerHTML = '<b>Every paid PDF just ₹99 in India</b>Special India price, applied automatically at checkout';
+  if (t) t.innerHTML = '<b>Every PDF free in India</b>100% off, applied automatically at checkout';
   var hero = document.querySelector('.sp-hero-in, .sp-detail-info');
   if (hero && !document.querySelector('.sp-in-banner')) {
     var b = document.createElement("p"); b.className = "sp-in-banner";
-    b.innerHTML = '🇮🇳 <b>India price:</b> every paid PDF is just <b>₹99</b>. The discount is applied automatically when you tap Buy now.';
+    b.innerHTML = '<b>Free in India:</b> every PDF in the shop is free for you. The 100% discount is applied automatically when you tap Get it free, so checkout shows ₹0.';
     var tr = hero.querySelector('.sp-trust, .sp-assure'); if (tr) hero.insertBefore(b, tr); else hero.appendChild(b);
   }
 })();
