@@ -3,6 +3,7 @@
 {%- assign live = false -%}{%- if p.gumroad != "" and p.gumroad -%}{%- assign live = true -%}{%- endif -%}{%- if p.download != "" and p.download -%}{%- assign live = true -%}{%- endif -%}
 {%- if live == false -%}<span class="sp-price sp-soon">Coming soon</span>
 {%- elsif p.price_inr == "0" -%}<span class="sp-price">Free</span>
+{%- elsif p.price_usd != "" and p.price_usd and p.sale_pct -%}{%- assign keep = 100 | minus: p.sale_pct -%}{%- assign sale = p.price_usd | times: keep | divided_by: 100.0 | round: 2 -%}{%- assign fl = sale | floor -%}{%- if fl == sale -%}{%- assign sale = fl -%}{%- endif -%}<span class="sp-price" data-usd="{{ p.price_usd }}" data-sale="{{ sale }}">${{ sale }}<small class="sp-price-usd"> USD</small> <s class="sp-was">${{ p.price_usd }}</s> <small class="sp-off">{{ p.sale_pct }}% off</small></span>
 {%- elsif p.price_usd != "" and p.price_usd -%}<span class="sp-price" data-usd="{{ p.price_usd }}">${{ p.price_usd }}<small class="sp-price-usd"> USD</small></span>
 {%- elsif p.price_inr != "" and p.price_inr -%}<span class="sp-price">₹{{ p.price_inr }}</span>
 {%- else -%}<span class="sp-price sp-soon">Coming soon</span>{%- endif -%}

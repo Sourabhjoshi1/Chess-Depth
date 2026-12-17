@@ -9,7 +9,8 @@
   document.querySelectorAll('a.sp-buy[data-usd]').forEach(function (a) {
     var c = CODE;
     if (/Buy now/i.test(a.textContent)) a.innerHTML = a.innerHTML.replace(/Buy now/i, "Get it free");
-    var u = a.getAttribute("href").split("?"); a.setAttribute("href", u[0].replace(/\/$/, "") + "/" + c + (u[1] ? "?" + u[1] : ""));
+    var u = a.getAttribute("href").split("?"), q = (u[1] || "").split("&").filter(function (x) { return x && !/^code=/.test(x); }).join("&");
+    a.setAttribute("href", u[0].replace(/\/$/, "") + "/" + c + (q ? "?" + q : ""));
   });
   document.querySelectorAll('.sp-price[data-usd]').forEach(function (s) {
     s.innerHTML = 'Free <s class="sp-was">$' + s.getAttribute("data-usd") + '</s>';

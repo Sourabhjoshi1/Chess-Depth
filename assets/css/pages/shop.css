@@ -267,3 +267,5 @@ html.dark .sp-about p { color: #a8b3c4; } html.dark .sp-about a { color: #a5b4fc
 .sp-sale-banner b { color: #fbbf24; }
 .sp-sale-left { background: #fbbf24; color: #111827; border-radius: 9999px; padding: .1rem .7rem; font-size: .82rem; font-weight: 600; }
 .sp-sale-left b { color: #111827; }
+.sp-off { display: inline-block; margin-left: .35rem; padding: .05rem .45rem; border-radius: 999px; background: #dcfce7; color: #166534; font-size: .6em; font-weight: 700; vertical-align: middle; }
+html.dark .sp-off { background: #14532d; color: #bbf7d0; }
