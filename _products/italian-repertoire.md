@@ -18,7 +18,7 @@ includes:
   - "Two Knights, Petrov, Philidor and other Black tries"
   - "Answers to the Sicilian, French, Caro-Kann, Scandinavian, Pirc and Alekhine"
   - "Traps for both sides and typical middlegame plans"
-  - "Test-yourself quiz and a PGN file for Lichess or ChessBase"
+  - "Test-yourself quiz and a PGN file to load into any chess app or database"
 for: "Players who want one reliable opening with White that they understand, not just memorise."
 ---
-The Italian Game course we teach in class, written up as a complete starter repertoire for White, with a test-yourself quiz and a PGN file you can drill on Lichess.
+The Italian Game course we teach in class, written up as a complete starter repertoire for White, with a test-yourself quiz and a PGN file you can drill in any chess app.

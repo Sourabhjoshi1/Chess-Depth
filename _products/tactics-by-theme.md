@@ -18,7 +18,7 @@ includes:
   - "A lesson page for every theme with a model example and \"how to spot it\" checklist"
   - "Puzzles sorted from easy to hard within each theme (about 1000–1800 rating)"
   - "Full answers that explain why each move works"
-  - "Every solution checked with Stockfish"
+  - "Every solution checked move by move"
 for: "Club players who want to fix specific tactical weaknesses."
 ---
 Pick the theme you miss most often in your games and train it until it becomes automatic.

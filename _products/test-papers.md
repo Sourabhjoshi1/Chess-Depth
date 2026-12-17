@@ -19,7 +19,7 @@ includes:
   - Beginner Evaluation Test 1 (27 questions, 50 marks)
   - Intermediate Evaluation Test 1 (14 questions, 50 marks)
   - Position Test with 10 diagrams from real games
-  - Model answers for every question, position answers checked with Stockfish
+  - Model answers for every question, every position checked move by move
   - Marking guide
 for: Students who want to check their level, and coaches and parents who want a ready-made test.
 ---

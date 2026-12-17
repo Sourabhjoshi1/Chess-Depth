@@ -28,6 +28,6 @@ for: Players who know how the pieces move but still lose pieces, miss mates or d
 ---
 You know how the pieces move. This pack teaches what to do with them. It starts with the simple routine that stops most lost games, then covers how to start a game, the tactics and checkmates that decide most beginner games, and how to win (or hold) simple pawn endgames.
 
-Every exercise has a hint, and every answer explains why the move works. The puzzles come from real games in the free Lichess puzzle database, and every solution was checked with Stockfish.
+Every exercise has a hint, and every answer explains why the move works. Every position comes from a real game and every line has been checked move by move.
 
 New to chess? Start with the free [Chess from Zero](/shop/chess-from-zero/) pack. Finished this one? The free [Foundation Worksheets](/shop/foundation-worksheets/) and [Tactics Starter Pack](/shop/tactics-starter/) are next.

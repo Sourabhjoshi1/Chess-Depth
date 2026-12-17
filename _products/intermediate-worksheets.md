@@ -22,7 +22,7 @@ includes:
   - Absolute and relative pins, and how to escape them
   - Zwischenzug (in-between moves) and desperado pieces
   - Half-open files and where your rooks belong
-  - 18 puzzles with answers, every solution checked with Stockfish
+  - 18 puzzles with answers, every solution checked move by move
 for: Club players who know the basics and want to stop missing tactics.
 ---
 These are the lessons from our Level 2 course. They start with the habit every strong player has, looking at checks, captures and threats on every move, and then build the tactical patterns on top of it.

@@ -28,6 +28,6 @@ for: Children and adults who have never played, and parents who want to teach th
 ---
 This pack takes you from "I have never played" to playing a whole game of chess. Each chapter explains one idea in plain words with diagrams, then gives you exercises: name the square, count the knight's moves, find the free piece, spot check, checkmate or stalemate, decide if you may castle, and give your first checkmates.
 
-Every answer is at the back, with a short explanation. The constructed exercises were checked move by move with a chess engine, and the real-game puzzles come from the free Lichess puzzle database.
+Every answer is at the back, with a short explanation. Every line has been checked move by move, and the puzzles come from real games.
 
 When you finish, move on to the free [Beginner's Complete Pack](/shop/beginners-complete-pack/).

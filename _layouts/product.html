@@ -17,7 +17,7 @@ layout: default
       </ul>
       <div class="sp-detail-buy">{% include product-price.html p=p %}{% include product-cta.html p=p %}</div>
       {%- if page.download != "" and page.download %}
-      <ul class="sp-assure"><li><i class="fas fa-gift"></i> Free PDF, no sign-up</li><li><i class="fas fa-print"></i> Prints on US Letter or A4</li><li><i class="fas fa-check-double"></i> Answers checked with Stockfish</li></ul>
+      <ul class="sp-assure"><li><i class="fas fa-gift"></i> Free PDF, no sign-up</li><li><i class="fas fa-print"></i> Prints on US Letter or A4</li><li><i class="fas fa-check-double"></i> Every line checked move by move</li></ul>
       {%- elsif page.gumroad == "" or page.gumroad == nil %}<p class="sp-detail-note">This product is being prepared. Tap Notify me and we'll message you when it's ready.</p>
       {%- else %}
       <ul class="sp-assure"><li><i class="fas fa-bolt"></i> Instant PDF download</li><li><i class="fas fa-lock"></i> Secure checkout by Gumroad</li><li><i class="fas fa-globe-americas"></i> Pay in USD, SGD or your currency</li><li><i class="fas fa-print"></i> Prints on US Letter or A4</li><li><i class="fas fa-shield-alt"></i> Faulty file? Fixed or refunded within 7 days</li></ul>

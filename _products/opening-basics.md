@@ -21,9 +21,9 @@ includes:
   - "Other replies to 1.e4: Sicilian, French, Caro-Kann, Scandinavian, Pirc and Alekhine"
   - "1.d4: Queen's Gambit Declined and Accepted, Slav, London, King's Indian, Nimzo-Indian, Grünfeld and Dutch"
   - "Flank openings: English and Réti"
-  - "The six opening principles, famous traps checked with Stockfish, and a guide to choosing your openings"
+  - "The six opening principles, famous traps to know, and a guide to choosing your openings"
 for: "Anyone who wants to understand the openings they meet, from either side of the board, before learning a full repertoire."
 ---
 Most opening books teach you one side. This one explains every opening from both sides, so whichever colour you have, you know what you are aiming for and what your opponent wants.
 
-Each opening gets its main moves, the position on a board, three key ideas for White, three for Black, and a trap or tip worth knowing. Every line was played through with a chess program, and every trap was checked with Stockfish.
+Each opening gets its main moves, the position on a board, three key ideas for White, three for Black, and a trap or tip worth knowing. Every line has been checked move by move.

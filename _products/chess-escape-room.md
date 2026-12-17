@@ -26,4 +26,4 @@ Practice that feels like a game. Each room of the castle is locked with a chess 
 
 The code words give instant feedback: if the word doesn't make sense, an answer is wrong, so children check their own work. Works for one child at home, siblings racing each other, or a whole class.
 
-Every puzzle comes from a real game and was checked with Stockfish, so each has exactly one solution.
+Every position comes from a real game and every line has been checked move by move, so each puzzle has exactly one solution.

@@ -26,4 +26,4 @@ for: Beginners and young students, and parents who want to practise at home betw
 ---
 These are the lessons our coaches teach in Level 1 classes, in the same order. Each chapter explains one idea with diagrams, then the puzzles at the back put it into practice.
 
-Every puzzle comes from a real game and has been checked with Stockfish. The answers explain why each move works, so students recognise the pattern in their own games.
+Every position comes from a real game and every line has been checked move by move. The answers explain why each move works, so students recognise the pattern in their own games.
