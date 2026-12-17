@@ -415,7 +415,7 @@ html.dark .pdfo-kicker { color: #4ade80; }
 html.dark .pdfo-more { color: #a5b4fc; }
 
 /* "Continue from here" bar under Chess Lab boards (board.js, continueHere option) */
-.cd-continue { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; margin-top: .55rem; font-size: .84rem; }
+.cd-continue { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .9rem; margin-top: .55rem; font-size: .84rem; }
 .cd-continue-l { color: #6b7280; font-weight: 600; }
 .cd-continue a { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border: 1px solid #c7d2fe; border-radius: 999px; background: #eef2ff; color: #3730a3; font-weight: 600; text-decoration: none; }
 .cd-continue a:hover { background: #e0e7ff; }
