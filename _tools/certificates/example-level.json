@@ -1,0 +1,16 @@
+{
+ "student": "Aarav Sample",
+ "certs": [
+  {
+   "kind": "completion",
+   "kicker": "Certificate of Completion",
+   "title": "Beginner I",
+   "lines": ["has successfully completed the Beginner I level of the ChessDepth Academy curriculum,",
+             "including live classes, worksheets and the level quizzes."],
+   "detail": [["Level", "Beginner I"], ["Format", "Group classes"], ["Coach", "Coach name"]],
+   "no": "CD-CERT-2027-0001",
+   "date": "1 March 2027",
+   "out": "ChessDepth-Certificate-Beginner-I-EXAMPLE.pdf"
+  }
+ ]
+}

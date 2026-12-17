@@ -1,7 +1,8 @@
 # ChessDepth Academy certificates (landscape A4). Usage: python3 certificate.py data.json
-# data.json: {"student": "...", "certs": [{"kind": "completion"|"association", "title", "line1", "line2", "line3",
-#             "detail": [[label, value], ...], "no": "...", "date": "...", "out": "file.pdf"}]}
-import sys, json
+# data.json: {"student": "...", "certs": [{"kind": "completion"|"association", "kicker": "Certificate of Completion",
+#             "title": "Beginner I", "lines": ["first line", "second line"], "detail": [[label, value], ...],
+#             "no": "...", "date": "...", "out": "file.pdf"}]}   (see example-level.json)
+import sys, json, os
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
 from reportlab.lib import colors
@@ -9,9 +10,9 @@ from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-G = '/usr/share/fonts/truetype/google-fonts/'
+G = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts') + os.sep
 for n, f in [('Pop', 'Poppins-Regular.ttf'), ('PopM', 'Poppins-Medium.ttf'), ('PopB', 'Poppins-Bold.ttf')]: pdfmetrics.registerFont(TTFont(n, G + f))
-pdfmetrics.registerFont(TTFont('Gar', '/root/.fonts/EBGaramond-600.ttf')); pdfmetrics.registerFont(TTFont('GarI', '/root/.fonts/EBGaramond-400i.ttf'))
+pdfmetrics.registerFont(TTFont('Gar', G + 'EBGaramond-600.ttf')); pdfmetrics.registerFont(TTFont('GarI', G + 'EBGaramond-400i.ttf'))
 INK = colors.HexColor('#1f2547'); BRASS = colors.HexColor('#b08a4e'); GOLD = colors.HexColor('#d2ad6e'); MUTE = colors.HexColor('#6b7088'); CREAM = colors.HexColor('#fbf8f1')
 W, H = landscape(A4)
 

@@ -1,4 +1,4 @@
-import sys, json
+import sys, json, os
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib import colors
@@ -8,9 +8,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, Table, TableStyle, KeepTogether
 
 S = json.load(open(sys.argv[1]))
-G='/usr/share/fonts/truetype/google-fonts/'
+G = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts') + os.sep
 pdfmetrics.registerFont(TTFont('Pop', G+'Poppins-Regular.ttf')); pdfmetrics.registerFont(TTFont('PopM', G+'Poppins-Medium.ttf')); pdfmetrics.registerFont(TTFont('PopB', G+'Poppins-Bold.ttf'))
-pdfmetrics.registerFont(TTFont('Gar', '/root/.fonts/EBGaramond-600.ttf')); pdfmetrics.registerFont(TTFont('GarI', '/root/.fonts/EBGaramond-400i.ttf'))
+pdfmetrics.registerFont(TTFont('Gar', G + 'EBGaramond-600.ttf')); pdfmetrics.registerFont(TTFont('GarI', G + 'EBGaramond-400i.ttf'))
 pdfmetrics.registerFontFamily('Pop', normal='Pop', bold='PopB', italic='Pop', boldItalic='PopB')
 INK=colors.HexColor('#1f2547'); BRASS=colors.HexColor('#b08a4e'); SOFT=colors.HexColor('#f6f5fa'); LINE=colors.HexColor('#e6e3ef'); MUTE=colors.HexColor('#5b6080')
 W,H=A4; M=20*mm
