@@ -130,7 +130,7 @@ Everything in `_tools/` runs locally and is excluded from the published site.
 
 Day-to-day editing (prices, coaches, products, jobs, Lab settings) is in **[EDITING.md](EDITING.md)**. The main rules:
 
-- **Prices:** class fees are set by hand: one-to-one from ₹5,600 / US$90 (depending on the coach), group ₹2,999 / US$60, all taxes included.
+- **Prices:** class fees are set by hand: one-to-one from ₹5,600 / US$90 (depending on the coach), group ₹2,999 / US$60.
 - **Shop products:** one file per product in `_products/`. Text containing a colon must be in double quotes; the deploy stops with a clear message if a product file is broken.
 - **Tailwind:** `assets/css/tailwind.min.css` is committed. After adding new Tailwind classes, rebuild it:
   ```

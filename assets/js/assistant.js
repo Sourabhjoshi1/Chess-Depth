@@ -152,7 +152,7 @@
     track("assistant_recommend", { format: A.format, level: A.level, region: A.place });
     say("Here's my suggestion:", 400).then(function () {
       return say('<div class="cda-card"><p class="cda-card-k">Suggested class</p><p class="cda-card-t">' + fmt + '</p>' +
-        '<p><b>Level:</b> ' + levelTxt + '</p><p><b>Fee:</b> ' + fee + (one ? ", depending on the coach" : "") + ', inclusive of all taxes</p>' +
+        '<p><b>Level:</b> ' + levelTxt + '</p><p><b>Fee:</b> ' + fee + (one ? ", depending on the coach" : "") + '</p>' +
         '<p>8 to 10 live online classes a month, 60 to 70 minutes each.' + (A.place === "abroad" ? " Class times are set to suit your time zone." : "") + '</p>' +
         '<p class="cda-card-free"><i class="fas fa-gift"></i> The first demo class is free.</p></div>', 600);
     }).then(function () {
@@ -170,7 +170,7 @@
   /* ---------- typed questions ---------- */
   var FAQ = [
     { k: /fee|price|cost|charge|how much|rate|₹|\$|inr|usd|dollar|rupee|afford|expensive|discount/, a: function () {
-        return "<b>One-to-one:</b> from ₹5,600 or US$90 a month, depending on the coach.<br><b>Group (2 to 4 students):</b> ₹2,999 or US$60 a month.<br>Both include 8 to 10 live classes of 60 to 70 minutes, and prices are inclusive of all taxes. The first demo class is free."; },
+        return "<b>One-to-one:</b> from ₹5,600 or US$90 a month, depending on the coach.<br><b>Group (2 to 4 students):</b> ₹2,999 or US$60 a month.<br>Both include 8 to 10 live classes of 60 to 70 minutes. The first demo class is free."; },
       l: [{ label: "Fees and plans", href: "/courses/#fees", icon: "fas fa-tag" }] },
     { k: /demo|trial|free class|\btry\b/, a: "The first class is a free 30-minute demo. The coach checks the level and suggests the right course. There's no obligation to join.",
       l: [{ label: "Book the free demo", href: "@register", icon: "fas fa-calendar-check", main: true, event: "book_demo_click" }] },
@@ -181,7 +181,7 @@
     { k: /abroad|usa|america|uk|england|dubai|uae|singapore|canada|australia|overseas|outside india|nri/, a: "Yes, we teach students around the world. Fees are in US dollars (one-to-one from $90, group $60 a month) and class times are set to your time zone." },
     { k: /refund|cancel|stop|pause|miss|reschedul|leave/, a: "The refund and cancellation terms, including missed and rescheduled classes, are on our Refunds page.",
       l: [{ label: "Refunds and cancellations", href: "/refunds/", icon: "fas fa-file-lines" }] },
-    { k: /pay|payment|upi|card|wise|bank|transfer|paypal|invoice|gst|tax/, a: "Fees are paid monthly, in advance. In India you pay by UPI or bank transfer, and we send the details on WhatsApp when you enrol. Outside India you can pay in your own currency with Wise. Prices are inclusive of all taxes.",
+    { k: /pay|payment|upi|card|wise|bank|transfer|paypal|invoice|gst|tax/, a: "Fees are paid monthly, in advance. In India you pay by UPI or bank transfer, and we send the details on WhatsApp when you enrol. Outside India you can pay in your own currency with Wise.",
       l: [{ label: "How to pay", href: "/courses/#pay", icon: "fas fa-credit-card" }] },
     { k: /job|career|hiring|work with you|join as/, a: "We're always glad to hear from good coaches. See the Careers page for open roles.", l: [{ label: "Careers", href: "/careers/", icon: "fas fa-briefcase" }] },
     { k: /coach|teacher|trainer|tutor|\bim\b|master|fide|who teaches/, a: "Our coaches include a Grandmaster, an International Master and FIDE-rated players. You can read about each of them on the Coaches page.",

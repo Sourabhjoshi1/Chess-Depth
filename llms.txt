@@ -13,7 +13,7 @@ Tagline: {{ site.tagline }}
 
 - What: live online chess coaching (video call plus a shared board), with homework, quizzes and club tournaments.
 - Formats: one-to-one personalised training, or group classes of 2 to 4 students at the same level.
-- Fees (per month, all taxes included): one-to-one from ₹5,600 in India or US$90 outside India, depending on the coach; group classes ₹2,999 or US$60. Each month has 8 to 10 live classes of 60 to 70 minutes.
+- Fees (per month): one-to-one from ₹5,600 in India or US$90 outside India, depending on the coach; group classes ₹2,999 or US$60. Each month has 8 to 10 live classes of 60 to 70 minutes.
 - Free demo: the first class (30 minutes) is free. The coach checks the student's level and suggests a format. Book at {{ site.url }}/#inquiry or on WhatsApp.
 - Joining: filling in the registration form does not guarantee a place; admission is confirmed once the coach has agreed the level and class times and the first month's fee is paid.
 - Levels: nine levels in four groups. Beginner I (rated 0 to 600) and Beginner II (600 to 800), 20 sessions each; Intermediate 1 (800 to 1000), Intermediate 2 (1000 to 1200) and Intermediate 3 (1200 to 1400), 24 sessions each; Advanced 1 (1400 to 1600), Advanced 2 (1600 to 1800) and Advanced 3 (1800 to 2000), 24 sessions each; Elite (2000+), 36 sessions in three terms of 12, including tournament preparation and lessons from AlphaZero. Each level has a theory book and a practice file for every session, a checkpoint test halfway and a 30-problem final test. The full syllabus of every level, Beginner I to Elite, is a free PDF.
