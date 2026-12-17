@@ -56,6 +56,7 @@ head_scripts:
             <button type="button" data-nav="last" title="End (End)"><i class="fas fa-fast-forward"></i></button>
             <button type="button" data-nav="flip" title="Flip board"><i class="fas fa-retweet"></i></button>
             <button type="button" id="sd-engine" title="Stockfish analysis" aria-pressed="false"><i class="fas fa-microchip"></i></button>
+            <button type="button" id="sd-analyse" class="sd-nav-wide" title="Open this position in the analysis board (new tab)"><i class="fas fa-chess-board"></i> Analysis board</button>
           </div>
           <p class="sd-hint">Right-click and drag to draw arrows (Shift = red, Alt = blue). Arrows are saved on the current move.</p>
         </div>
@@ -85,6 +86,7 @@ head_scripts:
             <label class="sd-check"><input type="checkbox" id="sd-chblack"> Show the board from Black's side</label>
             <label class="sd-check"><input type="checkbox" id="sd-chquiz"> Interactive quiz: students must find the main-line moves for the side at the bottom</label>
             <div class="sd-node-tools">
+              <button type="button" id="sd-editstart" class="sd-small-btn"><i class="fas fa-chess-board"></i> Edit start position</button>
               <button type="button" id="sd-pgn-one" class="sd-small-btn"><i class="fas fa-download"></i> Download PGN</button>
               <button type="button" id="sd-copypgn" class="sd-small-btn"><i class="fas fa-clipboard"></i> Copy PGN</button>
               <button type="button" id="sd-delch" class="sd-small-btn sd-danger"><i class="fas fa-trash"></i> Delete chapter</button>

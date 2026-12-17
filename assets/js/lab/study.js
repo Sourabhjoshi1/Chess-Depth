@@ -3,6 +3,7 @@
 import { startLabPage, toast, esc } from "./shell.js";
 import { listMyStudies, listSharedStudies, getStudy, saveStudy, deleteStudy, shareStudy, newStudyId, adminListEnrollments, studyDone, markStudyDone, track } from "./lab-core.js";
 import { makeBoard, Chess } from "./board.js";
+import { mountEditor } from "./position-editor.js";
 import { bestMove } from "./engine.js";
 import { START, NAG, newRoot, addMove, parsePgn, toPgn, findPath, strip, revive, nid } from "./pgn.js";
 
@@ -81,6 +82,7 @@ async function openStudy(id) {
   $("sd-edit").classList.toggle("hidden", !editable);
   $("sd-chset").classList.toggle("hidden", false);
   ["sd-chname", "sd-chblack", "sd-chquiz", "sd-delch"].forEach((x) => { $(x).disabled = !editable; });
+  $("sd-editstart").classList.toggle("hidden", !editable);
   track("study_open", { shared: !editable });
   selectChapter(0);
 }
@@ -248,8 +250,10 @@ function finishQuiz() {
 }
 
 // ---------------- dialogs ----------------
-function dialog(title, body, okText) {
+function dialog(title, body, okText, after) {
   const d = $("sd-dlg"); $("sd-dlg-h").textContent = title; $("sd-dlg-body").innerHTML = body; $("sd-dlg-ok").textContent = okText || "OK";
+  $("sd-dlg-ok").disabled = false;
+  if (after) setTimeout(() => after($("sd-dlg-body")), 0);
   return new Promise((res) => { d.onclose = () => res(d.returnValue === "ok" ? d : null); d.returnValue = ""; d.showModal(); const f = d.querySelector("input,textarea"); if (f) f.focus(); });
 }
 async function newStudy() {
@@ -272,10 +276,11 @@ function chaptersFromPgn(text) {
 }
 async function addChapter() {
   const d = await dialog("Add a chapter", `<label class="sd-lab" for="dl-ch">Name</label><input id="dl-ch" maxlength="80" value="Chapter ${S.chapters.length + 1}">
+    <details class="sd-setup" id="dl-setup"><summary><i class="fas fa-chess-board"></i> Set up the start position on a board</summary><div id="dl-editor"></div></details>
     <label class="sd-lab" for="dl-fen">Start position (FEN, optional)</label><input id="dl-fen" placeholder="Leave empty for the normal starting position">
     <label class="sd-lab" for="dl-pgn2">Or paste a PGN (optional): several games add several chapters</label><textarea id="dl-pgn2" rows="4"></textarea>
     <label class="sd-check"><input type="checkbox" id="dl-black"> Show from Black's side</label>
-    <label class="sd-check"><input type="checkbox" id="dl-quiz"> Interactive quiz</label>`, "Add");
+    <label class="sd-check"><input type="checkbox" id="dl-quiz"> Interactive quiz</label>`, "Add", wireSetup);
   if (!d) return;
   const black = d.querySelector("#dl-black").checked, q = d.querySelector("#dl-quiz").checked;
   let add = chaptersFromPgn(d.querySelector("#dl-pgn2").value);
@@ -288,6 +293,32 @@ async function addChapter() {
   if (S.chapters.length + add.length > 64) { toast("A study can have up to 64 chapters."); add = add.slice(0, 64 - S.chapters.length); }
   add.forEach((c) => { S.chapters.push(c); trees.push(revive(JSON.parse(c.data))); });
   touch(); selectChapter(S.chapters.length - add.length);
+}
+// "Set up the start position on a board" in the Add chapter dialog: the board and the FEN box stay in step.
+function wireSetup(body) {
+  const det = body.querySelector("#dl-setup"), fenIn = body.querySelector("#dl-fen"); let ed = null;
+  det.addEventListener("toggle", async () => {
+    if (!det.open || ed) return;
+    let f = fenIn.value.trim(); try { new Chess(f); } catch (e) { f = START; }
+    ed = await mountEditor(body.querySelector("#dl-editor"), f, (fen, prob) => { if (!prob) fenIn.value = fen === START ? "" : fen; });
+    if (body.querySelector("#dl-black").checked) ed.setOrientation("b");
+  });
+  fenIn.addEventListener("change", () => { if (!ed) return; try { new Chess(fenIn.value.trim()); ed.load(fenIn.value.trim()); } catch (e) { /* typed FEN not legal yet */ } });
+  body.querySelector("#dl-black").addEventListener("change", (e) => { if (ed) ed.setOrientation(e.target.checked ? "b" : "w"); });
+}
+// Chapter settings: change the chapter's start position on an editable board.
+async function editStart() {
+  const root = trees[ci]; let ed = null, bad = "";
+  const warn = root.children.length ? `<p class="sd-small sd-warn"><i class="fas fa-exclamation-triangle"></i> This chapter already has moves. Changing the start position deletes them.</p>` : "";
+  const d = await dialog("Edit the start position", `${warn}<div id="dl-editor"></div>`, "Use this position", async (body) => {
+    ed = await mountEditor(body.querySelector("#dl-editor"), root.fen, (fen, prob) => { bad = prob; $("sd-dlg-ok").disabled = !!prob; });
+    ed.setOrientation(S.chapters[ci].orient);
+  });
+  if (!d || !ed || bad) return;
+  const fen = ed.fen(); if (fen === root.fen && !root.children.length) return;
+  const keep = root.comment;
+  trees[ci] = newRoot(fen); if (keep) trees[ci].comment = keep;
+  touch(); selectChapter(ci); toast("Start position updated.");
 }
 async function share() {
   let rows = [];
@@ -338,6 +369,8 @@ function wire() {
     S.chapters.splice(ci, 1); trees.splice(ci, 1); touch(); selectChapter(Math.max(0, ci - 1));
   };
   $("sd-addch").onclick = addChapter;
+  $("sd-editstart").onclick = editStart;
+  $("sd-analyse").onclick = () => { const f = cur ? cur.fen : board.game.fen(); window.open("/lab/board/?fen=" + encodeURIComponent(f), "_blank", "noopener"); };
   $("sd-share").onclick = share;
   $("sd-del").onclick = async () => {
     if (!confirm(`Delete the study "${S.title}" and all its chapters? This can't be undone.`)) return;
