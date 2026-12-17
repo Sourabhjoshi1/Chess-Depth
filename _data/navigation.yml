@@ -50,6 +50,10 @@
       url: /lab/play/
       icon: fa-chess
       desc: Eight levels, hints and a game review
+    - title: Analysis board
+      url: /lab/board/
+      icon: fa-chess-board
+      desc: Set up any position and analyse it
     - title: Blindfold trainer
       url: /blindfold/
       icon: fa-eye-slash

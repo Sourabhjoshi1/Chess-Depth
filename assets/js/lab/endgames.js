@@ -87,7 +87,7 @@ async function run(st, prog) {
   prog.egPractice = prog.egPractice || {}; const P = prog.egPractice;
   const ui = { list: $("eg-list"), title: $("eg-title"), intro: $("eg-intro"), positions: $("eg-positions"), goal: $("eg-goal"), status: $("eg-status"), hint: $("eg-hint"), back: $("eg-back"), restart: $("eg-restart"), next: $("eg-next"), tips: $("eg-tips"), judge: $("eg-judge"), sum: $("eg-summary") };
   let L = null, pi = 0, me = "w", moves = 0, helps = 0, over = false, busy = false, badEvals = 0, token = 0, practice = false, par = null, startFen = null;
-  const board = await makeBoard($("eg-board"), { onUserMove, canDrag: () => L && !over && !busy && board.game.turn() === me });
+  const board = await makeBoard($("eg-board"), { onUserMove, canDrag: () => L && !over && !busy && board.game.turn() === me, continueHere: () => !!L && !busy });
   loadEngine().catch(() => {});
 
   const rec = (id) => (E[id] = E[id] || { stars: {} });

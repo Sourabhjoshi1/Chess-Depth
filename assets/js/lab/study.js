@@ -16,7 +16,7 @@ startLabPage({ toolName: "Studies", ready: async (st) => { ST = st; await init()
 
 // ---------------- list ----------------
 async function init() {
-  board = await makeBoard($("sd-board"), { onUserMove, canDrag: () => !!S && !quiz?.busy && !quiz?.done });
+  board = await makeBoard($("sd-board"), { onUserMove, canDrag: () => !!S && !quiz?.busy && !quiz?.done, continueHere: () => !!S && !quiz?.busy });
   const el = $("sd-board");
   // Save drawn arrows on the current move (right-button drawing, or the pencil on phones).
   const syncShapes = () => setTimeout(() => {

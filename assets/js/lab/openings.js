@@ -22,7 +22,7 @@ async function run(st, prog) {
   const learnBtn = $("op-learn"), practiceBtn = $("op-practice"), restartBtn = $("op-restart");
   // sel: index of the chosen line, or "all" for the whole opening. queue: lines still to play in this run.
   let fresh = new Set(), course = null, mode = "learn", sel = 0, queue = [], cur = null, idx = 0, mistakes = 0, tries = 0, busy = false, finished = false, runId = 0, done = 0;
-  const board = await makeBoard($("op-board"), { onUserMove, canDrag: () => course && cur && !busy && !finished && isMine(idx) });
+  const board = await makeBoard($("op-board"), { onUserMove, canDrag: () => course && cur && !busy && !finished && isMine(idx), continueHere: () => !!course && !busy });
 
   function rec(id) { const r = (O[id] = O[id] || { learned: false, practiced: 0, perfect: 0, best: null, last: null }); r.vars = r.vars || {}; return r; }
   // progress of one line: the main line keeps the original fields, branches live in r.vars

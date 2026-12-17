@@ -42,7 +42,7 @@ async function run(st, prog) {
   renderSetOptions();
 
   let cur = null, step = 0, mistakes = 0, hinted = 0, done = false, busy = false, startFen = "";
-  const board = await makeBoard(el, { onUserMove, canDrag: () => cur && !done && !busy });
+  const board = await makeBoard(el, { onUserMove, canDrag: () => cur && !done && !busy, continueHere: () => cur && done && !busy });
 
   function updateStats() {
     ui.rating.textContent = Math.round(P.rating); ui.solved.textContent = P.solved; ui.run.textContent = P.cleanRun || 0;

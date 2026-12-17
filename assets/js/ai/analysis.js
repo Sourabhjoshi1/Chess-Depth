@@ -13,6 +13,7 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
     lines: $("ai-lines"), moves: $("ai-moves"), evalTxt: $("ai-aeval"), evalFill: $("ai-aeval-fill"), verdict: $("ai-averdict"),
     first: $("ai-nav-first"), prev: $("ai-nav-prev"), next: $("ai-nav-next"), last: $("ai-nav-last"), reset: $("ai-nav-reset"),
     deeper: $("ai-adeeper"), aflip: $("ai-aflip"), issue: $("ai-issue"), lichess: $("ai-alichess"),
+    cont: $("ai-continue"), editHere: $("ai-edit-here"),
   };
   let mode = "setup", tool = "hand", ab = null, startFen = "", hist = [], ply = 0, runId = 0, timer = null;
 
@@ -106,7 +107,8 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
     if (!played) ab.load(g.fen()); else ab.draw.clear();
     // keep the last-move highlight when stepping
     renderMoves(); ui.prev.disabled = ui.first.disabled = ply === 0; ui.next.disabled = ui.last.disabled = ply === hist.length;
-    ui.lichess.href = "https://lichess.org/analysis/standard/" + g.fen().replace(/ /g, "_");
+    if (ui.lichess) ui.lichess.href = "https://lichess.org/analysis/standard/" + g.fen().replace(/ /g, "_");
+    if (ui.cont) { ui.cont.href = "/lab/play/?fen=" + encodeURIComponent(g.fen()); ui.cont.classList.toggle("is-disabled", g.isGameOver()); }
     evaluate(g);
   }
   function renderMoves() {
@@ -124,6 +126,12 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
   ui.first.addEventListener("click", () => go(0)); ui.prev.addEventListener("click", () => go(ply - 1));
   ui.next.addEventListener("click", () => go(ply + 1)); ui.last.addEventListener("click", () => go(hist.length));
   ui.reset.addEventListener("click", () => { hist = []; go(0); });
+  // Edit from here: take the position on the analysis board back to the set-up board.
+  if (ui.editHere) ui.editHere.addEventListener("click", () => {
+    const g = fenAt(ply);
+    setTurn(g.turn()); ui.board.setPosition(g.fen().split(" ")[0], false);
+    setMode("setup"); track("ai_edit_here", {});
+  });
   ui.aflip.addEventListener("click", () => { ui.aboard.orientation = ui.aboard.orientation === "black" ? "white" : "black"; ab.orient(ui.aboard.orientation === "black" ? "b" : "w"); });
   ui.deeper.addEventListener("click", () => evaluate(fenAt(ply), 4000));
   document.addEventListener("keydown", (e) => {
@@ -184,5 +192,5 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
   });
 
   buildPalette(); setTool("hand");
-  return { setMode, get mode() { return mode; } };
+  return { setMode, get mode() { return mode; }, get fen() { return mode === "play" ? fenAt(ply).fen() : getFen(); } };
 }

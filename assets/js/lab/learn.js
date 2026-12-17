@@ -20,7 +20,7 @@ async function run(st, prog) {
   const rec = (prog.lessons[course.id] = prog.lessons[course.id] || { done: [], finished: false });
   let i = Math.min(N - 1, L.findIndex((_, k) => !rec.done.includes(k)) < 0 ? 0 : L.findIndex((_, k) => !rec.done.includes(k)));
   let step = 0, solved = false, busy = false, token = 0;
-  const board = await makeBoard($("ln-board"), { onUserMove, canDrag: () => !!L[i].move && !solved && !busy });
+  const board = await makeBoard($("ln-board"), { onUserMove, canDrag: () => !!L[i].move && !solved && !busy, continueHere: () => !busy });
 
   const shapes = (l) => l.arrows.map((a) => ({ from: a.slice(0, 2), to: a.slice(2, 4), c: "g" })).concat(l.marks.map((m) => ({ from: m, to: m, c: "g" })));
   function feedback(html, kind) { ui.fb.className = "op-status " + (kind || ""); ui.fb.innerHTML = html; ui.fb.classList.toggle("hidden", !html); }

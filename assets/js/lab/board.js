@@ -7,7 +7,9 @@ import { enableDrawing } from "../board-draw.js";
 const FILES = "abcdefgh";
 
 // Wrap a <chess-board> element. onUserMove({from,to,promotion,san,uci}) must return true to accept the move.
-export async function makeBoard(el, { onUserMove, canDrag }) {
+// continueHere(): optional; when it returns true a "Continue from here" bar under the board opens the current
+// position in the Analysis board or against the computer (new tab, so the current exercise is not lost).
+export async function makeBoard(el, { onUserMove, canDrag, continueHere }) {
   await customElements.whenDefined("chess-board");
   const game = new Chess();
   let selected = null, lastMove = null;
@@ -44,7 +46,28 @@ export async function makeBoard(el, { onUserMove, canDrag }) {
     d.style.cssText = `position:absolute;left:${col * 12.5}%;top:${row * 12.5}%;width:12.5%;height:12.5%;`;
     return d;
   }
+  let cont = null;
+  if (continueHere) {
+    cont = document.createElement("div");
+    cont.className = "cd-continue hidden";
+    cont.innerHTML = '<span class="cd-continue-l">Continue from here:</span>'
+      + '<a data-c="board" target="_blank" rel="noopener"><i class="fas fa-microscope" aria-hidden="true"></i> Analyse on the board</a>'
+      + '<a data-c="play" target="_blank" rel="noopener"><i class="fas fa-robot" aria-hidden="true"></i> Play the computer</a>';
+    overlay.insertAdjacentElement("afterend", cont);
+    cont.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-c]"); if (!a) return;
+      const f = encodeURIComponent(game.fen());
+      a.href = a.dataset.c === "board" ? `/lab/board/?fen=${f}` : `/lab/play/?fen=${f}`;
+    });
+  }
+  if (continueHere) setInterval(() => updateContinue(), 700);   // state such as "puzzle solved" changes outside render()
+  function updateContinue() {
+    if (!cont) return;
+    let ok = false; try { ok = !!continueHere() && !game.isGameOver(); } catch (e) { ok = false; }
+    cont.classList.toggle("hidden", !ok);
+  }
   function render() {
+    updateContinue();
     placeOverlay(); overlay.textContent = "";
     if (lastMove) { overlay.append(cell(lastMove.from, "cd-sq-last"), cell(lastMove.to, "cd-sq-last")); }
     if (selected) {

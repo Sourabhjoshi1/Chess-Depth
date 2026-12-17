@@ -400,3 +400,25 @@ html.dark .ai-lev, html.dark .ai-moves button { color: #f1f5f9; } html.dark .ai-
 .ai-pdf-tip a { color: #15803d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 html.dark .ai-pdf-tip { color: #cbd5e1; } html.dark .ai-pdf-tip a { color: #4ade80; }
 .ai-v2 .pdfo { margin-top: 1.6rem; }
+
+/* ---------- Chess Lab analysis board (/lab/board/) ---------- */
+.ab-head { margin-bottom: 1.25rem; max-width: 46rem; }
+.ab-lede { color: #4b5563; margin-top: .4rem; line-height: 1.6; }
+.ab-panel { display: flex; flex-direction: column; gap: .55rem; }
+.ab-castle-l, .ab-fen-l { font-size: .8rem; font-weight: 600; color: #4b5563; margin-top: .35rem; }
+.ab-castle { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem .75rem; font-size: .85rem; }
+.ab-castle label { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+.ab-castle input:disabled + * , .ab-castle label:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+.ab-fen-row { display: flex; gap: .4rem; }
+.ab-fen { flex: 1; min-width: 0; font: .78rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: .5rem .6rem; border: 1px solid #d1d5db; border-radius: .5rem; background: #fff; color: #111827; }
+.ab-fen:focus { outline: 2px solid #6366f1; outline-offset: 1px; border-color: #6366f1; }
+.ab-fen-msg { font-size: .8rem; color: #15803d; min-height: 1.1em; }
+.ab-fen-msg.is-err { color: #b91c1c; }
+.ab-actions { display: flex; flex-direction: column; gap: .5rem; margin-top: .25rem; }
+.ab-actions .ai-btn { justify-content: center; }
+.ab-actions .ai-btn:disabled { opacity: .45; cursor: not-allowed; }
+.ab-play { background: #fff; color: #3730a3; border: 1px solid #c7d2fe; }
+.ab-small { display: flex; flex-wrap: wrap; gap: .4rem; }
+html.dark .ab-lede, html.dark .ab-castle-l, html.dark .ab-fen-l { color: #a8b3c4; }
+html.dark .ab-fen { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+html.dark .ab-play { background: transparent; color: #c7d2fe; border-color: #4338ca; }

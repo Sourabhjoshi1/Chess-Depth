@@ -32,7 +32,7 @@ async function run(st, prog) {
   if (params.get("fen")) { try { const g = new Chess(params.get("fen")); if (!g.isGameOver()) customFen = g.fen(); } catch (e) { customFen = null; } }
   let level = Number(ls.get("cd-lab-play-level")) || suggestLevel(), color = customFen ? new Chess(customFen).turn() : "w";
 
-  const board = await makeBoard($("pl-board"), { onUserMove, canDrag: () => G && !G.over && !busy && view == null && board.game.turn() === G.me });
+  const board = await makeBoard($("pl-board"), { onUserMove, canDrag: () => G && !G.over && !busy && view == null && board.game.turn() === G.me, continueHere: () => !!G && G.over && !busy });
   loadEngine().catch(() => {});
 
   // Suggest a level from the member's puzzle rating (puzzle ratings run higher than playing strength).

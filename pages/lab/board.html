@@ -1,0 +1,110 @@
+---
+title: "Free Chess Analysis Board: Set Up Any Position | ChessDepth Chess Lab"
+seo_description: "A free chess analysis board. Set up any position, paste a FEN, play moves and see the best lines, then play the computer from there."
+seo_title: "Free Chess Analysis Board | ChessDepth Chess Lab"
+description: "Set up any chess position on an editable board, paste a FEN, play through moves with a live evaluation and the top three lines, then continue against the computer from that exact position."
+permalink: /lab/board/
+page_css: lab
+page_css2: ai
+ads: false
+crumb: Analysis board
+head_scripts:
+  - src: "https://cdn.jsdelivr.net/npm/chessboard-element@1.2.0/bundled/chessboard-element.bundled.js"
+    type: module
+---
+{% include lab-bar.html %}
+<section class="cd-wrap lab-page ab-page ai-v2">
+  <div id="lab-gate" class="hidden"></div>
+  <div class="ab-head">
+    <h1 class="lab-h1">Analysis board</h1>
+    <p class="ab-lede">Set up any position, from your own game, a book or a puzzle. Then play through the moves with the computer's evaluation, or carry on against the computer from there.</p>
+  </div>
+
+  <div id="lab-app" class="ai-v2-grid ab-grid">
+    <div id="ai-bm" class="ai-bm ai-v2-bm ab-panel" aria-live="polite">
+      <div class="ai-bm-top">
+        <span class="ai-bm-label"><i class="fas fa-pen" aria-hidden="true"></i> Your position</span>
+        <div class="ai-turn" role="group" aria-label="Side to move"><button type="button" id="ai-turn-w" aria-pressed="true">White to move</button><button type="button" id="ai-turn-b" aria-pressed="false">Black to move</button></div>
+      </div>
+      <p class="ab-castle-l">Castling still allowed</p>
+      <div class="ab-castle" role="group" aria-label="Castling rights">
+        <label><input type="checkbox" data-c="K" checked> White O-O</label>
+        <label><input type="checkbox" data-c="Q" checked> White O-O-O</label>
+        <label><input type="checkbox" data-c="k" checked> Black O-O</label>
+        <label><input type="checkbox" data-c="q" checked> Black O-O-O</label>
+      </div>
+      <label class="ab-fen-l" for="ab-fen">Position code (FEN)</label>
+      <div class="ab-fen-row">
+        <input id="ab-fen" class="ab-fen" type="text" spellcheck="false" autocomplete="off" aria-describedby="ab-fen-msg">
+        <button type="button" id="ab-load" class="ai-ghost-btn">Load</button>
+      </div>
+      <p id="ab-fen-msg" class="ab-fen-msg" role="status"></p>
+      <div class="ab-actions">
+        <button type="button" id="ab-analyse" class="ai-btn"><i class="fas fa-microscope" aria-hidden="true"></i> Analyse this position</button>
+        <a id="ab-play" class="ai-btn ab-play" href="/lab/play/"><i class="fas fa-robot" aria-hidden="true"></i> Play the computer from here</a>
+      </div>
+      <div class="ab-small">
+        <button type="button" id="ab-copy" class="ai-ghost-btn"><i class="far fa-copy"></i> Copy FEN</button>
+        <button type="button" id="ab-link" class="ai-ghost-btn"><i class="fas fa-link"></i> Copy link</button>
+      </div>
+    </div>
+
+    <div class="ai-v2-board">
+      <div class="ai-modes" role="group" aria-label="Board mode">
+        <button type="button" id="ai-mode-setup" aria-pressed="true"><i class="fas fa-pen" aria-hidden="true"></i> Set up position</button>
+        <button type="button" id="ai-mode-play" aria-pressed="false"><i class="fas fa-play" aria-hidden="true"></i> Analyse &amp; play moves</button>
+      </div>
+
+      <div id="ai-setup-ui">
+        <div id="ai-palette" class="ai-palette" role="toolbar" aria-label="Board tools">
+          <button type="button" data-tool="hand" class="ai-pal-hand" title="Hand: drag pieces to move them"><i class="fas fa-hand-paper" aria-hidden="true"></i><span>Hand</span></button>
+          <span class="ai-pal-group" aria-label="White pieces"><button type="button" data-tool="wK" title="White king"></button><button type="button" data-tool="wQ" title="White queen"></button><button type="button" data-tool="wR" title="White rook"></button><button type="button" data-tool="wB" title="White bishop"></button><button type="button" data-tool="wN" title="White knight"></button><button type="button" data-tool="wP" title="White pawn"></button></span>
+          <span class="ai-pal-group" aria-label="Black pieces"><button type="button" data-tool="bK" title="Black king"></button><button type="button" data-tool="bQ" title="Black queen"></button><button type="button" data-tool="bR" title="Black rook"></button><button type="button" data-tool="bB" title="Black bishop"></button><button type="button" data-tool="bN" title="Black knight"></button><button type="button" data-tool="bP" title="Black pawn"></button></span>
+          <span class="ai-pal-group ai-pal-acts">
+            <button type="button" data-tool="erase" title="Eraser: tap a piece to remove it"><i class="fas fa-eraser" aria-hidden="true"></i><span class="sr-only">Eraser</span></button>
+            <button type="button" data-act="clear" title="Clear the board"><i class="fas fa-trash-alt" aria-hidden="true"></i><span class="sr-only">Clear the board</span></button>
+            <button type="button" data-act="start" title="Starting position"><i class="fas fa-chess" aria-hidden="true"></i><span class="sr-only">Starting position</span></button>
+          </span>
+        </div>
+        <p class="ai-pal-hint">Pick a piece, then tap squares to place it. Tap the same piece again to go back to the hand.</p>
+        <div class="ai-board-wrap">
+          <chess-board id="ai-board" class="ai-board" draggable-pieces spare-pieces drop-off-board="trash" position="start"></chess-board>
+        </div>
+        <p id="ai-issue" class="ai-issue hidden" role="status"></p>
+        <div class="ai-v2-tools">
+          <button type="button" id="ab-flip" class="ai-ghost-btn"><i class="fas fa-sync-alt"></i> Flip board</button>
+        </div>
+        <p class="ai-board-tip"><i class="fas fa-hand-paper" aria-hidden="true"></i> With the hand, drag a piece to move it, or drag it off the board to remove it.</p>
+      </div>
+
+      <div id="ai-play-ui" class="hidden">
+        <div class="ai-board-wrap"><chess-board id="ai-aboard" class="ai-board" draggable-pieces></chess-board></div>
+        <div class="ai-anav" role="group" aria-label="Move navigation">
+          <button type="button" id="ai-nav-first" class="ai-ghost-btn" title="Start (Home)"><i class="fas fa-step-backward"></i><span class="sr-only">Start</span></button>
+          <button type="button" id="ai-nav-prev" class="ai-ghost-btn" title="Back (←)"><i class="fas fa-chevron-left"></i><span class="sr-only">Back</span></button>
+          <button type="button" id="ai-nav-next" class="ai-ghost-btn" title="Forward (→)"><i class="fas fa-chevron-right"></i><span class="sr-only">Forward</span></button>
+          <button type="button" id="ai-nav-last" class="ai-ghost-btn" title="Last move (End)"><i class="fas fa-step-forward"></i><span class="sr-only">Last move</span></button>
+          <button type="button" id="ai-aflip" class="ai-ghost-btn" title="Flip the board"><i class="fas fa-sync-alt"></i><span class="sr-only">Flip</span></button>
+          <button type="button" id="ai-nav-reset" class="ai-ghost-btn" title="Clear the moves and go back to your position"><i class="fas fa-undo"></i> Reset</button>
+          <button type="button" id="ai-edit-here" class="ai-ghost-btn" title="Take this position back to the set-up board to edit it"><i class="fas fa-pen"></i> Edit from here</button>
+        </div>
+        <p class="ai-board-tip"><i class="fas fa-chess-pawn" aria-hidden="true"></i> Drag a piece or tap it and then a square to play any legal move. Use the ← → keys to step through. Right-click to draw arrows.</p>
+      </div>
+    </div>
+
+    <div id="ai-apanel" class="ai-bm ai-v2-bm ai-apanel hidden" aria-live="polite">
+      <div class="ai-bm-top"><span class="ai-bm-label"><i class="fas fa-microscope" aria-hidden="true"></i> Analysis</span><span id="ai-aeval" class="ai-bm-eval"></span></div>
+      <div class="ai-bm-bar" aria-hidden="true"><span id="ai-aeval-fill"></span></div>
+      <p id="ai-averdict" class="ai-bm-note">Thinking…</p>
+      <p class="ai-lines-h">Top moves <small>tap one to play it</small></p>
+      <ol id="ai-lines" class="ai-lines"></ol>
+      <p class="ai-lines-h">Moves played</p>
+      <div id="ai-moves" class="ai-moves"></div>
+      <div class="ai-row ai-bm-actions">
+        <a id="ai-continue" class="ai-btn" href="/lab/play/"><i class="fas fa-robot"></i> Play the computer from here</a>
+        <button type="button" id="ai-adeeper" class="ai-ghost-btn"><i class="fas fa-hourglass-half"></i> Think longer</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module" src="/assets/js/lab/board-app.js?v={{ site.time | date: '%s' }}"></script>
