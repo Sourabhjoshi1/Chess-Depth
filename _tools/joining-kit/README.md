@@ -12,4 +12,4 @@ Editing the kit: `build_pages.py` rebuilds page 4 (levels, progress, certificate
 rules) of `base.pdf` from text in the script, keeping the header and footer (`strip_body.py` removes the old body).
 Change the text in `build_pages.py`, run it, then build the student kits as usual.
 
-Fonts are in `fonts/` (Poppins and EB Garamond, SIL Open Font License), so the scripts run on Windows, macOS or Linux. Needs `pip install pypdf reportlab` (and `pdfrw` is not needed).
+Fonts are in `fonts/` (Poppins and EB Garamond, SIL Open Font License), so the scripts run on Windows, macOS or Linux. Needs `pip install pypdf reportlab`.
