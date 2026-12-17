@@ -10,7 +10,7 @@ level: "Curious players aged 8 and up · any rating"
 format: "PDF · 17 pages"
 size: "25 teasers + answers"
 price_inr: ""
-price_usd: "5.99"
+price_usd: "6.99"
 gumroad: "https://chessdepth.gumroad.com/l/chess-brain-teasers"
 glyph: "♛"
 badge: New

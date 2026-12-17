@@ -9,7 +9,7 @@ level: "Children aged 7 to 12 who know how the pieces move"
 format: "PDF · 18 pages"
 size: "20 puzzles + 5 secret codes"
 price_inr: ""
-price_usd: "6.99"
+price_usd: "7.99"
 gumroad: "https://chessdepth.gumroad.com/l/chess-escape-room"
 glyph: "♔"
 badge: New
