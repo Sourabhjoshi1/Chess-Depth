@@ -10,7 +10,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = json.load(open(sys.argv[1]))
-pdfmetrics.registerFont(TTFont('PB', '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'))
+pdfmetrics.registerFont(TTFont('PB', os.path.join(HERE, 'fonts', 'Poppins-Bold.ttf')))
 INK = (0.121569, 0.145098, 0.278431)
 X, MAXW = 215.4331, 290          # value column start and width on the cover card
 ROWS = [(258.4528, 'student'), (231.8071, 'no'), (205.1614, 'level'), (178.5157, 'format'), (151.8701, 'coach'), (124.7244 + 0.5, 'class_time')]

@@ -11,11 +11,11 @@ from reportlab.platypus import Paragraph, Table, TableStyle, Spacer, Frame, Keep
 from reportlab.lib.styles import ParagraphStyle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GF = '/usr/share/fonts/truetype/google-fonts/'
+GF = os.path.join(HERE, 'fonts') + os.sep
 pdfmetrics.registerFont(TTFont('PR', GF + 'Poppins-Regular.ttf'))
 pdfmetrics.registerFont(TTFont('PM', GF + 'Poppins-Medium.ttf'))
 pdfmetrics.registerFont(TTFont('PB', GF + 'Poppins-Bold.ttf'))
-pdfmetrics.registerFont(TTFont('GS', '/root/.fonts/EBGaramond-600.ttf'))
+pdfmetrics.registerFont(TTFont('GS', GF + 'EBGaramond-600.ttf'))
 from reportlab.lib.fonts import addMapping
 addMapping('PR', 0, 0, 'PR'); addMapping('PR', 1, 0, 'PB'); addMapping('PR', 0, 1, 'PR'); addMapping('PR', 1, 1, 'PB')
 
