@@ -1,6 +1,7 @@
 // ChessDepth AI - "Set up" tools (hand, piece palette, eraser, clear, start) and the interactive "Analyse" board:
 // play legal moves, step through them, live evaluation and the engine's top three lines.
 import { makeBoard, Chess } from "../lab/board.js";
+import { START, newRoot, addMove as treeAdd, toPgn, parsePgn, findPath, strip, revive } from "../lab/pgn.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (n, p) => { try { if (typeof window.gtag === "function") window.gtag("event", n, p || {}); } catch (e) { /* ignore */ } };
@@ -15,7 +16,7 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
     deeper: $("ai-adeeper"), aflip: $("ai-aflip"), issue: $("ai-issue"), lichess: $("ai-alichess"),
     cont: $("ai-continue"), editHere: $("ai-edit-here"),
   };
-  let mode = "setup", tool = "hand", ab = null, startFen = "", hist = [], ply = 0, runId = 0, timer = null;
+  let mode = "setup", tool = "hand", ab = null, startFen = "", root = null, cur = null, runId = 0, timer = null, loading = null;
 
   // ---------- Set up: hand / pieces / eraser ----------
   async function buildPalette() {
@@ -69,8 +70,8 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
   // ---------- Modes ----------
   function setMode(m) {
     if (m === "play") {
-      if (!ui.issue.classList.contains("hidden")) { ui.issue.classList.add("ai-shake"); setTimeout(() => ui.issue.classList.remove("ai-shake"), 500); return false; }
-      startFen = getFen();
+      if (!loading && !ui.issue.classList.contains("hidden")) { ui.issue.classList.add("ai-shake"); setTimeout(() => ui.issue.classList.remove("ai-shake"), 500); return false; }
+      startFen = loading ? loading.fen : getFen();
     }
     const was = mode; mode = m;
     ui.modeSetup.setAttribute("aria-pressed", String(m === "setup")); ui.modePlay.setAttribute("aria-pressed", String(m === "play"));
@@ -83,7 +84,8 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
   ui.modeSetup.addEventListener("click", () => setMode("setup"));
   ui.modePlay.addEventListener("click", () => { if (setMode("play")) track("ai_analyse_mode", {}); });
 
-  // ---------- Analyse ----------
+  // ---------- Analyse: a move tree with variations ----------
+  // Every move is a node; playing a different move from an earlier position starts a variation.
   async function startPlay() {
     if (!ab) {
       ab = await makeBoard(ui.aboard, {
@@ -92,53 +94,134 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
       });
     }
     ui.aboard.orientation = ui.board.orientation === "black" ? "black" : "white";
-    hist = []; ply = 0; ab.load(startFen); refresh();
+    if (loading) { root = loading; loading = null; } else root = newRoot(startFen);
+    cur = root; ab.load(root.fen); refresh();
   }
-  function fenAt(n) { const g = new Chess(startFen); for (let i = 0; i < n; i++) g.move(hist[i].mv); return g; }
+  const parentOf = (n) => { const p = findPath(root, n.id); return p && p.length > 1 ? p[p.length - 2] : null; };
+  function fenAt() { return new Chess(cur.fen); }
   function addMove(uci) {
-    const g = fenAt(ply), mv = g.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" });
-    if (!mv) return;
-    if (hist[ply] && hist[ply].uci === uci) { ply++; } else { hist = hist.slice(0, ply); hist.push({ uci, san: mv.san, mv: { from: mv.from, to: mv.to, promotion: mv.promotion } }); ply = hist.length; }
-    refresh(true);
+    const child = treeAdd(cur, { from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" });
+    if (!child) return;
+    cur = child; refresh(true);
   }
-  function go(n) { ply = Math.max(0, Math.min(hist.length, n)); refresh(); }
+  function goNode(n) { if (n) { cur = n; refresh(); } }
+  function endOfLine(n) { while (n.children.length) n = n.children[0]; return n; }
   function refresh(played) {
-    const g = fenAt(ply);
+    const g = fenAt();
     if (!played) ab.load(g.fen()); else ab.draw.clear();
-    // keep the last-move highlight when stepping
-    renderMoves(); ui.prev.disabled = ui.first.disabled = ply === 0; ui.next.disabled = ui.last.disabled = ply === hist.length;
+    renderMoves(); ui.prev.disabled = ui.first.disabled = cur === root; ui.next.disabled = ui.last.disabled = !cur.children.length;
     if (ui.lichess) ui.lichess.href = "https://lichess.org/analysis/standard/" + g.fen().replace(/ /g, "_");
     if (ui.cont) { ui.cont.href = "/lab/play/?fen=" + encodeURIComponent(g.fen()); ui.cont.classList.toggle("is-disabled", g.isGameOver()); }
+    if (vt) { const inVar = (() => { const p = findPath(root, cur.id) || []; return p.some((n, i) => i > 0 && p[i - 1].children[0] !== n); })(); vt.promote.disabled = !inVar; vt.cut.disabled = cur === root; }
     evaluate(g);
   }
-  function renderMoves() {
-    const g = new Chess(startFen); let n = Number(startFen.split(" ")[5]) || 1, white = g.turn() === "w", html = "";
-    if (!hist.length) { ui.moves.innerHTML = '<p class="ai-moves-empty">Play a move on the board: drag a piece, or tap a piece and then a square.</p>'; return; }
-    hist.forEach((h, i) => {
-      if (white) html += `<span class="ai-mn">${n}.</span>`; else if (i === 0) html += `<span class="ai-mn">${n}...</span>`;
-      html += `<button type="button" data-ply="${i + 1}" class="${i + 1 === ply ? "is-cur" : ""}">${h.san}</button>`;
-      if (!white) n++; white = !white;
-    });
-    ui.moves.innerHTML = html;
-    const cur = ui.moves.querySelector(".is-cur"); if (cur) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
+  const num = (p, force) => { const [, t, , , , n] = p.fen.split(" "); return t === "w" ? `<span class="ai-mn">${n}.</span>` : force ? `<span class="ai-mn">${n}...</span>` : ""; };
+  const btn = (n) => `<button type="button" data-id="${n.id}" class="${n === cur ? "is-cur" : ""}">${n.san}</button>`;
+  function lineHtml(p, force) {
+    let h = "", node = p;
+    while (node.children.length) {
+      const [m, ...alts] = node.children;
+      h += num(node, force) + btn(m);
+      if (alts.length) h += alts.map((a) => `<span class="ai-var">(${num(node, true)}${btn(a)}${lineHtml(a, false)})</span>`).join("");
+      force = alts.length > 0; node = m;
+    }
+    return h;
   }
-  ui.moves.addEventListener("click", (e) => { const b = e.target.closest("[data-ply]"); if (b) go(Number(b.dataset.ply)); });
-  ui.first.addEventListener("click", () => go(0)); ui.prev.addEventListener("click", () => go(ply - 1));
-  ui.next.addEventListener("click", () => go(ply + 1)); ui.last.addEventListener("click", () => go(hist.length));
-  ui.reset.addEventListener("click", () => { hist = []; go(0); });
+  function renderMoves() {
+    if (!root.children.length) { ui.moves.innerHTML = '<p class="ai-moves-empty">Play a move on the board: drag a piece, or tap a piece and then a square. Go back and play a different move to start a variation.</p>'; return; }
+    ui.moves.innerHTML = lineHtml(root, true);
+    const c = ui.moves.querySelector(".is-cur"); if (c) c.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  ui.moves.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) { const p = findPath(root, b.dataset.id); if (p) goNode(p[p.length - 1]); } });
+  ui.first.addEventListener("click", () => goNode(root)); ui.prev.addEventListener("click", () => goNode(parentOf(cur)));
+  ui.next.addEventListener("click", () => goNode(cur.children[0])); ui.last.addEventListener("click", () => goNode(endOfLine(cur)));
+  ui.reset.addEventListener("click", () => { root.children = []; goNode(root); });
   // Edit from here: take the position on the analysis board back to the set-up board.
   if (ui.editHere) ui.editHere.addEventListener("click", () => {
-    const g = fenAt(ply);
+    const g = fenAt();
     setTurn(g.turn()); ui.board.setPosition(g.fen().split(" ")[0], false);
     setMode("setup"); track("ai_edit_here", {});
   });
   ui.aflip.addEventListener("click", () => { ui.aboard.orientation = ui.aboard.orientation === "black" ? "white" : "black"; ab.orient(ui.aboard.orientation === "black" ? "b" : "w"); });
-  ui.deeper.addEventListener("click", () => evaluate(fenAt(ply), 4000));
+  ui.deeper.addEventListener("click", () => evaluate(fenAt(), 4000));
   document.addEventListener("keydown", (e) => {
     if (mode !== "play" || /input|textarea|select/i.test((e.target.tagName || ""))) return;
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(ply - 1); } else if (e.key === "ArrowRight") { e.preventDefault(); go(ply + 1); }
-    else if (e.key === "Home") { e.preventDefault(); go(0); } else if (e.key === "End") { e.preventDefault(); go(hist.length); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goNode(parentOf(cur)); } else if (e.key === "ArrowRight") { e.preventDefault(); goNode(cur.children[0]); }
+    else if (e.key === "Home") { e.preventDefault(); goNode(root); } else if (e.key === "End") { e.preventDefault(); goNode(endOfLine(cur)); }
   });
+
+  // ---------- Variation tools, PGN and saved analyses (added under "Moves played") ----------
+  const LS = "cd-saved-analyses";
+  const store = { get() { try { return JSON.parse(localStorage.getItem(LS) || "[]"); } catch (e) { return []; } }, set(v) { try { localStorage.setItem(LS, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let vt = null;
+  (function buildTools() {
+    const box = document.createElement("div"); box.className = "ai-vtools";
+    box.innerHTML = `
+      <div class="ai-vrow">
+        <button type="button" data-v="promote" class="ai-ghost-btn" title="Make the variation you are in the main line"><i class="fas fa-level-up-alt"></i> Make main line</button>
+        <button type="button" data-v="cut" class="ai-ghost-btn" title="Delete this move and everything after it"><i class="fas fa-cut"></i> Delete from here</button>
+      </div>
+      <div class="ai-vrow">
+        <button type="button" data-v="copy" class="ai-ghost-btn"><i class="far fa-copy"></i> Copy PGN</button>
+        <button type="button" data-v="dl" class="ai-ghost-btn"><i class="fas fa-download"></i> Download PGN</button>
+        <button type="button" data-v="save" class="ai-ghost-btn"><i class="far fa-bookmark"></i> Save analysis</button>
+      </div>
+      <details class="ai-vmore"><summary><i class="fas fa-folder-open"></i> Saved analyses and PGN import</summary>
+        <ul class="ai-saved" aria-label="Saved analyses"></ul>
+        <label class="ai-vlab" for="ai-pgn-in">Paste a PGN to analyse a game (variations and comments are kept)</label>
+        <textarea id="ai-pgn-in" rows="3" spellcheck="false" placeholder="1. e4 e5 2. Nf3 Nc6 …"></textarea>
+        <button type="button" data-v="import" class="ai-ghost-btn"><i class="fas fa-file-import"></i> Load this PGN</button>
+        <p class="ai-vnote">Saved analyses stay in this browser on this device.</p>
+      </details>
+      <p class="ai-vmsg" role="status"></p>`;
+    ui.moves.insertAdjacentElement("afterend", box);
+    vt = { box, promote: box.querySelector('[data-v="promote"]'), cut: box.querySelector('[data-v="cut"]'), list: box.querySelector(".ai-saved"), pgn: box.querySelector("#ai-pgn-in"), msg: box.querySelector(".ai-vmsg") };
+    const say = (t) => { vt.msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { vt.msg.textContent = ""; }, 2500); };
+    const pgnText = () => toPgn(root, { Event: "ChessDepth analysis", Date: new Date().toISOString().slice(0, 10).replace(/-/g, ".") });
+    function renderSaved() {
+      const all = store.get();
+      vt.list.innerHTML = all.length ? all.map((a, i) => `<li><button type="button" data-open="${i}" class="ai-saved-open">${esc(a.name)} <small>${esc(a.date)}</small></button><button type="button" data-del="${i}" class="ai-saved-del" title="Delete this saved analysis" aria-label="Delete ${esc(a.name)}"><i class="fas fa-times"></i></button></li>`).join("") : '<li class="ai-saved-none">Nothing saved yet.</li>';
+    }
+    function loadTree(r) {
+      startFen = r.fen; const parts = r.fen.split(" ");
+      setTurn(parts[1]); ui.board.setPosition(parts[0], false);
+      loading = r;
+      if (mode === "play") startPlay(); else setMode("play");
+    }
+    box.addEventListener("click", async (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      const v = b.dataset.v;
+      if (v === "promote") {
+        const p = findPath(root, cur.id) || [];
+        for (let i = 1; i < p.length; i++) { const kids = p[i - 1].children, k = kids.indexOf(p[i]); if (k > 0) { kids.splice(k, 1); kids.unshift(p[i]); } }
+        refresh(); say("Made this the main line."); track("ai_var_promote", {});
+      }
+      if (v === "cut" && cur !== root) { const par = parentOf(cur); par.children = par.children.filter((c) => c !== cur); goNode(par); say("Deleted."); }
+      if (v === "copy") { try { await navigator.clipboard.writeText(pgnText()); say("PGN copied."); } catch (err) { vt.pgn.value = pgnText(); b.closest(".ai-vtools").querySelector("details").open = true; vt.pgn.select(); say("The PGN is in the box below: copy it from there."); } track("ai_pgn", { act: "copy" }); }
+      if (v === "dl") {
+        const url = URL.createObjectURL(new Blob([pgnText()], { type: "application/x-chess-pgn" }));
+        const a = document.createElement("a"); a.href = url; a.download = "chessdepth-analysis.pgn"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+        track("ai_pgn", { act: "download" });
+      }
+      if (v === "save") {
+        const name = (window.prompt("Name this analysis", "Analysis " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" })) || "").trim();
+        if (!name) return;
+        const all = store.get(); all.unshift({ name: name.slice(0, 60), date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), tree: strip(root) });
+        if (!store.set(all.slice(0, 50))) { say("Couldn't save: this browser blocks storage."); return; }
+        renderSaved(); say("Saved. Find it under Saved analyses."); track("ai_saved", {});
+      }
+      if (b.dataset.open != null) { const a = store.get()[Number(b.dataset.open)]; if (a) { loadTree(revive(a.tree)); say(`Opened "${a.name}".`); } }
+      if (b.dataset.del != null) { const all = store.get(); const a = all[Number(b.dataset.del)]; if (a && window.confirm(`Delete "${a.name}"?`)) { all.splice(Number(b.dataset.del), 1); store.set(all); renderSaved(); } }
+      if (v === "import") {
+        const games = parsePgn(vt.pgn.value || "");
+        const g = games.find((x) => x.root.children.length || x.root.fen !== START);
+        if (!g) { say("That PGN couldn't be read. Check it and try again."); return; }
+        loadTree(revive(strip(g.root))); vt.pgn.value = ""; say("PGN loaded. Step through it with the arrows."); track("ai_pgn", { act: "import" });
+      }
+    });
+    renderSaved();
+  })();
 
   function lineSan(fen, pv, max) {
     const g = new Chess(fen), out = []; let n = Number(fen.split(" ")[5]) || 1, white = g.turn() === "w", first = true;
@@ -192,5 +275,5 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
   });
 
   buildPalette(); setTool("hand");
-  return { setMode, get mode() { return mode; }, get fen() { return mode === "play" ? fenAt(ply).fen() : getFen(); } };
+  return { setMode, get mode() { return mode; }, get fen() { return mode === "play" && cur ? cur.fen : getFen(); } };
 }

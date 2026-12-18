@@ -422,3 +422,28 @@ html.dark .ai-pdf-tip { color: #cbd5e1; } html.dark .ai-pdf-tip a { color: #4ade
 html.dark .ab-lede, html.dark .ab-castle-l, html.dark .ab-fen-l { color: #a8b3c4; }
 html.dark .ab-fen { background: #0f172a; border-color: #334155; color: #e2e8f0; }
 html.dark .ab-play { background: transparent; color: #c7d2fe; border-color: #4338ca; }
+
+/* Analysis: variations, PGN and saved analyses */
+.ai-moves { max-height: 11rem; }
+.ai-var { color: #6b7280; font-size: .85rem; display: inline; }
+.ai-var button { font-weight: 500; color: #4b5563; }
+.ai-vtools { margin-top: .6rem; display: flex; flex-direction: column; gap: .45rem; }
+.ai-vrow { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ai-vrow .ai-ghost-btn { font-size: .8rem; }
+.ai-vrow .ai-ghost-btn:disabled { opacity: .4; cursor: not-allowed; }
+.ai-vmore { border: 1px solid #e0e7ff; border-radius: .5rem; padding: .45rem .6rem; background: #fff; }
+.ai-vmore summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: #3730a3; }
+.ai-vmore[open] summary { margin-bottom: .45rem; }
+.ai-saved { list-style: none; margin: 0 0 .6rem; padding: 0; display: flex; flex-direction: column; gap: .25rem; }
+.ai-saved li { display: flex; align-items: center; gap: .3rem; }
+.ai-saved-open { flex: 1; text-align: left; border: 1px solid #e5e7eb; background: #f9fafb; border-radius: .4rem; padding: .3rem .5rem; font-size: .85rem; font-weight: 600; color: #1f2937; cursor: pointer; }
+.ai-saved-open small { color: #6b7280; font-weight: 400; margin-left: .3rem; }
+.ai-saved-del { border: 0; background: transparent; color: #9ca3af; cursor: pointer; padding: .3rem .4rem; }
+.ai-saved-del:hover { color: #b91c1c; }
+.ai-saved-none { font-size: .82rem; color: #6b7280; }
+.ai-vlab { display: block; font-size: .8rem; font-weight: 600; color: #4b5563; margin-bottom: .25rem; }
+.ai-vmore textarea { width: 100%; font: .8rem/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid #d1d5db; border-radius: .45rem; padding: .4rem .5rem; margin-bottom: .35rem; }
+.ai-vnote { font-size: .75rem; color: #6b7280; margin-top: .35rem; }
+.ai-vmsg { font-size: .8rem; color: #15803d; min-height: 1em; }
+html.dark .ai-vmore, html.dark .ai-vmore textarea, html.dark .ai-saved-open { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+html.dark .ai-vmore summary { color: #c7d2fe; } html.dark .ai-var, html.dark .ai-var button { color: #a8b3c4; }
