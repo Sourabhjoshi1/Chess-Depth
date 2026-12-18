@@ -81,21 +81,21 @@ def page4():
              Paragraph('Master-level calculation, material imbalances, opening preparation for specific opponents, title-level endgames and tournament psychology.', cell)]]
     s.append(table(rows, [82, 150, WID - 232]))
     s += [Paragraph('How you move up', h2),
-          cards([('1. Learn', 'Live classes with your coach, with worksheets and concept books for each topic.'),
+          cards([('1. Learn', 'Live classes with your coach, worksheets and concept books, and an AI-generated summary after every class.'),
                  ('2. Practise', 'Homework, the Chess Lab and games against other students.'),
                  ('3. Test', 'A quiz every eight sessions, and level quizzes in your Student Area.'),
                  ('4. Move up', 'You go to the next level when the quizzes and your games show you are ready.')]),
           Paragraph('Certificates', h2),
           Paragraph('When you finish a level, such as Beginner I, Beginner II, Intermediate 1, 2 or 3, Advanced 1, 2 or 3 or Elite, ChessDepth Academy issues you a <b>certificate of completion</b> for that level. A level is finished when you have completed its classes and your coach confirms you are ready to move up.', body),
           Spacer(1, 6),
-          callout('<b>For parents:</b> after each quiz we tell you what your child did well and what we will work on next. You are welcome to message the coach on WhatsApp at any time.')]
+          callout('<b>For parents:</b> after every class you get an AI-generated summary of what was covered and what to practise, and after each quiz we tell you what your child did well and what we will work on next. You are welcome to message the coach on WhatsApp at any time.')]
     return s
 
 def page6():
     s = [Paragraph('T H E &nbsp; P R A C T I C A L &nbsp; P A R T', kick), Paragraph('Fees, payment and class rules', title)]
     rows = [[Paragraph(h, head) for h in ('Format', 'Fee per month', 'Includes')],
-            [Paragraph('One-to-One Personalised Training', cellb), Paragraph('From \u20b95,600 or $90 (depends on the coach)', cell), Paragraph('8 to 10 live classes, worksheets, quizzes, Chess Lab', cell)],
-            [Paragraph('Group Classes (2 to 4 students)', cellb), Paragraph('\u20b92,999 or $60', cell), Paragraph('8 to 10 live classes, worksheets, quizzes, Chess Lab', cell)]]
+            [Paragraph('One-to-One Personalised Training', cellb), Paragraph('From \u20b95,600 or $90 (depends on the coach)', cell), Paragraph('8 to 10 live classes, a summary after every class, worksheets, quizzes, Chess Lab', cell)],
+            [Paragraph('Group Classes (2 to 4 students)', cellb), Paragraph('\u20b92,999 or $60', cell), Paragraph('8 to 10 live classes, a summary after every class, worksheets, quizzes, Chess Lab', cell)]]
     s.append(table(rows, [175, 150, WID - 325]))
     s += [Paragraph('How to pay', h2),
           B('Fees are paid monthly, in advance. There is no registration fee.'),

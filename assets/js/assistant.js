@@ -176,7 +176,7 @@
       l: [{ label: "Book the free demo", href: "@register", icon: "fas fa-calendar-check", main: true, event: "book_demo_click" }] },
     { k: /\bai\b|photo|scan|picture|camera|image|screenshot|vision/, a: "ChessDepth AI turns a photo or screenshot of a chess position into a board you can analyse. It's free to try.",
       l: [{ label: "Try ChessDepth AI", href: "/ai/", icon: "fas fa-camera" }] },
-    { k: /lab|puzzle|tactic|practice|tool|blindfold|quiz|worksheet|homework|tournament/, a: "Students get worksheets, a quiz every eight sessions, club tournaments and free access to the Chess Lab and our other training tools.",
+    { k: /lab|puzzle|tactic|practice|tool|blindfold|quiz|worksheet|homework|tournament/, a: "Students get an AI-generated summary after every class, worksheets, a quiz every eight sessions, club tournaments and free access to the Chess Lab and our other training tools.",
       l: [{ label: "Open the Chess Lab", href: "/lab/", icon: "fas fa-flask" }] },
     { k: /abroad|usa|america|uk|england|dubai|uae|singapore|canada|australia|overseas|outside india|nri/, a: "Yes, we teach students around the world. Fees are in US dollars (one-to-one from $90, group $60 a month) and class times are set to your time zone." },
     { k: /refund|cancel|stop|pause|miss|reschedul|leave/, a: "The refund and cancellation terms, including missed and rescheduled classes, are on our Refunds page.",

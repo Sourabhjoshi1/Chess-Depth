@@ -11,7 +11,7 @@ Tagline: {{ site.tagline }}
 
 ## Key facts
 
-- What: live online chess coaching (video call plus a shared board), with homework, quizzes and club tournaments.
+- What: live online chess coaching (video call plus a shared board), with an AI-generated class summary after every class, homework, quizzes and club tournaments.
 - Formats: one-to-one personalised training, or group classes of 2 to 4 students at the same level.
 - Fees (per month): one-to-one from ₹5,600 in India or US$90 outside India, depending on the coach; group classes ₹2,999 or US$60. Each month has 8 to 10 live classes of 60 to 70 minutes.
 - Free demo: the first class (30 minutes) is free. The coach checks the student's level and suggests a format. Book at {{ site.url }}/#inquiry or on WhatsApp.

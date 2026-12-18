@@ -116,6 +116,8 @@ A: {{ f.a | strip_html | strip_newlines }}
 ## Curriculum
 
 Nine levels in four groups. Students are placed after the free demo class and move up when their coach says they are ready, usually after a score of 25 out of 30 or more in the level's final test. Every session has a theory book and a practice file (six problems a day for five days, with an answer key). Each level has a checkpoint test halfway and a 30-problem final test, plus short quizzes in the Student Area. With 8 to 10 classes a month, a level takes about two to three months. Full page: {{ site.url }}/curriculum/
+
+After every class, students (and parents of younger students) get an AI-generated class summary: what was covered, the key positions and ideas, and what to practise before the next class.
 {% for g in site.data.levels %}
 ### {{ g.name }} ({{ g.ratings }})
 {%- for sl in g.sublevels %}{% assign d = site.data.syllabus[sl.name] %}

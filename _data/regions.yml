@@ -22,7 +22,7 @@ usa:
   extra_h: "Built for busy families"
   extra:
     - ["fa-clock", "Your schedule, not ours", "One-to-one class times are fixed around school, sports and work. We confirm each time in your local time."]
-    - ["fa-dollar-sign", "Simple fees in US$", "One monthly fee that includes all classes, worksheets and quizzes, with no sign-up fee."]
+    - ["fa-dollar-sign", "Simple fees in US$", "One monthly fee that includes all classes, worksheets, class summaries and quizzes, with no sign-up fee."]
     - ["fa-trophy", "From first moves to rated events", "Children start with the basics; tournament players prepare for scholastic and rated events."]
 usa_wa: "Hi%2C%20I%20am%20in%20the%20USA%2FCanada%20and%20would%20like%20to%20book%20a%20free%20demo%20chess%20class"
 
