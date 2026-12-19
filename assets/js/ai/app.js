@@ -1,5 +1,6 @@
-// ChessDepth AI - turn a screenshot or diagram into a board and a FEN, entirely in the browser.
+// DepthVision (ChessDepth AI) - turn a screenshot or diagram into a board and a FEN, entirely in the browser.
 import { loadModel, classify, CLASSES } from "./model.js";
+import { explainMove } from "./explain.js";
 import { toGray, findBoard } from "./detect.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.0.0/dist/esm/chess.js";
 import { initAnalysis } from "./analysis.js";
@@ -12,9 +13,9 @@ const ui = {
   again: $("ai-again"), good: $("ai-good"), bad: $("ai-bad"), fb: $("ai-feedback"),
   issue: $("ai-issue"), best: $("ai-best"), bestOut: $("ai-best-out"), link: $("ai-link"), cam: $("ai-cam"),
   send: $("ai-send"), sendBtn: $("ai-send-btn"), sendMsg: $("ai-send-msg"), srcCol: $("ai-src-col"),
-  bm: $("ai-bm"), bmMove: $("ai-bm-move"), bmEval: $("ai-bm-eval"), bmFill: $("ai-bm-fill"), bmLine: $("ai-bm-line"), arrow: $("ai-arrow-line"),
+  bm: $("ai-bm"), bmMove: $("ai-bm-move"), bmEval: $("ai-bm-eval"), bmFill: $("ai-bm-fill"), bmLine: $("ai-bm-line"), bmWhy: $("ai-bm-why"), arrow: $("ai-arrow-line"),
 };
-const VERSION = "v0.7";
+const VERSION = "v0.8";
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const track = (n, p) => { try { if (typeof window.gtag === "function") window.gtag("event", n, p || {}); } catch (e) { /* ignore */ } };
 let img = null, box = null, turn = "w", whiteBottom = true, edited = false, scaleShown = 1, drawing = null;
@@ -244,7 +245,7 @@ function clearMarks() { const sr = ui.board.shadowRoot; if (sr) sr.querySelector
 let bestId = 0, bestTimer = null;
 function bmState(kind, note) {
   ui.bm.className = "ai-bm is-" + kind;
-  if (kind !== "done") { ui.bmMove.textContent = kind === "think" ? "" : "–"; ui.bmEval.textContent = ""; ui.bmLine.textContent = ""; ui.bmFill.style.width = "50%"; hideArrow(); }
+  if (kind !== "done") { ui.bmMove.textContent = kind === "think" ? "" : "–"; ui.bmEval.textContent = ""; ui.bmLine.textContent = ""; if (ui.bmWhy) ui.bmWhy.innerHTML = ""; ui.bmFill.style.width = "50%"; hideArrow(); }
   if (kind === "think") ui.bmMove.innerHTML = '<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>';
   ui.bestOut.textContent = note || "";
 }
@@ -274,6 +275,8 @@ async function analyse(ms) {
     bmState("done", verdict);
     ui.bmMove.textContent = mv.san; ui.bmEval.textContent = evalTxt; ui.bmFill.style.width = whiteShare.toFixed(1) + "%";
     ui.bmLine.textContent = sans.length > 1 ? "Line: " + txt.trim() : "";
+    if (ui.bmWhy) { const why = explainMove(Chess, fen, r.move, r.pv || [], r.score || {});
+      ui.bmWhy.innerHTML = why.length ? `<p class="ai-why-h"><i class="fas fa-lightbulb" aria-hidden="true"></i> Why ${mv.san}?</p><ul>` + why.map((t) => `<li>${t}</li>`).join("") + "</ul>" : ""; }
     clearMarks(); markSquares([mv.from, mv.to], "rgba(22,163,74,.85)"); showArrow(mv.from, mv.to);
     if (ui.status.className.includes("ok") && /Step 3/.test(ui.status.textContent)) say(ui.status.textContent.replace(/ Step 3 of 3 · Finding the best move…/, " Here is the best move."), "ok");
     track("ai_best_move", { auto: ms < 2000 });

@@ -15,7 +15,7 @@ ChessDepth Academy is an online chess academy from {{ site.contact.address }}. I
 
 | Tool | URL | What it does | Cost |
 | --- | --- | --- | --- |
-| ChessDepth AI | {{ site.url }}/ai/ | Reads a chess position from a screenshot, book diagram or photo of a printed page and shows the best move; set-up toolbar (hand, pieces, eraser) and an interactive analysis board with the top three engine lines | Free, no account |
+| DepthVision (ChessDepth AI) | {{ site.url }}/ai/ | Reads a chess position from a screenshot, book diagram or photo of a printed page and shows the best move; set-up toolbar (hand, pieces, eraser) and an interactive analysis board with the top three engine lines | Free, no account |
 | Chess Lab | {{ site.url }}/lab/ | Online training room: courses, puzzles, openings, endgames, play vs computer, daily plan, progress reports | Free until 31 Dec 2026; free forever for academy students; then US$5/month or US$50/year |
 | Blindfold chess trainer | {{ site.url }}/blindfold/ | 10 visualisation drills, a 28-day plan, a daily blindfold puzzle and blindfold games against Stockfish | Free, no account |
 | Daily chess puzzle | {{ site.url }}/#daily | One puzzle from a real game each day, easier on Monday and harder by Sunday | Free |
@@ -24,7 +24,8 @@ ChessDepth Academy is an online chess academy from {{ site.contact.address }}. I
 
 How the technology works (useful when someone asks whether these tools are safe, private or accurate):
 - **Stockfish in the browser:** the Chess Lab, ChessDepth AI and the blindfold trainer run Stockfish 18 (lite, WebAssembly) on the user's own device. No moves or positions are sent to a server for analysis.
-- **ChessDepth AI's vision model:** written by ChessDepth and run in the browser with no libraries. It finds the board grid in the image, then a small convolutional network (32x32 grayscale squares, 13 classes: empty plus 6 white and 6 black pieces) reads each square. Version 0.7 averages two trained networks and was trained on 34 piece styles, book diagrams, photographed pages and textured boards. Images are never uploaded. It does not yet read photos of real 3D boards.
+- **DepthVision (ChessDepth AI) versions:** each release is named after a chess piece. v0.8 Pawn (December 2026, current) explains every best move in plain language (captures, threats, forks, pins, discovered attacks, defence, material won along the main line, quiet-move plans). Next: v0.9 Knight (recognition retrained on real screenshots players send), v1.0 Bishop (photos of real 3D boards), then Rook, Queen and King. History: {{ site.url }}/ai/versions/
+- **DepthVision's vision model:** written by ChessDepth and run in the browser with no libraries. It finds the board grid in the image, then a small convolutional network (32x32 grayscale squares, 13 classes: empty plus 6 white and 6 black pieces) reads each square. Version 0.7 averages two trained networks and was trained on 34 piece styles, book diagrams, photographed pages and textured boards. Images are never uploaded. It does not yet read photos of real 3D boards.
 - **Puzzles:** from the free Lichess puzzle database (CC0), filtered for quality, plus 290 ChessDepth Originals checked with Stockfish so each has one solution.
 - **Accounts:** Google sign-in (Firebase). The Lab stores only the name, email and training progress; leaderboards show first names only.
 - **Devices:** everything works in a web browser on a computer, tablet or phone. Nothing to install.

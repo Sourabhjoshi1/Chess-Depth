@@ -62,7 +62,7 @@
       url: /lab/resources/
       icon: fa-toolbox
       desc: Roadmap, game analyser, guides and books
-- title: ChessDepth AI
+- title: DepthVision AI
   url: /ai/
   badge: Beta
 - title: Blog
