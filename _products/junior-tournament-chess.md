@@ -13,7 +13,7 @@ price_inr: ""
 price_usd: "60"
 sale_pct: 20
 sale_code: "LAUNCH20"
-gumroad: ""  # back once the new Gumroad product with the 5 books is live (was /l/junior-tournament-chess)
+gumroad: "https://chessdepth.gumroad.com/l/cvoeys"
 glyph: "♞"
 description: "Our flagship course: twelve weeks of lessons, 360 puzzles, a tournament handbook, four tests and a parent guide, for juniors getting ready for tournament chess."
 includes:
