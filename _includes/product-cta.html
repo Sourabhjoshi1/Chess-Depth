@@ -3,8 +3,8 @@
 {%- if p.download != "" and p.download -%}
 <a href="{{ p.download }}" class="sp-buy sp-download{% if include.small %} sp-buy-sm{% endif %}" data-product="{{ p.title | escape }}" download><i class="fas fa-download"></i> Download free</a>
 {%- elsif p.gumroad != "" and p.gumroad -%}
-<a href="{{ p.gumroad }}{% if p.sale_code %}?code={{ p.sale_code }}{% endif %}" data-usd="{{ p.price_usd }}" class="sp-buy{% if include.small %} sp-buy-sm{% endif %}" data-product="{{ p.title | escape }}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener">
-  {%- if p.price_inr == "0" %}<i class="fas fa-download"></i> Get it free{% else %}<i class="fas fa-shopping-bag"></i> Buy now{% endif %}</a>
+<a href="{{ p.gumroad }}{% if p.sale_code %}?code={{ p.sale_code }}{% endif %}" data-usd="{{ p.price_usd }}"{% if p.category == "club" %} data-svc="1"{% endif %} class="sp-buy{% if include.small %} sp-buy-sm{% endif %}" data-product="{{ p.title | escape }}" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener">
+  {%- if p.price_inr == "0" %}<i class="fas fa-download"></i> Get it free{% elsif p.price_unit == "month" %}<i class="fas fa-crown"></i> Join the Club{% elsif p.category == "club" %}<i class="fas fa-chess"></i> Book a review{% else %}<i class="fas fa-shopping-bag"></i> Buy now{% endif %}</a>
 {%- else -%}
 {%- capture msg %}Hi, please tell me when "{{ p.title }}" is available in the ChessDepth Shop.{% endcapture -%}
 <a href="https://wa.me/{{ site.contact.phone_intl }}?text={{ msg | url_encode }}" class="sp-notify{% if include.small %} sp-buy-sm{% endif %}" data-product="{{ p.title | escape }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Notify me</a>

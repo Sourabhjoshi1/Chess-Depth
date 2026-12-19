@@ -19,3 +19,15 @@
   name: Guides for players and parents
   blurb: Free guides on the chess journey, tournaments, online chess, notation, openings and the young chess mind.
   icon: fa-book-open
+- id: courses
+  name: Course packs
+  blurb: A complete ChessDepth Academy level, from Intermediate 1 to Elite, with a theory book and practice file for every session.
+  icon: fa-graduation-cap
+- id: annotated
+  name: Annotated games
+  blurb: Great games explained move by move, with diagrams, lessons and puzzles.
+  icon: fa-chess-king
+- id: club
+  name: Club and coaching
+  blurb: A monthly training membership, and your own games reviewed by a ChessDepth coach.
+  icon: fa-user-graduate

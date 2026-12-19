@@ -269,3 +269,6 @@ html.dark .sp-about p { color: #a8b3c4; } html.dark .sp-about a { color: #a5b4fc
 .sp-sale-left b { color: #111827; }
 .sp-off { display: inline-block; margin-left: .35rem; padding: .05rem .45rem; border-radius: 999px; background: #dcfce7; color: #166534; font-size: .6em; font-weight: 700; vertical-align: middle; }
 html.dark .sp-off { background: #14532d; color: #bbf7d0; }
+.sp-courses { --c1: #1f2547; --c2: #b08a4e; }
+.sp-annotated { --c1: #3f1d38; --c2: #9d174d; }
+.sp-club { --c1: #064e3b; --c2: #0d9488; }

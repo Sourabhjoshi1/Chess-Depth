@@ -35,7 +35,7 @@ image_alt: "ChessDepth Shop: printable chess workbooks and puzzle books"
   {%- if ok -%}{%- assign avail = avail | push: p -%}{%- else -%}{%- assign soon = soon | push: p -%}{%- endif -%}
 {%- endfor -%}
 {%- assign avail_cats = avail | map: "category" | uniq -%}
-{%- assign prices = avail | where_exp: "p", "p.price_usd != ''" | map: "price_usd" | sort -%}
+{%- assign minp = 9999 -%}{%- for p in avail -%}{%- if p.price_usd != "" and p.price_usd and p.category != "club" -%}{%- assign v = p.price_usd | times: 1.0 -%}{%- if v < minp -%}{%- assign minp = v -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 
 <section class="sp-hero cd-hero-bg">
   <div class="cd-wrap sp-hero-in">
@@ -54,7 +54,7 @@ image_alt: "ChessDepth Shop: printable chess workbooks and puzzle books"
     </div>
     <ul class="sp-trust" aria-label="Why buy from ChessDepth">
       <li><i class="fas fa-bolt"></i><span><b>Instant PDF download</b>Delivered by email and kept in your library</span></li>
-      <li><i class="fas fa-dollar-sign"></i><span><b>From ${{ prices.first }}, priced in US dollars</b>Pay in USD, SGD or your own currency</span></li>
+      <li><i class="fas fa-dollar-sign"></i><span><b>From ${{ minp }}, priced in US dollars</b>Pay in USD, SGD or your own currency</span></li>
       <li><i class="fas fa-print"></i><span><b>Prints on US Letter or A4</b>Made for printing and writing on</span></li>
       <li><i class="fas fa-check-double"></i><span><b>Every puzzle engine-checked</b>Full answers that explain the idea</span></li>
     </ul>
