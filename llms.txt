@@ -18,7 +18,7 @@ Tagline: {{ site.tagline }}
 - Joining: filling in the registration form does not guarantee a place; admission is confirmed once the coach has agreed the level and class times and the first month's fee is paid.
 - Levels: nine levels in four groups. Beginner I (rated 0 to 600) and Beginner II (600 to 800), 20 sessions each; Intermediate 1 (800 to 1000), Intermediate 2 (1000 to 1200) and Intermediate 3 (1200 to 1400), 24 sessions each; Advanced 1 (1400 to 1600), Advanced 2 (1600 to 1800) and Advanced 3 (1800 to 2000), 24 sessions each; Elite (2000+), 36 sessions in three terms of 12, including tournament preparation and lessons from AlphaZero. Each level has a theory book and a practice file for every session, a checkpoint test halfway and a 30-problem final test. The full syllabus of every level, Beginner I to Elite, is a free PDF.
 - Ages: children from about 5, teenagers and adults.
-- Coaches: GM Daniel Gormally, IM Deboushnik De, CM Rajarishi Karthi, founder AFM Sourabh Joshi, AGM Agnivo Ghosh (FIDE Arena Grandmaster), senior coach Lomesh Joshi, Navodaya Kanojia and co-founder Anunad Singh.
+- Coaches: GM Daniel Gormally, IM Deboushnik De, CM Rajarishi Karthi, founder AFM Sourabh Joshi, AGM Agnivo Ghosh (FIDE Arena Grandmaster), head coach and co-founder Lomesh Joshi, Navodaya Kanojia and co-founder Anunad Singh.
 - Time zones: classes are scheduled in the family's own time zone (India, USA and Canada, UK and Europe, UAE and the Gulf, Singapore and South-East Asia).
 - Payment: UPI or bank transfer in India; Wise in the family's own currency from abroad.
 - Contact: WhatsApp or phone {{ site.contact.phone_display }}, email {{ site.contact.email }}. Contact page: {{ site.url }}/contact/
