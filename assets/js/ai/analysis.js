@@ -266,7 +266,7 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
         }).join("");
         if (res[0]) ab.draw.show([{ from: res[0].move.slice(0, 2), to: res[0].move.slice(2, 4), c: "g" }]);
         if (ui.why) { const why = res[0] ? explainMove(Chess, fen, res[0].move, res[0].pv || [], res[0].score || {}) : [];
-          ui.why.innerHTML = why.length ? `<p class="ai-why-h"><i class="fas fa-lightbulb" aria-hidden="true"></i> Why ${lineSan(fen, [res[0].move], 1).split(" ")[0]}?</p><ul>` + why.map((t) => `<li>${t}</li>`).join("") + "</ul>" : ""; }
+          ui.why.innerHTML = why.length ? `<p class="ai-why-h"><i class="fas fa-lightbulb" aria-hidden="true"></i> Why ${lineSan(fen, [res[0].move], 1).split(" ")[0].replace(/^\d+\.+/, "")}?</p><ul>` + why.map((t) => `<li>${t}</li>`).join("") + "</ul>" : ""; }
         track("ai_analyse_eval", { deep: !!ms });
       } catch (e) { if (id === runId) ui.verdict.textContent = "The engine couldn't start in this browser. Use Analyse on Lichess instead."; }
       finally { if (id === runId) { ui.lines.classList.remove("is-busy"); ui.deeper.disabled = false; } }
