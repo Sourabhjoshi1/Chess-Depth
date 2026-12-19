@@ -1,12 +1,16 @@
 # Shop categories, in the order they appear on /shop/.
-- id: puzzles
-  name: Puzzle collections
-  blurb: Hand-picked positions by theme, with full solutions and explanations.
-  icon: fa-puzzle-piece
+- id: courses
+  name: Course packs
+  blurb: A complete ChessDepth Academy level, from Intermediate 1 to Elite, with a theory book and practice file for every session.
+  icon: fa-graduation-cap
 - id: plans
   name: Improvement plans
   blurb: Day-by-day study plans that tell you exactly what to work on and for how long.
   icon: fa-calendar-check
+- id: puzzles
+  name: Puzzle collections
+  blurb: Hand-picked positions by theme, with full solutions and explanations.
+  icon: fa-puzzle-piece
 - id: openings
   name: Opening repertoires
   blurb: Complete, easy-to-remember repertoires with the ideas behind every move.
@@ -15,14 +19,6 @@
   name: Worksheet packs
   blurb: The printable worksheets we use in ChessDepth classes, bundled by level.
   icon: fa-file-alt
-- id: guides
-  name: Guides for players and parents
-  blurb: Free guides on the chess journey, tournaments, online chess, notation, openings and the young chess mind.
-  icon: fa-book-open
-- id: courses
-  name: Course packs
-  blurb: A complete ChessDepth Academy level, from Intermediate 1 to Elite, with a theory book and practice file for every session.
-  icon: fa-graduation-cap
 - id: annotated
   name: Annotated games
   blurb: Great games explained move by move, with diagrams, lessons and puzzles.
@@ -31,3 +27,7 @@
   name: Club and coaching
   blurb: A monthly training membership, and your own games reviewed by a ChessDepth coach.
   icon: fa-user-graduate
+- id: guides
+  name: Guides for players and parents
+  blurb: Free guides on the chess journey, tournaments, online chess, notation, openings and the young chess mind.
+  icon: fa-book-open
