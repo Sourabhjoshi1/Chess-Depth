@@ -253,6 +253,8 @@ faq:
   {"@context":"https://schema.org","@type":"WebApplication","@id":"{{ '/ai/' | absolute_url }}#app","name":"DepthVision","alternateName":["ChessDepth AI","ChessDepth AI best move finder","Chess screenshot to FEN"],"url":"{{ '/ai/' | absolute_url }}","description":{{ page.description | jsonify }},"applicationCategory":"GameApplication","applicationSubCategory":"Chess analysis","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"0.8 Pawn (beta)","image":"{{ '/assets/images/og-ai.jpg' | absolute_url }}","featureList":["Reads chess positions from screenshots, book diagrams and photos of printed boards","Shows the best move automatically, with an evaluation, the main line and a plain-language explanation of why it works","Board editor to fix any piece","FEN export and one-click Lichess analysis","Runs in the browser; images are not uploaded"],"publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en"}
   </script>
 
+  <div class="px-4">{% include chesscom-affiliate.html where="ai" lead="Found the best move? Now play it in real games. A Chess.com membership gives you unlimited game reviews, puzzles and lessons, and you can join our club's ChessDepth Sunday arena." %}</div>
+
   <section class="px-4 pb-8" id="report">
     <div class="max-w-4xl mx-auto ai-cta">
       <h2>Found a position it read wrongly?</h2>

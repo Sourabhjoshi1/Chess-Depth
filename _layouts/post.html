@@ -22,6 +22,7 @@ layout: default
   </div>
   {%- assign pdf_pick = page.pdf | default: site.data.pdf_offers.posts[page.slug] | default: site.data.pdf_offers.categories[page.category] | default: site.data.pdf_offers.default %}
   {% include pdf-offer.html p=pdf_pick where="blog-post" %}
+  {% include chesscom-affiliate.html where="blog-post" %}
   {%- if page.faq %}{% include faq.html title="Frequently asked questions" %}{% endif %}
 
   {%- assign au = site.data.authors[page.author] | default: site.data.authors["ChessDepth Coaching Team"] %}

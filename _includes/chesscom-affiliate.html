@@ -1,0 +1,13 @@
+{%- comment -%}
+Chess.com membership box with Sourabh's affiliate link (site.contact.chesscom_affiliate), always with the disclosure line.
+Params: lead (optional sentence), where (for the click event).
+{%- endcomment -%}
+<aside class="cc-aff" aria-label="Chess.com membership">
+  <span class="cc-aff-ic" aria-hidden="true"><i class="fas fa-chess-pawn"></i></span>
+  <div class="cc-aff-txt">
+    <b>Play more on Chess.com</b>
+    <p>{{ include.lead | default: "Put your training into real games. A Chess.com membership adds unlimited puzzles, lessons and game reviews, and you can play in our club's ChessDepth Sunday arena." }}</p>
+    <small>Affiliate link: if you buy a membership through it, ChessDepth may earn a commission at no extra cost to you.</small>
+  </div>
+  <a class="cc-aff-btn" href="{{ site.contact.chesscom_affiliate }}" target="_blank" rel="sponsored noopener" onclick="try{gtag('event','chesscom_affiliate_click',{where:'{{ include.where | default: page.url }}'})}catch(e){}">See Chess.com membership <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+</aside>

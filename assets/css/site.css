@@ -422,3 +422,18 @@ html.dark .pdfo-more { color: #a5b4fc; }
 .cd-continue a:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
 html.dark .cd-continue-l { color: #94a3b8; }
 html.dark .cd-continue a { background: #1e1b4b; border-color: #3730a3; color: #c7d2fe; }
+
+/* Chess.com affiliate box */
+.cc-aff{display:flex;align-items:center;gap:1rem;max-width:56rem;margin:1.5rem auto;padding:1rem 1.2rem;border:1px solid #d9e2c9;border-radius:.9rem;background:#f6f9f0;color:#1f2937}
+.cc-aff-ic{flex:none;width:2.75rem;height:2.75rem;border-radius:.7rem;background:#81b64c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.cc-aff-txt{flex:1;min-width:0}
+.cc-aff-txt b{display:block;font-size:1rem}
+.cc-aff-txt p{margin:.15rem 0 .3rem;font-size:.92rem;line-height:1.45;color:#374151}
+.cc-aff-txt small{font-size:.75rem;color:#6b7280}
+.cc-aff-btn{flex:none;display:inline-flex;align-items:center;gap:.45rem;background:#81b64c;color:#fff!important;font-weight:600;font-size:.9rem;padding:.6rem 1rem;border-radius:.6rem;text-decoration:none!important;white-space:nowrap}
+.cc-aff-btn:hover{background:#6f9f3f}
+.cc-aff-btn i{font-size:.75rem}
+@media (max-width:640px){.cc-aff{flex-wrap:wrap}.cc-aff-btn{width:100%;justify-content:center}}
+html.dark .cc-aff{background:#1d2617;border-color:#3b4d2b;color:#e5e7eb}
+html.dark .cc-aff-txt p{color:#d1d5db}
+html.dark .cc-aff-txt small{color:#9ca3af}
