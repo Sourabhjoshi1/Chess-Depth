@@ -516,3 +516,4 @@ html.dark .nl-box { background: #2a1a0e; border-color: #7c2d12; color: #f3f4f6; 
 .nl-pop .nl-mini .nl-fields { flex-wrap: wrap; }
 html.dark .nl-pop { background: #111827; color: #f3f4f6; border-color: #374151; }
 html.dark .nl-fields input { background: #0f172a; color: #f3f4f6; border-color: #475569; }
+.cd-demo-title-sm { font-size: 1.5rem !important; }

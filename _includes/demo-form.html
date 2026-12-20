@@ -2,8 +2,12 @@
 <section id="inquiry" class="cd-demo fade-in-section">
   <div class="cd-demo-wrap">
     <div class="cd-demo-info">
+      {%- if include.hide_head %}
+      <h2 class="cd-demo-title cd-demo-title-sm">How the free demo works</h2>
+      {%- else %}
       <p class="cd-demo-kicker">Free demo class</p>
       <h2 class="cd-demo-title">Book a free demo class</h2>
+      {%- endif %}
       <p class="cd-demo-lead">A 30-minute online lesson with one of our coaches. We find your level, show you how our classes work, and suggest the right course. No payment, no obligation.</p>
       <ol class="cd-demo-steps">
         <li><b>1</b><div><h3>Fill in this form</h3><p>It takes about a minute.</p></div></li>
