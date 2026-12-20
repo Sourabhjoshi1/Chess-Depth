@@ -437,3 +437,82 @@ html.dark .cd-continue a { background: #1e1b4b; border-color: #3730a3; color: #c
 html.dark .cc-aff{background:#1d2617;border-color:#3b4d2b;color:#e5e7eb}
 html.dark .cc-aff-txt p{color:#d1d5db}
 html.dark .cc-aff-txt small{color:#9ca3af}
+
+/* Demo form: preferred time in the visitor's time zone */
+.cd-demo-when-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.cd-demo-when-ist { margin-top: .35rem; font-size: .82rem; color: #4338ca; min-height: 1.1em; }
+@media (max-width: 480px) { .cd-demo-when-row { grid-template-columns: 1fr; } }
+html.dark .cd-demo-when-ist { color: #a5b4fc; }
+
+/* /demo/ page */
+.dm-quick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; padding: 1.25rem 1rem 0; }
+.dm-quick a { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border-radius: 9999px; font-weight: 600; text-decoration: none; }
+.dm-quick-main { background: #c2410c; color: #fff; }
+.dm-quick-main:hover { background: #9a3412; color: #fff; }
+.dm-quick-wa { background: #fff; color: #15803d; border: 1.5px solid #86efac; }
+.dm-quick-wa:hover { background: #f0fdf4; }
+.dm-or { color: #6b7280; font-size: .9rem; }
+.dm-trust { padding: 3rem 1rem 1rem; }
+.dm-trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; max-width: 64rem; margin: 0 auto; }
+.dm-trust-grid > div { background: #fff; border: 1px solid #e5e7eb; border-radius: .9rem; padding: 1.25rem; }
+.dm-trust-grid i { color: #4f46e5; font-size: 1.4rem; }
+.dm-trust-grid h2 { font-size: 1.05rem; font-weight: 700; margin: .5rem 0 .25rem; color: #111827; }
+.dm-trust-grid p { font-size: .92rem; color: #4b5563; line-height: 1.5; }
+.dm-trust-grid a { color: #4338ca; text-decoration: underline; }
+.dm-reviews { max-width: 64rem; margin: 2.5rem auto 0; }
+.dm-h2 { font-size: 1.4rem; font-weight: 700; text-align: center; margin-bottom: 1rem; color: #111827; }
+.dm-faq { max-width: 52rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+html.dark .dm-trust-grid > div { background: #111827; border-color: #374151; }
+html.dark .dm-trust-grid h2, html.dark .dm-h2 { color: #f3f4f6; }
+html.dark .dm-trust-grid p { color: #d1d5db; }
+html.dark .dm-quick-wa { background: #0f172a; }
+
+/* Free demo prompt on tool pages */
+.dcta { display: flex; align-items: center; gap: 1.1rem; max-width: 56rem; margin: 2rem auto 1rem; padding: 1.2rem 1.3rem; border-radius: 1rem; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #fff; box-shadow: 0 10px 30px -12px rgba(30,27,75,.45); }
+.dcta-ic { flex: none; width: 3rem; height: 3rem; border-radius: .8rem; background: rgba(210,173,110,.18); color: #d2ad6e; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
+.dcta-txt { flex: 1; min-width: 0; }
+.dcta-title { font-weight: 700; font-size: 1.08rem; }
+.dcta-lead { font-size: .92rem; color: #c7d2fe; margin-top: .2rem; line-height: 1.45; }
+.dcta-meta { font-size: .78rem; color: #a5b4fc; margin-top: .45rem; display: flex; flex-wrap: wrap; gap: .15rem .55rem; align-items: center; }
+.dcta-meta i { color: #86efac; }
+.dcta-btn { flex: none; display: inline-flex; align-items: center; gap: .45rem; background: #d2ad6e; color: #1e1b4b !important; font-weight: 700; padding: .7rem 1.15rem; border-radius: 9999px; text-decoration: none !important; white-space: nowrap; }
+.dcta-btn:hover { background: #e3c48c; }
+@media (max-width: 680px) { .dcta { flex-wrap: wrap; } .dcta-btn { width: 100%; justify-content: center; } }
+
+/* Newsletter signup (Gumroad followers) */
+.nl-frame { display: none; }
+.nl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.nl { border-radius: 1rem; }
+.nl-title { font-weight: 700; font-size: 1.05rem; }
+.nl-title i { color: #c2410c; margin-right: .3rem; }
+.nl-lead { font-size: .92rem; line-height: 1.45; margin-top: .2rem; }
+.nl-fields { display: flex; gap: .5rem; margin-top: .75rem; }
+.nl-fields input { flex: 1; min-width: 0; border: 1.5px solid #d1d5db; border-radius: 9999px; padding: .65rem 1rem; font-size: .95rem; color: #111827; background: #fff; }
+.nl-fields input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.2); }
+.nl-fields button { flex: none; background: #c2410c; color: #fff; font-weight: 700; border-radius: 9999px; padding: .65rem 1.2rem; }
+.nl-fields button:hover { background: #9a3412; }
+.nl-fields button[disabled] { opacity: .6; }
+.nl-err { color: #b91c1c; font-size: .82rem; margin-top: .4rem; }
+.nl-done { color: #15803d; font-weight: 600; font-size: .92rem; margin-top: .6rem; }
+.nl-note { font-size: .74rem; margin-top: .5rem; opacity: .75; }
+.nl-note a { text-decoration: underline; }
+.nl.is-done .nl-fields, .nl.is-done .nl-err { display: none; }
+/* box: inside articles and pages */
+.nl-box { max-width: 48rem; margin: 2rem auto; padding: 1.3rem 1.4rem; background: #fff7ed; border: 1px solid #fed7aa; color: #1f2937; }
+html.dark .nl-box { background: #2a1a0e; border-color: #7c2d12; color: #f3f4f6; }
+/* footer band */
+.nl-footer { display: grid; grid-template-columns: 1.2fr 1fr; gap: .5rem 1.5rem; align-items: center; padding: 1.3rem 0 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid #374151; color: #d1d5db; }
+.nl-footer .nl-title { color: #fff; }
+.nl-footer .nl-title i { color: #d2ad6e; }
+.nl-footer .nl-fields { margin-top: 0; }
+.nl-footer .nl-fields input { background: #111827; border-color: #4b5563; color: #f3f4f6; }
+.nl-footer .nl-err, .nl-footer .nl-done, .nl-footer .nl-note { grid-column: 1 / -1; }
+.nl-footer .nl-done { color: #86efac; }
+@media (max-width: 760px) { .nl-footer { grid-template-columns: 1fr; } }
+/* mini: the pop-up after a free download */
+.nl-pop { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; width: min(24rem, calc(100vw - 2rem)); background: #fff; color: #1f2937; border: 1px solid #e5e7eb; border-radius: 1rem; box-shadow: 0 20px 45px -15px rgba(0,0,0,.35); padding: 1.1rem 1.1rem .9rem; }
+.nl-pop-x { position: absolute; top: .45rem; right: .6rem; font-size: 1.3rem; line-height: 1; color: #6b7280; background: none; }
+.nl-pop-head { font-size: .8rem; color: #15803d; font-weight: 600; margin-bottom: .35rem; padding-right: 1.5rem; }
+.nl-pop .nl-mini .nl-fields { flex-wrap: wrap; }
+html.dark .nl-pop { background: #111827; color: #f3f4f6; border-color: #374151; }
+html.dark .nl-fields input { background: #0f172a; color: #f3f4f6; border-color: #475569; }

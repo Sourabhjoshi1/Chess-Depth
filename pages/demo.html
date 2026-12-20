@@ -1,0 +1,48 @@
+---
+title: "Book a Free Chess Demo Class Online | ChessDepth Academy"
+seo_title: "Free Online Chess Demo Class for Kids and Adults | ChessDepth"
+seo_description: "Book a free 30-minute online chess demo class with a ChessDepth coach. Pick a time in your own time zone. Kids from age 5 and adults, all levels."
+description: "Book a free 30-minute online chess demo class with a ChessDepth Academy coach. Choose a time in your own time zone; we confirm on WhatsApp within 24 hours. For kids from age 5 and adults, from beginners to tournament players."
+permalink: /demo/
+crumb: "Free demo class"
+faq:
+  - q: "Is the demo class really free?"
+    a: "Yes. The demo is a free 30-minute online lesson. There is no payment and no obligation to join afterwards."
+  - q: "What happens in the demo class?"
+    a: "The coach checks the student's level with a few positions, teaches a short real lesson, and then suggests the right level and class type: one-to-one or a small group."
+  - q: "Which time zone are the times in?"
+    a: "The times in the form are shown in your own time zone, worked out from your device. Our coaches are in India, so we only offer times when a coach is available, and we confirm the exact time with you on WhatsApp."
+  - q: "What do we need for the class?"
+    a: "A laptop or tablet with a stable internet connection. A phone works too, but a bigger screen is easier for chess. We send the video link before the class."
+  - q: "Who are the coaches?"
+    a: "ChessDepth coaches are FIDE-rated players, including a Grandmaster and an International Master. See [our coaches](/coaches/)."
+---
+{%- capture wa %}{% include whatsapp-url.html %}{% endcapture %}{% assign wa = wa | strip -%}
+{% include page-hero.html eyebrow="Free · 30 minutes · Online" title="Book a free demo class" lead="Meet a ChessDepth coach, find your level and see how our classes work. Choose a time in your own time zone and we'll confirm on WhatsApp within 24 hours." %}
+
+<div class="dm-quick">
+  <a href="#inquiry" class="dm-quick-main"><i class="fas fa-calendar-check" aria-hidden="true"></i> Fill in the form below</a>
+  <span class="dm-or">or</span>
+  <a href="{{ wa }}" target="_blank" rel="noopener noreferrer" class="dm-quick-wa" data-demo-wa><i class="fab fa-whatsapp" aria-hidden="true"></i> Book on WhatsApp</a>
+</div>
+
+{% include demo-form.html no_alt=true %}
+
+<section class="cd-wrap dm-trust">
+  <div class="dm-trust-grid">
+    <div><i class="fas fa-chess-king" aria-hidden="true"></i><h2>Coaches you can trust</h2><p>FIDE-rated coaches, including a Grandmaster and an International Master. <a href="/coaches/">Meet them</a>.</p></div>
+    <div><i class="fas fa-globe" aria-hidden="true"></i><h2>Any time zone</h2><p>Students in India, the United States, the United Kingdom, Singapore and the Middle East. Class times are arranged around your family.</p></div>
+    <div><i class="fas fa-route" aria-hidden="true"></i><h2>A clear plan</h2><p>Nine levels from Beginner to Elite, worksheets, quizzes and an AI-generated summary after every class. <a href="/curriculum/">See the curriculum</a>.</p></div>
+  </div>
+  <section class="dm-reviews" data-rv-section hidden>
+    <h2 class="dm-h2">What students and parents say</h2>
+    {% include reviews.html latest=true target="academy" count=3 %}
+  </section>
+</section>
+
+<section class="cd-wrap dm-faq">
+  {% include faq.html title="Questions about the demo class" %}
+</section>
+<script>
+document.querySelectorAll('[data-demo-wa]').forEach(function (a) { a.addEventListener('click', function () { try { gtag('event', 'demo_whatsapp_click', { page_path: location.pathname }); } catch (e) {} }); });
+</script>

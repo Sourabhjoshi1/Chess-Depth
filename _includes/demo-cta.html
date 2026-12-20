@@ -1,0 +1,12 @@
+{%- comment -%}
+Free demo class prompt for tool pages. Params: title, lead, where (analytics label).
+{%- endcomment -%}
+<aside class="dcta" aria-label="Free demo class">
+  <div class="dcta-ic" aria-hidden="true"><i class="fas fa-chalkboard-teacher"></i></div>
+  <div class="dcta-txt">
+    <p class="dcta-title">{{ include.title | default: "Want a coach to take you further?" }}</p>
+    <p class="dcta-lead">{{ include.lead | default: "Book a free 30-minute demo class with a ChessDepth coach. We find your level and show you exactly what to work on next." }}</p>
+    <p class="dcta-meta"><i class="fas fa-check" aria-hidden="true"></i> Free, no obligation <i class="fas fa-check" aria-hidden="true"></i> Pick a time in your time zone <i class="fas fa-check" aria-hidden="true"></i> Kids and adults</p>
+  </div>
+  <a class="dcta-btn" href="/demo/" onclick="try{gtag('event','demo_cta_click',{where:'{{ include.where | default: page.url }}'})}catch(e){}">Book a free demo <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</aside>

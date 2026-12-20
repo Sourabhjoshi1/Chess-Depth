@@ -477,3 +477,8 @@ html.dark .ai-why-h { color: #fbbf24; }
 html.dark .dv-h, html.dark .dv-item h3, html.dark .dv-piece { color: #e0e7ff; }
 html.dark .dv-item p, html.dark .dv-item li { color: #cbd5e1; }
 html.dark .dv-list { border-color: #312e81; }
+.ai-demo-nudge { margin-top: .55rem; font-size: .82rem; color: #4b5563; }
+.ai-demo-nudge i { color: #4f46e5; margin-right: .25rem; }
+.ai-demo-nudge a { color: #4338ca; font-weight: 600; text-decoration: underline; }
+html.dark .ai-demo-nudge { color: #cbd5e1; }
+html.dark .ai-demo-nudge a { color: #a5b4fc; }

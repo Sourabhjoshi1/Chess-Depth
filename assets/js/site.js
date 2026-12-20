@@ -64,7 +64,7 @@
 
   // "Inquire" buttons on the Courses page: remember which course, so the demo form can preselect it
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href="/#inquiry"]');
+    var a = e.target.closest && e.target.closest('a[href="/#inquiry"], a[href^="/demo/"]');
     if (!a) return;
     var card = a.closest('[class*="course"], article, .rounded-lg'); var h = card && card.querySelector('h2, h3');
     try { if (h) sessionStorage.setItem('cd-demo-course', h.textContent.trim()); } catch (err) {}
@@ -171,5 +171,36 @@
     };
     render(read());
     window.addEventListener("storage", function (e) { if (e.key === KEY) render(read()); });
+  })();
+
+  // Newsletter signup (Gumroad followers). The form posts into a hidden iframe so the visitor stays on the page.
+  (function () {
+    var SUB = "cd-nl-subscribed", POP = "cd-nl-pop";
+    function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+    function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+    document.addEventListener("submit", function (e) {
+      var f = e.target.closest && e.target.closest("form[data-nl]"); if (!f) return;
+      var em = f.querySelector("input[type=email]"), err = f.querySelector(".nl-err"), done = f.querySelector(".nl-done"), btn = f.querySelector("button[type=submit]");
+      var v = (em.value || "").trim();
+      if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { e.preventDefault(); err.hidden = false; em.focus(); return; }
+      em.value = v; err.hidden = true; btn.disabled = true;
+      setTimeout(function () { f.classList.add("is-done"); done.hidden = false; }, 700);
+      ls(SUB, "1");
+      try { if (window.gtag) gtag("event", "sign_up", { method: "newsletter", where: f.getAttribute("data-nl"), page_path: location.pathname }); } catch (x) {}
+    });
+    // After a free PDF download, offer the newsletter once per visit (not to people who already subscribed).
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[download], a.sp-download, a[href$='.pdf']"); if (!a) return;
+      if (ls(SUB) || ss(POP)) return;
+      var tpl = document.getElementById("nl-pop-tpl"); if (!tpl) return;
+      ss(POP, "1");
+      setTimeout(function () {
+        var box = document.createElement("div"); box.className = "nl-pop"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Newsletter");
+        box.innerHTML = '<button type="button" class="nl-pop-x" aria-label="Close">&times;</button><p class="nl-pop-head"><i class="fas fa-check-circle"></i> Your PDF is downloading.</p>' + tpl.innerHTML;
+        document.body.appendChild(box);
+        box.querySelector(".nl-pop-x").addEventListener("click", function () { box.remove(); });
+        try { if (window.gtag) gtag("event", "newsletter_prompt_shown", { page_path: location.pathname }); } catch (x) {}
+      }, 900);
+    });
   })();
 })();

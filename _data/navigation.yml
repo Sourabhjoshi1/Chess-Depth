@@ -69,10 +69,14 @@
   url: /blog/
 - title: Contact
   children:
+    - title: Free demo class
+      url: /demo/
+      icon: fa-calendar-check
+      desc: Book a free 30-minute lesson in your time zone
     - title: Contact us
       url: /contact/
       icon: fa-envelope
-      desc: Call, WhatsApp or email, and book a demo
+      desc: Call, WhatsApp or email, or send us a question
     - title: Careers
       url: /contact/#careers
       icon: fa-briefcase

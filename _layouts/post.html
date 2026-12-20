@@ -25,6 +25,7 @@ layout: default
   {%- endif %}
   {%- assign pdf_pick = page.pdf | default: site.data.pdf_offers.posts[page.slug] | default: site.data.pdf_offers.categories[page.category] | default: site.data.pdf_offers.default %}
   {% include pdf-offer.html p=pdf_pick where="blog-post" %}
+  {% include newsletter.html where="blog-post" title="Enjoyed this article?" lead="Get the monthly ChessDepth newsletter: new articles, a puzzle to solve, ChessDepth Sunday tournament dates and new free PDFs. Free, unsubscribe any time." %}
   {% include chesscom-affiliate.html where="blog-post" %}
   {%- if page.faq %}{% include faq.html title="Frequently asked questions" %}{% endif %}
 

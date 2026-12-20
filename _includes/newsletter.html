@@ -1,0 +1,21 @@
+{%- comment -%}
+Email signup. Subscribers become followers of the ChessDepth Gumroad store (Gumroad sends a confirmation email and handles unsubscribes).
+Params: variant ("footer" | "box" | "mini"), where (analytics label, must be unique on the page), title, lead.
+{%- endcomment -%}
+{%- assign nlw = include.where | default: "box" -%}
+<form class="nl nl-{{ include.variant | default: 'box' }}" action="https://gumroad.com/follow_from_embed_form" method="post" target="nl-frame-{{ nlw }}" data-nl="{{ nlw }}" novalidate>
+  <input type="hidden" name="seller_id" value="{{ site.contact.gumroad_seller_id }}">
+  <div class="nl-txt">
+    <p class="nl-title"><i class="fas fa-envelope-open-text" aria-hidden="true"></i> {{ include.title | default: "The ChessDepth newsletter" }}</p>
+    <p class="nl-lead">{{ include.lead | default: "Once a month: a puzzle to solve, ChessDepth Sunday tournament dates, and new free PDFs and tools. Free, unsubscribe any time." }}</p>
+  </div>
+  <div class="nl-fields">
+    <label class="nl-sr" for="nl-email-{{ nlw }}">Email address</label>
+    <input id="nl-email-{{ nlw }}" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+    <button type="submit">Subscribe</button>
+  </div>
+  <p class="nl-err" role="alert" hidden>Please enter a valid email address.</p>
+  <p class="nl-done" role="status" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> Almost done: check your inbox and confirm your email to start getting the newsletter.</p>
+  <p class="nl-note">Parents: please sign up with your own email. Emails are sent through Gumroad. See our <a href="/privacy/">privacy policy</a>.</p>
+</form>
+<iframe name="nl-frame-{{ nlw }}" title="Newsletter signup" class="nl-frame" tabindex="-1" aria-hidden="true"></iframe>

@@ -1,10 +1,11 @@
 {%- capture wa %}{% include whatsapp-url.html %}{% endcapture %}{% assign wa = wa | strip %}
 <footer class="cd-footer bg-gray-800 text-gray-300 pb-6 mt-10">
+    <div class="max-w-6xl mx-auto px-4">{% include newsletter.html variant="footer" where="footer" %}</div>
     <div class="max-w-6xl mx-auto px-4 cd-foot-grid">
       <div class="cd-foot-brand">
         <a href="/" class="cd-brand cd-foot-logo-link" aria-label="{{ site.title }} home">{% include logo-mark.html %}<span class="cd-brand-text"><span class="cd-brand-name">{{ site.title }}</span>{% if site.tagline %}<span class="cd-brand-sub">{{ site.tagline }}</span>{% endif %}</span></a>
         <p class="cd-foot-tag">{{ site.description }}</p>
-        <a href="/#inquiry" class="cd-foot-cta">Book a free demo class <i class="fas fa-arrow-right"></i></a>
+        <a href="/demo/" class="cd-foot-cta">Book a free demo class <i class="fas fa-arrow-right"></i></a>
       </div>
       <nav class="cd-foot-col" aria-label="Learn">
         <p class="cd-foot-h">Learn</p>
@@ -54,4 +55,5 @@
       <p class="cd-legal"><a href="/terms/">Terms</a> · <a href="/refunds/">Refunds &amp; cancellations</a> · <a href="/privacy/">Privacy policy</a></p>
     </div>
   </footer>
+  <template id="nl-pop-tpl">{% include newsletter.html variant="mini" where="after-download" title="Want more free PDFs?" lead="Get the monthly ChessDepth newsletter: a puzzle to solve, new free PDFs and ChessDepth Sunday dates." %}</template>
   {% include assistant.html %}

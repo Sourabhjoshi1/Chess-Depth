@@ -102,6 +102,16 @@
               <option>Weekends</option>
             </select>
           </div>
+          <div class="cd-f cd-f-wide cd-demo-when">
+            <label for="dDemoDay">Preferred time for the free demo <span>(shown in your time zone)</span></label>
+            <div class="cd-demo-when-row">
+              <select id="dDemoDay" aria-label="Demo day"></select>
+              <select id="dDemoTime" aria-label="Demo time"></select>
+            </div>
+            <p class="cd-demo-when-ist" data-when-ist aria-live="polite"></p>
+            <input type="hidden" name="demoTimeLocal" value="">
+            <input type="hidden" name="demoTimeIndia" value="">
+          </div>
           <fieldset class="cd-f cd-f-wide cd-demo-mode">
             <legend>Class type</legend>
             <label><input type="radio" name="classType" value="Group" checked> Small group</label>
@@ -122,7 +132,7 @@
       <div class="cd-demo-done" hidden role="status" aria-live="polite">
         <div class="cd-demo-tick"><i class="fas fa-check"></i></div>
         <h3>Thank you<span data-done-name></span>!</h3>
-        <p>Your demo request has reached us. We'll message you on WhatsApp within 24 hours to fix a time.</p>
+        <p>Your demo request has reached us. We'll message you on WhatsApp within 24 hours to confirm <span data-done-when>a time that suits you</span>.</p>
         <a class="cd-demo-btn cd-demo-wa" data-done-wa href="{{ wa }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Message us now on WhatsApp</a>
         <p class="cd-demo-note">While you wait, try a <a href="/#daily">free daily puzzle</a> or our <a href="/blindfold/">blindfold training</a>.</p>
       </div>
@@ -149,11 +159,57 @@
   // Parent / student toggle
   function syncWho() { form.classList.toggle('is-student', form.filledBy.value === 'Student'); }
   form.querySelectorAll('input[name=filledBy]').forEach(function (r) { r.addEventListener('change', syncWho); }); syncWho();
+  // ?type=1-on-1 or ?type=Group from the Courses page preselects the class type
+  try { var ty = new URLSearchParams(location.search).get('type'); if (ty) form.querySelectorAll('input[name=classType]').forEach(function (r) { if (r.value === ty) r.checked = true; }); if (ty === '1-on-1') form.interestedIn.value = 'Private 1-on-1 coaching'; } catch (e) {}
   // A course picked on the Courses page ("Inquire") arrives here
   try {
     var c = sessionStorage.getItem('cd-demo-course');
     if (c) { var o = document.createElement('option'); o.textContent = c; o.selected = true; form.interestedIn.insertBefore(o, form.interestedIn.firstChild); sessionStorage.removeItem('cd-demo-course'); }
   } catch (e) {}
+
+  // Preferred demo time: the next 7 days, in the visitor's own time zone, limited to 7:00 am–10:00 pm in India (coach hours).
+  var dDay = form.querySelector('#dDemoDay'), dTime = form.querySelector('#dDemoTime'), istOut = form.querySelector('[data-when-ist]');
+  var fmt = function (o) { try { return new Intl.DateTimeFormat('en-GB', o); } catch (e) { return null; } };
+  var dayF = fmt({ weekday: 'short', day: 'numeric', month: 'short' }), timeF = fmt({ hour: 'numeric', minute: '2-digit', hour12: true });
+  var istF = fmt({ timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+  var istH = fmt({ timeZone: 'Asia/Kolkata', hour: 'numeric', minute: 'numeric', hour12: false });
+  var inIndia = /Kolkata|Calcutta/.test(tz);
+  function istMinutes(d) { var p = istH.formatToParts(d), h = 0, m = 0; p.forEach(function (x) { if (x.type === 'hour') h = +x.value % 24; if (x.type === 'minute') m = +x.value; }); return h * 60 + m; }
+  function fillDays() {
+    dDay.innerHTML = '<option value="">Any day that suits the coach</option>';
+    var now = new Date();
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      var o = document.createElement('option'); o.value = d.toISOString(); o.textContent = (i === 0 ? 'Today, ' : i === 1 ? 'Tomorrow, ' : '') + dayF.format(d); dDay.appendChild(o);
+    }
+  }
+  function fillTimes() {
+    var keep = dTime.value; dTime.innerHTML = '';
+    if (!dDay.value) { dTime.innerHTML = '<option value="">Any time</option>'; dTime.disabled = true; showIst(); return; }
+    dTime.disabled = false;
+    var base = new Date(dDay.value), now = Date.now(), n = 0;
+    dTime.appendChild(new Option('Choose a time…', ''));
+    for (var m = 0; m < 24 * 60; m += 30) {
+      var t = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 0, m);
+      if (t.getTime() < now + 3 * 3600 * 1000) continue;          // at least 3 hours from now
+      if (m < 7 * 60 || m > 22 * 60) continue;                       // sensible hours for the family
+      var im = istMinutes(t); if (im < 7 * 60 || im > 22 * 60) continue; // coaches' hours in India
+      var o = new Option(timeF.format(t).replace(':00', '').toLowerCase(), t.toISOString()); dTime.appendChild(o); n++;
+    }
+    if (!n) { dTime.innerHTML = '<option value="">No slots left on this day, please pick another</option>'; }
+    if (keep) dTime.value = keep;
+    showIst();
+  }
+  function showIst() {
+    form.demoTimeLocal.value = ''; form.demoTimeIndia.value = '';
+    if (!dDay.value || !dTime.value) { istOut.textContent = dDay.value ? '' : 'We will suggest a time that suits you.'; return; }
+    var t = new Date(dTime.value);
+    form.demoTimeLocal.value = dayF.format(t) + ', ' + timeF.format(t) + (tz ? ' (' + tz + ')' : '');
+    form.demoTimeIndia.value = istF.format(t) + ' IST';
+    istOut.textContent = inIndia ? '' : 'That is ' + istF.format(t) + ' in India. We confirm the exact time on WhatsApp.';
+  }
+  if (dDay && dayF && istF && istH) { fillDays(); fillTimes(); dDay.addEventListener('change', fillTimes); dTime.addEventListener('change', showIst); }
+  else if (dDay) { dDay.closest('.cd-f').hidden = true; }
 
   form.addEventListener('submit', async function (ev) {
     ev.preventDefault(); err.hidden = true;
@@ -164,16 +220,17 @@
       err.textContent = 'Please check the highlighted fields.'; err.hidden = false; bad[0].focus(); return;
     }
     var name = form.studentName.value.trim();
-    form._subject.value = 'New demo request: ' + name + ' (' + form.age.value + ', ' + form.country.value + ')';
+    form._subject.value = 'New demo request: ' + name + ' (' + form.age.value + ', ' + form.country.value + ')' + (form.demoTimeIndia.value ? ' for ' + form.demoTimeIndia.value : '');
     btn.disabled = true; btn.innerHTML = 'Sending… <i class="fas fa-spinner fa-spin"></i>';
     try {
       var res = await fetch('https://formspree.io/f/xqaleznp', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error('status ' + res.status);
-      if (window.gtag) gtag('event', 'generate_lead', { form_name: 'demo_request' });
+      if (window.gtag) gtag('event', 'generate_lead', { form_name: 'demo_request', demo_time_chosen: !!form.demoTimeLocal.value, page_path: location.pathname });
       done.querySelector('[data-done-name]').textContent = ', ' + (form.filledBy.value === 'Parent' && form.parentName.value.trim() ? form.parentName.value.trim().split(' ')[0] : name.split(' ')[0]);
       var wa = done.querySelector('[data-done-wa]');
       var msg = 'Hi ChessDepth! I just booked a free demo for ' + name + ' (age ' + form.age.value + ', ' + form.level.value.toLowerCase() + '). Best time: ' + form.preferredTime.value.toLowerCase() + '.';
       wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent(msg);
+      if (form.demoTimeLocal.value) done.querySelector('[data-done-when]').textContent = 'your demo for ' + form.demoTimeLocal.value.replace(/ \(.*\)$/, '');
       form.hidden = true; done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (e) {
       err.textContent = 'Sorry, your request could not be sent. Please try again, or WhatsApp us on {{ site.contact.phone_display }}.'; err.hidden = false;
