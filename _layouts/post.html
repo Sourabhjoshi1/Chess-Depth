@@ -20,6 +20,9 @@ layout: default
   <div class="cd-prose">
     {{ content }}
   </div>
+  {%- if page.slug contains "world-chess-championship-2026" %}
+  <p class="wcc-hub-link"><i class="fas fa-chess-king" aria-hidden="true"></i> <a href="/world-chess-championship-2026/">All 13 games of Gukesh vs Sindarov, with results and the running score</a></p>
+  {%- endif %}
   {%- assign pdf_pick = page.pdf | default: site.data.pdf_offers.posts[page.slug] | default: site.data.pdf_offers.categories[page.category] | default: site.data.pdf_offers.default %}
   {% include pdf-offer.html p=pdf_pick where="blog-post" %}
   {% include chesscom-affiliate.html where="blog-post" %}

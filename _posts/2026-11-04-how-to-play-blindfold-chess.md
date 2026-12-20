@@ -1,12 +1,21 @@
 ---
 title: "How to Play Blindfold Chess: Step-by-Step Visualization Guide"
-seo_description: "Train chess visualization with blindfold chess: a six-step method from learning the squares to full blindfold games, a 4-week plan and free drills."
-seo_title: "How to Play Blindfold Chess: Step-by-Step Guide"
+seo_description: "Blindfold players keep the board in their memory and call out moves. How blindfold chess works and how to learn it in six steps, with a 4-week plan and free drills."
+seo_title: "How Do Chess Players Play Blindfolded? A Step-by-Step Guide"
 headline: "How to Play Blindfold Chess, Step by Step"
 description: "Blindfold chess trains chess visualization like nothing else. A six-step method from learning the squares to full blindfold games, with a 4-week plan and free drills."
 category: Training
 level: All levels
 image: /assets/images/og-blindfold.jpg
+faq:
+  - q: "How do chess players play blindfolded?"
+    a: "They keep the position in their memory instead of looking at a board. Each player says or types their move in notation, for example Nf3, and the opponent announces theirs. Strong blindfold players know every square's name and colour by heart, picture the pieces on those squares, and update the picture after every move."
+  - q: "How does blindfold chess work?"
+    a: "The rules are the same as normal chess. The only difference is that you cannot see the pieces, so the moves are announced aloud or typed. Online, you can play with the pieces hidden, as in the free [blindfold chess trainer](/blindfold/)."
+  - q: "Can anyone learn to play blindfold chess?"
+    a: "Yes. It is a skill, not a special talent. Start by learning the squares, then hold short positions in your head, then follow and play moves without a board. The six steps and the 4-week plan in this guide take you from the first drill to a full blindfold game."
+  - q: "Is blindfold chess good for kids?"
+    a: "Yes, when it is short and playful. Quick games such as Square Colours and Knight Routes build board knowledge and concentration. Save memory drills and full blindfold games for later."
 ---
 
 Every time you calculate a line, you play a tiny game of **blindfold chess**. The pieces on the real board stay where they are, and you move them in your head: *I take, he takes back, then my knight jumps to f5…* The clearer that picture is, the further you can see and the fewer pieces you leave hanging.

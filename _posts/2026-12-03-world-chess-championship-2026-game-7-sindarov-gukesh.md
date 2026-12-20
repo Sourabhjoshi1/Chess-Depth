@@ -1,7 +1,7 @@
 ---
 title: "World Championship 2026 Game 7: Gukesh Holds a Tense Draw, Sindarov Leads 4½–2½"
 seo_description: "Sindarov and Gukesh drew Game 7 in 48 moves in the Exchange French: a 19-minute pawn push, a knight fork and a lively rook ending. Sindarov leads 4½–2½."
-seo_title: "WCC 2026 Game 7: Gukesh Holds a Tense Draw, 4½–2½"
+seo_title: "Gukesh vs Sindarov Game 7: Gukesh Holds a Tense Draw, 4½–2½"
 headline: "Game 7: Gukesh Holds a Tense Draw"
 crumb: "World Championship 2026, Game 7"
 description: "Game 7 of the 2026 World Chess Championship: Sindarov and Gukesh drew in 48 moves in the Exchange French. A 19-minute pawn push, a knight fork and a lively rook ending, with the critical moments checked by Stockfish. Sindarov leads 4½–2½."

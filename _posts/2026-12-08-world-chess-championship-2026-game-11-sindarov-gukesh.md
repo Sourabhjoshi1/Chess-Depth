@@ -1,7 +1,7 @@
 ---
 title: "World Championship 2026 Game 11: Gukesh Wins a Must-Win Rook Endgame, 6–5"
 seo_description: "Two points down, Gukesh survived with 42 seconds left at move 39 and beat Sindarov with Black in a 68-move rook endgame. Sindarov leads 6–5."
-seo_title: "WCC 2026 Game 11: Gukesh Wins a Must-Win Rook Endgame"
+seo_title: "Gukesh vs Sindarov Game 11: Gukesh Wins a Must-Win Rook Endgame"
 headline: "Game 11: Gukesh Wins When It Mattered Most"
 crumb: "World Championship 2026, Game 11"
 description: "Game 11 of the 2026 World Chess Championship: two points down, Gukesh survived with 42 seconds on his clock at move 39, then beat Sindarov with Black in a 68-move rook endgame. Sindarov leads 6–5 with three games left. Critical moments checked with Stockfish."

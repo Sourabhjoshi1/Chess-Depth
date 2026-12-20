@@ -1,7 +1,7 @@
 ---
 title: "World Championship 2026 Game 1: Gukesh Holds Sindarov in a Hard-Fought Berlin"
 seo_description: "Sindarov vs Gukesh, Game 1 of the 2026 World Chess Championship: a 38-move Berlin draw, the critical moments, the clock battle and the draw-claim penalty."
-seo_title: "WCC 2026 Game 1: Gukesh Holds Sindarov in the Berlin"
+seo_title: "Gukesh vs Sindarov Game 1: Gukesh Holds Sindarov in the Berlin"
 headline: "Game 1: A Hard-Fought, Well-Deserved Draw in Geneva"
 crumb: "World Championship 2026, Game 1"
 description: "Game 1 of the 2026 World Chess Championship, Sindarov vs Gukesh, ended in a 38-move draw in the Berlin. The full game, the four critical moments checked with Stockfish, the clock battle, the draw-claim penalty and what it means for the match."

@@ -1,7 +1,7 @@
 ---
 title: "World Championship 2026 Game 2: A Quick London System Draw, Score 1–1"
 seo_description: "Gukesh vs Sindarov, Game 2 of the 2026 World Chess Championship: a 20-move London System draw by repetition, the key decisions and the clock battle."
-seo_title: "WCC 2026 Game 2: A Quick London System Draw, 1–1"
+seo_title: "Gukesh vs Sindarov Game 2: A Quick London System Draw, 1–1"
 headline: "Game 2: A Quick, Quiet Draw in the London"
 crumb: "World Championship 2026, Game 2"
 description: "Game 2 of the 2026 World Chess Championship, Gukesh vs Sindarov, ended in a 20-move draw by repetition in the London System. The full game, three key decisions checked with Stockfish, the clock battle and what it means for the match."

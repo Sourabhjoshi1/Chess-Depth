@@ -1,7 +1,7 @@
 ---
 title: "World Championship 2026 Game 12: Sindarov Wins With Black and Leads 7–5"
 seo_description: "Gukesh's king walk backfired and Sindarov won Game 12 with Black in 33 moves with ...c5! and the queen sacrifice ...Qe2+. He needs one more draw."
-seo_title: "WCC 2026 Game 12: Sindarov Wins with Black, Leads 7–5"
+seo_title: "Gukesh vs Sindarov Game 12: Sindarov Wins with Black, 7–5"
 headline: "Game 12: Sindarov One Draw From the Title"
 crumb: "World Championship 2026, Game 12"
 description: "Game 12 of the 2026 World Chess Championship: Gukesh's king walk in a Petrov Defence backfired, and Sindarov won with Black in 33 moves with ...c5! and the queen sacrifice ...Qe2+. Sindarov leads 7–5 and needs one more draw. Critical moments checked with Stockfish."

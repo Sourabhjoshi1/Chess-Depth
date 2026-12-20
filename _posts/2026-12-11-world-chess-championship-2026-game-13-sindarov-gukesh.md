@@ -1,7 +1,7 @@
 ---
 title: "World Championship 2026 Game 13: Sindarov Survives Gukesh's Last Stand and Becomes World Champion"
 seo_description: "Gukesh pressed for 69 moves with Black and missed 56...Bf8!, but Sindarov held the draw to win the 2026 World Championship 7½–5½. Key moments and photos."
-seo_title: "WCC 2026 Game 13: Sindarov Holds and Becomes World Champion"
+seo_title: "Gukesh vs Sindarov Game 13: Sindarov Becomes World Champion"
 headline: "Game 13: Sindarov Is World Champion"
 crumb: "World Championship 2026, Game 13"
 description: "Game 13 of the 2026 World Chess Championship: Gukesh pressed for 69 moves with Black and missed the hidden winning move 56...Bf8!, and Sindarov's precise defence secured the draw. Sindarov wins the match 7½–5½. Critical moments, photos and my final thoughts on the match."

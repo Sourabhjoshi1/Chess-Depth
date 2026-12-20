@@ -17,6 +17,8 @@ faq:
     a: "Yes, once it is a habit. Build it in slower games (15 minutes or more per side) and with puzzles first. Strong players run CCT in a second or two because they have practised it thousands of times."
   - q: "How can I practise CCT?"
     a: "Solve puzzles while saying the list out loud, play longer games, and check your losses for missed checks, captures and threats. Our free [Checks, Captures and Threats Workbook](/shop/cct-workbook/) has 20 graded problems with full answers."
+seo_title: "CCT Chess Method: Checks, Captures and Threats Explained"
+seo_description: "CCT in chess means looking at every check, capture and threat before you move. How to use the CCT method on every move, 3 solved examples and a free workbook."
 ---
 
 **CCT in chess stands for checks, captures and threats.** Before you choose a move, you look at every check, then every capture, then every threat, for you and for your opponent. It is the simplest way to find tactics and to stop blundering pieces.

@@ -61,3 +61,16 @@ html.dark .blog-author-mark { background: rgba(99,102,241,.2); color: #c7d2fe; }
 @keyframes pv-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .pv-live-dot { animation: none; } }
 html.dark .pv-live { background: rgba(16,185,129,.18); color: #6ee7b7; }
+
+/* World Championship 2026 hub */
+.wcc-table-wrap{overflow-x:auto;margin:1rem 0 1.5rem}
+.wcc-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.wcc-table th,.wcc-table td{padding:.55rem .6rem;border-bottom:1px solid #e5e7eb;text-align:left;white-space:nowrap}
+.wcc-table td:nth-child(5){white-space:normal;min-width:12rem}
+.wcc-table th{background:#eef2ff;color:#312e81;font-weight:700}
+.wcc-res,.wcc-sc{font-weight:700}
+.wcc-hub-link{margin:2rem 0 0;padding:.9rem 1.1rem;border-radius:.6rem;background:#eef2ff;border-left:4px solid #6366f1;font-weight:600}
+.wcc-hub-link i{color:#4f46e5;margin-right:.35rem}
+html.dark .wcc-table th{background:#1e1b4b;color:#c7d2fe}
+html.dark .wcc-table th,html.dark .wcc-table td{border-color:#374151}
+html.dark .wcc-hub-link{background:#1e1b4b}

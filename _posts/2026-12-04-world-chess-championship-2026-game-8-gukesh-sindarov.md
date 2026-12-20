@@ -1,7 +1,7 @@
 ---
 title: "World Championship 2026 Game 8: Gukesh Draws with White in the English, Sindarov Leads 5–3"
 seo_description: "Gukesh played the English with White and drew in 41 moves: a long think on move 13, Sindarov's missed chance on move 20 and an opposite-bishops ending."
-seo_title: "WCC 2026 Game 8: Gukesh Draws in the English, 5–3"
+seo_title: "Gukesh vs Sindarov Game 8: Gukesh Draws in the English, 5–3"
 headline: "Game 8: Gukesh Holds with White"
 crumb: "World Championship 2026, Game 8"
 description: "Game 8 of the 2026 World Chess Championship: Gukesh played the English Opening with White and drew in 41 moves. A long think on move 13, a missed chance for Sindarov on move 20 and an opposite-coloured bishops ending. Critical moments checked with Stockfish. Sindarov leads 5–3."

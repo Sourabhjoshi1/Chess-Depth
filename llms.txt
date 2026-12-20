@@ -58,6 +58,7 @@ Class times in local time, fees in US$ and payment in local currency:
 - [Blindfold chess trainer]({{ site.url }}/blindfold/): 10 visualisation drills, a 28-day plan, a daily blindfold puzzle, games against Stockfish without seeing the pieces, and 12 free printable workbooks (three for each level group).
 - [Daily chess puzzle]({{ site.url }}/#daily): a new puzzle from a real game every day, easier on Monday and harder by Sunday.
 - [DepthVision (ChessDepth AI)]({{ site.url }}/ai/): free best move finder
+- [World Chess Championship 2026 hub]({{ site.url }}/world-chess-championship-2026/): Gukesh vs Sindarov, results and running score of all 13 games (Sindarov won 7½–5½), with links to an analysis of each game
 - [DepthVision versions]({{ site.url }}/ai/versions/): release history and roadmap (v0.8 Pawn, v0.9 Knight, v1.0 Bishop) and analysis board (beta). Turns a screenshot, book diagram or photo of a printed board into a board you can edit and analyse: the FEN, the best move, and an interactive board with the top three engine lines. See the ChessDepth AI section below.
 - [Free chess resources]({{ site.url }}/lab/resources/): study roadmap, printable score sheet (A4 and US Letter), Lichess game analyser, board editor, opening guide, endgame checklist and book list.
 

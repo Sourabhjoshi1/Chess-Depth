@@ -1,7 +1,7 @@
 ---
 title: "World Championship 2026 Game 3: Gukesh's Surprise, Sindarov's 8 Seconds, Score 1½–1½"
 seo_description: "Sindarov vs Gukesh, Game 3: a five-hour, 60-move draw with Gukesh's Rio de Janeiro surprise and Sindarov down to 8 seconds on move 39. Key moments."
-seo_title: "WCC 2026 Game 3: Gukesh's Surprise and Sindarov's 8 Seconds"
+seo_title: "Gukesh vs Sindarov Game 3: Gukesh's Surprise, Sindarov's 8 Seconds"
 headline: "Game 3: A Real Fight, and Another Draw"
 crumb: "World Championship 2026, Game 3"
 description: "Game 3 of the 2026 World Chess Championship, Sindarov vs Gukesh, was a five-hour, 60-move draw. Gukesh's Rio de Janeiro surprise, Sindarov's 8 seconds on move 39, three critical moments checked with Stockfish, and what it means for the match."
