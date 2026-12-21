@@ -91,6 +91,7 @@ async function start() {
     if (user.photoURL) { const ph = $("user-photo"); ph.onload = () => { ph.classList.remove("hidden"); $("user-initial").classList.add("hidden"); }; ph.src = user.photoURL; }
     show("state-signed-in");
     const saved = await recordStudent(user);
+    showPlayerName(user, saved);
     if (saved && saved.enrollment) { const no = String(saved.enrollment).replace(/[^\w.-]/g, ""), coach = /-COACH-/.test(no); $("user-badge").innerHTML = coach ? `<i class="fas fa-chalkboard-teacher"></i> ChessDepth coach · ${no}` : `<i class="fas fa-graduation-cap"></i> Academy student · ${no}`; $("user-badge").classList.add("is-academy"); }
     labSummary(user);
     setupLichess(user, saved && saved.lichess ? saved.lichess.username : "");
@@ -98,6 +99,29 @@ async function start() {
     setupBlindfold(saved && saved.blindfold);
     loadMaterials();
   });
+
+  // The player's own name (children often sign in with a parent's Google account): the name they set in the
+  // Chess Lab or here, else the student's name on their linked academy enrollment, else the Google name.
+  async function showPlayerName(user, saved) {
+    let en = "";
+    if (saved && saved.enrollment) { try { const e = await getDoc(doc(db, "enrollments", saved.enrollment)); if (e.exists() && e.data().claimedBy === user.uid) en = String(e.data().name || "").trim(); } catch (x) { /* not readable */ } }
+    const pn = String((saved && saved.playerName) || "").trim(), name = pn || en || user.displayName || "Student";
+    $("user-name").textContent = name.split(" ")[0];
+    $("user-initial").textContent = (name[0] || "S").toUpperCase();
+    acct({ displayName: name, photoURL: user.photoURL, email: user.email });
+    let btn = document.getElementById("st-name-edit");
+    if (!btn) {
+      btn = document.createElement("button"); btn.id = "st-name-edit"; btn.type = "button"; btn.className = "st-name-edit"; btn.innerHTML = '<i class="fas fa-pen" aria-hidden="true"></i> Change name';
+      $("user-name").closest(".st-hello").appendChild(btn);
+      btn.addEventListener("click", async () => {
+        const v = window.prompt("The player's name (shown in the Student Area, the Chess Lab and on leaderboards):", pn || name);
+        if (v === null) return;
+        const n = String(v).replace(/[<>"`{}\[\]\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 30);
+        try { await setDoc(doc(db, "students", user.uid), { playerName: n }, { merge: true }); showPlayerName(user, Object.assign({}, saved, { playerName: n })); }
+        catch (e) { btn.textContent = "Couldn't save, try again"; }
+      });
+    }
+  }
 
   // Chess Lab points and streak for the Overview card (members only; silently skipped otherwise).
   async function labSummary(user) {

@@ -105,3 +105,5 @@ a.st-dl { display: inline-flex; align-items: center; text-decoration: none; }
 .st-extra { display: grid; gap: .8rem; margin-top: .8rem; } .st-extra:empty { display: none; }
 .st-more { margin-top: 1rem; font-size: .9rem; color: #6b7280; } .st-more a { color: #4f46e5; font-weight: 600; } .st-more i { margin-right: .3rem; color: #6366f1; }
 html.dark .st-file-name { color: #e2e8f0; }
+.st-name-edit { margin-left: .5rem; font-size: .75rem; font-weight: 600; color: #4338ca; background: none; border: 0; text-decoration: underline; cursor: pointer; vertical-align: middle; }
+html.dark .st-name-edit { color: #a5b4fc; }

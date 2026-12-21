@@ -92,7 +92,7 @@ async function render() {
     <input type="search" id="admin-q" placeholder="Search name or email" class="admin-search">
     <table class="admin-table"><thead><tr><th>Student</th><th>Enrollment</th><th>Paid access</th><th>Until (optional)</th><th></th></tr></thead><tbody id="stu-body">
     ${rows.map((r) => { const until = r.labUntil && r.labUntil.toDate ? r.labUntil.toDate().toISOString().slice(0, 10) : "";
-      return `<tr data-uid="${esc(r.uid)}" data-q="${esc(((r.name || "") + " " + (r.email || "")).toLowerCase())}"><td><b>${esc(r.name || "(no name)")}</b><br><small>${esc(r.email || "")}</small></td>
+      return `<tr data-uid="${esc(r.uid)}" data-q="${esc(((r.playerName || "") + " " + (r.name || "") + " " + (r.email || "")).toLowerCase())}"><td><b>${esc(r.playerName || r.name || "(no name)")}</b>${r.playerName && r.name && r.playerName !== r.name ? `<br><small>Google account: ${esc(r.name)}</small>` : ""}<br><small>${esc(r.email || "")}</small></td>
       <td>${esc(r.enrollment || "")}</td>
       <td><label class="admin-switch"><input type="checkbox" ${r.lab === true ? "checked" : ""}> <span>${r.lab === true ? "On" : "Off"}</span></label></td>
       <td><input type="date" value="${until}"></td><td><button type="button" class="lab-btn lab-btn-sm">Save</button> <span class="admin-msg"></span></td></tr>`; }).join("")}

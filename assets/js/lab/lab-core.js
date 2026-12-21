@@ -47,6 +47,31 @@ async function checkAdmin(email) {
     if ((CFG.adminHashes || []).includes(hex)) adminFor = e;
   } catch (err) { console.error(err); }
 }
+// The name shown in the Lab: the player's own name, not the Google account's (often a parent's).
+// Order: the name the player set themself > the student's name on their academy enrollment > the Google account name.
+function applyName(r) {
+  if (!user) return;
+  const pn = (r && r.playerName) || "", en = (r && r.enrollName) || "";
+  user.name = pn || en || user.googleName || "";
+  user.nameSource = pn ? "player" : en ? "enrollment" : "google";
+  user.playerName = pn;
+  acct(user.uid ? { displayName: user.name, photoURL: user.photoURL, email: user.email } : null);
+}
+export function cleanPlayerName(raw) { return String(raw || "").replace(/[<>"`{}\[\]\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 30); }
+export async function setPlayerName(raw) {
+  const n = cleanPlayerName(raw);
+  if (n && !/[A-Za-z\u00C0-\u024F\u0900-\u097F\u0A00-\u0A7F]/.test(n)) throw new Error("Please use letters in the name.");
+  if (!user) throw new Error("Please sign in first.");
+  if (mode === "demo") { if (n) LS.set("cd-lab-demo-player", n); else LS.del("cd-lab-demo-player"); applyName({ playerName: n }); emit(); return n; }
+  if (mode !== "firebase") throw new Error("The Chess Lab isn't connected yet.");
+  await fb.setDoc(fb.doc(fb.db, "students", user.uid), { playerName: n }, { merge: true });
+  const r = await checkAccess(user); applyName(r);
+  const first = firstName(user);
+  // Update the name on the leaderboards straight away (only members can write there).
+  for (const col of ["leaderboard", "streakBoard"]) { fb.setDoc(fb.doc(fb.db, col, user.uid), { name: first }, { merge: true }).catch(() => {}); }
+  emit(); track("lab_player_name_set", { source: n ? "player" : "reset" });
+  return n;
+}
 export function firstName(u) { return ((u && u.name) || "Student").trim().split(/\s+/)[0]; }
 
 // ---------- dates ----------
@@ -236,20 +261,21 @@ async function checkAccess(u) {
     const ref = fb.doc(fb.db, "students", u.uid);
     const snap = await fb.getDoc(ref);
     const d = snap.exists() ? snap.data() : {};
-    const base = { name: u.name || "", email: u.email || "", photoURL: u.photoURL || "", lastLogin: fb.serverTimestamp() };
+    const base = { name: u.googleName || "", email: u.email || "", photoURL: u.photoURL || "", lastLogin: fb.serverTimestamp() };
     if (!snap.exists()) base.firstLogin = fb.serverTimestamp();
     fb.setDoc(ref, base, { merge: true }).catch(() => {});
     const until = d.labUntil && d.labUntil.toMillis ? d.labUntil.toMillis() : null;
     const isPaid = d.lab === true && (!until || until > Date.now());
-    let isAcademy = false;
+    let isAcademy = false, enrollName = "";
     if (d.enrollment) {
       try {
         const e = await fb.getDoc(fb.doc(fb.db, "enrollments", d.enrollment));
         isAcademy = e.exists() && e.data().claimedBy === u.uid && e.data().active !== false;
+        if (isAcademy) enrollName = String(e.data().name || "").trim();
       } catch (err) { /* not linked to this account */ }
     }
-    return { paid: isPaid, academy: isAcademy, enrollment: isAcademy ? d.enrollment : null };
-  } catch (e) { console.warn("Access check failed:", e.code || e); return { paid: false, academy: false, enrollment: null }; }
+    return { paid: isPaid, academy: isAcademy, enrollment: isAcademy ? d.enrollment : null, playerName: String(d.playerName || "").trim(), enrollName };
+  } catch (e) { console.warn("Access check failed:", e.code || e); return { paid: false, academy: false, enrollment: null, playerName: "", enrollName: "" }; }
 }
 
 // ChessDepth Academy students unlock the Lab for free, forever, with their enrollment number.
@@ -267,7 +293,7 @@ export async function claimEnrollment(raw) {
   }
   await fb.setDoc(fb.doc(fb.db, "students", user.uid), { enrollment: no }, { merge: true });
   const r = await checkAccess(user);
-  paid = r.paid; academy = r.academy; enrollmentNo = r.enrollment; access = paid || academy || promoActive(); progress = null; emit();
+  paid = r.paid; academy = r.academy; enrollmentNo = r.enrollment; applyName(r); access = paid || academy || promoActive(); progress = null; emit();
   track("lab_enrollment_linked", {});
   return no;
 }
@@ -286,11 +312,12 @@ async function initFirebase() {
   await new Promise((resolve) => {
     let first = true;
     fb.onAuthStateChanged(fb.auth, async (u) => {
-      user = u ? { uid: u.uid, name: u.displayName || "", email: u.email || "", photoURL: u.photoURL || "" } : null;
+      user = u ? { uid: u.uid, name: u.displayName || "", googleName: u.displayName || "", email: u.email || "", photoURL: u.photoURL || "" } : null;
       acct(u);
       await checkAdmin(user && user.email);
       const r = user ? await checkAccess(user) : { paid: false, academy: false, enrollment: null };
       paid = r.paid; academy = r.academy; enrollmentNo = r.enrollment;
+      applyName(r);
       access = !!user && (paid || academy || promoActive());
       progress = null;
       if (first) { first = false; resolve(); } else emit();
@@ -309,6 +336,7 @@ export async function initLab() {
   } else if (LS.get("cd-lab-demo") === "1") {
     mode = "demo";
     try { user = JSON.parse(LS.get("cd-lab-demo-user") || "null"); } catch (e) { user = null; }
+    if (user) { user.googleName = user.googleName || user.name; applyName({ playerName: LS.get("cd-lab-demo-player") || "" }); }
     paid = !!user && LS.get("cd-lab-demo-access") === "1";
     enrollmentNo = user ? LS.get("cd-lab-demo-enrollment") : null; academy = !!enrollmentNo;
     access = !!user && (paid || academy || promoActive());

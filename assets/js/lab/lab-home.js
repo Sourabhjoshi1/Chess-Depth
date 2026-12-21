@@ -1,6 +1,6 @@
 // ChessDepth Chess Lab - public showcase page: show the right call to action for each visitor.
 import { startLabPage, esc } from "./shell.js";
-import { CFG, levelFor, promoActive, promoLabel, dayKey, firstName, planToday, checkPlan } from "./lab-core.js";
+import { CFG, levelFor, promoActive, promoLabel, dayKey, firstName, planToday, checkPlan, setPlayerName } from "./lab-core.js";
 import { BADGES, checkBadges } from "./badges.js";
 
 const THEMES = { fork: "Fork", pin: "Pin", skewer: "Skewer", discoveredAttack: "Discovered attack", deflection: "Deflection", attraction: "Decoy", hangingPiece: "Hanging piece", sacrifice: "Sacrifice", mateIn1: "Mate in 1", mateIn2: "Mate in 2", mateIn3: "Mate in 3", backRankMate: "Back-rank mate", promotion: "Promotion", rookEndgame: "Rook endgame", pawnEndgame: "Pawn endgame", defensiveMove: "Defensive move", quietMove: "Quiet move", intermezzo: "Zwischenzug" };
@@ -34,7 +34,7 @@ async function today(st, prog) {
   const days = prog.streak.count || 0, trainedToday = got > 0;
   const streakLine = trainedToday ? `<i class="fas fa-fire"></i> ${days}-day streak` : days ? `<i class="fas fa-fire"></i> Train today to keep your ${days}-day streak` : `<i class="fas fa-fire"></i> Start a streak today`;
   const earned = BADGES.filter((b) => prog.badges[b.id]), seen = new Set(), next = BADGES.filter((b) => { const fam = b.id.replace(/-[^-]+$/, ""); if (prog.badges[b.id] || seen.has(fam)) return false; seen.add(fam); return true; }).slice(0, 3);
-  box.innerHTML = `<div class="lab-today-head"><div><p class="lab-hero-kicker">Today</p><h2 class="lab-h2">Welcome back, ${esc(firstName(st.user))}</h2></div>
+  box.innerHTML = `<div class="lab-today-head"><div><p class="lab-hero-kicker">Today</p><h2 class="lab-h2">Welcome back, ${esc(firstName(st.user))}</h2>${nameLine(st)}</div>
       <div class="lab-today-goal"><div class="lab-ring" style="--p:${pct}"><span>${got}<small>/${goal}</small></span></div><div><b>${got >= goal ? "Daily goal reached!" : "Daily goal"}</b><p>${got >= goal ? "Great work. Anything more is a bonus." : `${goal - got} more points today`}</p><p class="lab-streak-line${!trainedToday && days ? " is-risk" : ""}">${streakLine}</p></div></div></div>
     <div class="lab-plan${planDone ? " is-done" : ""}">
       <div class="lab-plan-head"><h3><i class="fas fa-clipboard-list"></i> Today's training plan <small>about 15 minutes</small></h3><span class="lab-plan-count">${planDone ? '<i class="fas fa-check-circle"></i> Done! +25 bonus' : `${done} of 4 done · finish all for +25 bonus points`}</span></div>
@@ -48,6 +48,30 @@ async function today(st, prog) {
       ${next.length ? `<div class="lab-badges-next"><small>Next to earn</small>${next.map((b) => `<span class="lab-badge is-locked" title="${esc(b.desc)}"><i class="fas ${b.icon}"></i>${esc(b.desc)}</span>`).join("")}</div>` : ""}
       <a class="lab-tool-link" href="/lab/progress/#badges">See all badges</a></div>`;
   box.classList.remove("hidden");
+  wireName(st);
+}
+
+// The player's name. Many children sign in with a parent's Google account, so the Lab lets them set their own name.
+function nameKey(st) { return "cd-lab-name-ok-" + (st.user && st.user.uid); }
+function nameLine(st) {
+  const u = st.user, ask = u.nameSource === "google" && !localStorage.getItem(nameKey(st));
+  const form = `<form class="lab-name-form" data-name-form hidden><label for="lab-player-name">Player's name</label><div><input id="lab-player-name" maxlength="30" autocomplete="off" placeholder="e.g. Aarav" value="${esc(u.playerName || "")}"><button type="submit">Save</button><button type="button" data-name-cancel class="lab-name-cancel">Cancel</button></div><p class="lab-name-msg" role="status"></p></form>`;
+  if (ask) return `<div class="lab-name-ask" data-name-ask><p><i class="fas fa-user-edit" aria-hidden="true"></i> <b>Who is training?</b> This account shows the name from Google (${esc(u.googleName || "no name")}). If a child is using a parent's account, enter the player's own name. It is used on your progress, badges and the leaderboards.</p><div class="lab-name-ask-btns"><button type="button" data-name-edit>Enter the player's name</button><button type="button" data-name-ok class="lab-name-cancel">${esc(firstName(u))} is right</button></div></div>${form}`;
+  const src = u.nameSource === "enrollment" ? "from your academy enrollment" : u.nameSource === "player" ? "" : "from your Google account";
+  return `<p class="lab-name-line">Training as <b>${esc(u.name || "Student")}</b>${src ? ` <small>(${src})</small>` : ""} · <button type="button" data-name-edit class="lab-link-btn">Change name</button></p>${form}`;
+}
+function wireName(st) {
+  const box = document.getElementById("lab-today"); if (!box) return;
+  const form = box.querySelector("[data-name-form]"); if (!form) return;
+  const input = form.querySelector("input"), msg = form.querySelector(".lab-name-msg"), ask = box.querySelector("[data-name-ask]");
+  box.querySelectorAll("[data-name-edit]").forEach((b) => b.addEventListener("click", () => { form.hidden = false; if (ask) ask.hidden = true; input.focus(); input.select(); }));
+  box.querySelector("[data-name-ok]")?.addEventListener("click", () => { try { localStorage.setItem(nameKey(st), "1"); } catch (e) {} ask.remove(); });
+  form.querySelector("[data-name-cancel]").addEventListener("click", () => { form.hidden = true; if (ask) ask.hidden = false; });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); msg.textContent = "Saving…";
+    try { await setPlayerName(input.value); try { localStorage.setItem(nameKey(st), "1"); } catch (x) {} msg.textContent = "Saved."; }
+    catch (err) { msg.textContent = err.message || "Couldn't save the name. Please try again."; }
+  });
 }
 
 startLabPage({
