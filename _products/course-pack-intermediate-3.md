@@ -5,7 +5,7 @@ image: "/assets/images/shop/intermediate-3-pack.jpg"
 seo_title: "Intermediate 3 Course Pack (1200–1400) | ChessDepth"
 seo_description: "Intermediate 3 chess course pack (1200–1400): 24 theory books and 24 practice files with about 720 positions and full answers. Printable PDFs, $29."
 category: "courses"
-order: 3
+order: 5
 level: "Rated about 1200–1400"
 format: "Zip of 49 PDFs"
 size: "24 sessions · about 720 positions"

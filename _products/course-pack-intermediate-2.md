@@ -5,7 +5,7 @@ image: "/assets/images/shop/intermediate-2-pack.jpg"
 seo_title: "Intermediate 2 Course Pack (1000–1200) | ChessDepth"
 seo_description: "Intermediate 2 chess course pack (1000–1200): 24 theory books and 24 practice files with about 720 positions and full answers. Printable PDFs, $29."
 category: "courses"
-order: 2
+order: 4
 level: "Rated about 1000–1200"
 format: "Zip of 49 PDFs"
 size: "24 sessions · about 720 positions"

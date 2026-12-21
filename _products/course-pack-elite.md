@@ -5,7 +5,7 @@ image: "/assets/images/shop/elite-pack.jpg"
 seo_title: "Elite Course Pack (2000+) | ChessDepth"
 seo_description: "Elite chess course pack for players rated 2000+: 36 sessions on calculation, strategy, preparation and title-level endgames, with three tests. $49."
 category: "courses"
-order: 7
+order: 9
 level: "Rated 2000 and above"
 format: "Zip of 73 PDFs"
 size: "36 sessions · three tests"
