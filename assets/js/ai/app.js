@@ -104,7 +104,8 @@ async function run(manualBox, keepBoards) {
   showResult(res);
   const ms = Math.round(performance.now() - t0);
   track("ai_result", { pieces: res.count, unsure: res.unsure.length, ms, refined: fit.changed, version: VERSION, boards: boards.length, side: res.oriSource });
-  say(res.count ? `Board ready: ${res.count} pieces found${res.unsure.length ? `. Please check the orange squares.` : "."} Step 3 of 3 · Finding the best move…` : "No pieces found. Try drawing a box around the board.", res.count ? "ok" : "bad");
+  const multi = boards.length > 1 ? `Diagram ${boardIdx + 1} of ${boards.length} (pick another under Your picture). ` : "";
+  say(res.count ? `${multi}Board ready: ${res.count} pieces found${res.unsure.length ? `. Please check the orange squares.` : "."} Step 3 of 3 · Finding the best move…` : "No pieces found. Try drawing a box around the board.", res.count ? "ok" : "bad");
 }
 
 // the board area of the image, straightened to 512 x 512 (64 px per square)
@@ -342,7 +343,7 @@ function showBoardPicker() {
   let el = document.getElementById("ai-boards");
   if (!el) { el = document.createElement("div"); el.id = "ai-boards"; el.className = "ai-boards"; ui.src.parentElement.insertAdjacentElement("beforebegin", el); }
   if (boards.length < 2) { el.classList.add("hidden"); el.innerHTML = ""; return; }
-  el.classList.remove("hidden");
+  el.classList.remove("hidden"); if (ui.srcCol && "open" in ui.srcCol) ui.srcCol.open = true;
   el.innerHTML = `<span>${boards.length} diagrams found. Read:</span>` + boards.map((_, k) => `<button type="button" class="ai-board-pick${k === boardIdx ? " is-on" : ""}" data-k="${k}" aria-pressed="${k === boardIdx}">${k + 1}</button>`).join("");
   el.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
     const k = +b.dataset.k; if (k === boardIdx) return;

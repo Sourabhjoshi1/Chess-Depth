@@ -65,7 +65,7 @@ This repository is the whole website: a Jekyll site built and deployed to GitHub
 | **Opening courses** | 26 openings for White and Black, each with a main line and 2 to 3 **branches** (63 in total). Learn or practise one line, or play the **Whole opening** with the lines in random order | `assets/lab/openings.json`, `_tools/opening-branches/` |
 | **Blindfold trainer** | 10 visualisation drills, a 28-day plan, a daily blindfold puzzle, games against Stockfish, four printable workbooks | `pages/blindfold.html` |
 | **Puzzle of the Day** | A new puzzle every day (India time), easier on Monday, harder by Sunday | `assets/js/daily.js`, `assets/lab/daily.json` |
-| **DepthVision** (formerly ChessDepth AI) | Reads a screenshot, book diagram or photo of a printed board and gives a playable board, FEN, the best move and a plain-language explanation of why it works, entirely in the browser | `pages/ai.html`, `assets/js/ai/` |
+| **DepthVision** (formerly ChessDepth AI) | Reads a screenshot, book diagram, book page with several diagrams or photo of a printed board and gives a playable board, FEN, the best move and a plain-language explanation of why it works, entirely in the browser | `pages/ai.html`, `assets/js/ai/` |
 | **DepthVision versions** | Release history and roadmap; each version is named after a chess piece | `pages/ai-versions.html` |
 | **Free resources** | Study roadmap, score sheets, Lichess game analyser, board editor, guides, book list | `pages/lab/resources.html` |
 
@@ -78,8 +78,9 @@ The browser finds the board, cuts it into 64 squares and reads each one with two
 - **v0.1 to v0.5** (Nov 2026): first beta, retrained models, automatic grid alignment, best move, a second network trained on 36 piece styles and a more robust board finder.
 - **v0.6** (22 Nov 2026): retrained piece network, 57 of 60 unseen test images read perfectly.
 - **v0.7** (27 Nov 2026): fine-tune on 896 extra board and piece-style combinations; best move shown automatically with an evaluation bar and arrow; set-up toolbar and Analyse mode (15 Dec).
-- **v0.8 Pawn** (Dec 2026, current): the first named release, when ChessDepth AI became **DepthVision**. Every best move comes with a **"Why this move?"** explanation (captures, forks, pins, discovered attacks, defence, what the main line wins, the plan behind quiet moves), in `assets/js/ai/explain.js`. The same explanations appear in Analyse mode and on the Chess Lab analysis board, which also gained variations, PGN copy, download and import, and saved analyses.
-- **Next: v0.9 Knight**, retrained on real screenshots players send with the **Send the corrected position** button. See [/ai/versions/](https://www.chessdepth.in/ai/versions/).
+- **v0.8 Pawn** (Dec 2026): the first named release, when ChessDepth AI became **DepthVision**. Every best move comes with a **"Why this move?"** explanation (captures, forks, pins, discovered attacks, defence, what the main line wins, the plan behind quiet moves), in `assets/js/ai/explain.js`. The same explanations appear in Analyse mode and on the Chess Lab analysis board, which also gained variations, PGN copy, download and import, and saved analyses.
+- **v0.9 Knight** (22 Dec 2026, current): a third network (`model3`, v0.7 fine-tuned on 480,000 more squares with arrows, circles, move dots, check glows, board textures, coordinates and phone downscaling) joins the final read; a coordinate reader (`orient`, the four corner squares at 64x64) tells which side is at the bottom; `findBoards` finds every diagram on a book page with a numbered picker; piece-count rules live in `assets/js/ai/decide.js`, shared with the test kit. Perfect boards on the 480-board test set: 389 (v0.8: 351).
+- **Next: v1.0 Bishop**, photos of real 3D boards. See [/ai/versions/](https://www.chessdepth.in/ai/versions/).
 
 Test and training kits: `_tools/ai-test/`, `_tools/ai-train/`.
 
@@ -89,7 +90,7 @@ Test and training kits: `_tools/ai-test/`, `_tools/ai-train/`.
   - **Course packs:** the full Academy course for every level as printable PDFs (theory book and practice file for every session, plus the syllabus): Beginner I and II US$19, Intermediate 1 to 3 US$29, Advanced 1 to 3 US$39, Elite US$49.
   - **Also:** worksheet packs, 90-day improvement plans, opening repertoires, puzzle books, the Junior Tournament Chess course, the annotated World Championship 2026, the ChessDepth Club membership and a coach's game review.
   - **Pricing:** prices are in US dollars. Gumroad's purchasing power parity lowers the price automatically for buyers in India and other lower-cost countries; there are no country discount codes.
-- **Blog:** 34 articles on improvement, teaching, events and chess news (`_posts/`). Every post ends with a newsletter sign-up and, where it fits, a Chess.com membership box.
+- **Blog:** 35 articles on improvement, teaching, events and chess news (`_posts/`). Every post ends with a newsletter sign-up and, where it fits, a Chess.com membership box.
 - **Newsletter:** sign-up in the footer, in blog posts and after free PDF downloads; subscribers become Gumroad followers (`_includes/newsletter.html`).
 - **Chess.com affiliate:** a Chess.com membership box on the AI, blindfold, Chess Lab and blog pages, using [go.chess.com/ChessDepth](https://go.chess.com/ChessDepth) (set in `_config.yml`, disclosed in the terms). Source: `_includes/chesscom-affiliate.html`.
 - **For AI assistants:** [`/llms.txt`](https://www.chessdepth.in/llms.txt) and [`/llms-full.txt`](https://www.chessdepth.in/llms-full.txt), built from the site's own pages and FAQs.
@@ -177,10 +178,10 @@ Day-to-day editing (prices, coaches, products, jobs, Lab settings) is in **[EDIT
 
 **Done in Oct–Nov 2026:** Chess Lab and Student Area live with Firebase · Puzzle of the Day · blindfold trainer · ChessDepth AI from v0.1 to v0.7 · opening branches and Whole opening mode · country pages for the USA, UK, Gulf and Singapore · free PDF books · chat assistant.
 
-**Done in Dec 2026:** DepthVision v0.8 Pawn with move explanations · course packs for all nine levels · free demo class booking with time-zone picker · newsletter · World Championship 2026 hub · Chess.com club, Sunday arenas and monthly prize arenas · Chess.com affiliate box · purchasing power parity pricing in the shop.
+**Done in Dec 2026:** DepthVision v0.8 Pawn with move explanations and v0.9 Knight (sharper recognition, coordinates, several diagrams per page) · course packs for all nine levels · free demo class booking with time-zone picker · newsletter · World Championship 2026 hub · Chess.com club, Sunday arenas and monthly prize arenas · Chess.com affiliate box · purchasing power parity pricing in the shop.
 
 **Next:**
-- **DepthVision:** v0.9 Knight (retrained on real screenshots), then photos of physical boards, and turning book pages and worksheets into puzzle sets
+- **DepthVision:** v1.0 Bishop (photos of physical boards), then turning book pages and worksheets into puzzle sets
 - **Chess Lab:** membership pricing from 1 Jan 2027 (US$5 a month, US$50 a year), more courses, puzzle themes
 - **Coach tools:** homework, auto-graded quizzes and progress reports for parents
 - **Apps:** ChessDepth for iOS and Android
