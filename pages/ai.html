@@ -21,7 +21,7 @@ faq:
   - q: "Can DepthVision read a page with several diagrams?"
     a: "Yes. Since v0.9 Knight it finds every diagram on a book page or worksheet and numbers them. It reads the first one, and you tap a number to read another."
   - q: "How does DepthVision know which side is at the bottom?"
-    a: "If the board shows coordinates (a–h and 1–8), v0.9 Knight reads them from the corner squares. Otherwise it looks at the pieces: which way the pawns face and where the kings stand. You can always turn the board with the Flip button."
+    a: "If the board shows coordinates (a–h and 1–8), v0.9 Knight reads them from the corner squares. Otherwise it looks at the pieces: which way the pawns face and where the kings stand. If it picks the wrong side, press **Swap sides**. **Flip board** only turns your view and never changes the position."
   - q: "What do the version names mean?"
     a: "Each DepthVision release is named after a chess piece, rising with its strength: v0.8 Pawn, v0.9 Knight (the current version: stronger recognition of real screenshots, coordinates and several diagrams per page), v1.0 Bishop (photos of real 3D boards), then Rook, Queen and King. See [all versions](/ai/versions/)."
   - q: "Is ChessDepth AI free? Do I need an account?"
@@ -33,7 +33,7 @@ faq:
   - q: "How strong is the best move?"
     a: "It comes from Stockfish, the strongest chess engine, running in your browser. The first answer appears in about a second; press **Think longer** for a deeper search, or open the position on Lichess for full analysis."
   - q: "What if a piece is read wrongly?"
-    a: "Drag the piece to the right square, drag a new piece on from the side, or drag a wrong piece off the board. The best move updates by itself after every change. If the picture shows the board from Black's side, press **Flip board**."
+    a: "Drag the piece to the right square, drag a new piece on from the side, or drag a wrong piece off the board. The best move updates by itself after every change. If the squares were read from the wrong side, press **Swap sides**. To look at the board from the other side, press **Flip board**."
   - q: "Can I play moves and analyse the position?"
     a: "Yes. Press **Analyse & play moves** above the board. Then drag a piece, or tap a piece and then a square, to play any legal move. You see the evaluation and the engine's top three moves after every move, and you can tap a suggested move to play it. Step back and forward with the arrow buttons or the ← → keys."
   - q: "How do I add or remove pieces?"
@@ -131,7 +131,8 @@ faq:
                 <p id="ai-unsure" class="ai-unsure"></p>
                 <p id="ai-issue" class="ai-issue hidden" role="status"></p>
                 <div class="ai-v2-tools">
-                  <button type="button" id="ai-flip" class="ai-ghost-btn" title="Use this if the picture showed the board from Black's side"><i class="fas fa-sync-alt"></i> Flip board</button>
+                  <button type="button" id="ai-flip" class="ai-ghost-btn" title="Turn the board round to see it from the other side"><i class="fas fa-sync-alt"></i> Flip board</button>
+                  <button type="button" id="ai-swap" class="ai-ghost-btn" title="Use this if the squares were read from the wrong side: every piece moves to the opposite square"><i class="fas fa-exchange-alt"></i> Swap sides</button>
                   <button type="button" id="ai-copy" class="ai-ghost-btn"><i class="far fa-copy"></i> Copy FEN</button>
                   <button type="button" id="ai-link" class="ai-ghost-btn"><i class="fas fa-link"></i> Share link</button>
                 </div>
@@ -145,7 +146,7 @@ faq:
                   <button type="button" id="ai-nav-prev" class="ai-ghost-btn" title="Back (←)"><i class="fas fa-chevron-left"></i><span class="sr-only">Back</span></button>
                   <button type="button" id="ai-nav-next" class="ai-ghost-btn" title="Forward (→)"><i class="fas fa-chevron-right"></i><span class="sr-only">Forward</span></button>
                   <button type="button" id="ai-nav-last" class="ai-ghost-btn" title="Last move (End)"><i class="fas fa-step-forward"></i><span class="sr-only">Last move</span></button>
-                  <button type="button" id="ai-aflip" class="ai-ghost-btn" title="Flip the board"><i class="fas fa-sync-alt"></i><span class="sr-only">Flip</span></button>
+                  <button type="button" id="ai-aflip" class="ai-ghost-btn" title="Flip the board"><i class="fas fa-sync-alt"></i> Flip board</button>
                   <button type="button" id="ai-nav-reset" class="ai-ghost-btn" title="Clear the moves and go back to your position"><i class="fas fa-undo"></i> Reset</button>
                   <button type="button" id="ai-edit-here" class="ai-ghost-btn" title="Take this position back to the set-up board to edit it"><i class="fas fa-pen"></i> Edit from here</button>
                 </div>

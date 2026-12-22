@@ -32,7 +32,7 @@ For Knight we retrained the piece network on **480,000 more squares** drawn the 
 
 When you play Black, your screenshots show the board from Black's side. Earlier versions guessed the side from the pieces, which works well in the middlegame but can fail in an endgame with only a few pieces left.
 
-Most apps print coordinates on the board (a–h along the bottom, 1–8 up the side). Knight now has a small second network that reads those labels in the corner squares. When it is sure, it uses them; when there are no coordinates it still looks at the pieces, now also checking which way the pawns face each other on each file. You can always use **Flip board** if needed.
+Most apps print coordinates on the board (a–h along the bottom, 1–8 up the side). Knight now has a small second network that reads those labels in the corner squares. When it is sure, it uses them; when there are no coordinates it still looks at the pieces, now also checking which way the pawns face each other on each file. If it still picks the wrong side, press **Swap sides**. **Flip board** turns your view without changing the position.
 
 ## Every diagram on a book page
 
@@ -59,6 +59,7 @@ We only release a new version when it beats the last one and every real test pho
 | Realistic screenshots (arrows, highlights, coordinates) | 57 / 80 | **70 / 80** |
 | The same, with piece styles never seen in training | 39 / 60 | **44 / 60** |
 | Book diagrams | 49 / 60 | **54 / 60** |
+| Book diagrams, unseen piece styles | 46 / 60 | 46 / 60 |
 | Flat screen boards | 56 / 60 | **60 / 60** |
 | Screen boards, unseen piece styles | 46 / 60 | **51 / 60** |
 | Mixed board and piece styles | 58 / 100 | **64 / 100** |

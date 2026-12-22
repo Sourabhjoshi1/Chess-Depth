@@ -10,7 +10,7 @@ const $ = (id) => document.getElementById(id);
 const ui = {
   drop: $("ai-drop"), file: $("ai-file"), work: $("ai-work"), src: $("ai-src"), status: $("ai-status"),
   board: $("ai-board"), fen: $("ai-fen"), copy: $("ai-copy"), lichess: $("ai-lichess"), editor: $("ai-editor"),
-  flip: $("ai-flip"), turnW: $("ai-turn-w"), turnB: $("ai-turn-b"), adjust: $("ai-adjust"), unsure: $("ai-unsure"),
+  flip: $("ai-flip"), swap: $("ai-swap"), turnW: $("ai-turn-w"), turnB: $("ai-turn-b"), adjust: $("ai-adjust"), unsure: $("ai-unsure"),
   again: $("ai-again"), good: $("ai-good"), bad: $("ai-bad"), fb: $("ai-feedback"),
   issue: $("ai-issue"), best: $("ai-best"), bestOut: $("ai-best-out"), link: $("ai-link"), cam: $("ai-cam"),
   send: $("ai-send"), sendBtn: $("ai-send-btn"), sendMsg: $("ai-send-msg"), srcCol: $("ai-src-col"),
@@ -184,7 +184,9 @@ function showResult(res) {
   updateFen();
   highlightUnsure(res.unsure.map((i) => SQ(i, res.whiteBottom)));
 }
+let lastUnsure = [];
 function highlightUnsure(squares) {
+  lastUnsure = squares;
   const sr = ui.board.shadowRoot; if (!sr) return;
   sr.querySelectorAll("[data-square]").forEach((el) => { el.style.boxShadow = squares.includes(el.dataset.square) ? "inset 0 0 0 3px rgba(234,88,12,.9)" : ""; });
 }
@@ -225,9 +227,9 @@ function markSquares(list, colour) {
   const sr = ui.board.shadowRoot; if (!sr) return;
   sr.querySelectorAll("[data-square]").forEach((el) => { if (list.includes(el.dataset.square)) el.style.boxShadow = `inset 0 0 0 4px ${colour}`; });
 }
-function clearMarks() { const sr = ui.board.shadowRoot; if (sr) sr.querySelectorAll("[data-square]").forEach((el) => { el.style.boxShadow = ""; }); }
+function clearMarks() { lastUnsure = []; const sr = ui.board.shadowRoot; if (sr) sr.querySelectorAll("[data-square]").forEach((el) => { el.style.boxShadow = ""; }); }
 // ---------- best move (Stockfish in the browser), shown automatically ----------
-let bestId = 0, bestTimer = null;
+let bestId = 0, bestTimer = null, lastArrow = null;
 function bmState(kind, note) {
   ui.bm.className = "ai-bm is-" + kind;
   if (kind !== "done") { ui.bmMove.textContent = kind === "think" ? "" : "–"; ui.bmEval.textContent = ""; ui.bmLine.textContent = ""; if (ui.bmWhy) ui.bmWhy.innerHTML = ""; ui.bmFill.style.width = "50%"; hideArrow(); }
@@ -274,13 +276,14 @@ function sqXY(sq) {
   return [((white ? f : 7 - f) + 0.5) * 100, ((white ? 7 - r : r) + 0.5) * 100];
 }
 function showArrow(from, to) {
+  lastArrow = [from, to];
   const [x1, y1] = sqXY(from), [x2, y2] = sqXY(to), dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
   const svg = ui.arrow.ownerSVGElement, bd = ui.board.shadowRoot && ui.board.shadowRoot.querySelector('[part~="board"]');
   if (bd) { const wr = svg.parentElement.getBoundingClientRect(), br = bd.getBoundingClientRect();
     Object.assign(svg.style, { left: (br.left - wr.left) + "px", top: (br.top - wr.top) + "px", width: br.width + "px", height: br.height + "px" }); }
   const a = ui.arrow; a.setAttribute("x1", x1 + dx / L * 18); a.setAttribute("y1", y1 + dy / L * 18); a.setAttribute("x2", x2 - dx / L * 34); a.setAttribute("y2", y2 - dy / L * 34); a.setAttribute("opacity", ".8");
 }
-function hideArrow() { if (ui.arrow) ui.arrow.setAttribute("opacity", "0"); }
+function hideArrow() { lastArrow = null; if (ui.arrow) ui.arrow.setAttribute("opacity", "0"); }
 ui.link.addEventListener("click", async () => {
   const url = location.origin + "/ai/?fen=" + encodeURIComponent(ui.fen.value);
   try { await navigator.clipboard.writeText(url); ui.link.innerHTML = '<i class="fas fa-check"></i> Link copied'; } catch (e) { ui.fen.value = url; ui.fen.select(); ui.link.innerHTML = "Link is in the box: copy it"; return; }
@@ -303,7 +306,7 @@ ui.sendBtn.addEventListener("click", async () => {
   if (!lastCrops) return;
   ui.sendBtn.disabled = true; ui.sendMsg.textContent = "Sending…";
   try {
-    const pos = ui.board.position || {}, wb = ui.board.orientation === "white"; let fixed = "";
+    const pos = ui.board.position || {}, wb = whiteBottom; let fixed = "";
     for (let i = 0; i < 64; i++) { const p = pos[SQ(i, wb)]; fixed += p ? (p[0] === "w" ? p[1] : p[1].toLowerCase()) : "."; }
     let bin = ""; for (let i = 0; i < lastCrops.length; i += 8192) bin += String.fromCharCode.apply(null, lastCrops.subarray(i, i + 8192));
     const V = "10.12.2";
@@ -319,11 +322,23 @@ let quiet = false; // setPosition from the model also fires "change"; only user 
 ui.board.addEventListener("change", () => { if (quiet) return; edited = true; hideArrow(); setTimeout(() => { updateFen(); highlightUnsure([]); ui.unsure.textContent = ""; }, 0); });
 ui.turnW.addEventListener("click", () => { turn = "w"; updateFen(); });
 ui.turnB.addEventListener("click", () => { turn = "b"; updateFen(); });
-ui.flip.addEventListener("click", () => { // the picture was the other way round: mirror the whole position
+// Flip board: only turns the view. The position, the FEN and the best move stay the same.
+ui.flip.addEventListener("click", () => {
+  const mv = lastArrow, un = lastUnsure.slice();
+  clearMarks(); ui.board.orientation = ui.board.orientation === "white" ? "black" : "white";
+  setTimeout(() => {   // the squares are redrawn first, then the marks go back on
+    if (mv) { markSquares(mv, "rgba(22,163,74,.85)"); showArrow(mv[0], mv[1]); } else highlightUnsure(un);
+  }, 60);
+  track("ai_flip", {});
+});
+// Swap sides: the picture was read from the wrong side, so every piece moves to the opposite square (a1 <-> h8).
+ui.swap.addEventListener("click", () => {
   const pos = ui.board.position || {}, np = {};
   for (const [sq, p] of Object.entries(pos)) np["abcdefgh"[7 - "abcdefgh".indexOf(sq[0])] + (9 - Number(sq[1]))] = p;
-  ui.board.orientation = ui.board.orientation === "white" ? "black" : "white";
-  ui.board.setPosition(np, false); edited = true; updateFen(); highlightUnsure([]); ui.unsure.textContent = "";
+  whiteBottom = !whiteBottom;
+  quiet = true; ui.board.orientation = ui.board.orientation === "white" ? "black" : "white";
+  ui.board.setPosition(np, false); setTimeout(() => { quiet = false; }, 0);
+  edited = true; updateFen(); highlightUnsure([]); ui.unsure.textContent = ""; track("ai_swap_sides", {});
 });
 ui.copy.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(ui.fen.value); ui.copy.innerHTML = '<i class="fas fa-check"></i> Copied'; }
