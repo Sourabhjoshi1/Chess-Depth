@@ -3,6 +3,7 @@ import { startLabPage, toast, esc } from "./shell.js";
 import { award, saveProgress, track } from "./lab-core.js";
 import { makeBoard, uciToSan, PIECE_NAMES } from "./board.js";
 import { puzzlesNear } from "./puzzles.js";
+import * as T from "./trainer.js";
 
 const BANDS = [["beginner", 0, 800], ["intermediate", 800, 1400], ["advanced", 1400, 2000], ["expert", 2000, 9999]];
 const THEME_LABELS = { fork: "Fork", pin: "Pin", skewer: "Skewer", discoveredAttack: "Discovered attack", doubleCheck: "Double check", deflection: "Deflection", attraction: "Decoy", hangingPiece: "Hanging piece", trappedPiece: "Trapped piece", backRankMate: "Back-rank mate", smotheredMate: "Smothered mate", mateIn1: "Mate in 1", mateIn2: "Mate in 2", mateIn3: "Mate in 3", sacrifice: "Sacrifice", intermezzo: "Zwischenzug", xRayAttack: "X-ray", clearance: "Clearance", interference: "Interference", quietMove: "Quiet move", defensiveMove: "Defensive move", promotion: "Promotion", advancedPawn: "Advanced pawn", endgame: "Endgame", rookEndgame: "Rook endgame", pawnEndgame: "Pawn endgame", opening: "Opening", middlegame: "Middlegame", kingsideAttack: "Kingside attack", capturingDefender: "Capture the defender", exposedKing: "Exposed king" };
@@ -28,16 +29,27 @@ async function run(st, prog) {
   };
   ui.theme.innerHTML = `<option value="">All themes</option>` + FILTER_THEMES.map((t) => `<option value="${t}">${themeLabel(t)}</option>`).join("");
   P.missed = Array.isArray(P.missed) ? P.missed : [];
+  T.memory(P);   // the trainer learns from every puzzle, whichever set is chosen
   const params = new URLSearchParams(location.search);
+  if (params.get("set") === "trainer") ui.set.value = "trainer";
   if (params.get("set") === "missed" && P.missed.length) ui.set.value = "missed";
   if (params.get("set") === "originals") ui.set.value = "originals";
   if (params.get("theme") && FILTER_THEMES.includes(params.get("theme"))) ui.theme.value = params.get("theme");
+  function renderTrainer() {
+    const box = document.getElementById("tt-trainer"), on = ui.set.value === "trainer";
+    box.classList.toggle("hidden", !on); if (!on) return;
+    const s = T.summary(P);
+    box.innerHTML = `<h2 class="tt-tr-h"><i class="fas fa-crosshairs" aria-hidden="true"></i> Your areas <small>${s.known} of ${s.total} measured</small></h2>
+      <p class="tt-tr-p">Picks puzzles for your weaker areas, at a level you should solve about 7 times in 10. Missed puzzles come back after 1, 3, 7 and 21 days${s.due ? ` (${s.due} due now)` : ""}.</p>
+      <ul class="tt-tr-list">${s.rows.map((r) => `<li class="${r.known ? "" : "is-new"}"><span>${esc(r.name)}</span>${r.known ? `<b>${r.rating}</b><small>${r.s}/${r.a} clean</small>` : `<small>${r.a ? `${r.a} of 5 puzzles` : "not measured yet"}</small>`}</li>`).join("")}</ul>`;
+  }
   function renderSetOptions() {
     let o = ui.set.querySelector('option[value="missed"]');
     if (!o) { o = document.createElement("option"); o.value = "missed"; ui.set.appendChild(o); }
     o.textContent = `Retry my missed puzzles (${P.missed.length})`; o.disabled = !P.missed.length;
     if (!P.missed.length && ui.set.value === "missed") ui.set.value = "lichess";
-    document.getElementById("tt-filters-lichess").classList.toggle("hidden", ui.set.value === "missed");
+    document.getElementById("tt-filters-lichess").classList.toggle("hidden", ui.set.value === "missed" || ui.set.value === "trainer");
+    renderTrainer();
   }
   renderSetOptions();
 
@@ -52,7 +64,26 @@ async function run(st, prog) {
     ui.status.parentElement.className = "tt-status " + (kind || "");
   }
 
+  // Train my weaknesses: trainer.js chooses the area and level, this finds a fresh puzzle for it.
+  async function pickTrainer() {
+    const c = T.choose(P);
+    if (c.kind === "review") { const m = c.puzzle; return { ...m, moves: m.moves.slice(), themes: m.themes.slice(), retry: true, kind: "review", group: "" }; }
+    const seen = new Set(P.seen);
+    for (const g of c.order) {
+      const target = T.targetRating(P, g); let cand = [];
+      for (const n of [2, 4]) {
+        cand = (await puzzlesNear(target, n)).filter((p) => !seen.has(p.id) && Math.abs(p.rating - target) <= 200 && T.groupsOf(p.themes).includes(g));
+        if (cand.length >= 12) break;
+      }
+      if (cand.length < 3) continue;
+      cand.sort((a, b) => Math.abs(a.rating - target) - Math.abs(b.rating - target));
+      return { ...cand[Math.floor(Math.random() * Math.min(12, cand.length))], kind: c.kind, group: g };
+    }
+    return null;   // nothing fresh at this level: the caller falls back to the ordinary picker
+  }
+
   async function pickPuzzle() {
+    if (ui.set.value === "trainer") { const p = await pickTrainer(); if (p) return p; }
     if (ui.set.value === "missed" && P.missed.length) {
       const m = P.missed[Math.floor(Math.random() * Math.min(P.missed.length, 10))];
       return { ...m, moves: m.moves.slice(), themes: m.themes.slice(), retry: true };
@@ -95,7 +126,7 @@ async function run(st, prog) {
     const solverColor = cur.opponentFirst ? (board.game.turn() === "w" ? "b" : "w") : board.game.turn();
     board.orient(solverColor);
     const side = solverColor === "w" ? "White" : "Black";
-    setStatus(`${side} to move`, (cur.retry ? "Retry: " : "") + (cur.title || "Find the best move."), "");
+    setStatus(`${side} to move`, (cur.kind === "review" ? "Review: " : cur.retry ? "Retry: " : "") + (cur.title || "Find the best move."), "");
     if (cur.opponentFirst) {
       await wait(500); board.play(cur.moves[0]); step = 1;
     }
@@ -129,11 +160,14 @@ async function run(st, prog) {
     done = true; ui.hint.disabled = true; ui.show.disabled = true; ui.next.classList.remove("hidden");
     board.draw.clear();
     const clean = solved && mistakes === 0 && !hinted;
+    const isReview = cur.kind === "review", why = cur.kind ? T.reason(P, cur.kind, cur.group) : "";   // the reason names the theme, so it is only shown after the puzzle
     const score = clean ? 1 : 0;
     const exp = 1 / (1 + Math.pow(10, (cur.rating - P.rating) / 400));
     const k = P.attempted < 20 ? 40 : 24;
     const before = P.rating;
-    P.rating = Math.max(400, Math.min(3000, P.rating + k * (score - exp)));
+    if (!cur.retry) T.learn(P, cur, clean, before);
+    if (cur.kind) T.note(P, cur.kind, cur.group, cur, clean);
+    if (!isReview) P.rating = Math.max(400, Math.min(3000, P.rating + k * (score - exp)));   // a puzzle you have seen before says nothing new about your strength
     P.attempted++; if (solved) P.solved++;
     P.cleanRun = clean ? (P.cleanRun || 0) + 1 : 0; P.bestRun = Math.max(P.bestRun || 0, P.cleanRun);
     for (const t of cur.themes) { const r = (P.byTheme[t] = P.byTheme[t] || { s: 0, a: 0 }); r.a++; if (clean) r.s++; }
@@ -147,13 +181,14 @@ async function run(st, prog) {
     if (clean && P.cleanRun > 0 && P.cleanRun % 5 === 0) pts += 10;
     // Missed puzzles go on a retry list; solving one cleanly takes it off.
     const mi = P.missed.findIndex((m) => m.id === cur.id);
-    if (clean && mi >= 0) P.missed.splice(mi, 1);
-    if (!clean && mi < 0) { P.missed.unshift({ id: cur.id, fen: cur.fen, moves: cur.moves, rating: cur.rating, themes: cur.themes, title: cur.title || "", opponentFirst: !!cur.opponentFirst }); P.missed = P.missed.slice(0, 60); }
+    const rev = isReview ? T.review(P, cur.id, clean) : "";
+    if (!isReview && clean && mi >= 0) P.missed.splice(mi, 1);
+    if (!clean && mi < 0) { P.missed.unshift({ id: cur.id, fen: cur.fen, moves: cur.moves, rating: cur.rating, themes: cur.themes, title: cur.title || "", opponentFirst: !!cur.opponentFirst, ...T.schedule() }); P.missed = P.missed.slice(0, 60); }
     renderSetOptions();
     const res = pts ? award(pts, `Puzzle ${clean ? "solved" : "completed"} (${cur.rating})`) : (saveProgress(), { added: 0 });
     const diff = Math.round(P.rating - before);
     setStatus(clean ? "Solved!" : solved ? "Completed" : "Solution shown", clean ? `+${res.added} points` + (P.cleanRun % 5 === 0 ? " (5 in a row bonus!)" : "") : solved ? `+${res.added} points. Solve it without mistakes for full points.` : "No points this time. You'll get the next one!", clean ? "ok" : solved ? "" : "bad");
-    ui.info.innerHTML = `<p><b>Puzzle rating:</b> ${cur.rating}</p><p><b>Themes:</b> ${cur.themes.map(themeLabel).map(esc).join(", ")}</p><p><b>Your rating:</b> ${Math.round(P.rating)} <span class="${diff >= 0 ? "tt-up" : "tt-down"}">(${diff >= 0 ? "+" : ""}${diff})</span></p>${!clean ? `<p class="tt-retry"><i class="fas fa-redo"></i> Added to your missed puzzles. Choose "Retry my missed puzzles" to try it again later.</p>` : cur.retry ? `<p class="tt-retry ok"><i class="fas fa-check"></i> Taken off your missed list.</p>` : ""}
+    ui.info.innerHTML = `${why ? `<p class="tt-why"><b>Why this puzzle:</b> ${esc(why)}</p>` : ""}${isReview ? `<p>${rev === "learned" ? "Learned! It leaves your review list." : rev === "later" ? "Good. It comes back after a longer gap." : "It comes back tomorrow."} Reviews don't change your rating.</p>` : ""}<p><b>Puzzle rating:</b> ${cur.rating}</p><p><b>Themes:</b> ${cur.themes.map(themeLabel).map(esc).join(", ")}</p><p><b>Your rating:</b> ${Math.round(P.rating)} <span class="${diff >= 0 ? "tt-up" : "tt-down"}">(${diff >= 0 ? "+" : ""}${diff})</span></p>${isReview ? "" : !clean ? `<p class="tt-retry"><i class="fas fa-redo"></i> ${cur.kind ? "Added to your review list. It comes back tomorrow." : 'Added to your missed puzzles. Choose "Retry my missed puzzles" to try it again later.'}</p>` : cur.retry ? `<p class="tt-retry ok"><i class="fas fa-check"></i> Taken off your missed list.</p>` : ""}
       <p class="tt-links"><a href="/lab/play/?fen=${encodeURIComponent(board.game.fen())}"><i class="fas fa-chess"></i> Play on from here</a> · <a href="https://lichess.org/analysis/standard/${encodeURIComponent(startFen).replace(/%20/g, "_")}" target="_blank" rel="noopener"><i class="fas fa-search"></i> Analyse on Lichess</a>${cur.opponentFirst ? ` · <a href="https://lichess.org/training/${esc(cur.id)}" target="_blank" rel="noopener">Puzzle on Lichess</a>` : ""}</p>
       ${cur.opponentFirst ? `<p class="tt-credit">Puzzle from the Lichess database (CC0)</p>` : `<p class="tt-credit">ChessDepth Original</p>`}`;
     updateStats();

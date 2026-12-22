@@ -31,9 +31,10 @@ head_scripts:
           <div><dt>Solved</dt><dd id="tt-solved">–</dd></div>
           <div><dt>Clean run</dt><dd id="tt-run">–</dd></div>
         </dl>
+        <div id="tt-trainer" class="tt-trainer hidden"></div>
         <div class="tt-filters">
           <label>Puzzle set
-            <select id="tt-set"><option value="lichess">All puzzles (adapts to you)</option><option value="originals">ChessDepth Originals (290)</option></select>
+            <select id="tt-set"><option value="lichess">All puzzles (match my rating)</option><option value="trainer">Train my weaknesses (picks for you)</option><option value="originals">ChessDepth Originals (290)</option></select>
           </label>
           <div id="tt-filters-lichess">
             <label>Theme <select id="tt-theme"></select></label>
@@ -42,7 +43,7 @@ head_scripts:
             </label>
           </div>
         </div>
-        <p class="tt-points-note">Points: solve without mistakes for full points (more for harder puzzles), half after the first hint, and a bonus for every 5 in a row. Puzzles you miss go on your retry list. Keys: <kbd>H</kbd> hint, <kbd>N</kbd> next.</p>
+        <p class="tt-points-note">Points: solve without mistakes for full points (more for harder puzzles), half after the first hint, and a bonus for every 5 in a row. Puzzles you miss go on your retry list. <b>Train my weaknesses</b> learns which areas you find hard and picks for you. Keys: <kbd>H</kbd> hint, <kbd>N</kbd> next.</p>
       </aside>
     </div>
   </div>

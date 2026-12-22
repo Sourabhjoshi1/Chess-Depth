@@ -4,6 +4,7 @@
 //                a claimed ChessDepth Academy enrollment number (free forever), or the launch offer.
 //   "demo"     - everything stored in this browser; open with ?demo=1 (for testing before launch).
 //   "closed"   - Firebase not set up yet and no demo requested: the Lab shows "opening soon".
+import { pack, unpack } from "./pack.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { checkBadges } from "./badges.js";
 
@@ -109,7 +110,7 @@ export async function loadProgress() {
   if (progress) return progress;
   if (mode === "firebase" && user) {
     const snap = await fb.getDoc(fb.doc(fb.db, "labProgress", user.uid));
-    progress = normalise(snap.exists() ? snap.data() : null);
+    progress = normalise(snap.exists() ? unpack(snap.data()) : null);
   } else {
     let p = null; try { p = JSON.parse(LS.get("cd-lab-progress-demo") || "null"); } catch (e) { p = null; }
     progress = normalise(p);
@@ -122,9 +123,9 @@ export function saveProgress() {
   saveTimer = setTimeout(async () => {
     if (mode === "firebase" && user) {
       try {
-        await fb.setDoc(fb.doc(fb.db, "labProgress", user.uid), progress);
+        await fb.setDoc(fb.doc(fb.db, "labProgress", user.uid), pack(progress));
         await fb.setDoc(fb.doc(fb.db, "leaderboard", user.uid), { name: firstName(user), week: progress.week.key, weeklyPoints: progress.week.points, points: progress.points, level: levelFor(progress.points).name, updated: fb.serverTimestamp() });
-      } catch (e) { console.warn("Could not save Lab progress:", e.code || e); }
+      } catch (e) { console.error("Could not save Lab progress:", e); track("lab_save_error", { code: String(e.code || "invalid").slice(0, 40) }); }
     } else {
       LS.set("cd-lab-progress-demo", JSON.stringify(progress));
     }

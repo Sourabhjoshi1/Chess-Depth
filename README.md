@@ -130,6 +130,11 @@ scripts/             make-daily.py (Puzzle of the Day calendar)
 llms.txt, llms-full.txt   Summaries for AI assistants (Liquid templates)
 ```
 
+### Chess Lab trainer, in short
+
+- **Train my weaknesses** (`assets/js/lab/trainer.js`, Tactics page): estimates the student's strength in ten theme groups, relative to their puzzle rating, and picks the next area by Thompson sampling (a bandit). It aims for about 72% clean solves and brings missed puzzles back after 1, 3, 7 and 21 days. It runs in the browser; the estimates are stored in the student's own private progress.
+- **Saving progress:** Firestore refuses lists inside lists, so `lab-core.js` saves progress through `pack.js` and reads it back with `unpack()`. Never save progress without it. Failed saves send a `lab_save_error` event to Analytics.
+
 ---
 
 ## Community

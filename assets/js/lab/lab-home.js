@@ -18,7 +18,7 @@ async function today(st, prog) {
     if (due.length) steps.push([`/lab/openings/#${due[0].id}`, "fa-bell", `${due.length} opening${due.length > 1 ? "s" : ""} due for review`, `Start with ${due[0].name}.`]);
   } catch (e) { /* openings list unavailable */ }
   const weak = Object.entries(P.byTheme || {}).filter(([t, r]) => r.a >= 4 && THEMES[t]).map(([t, r]) => [t, r.s / r.a]).sort((a, b) => a[1] - b[1])[0];
-  if (weak && weak[1] < .6) steps.push([`/lab/tactics/?theme=${weak[0]}`, "fa-crosshairs", `Train your weakest theme: ${THEMES[weak[0]]}`, `${Math.round(weak[1] * 100)}% solved cleanly so far.`]);
+  steps.push(["/lab/tactics/?set=trainer", "fa-crosshairs", "Train my weaknesses", weak && weak[1] < .6 ? `Your weakest theme so far: ${THEMES[weak[0]]}, ${Math.round(weak[1] * 100)}% solved cleanly.` : "New: puzzles chosen for your weaker areas."]);
   const egDone = Object.values(prog.endgames || {}).reduce((n, r) => n + Object.values(r.stars || {}).filter(Boolean).length, 0);
   const ln = prog.lessons || {};
   if (!Object.keys(ln).length) steps.push(["/lab/learn/?c=cct", "fa-brain", "New lesson course: Checks, captures and threats", "Seven short lessons, about 12 minutes."]);
