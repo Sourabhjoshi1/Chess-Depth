@@ -1,7 +1,7 @@
 ---
 title: "DepthVision Versions: Release History and Roadmap | ChessDepth"
 seo_title: "DepthVision Versions and Roadmap | ChessDepth AI"
-seo_description: "Every DepthVision release, from the first beta to v0.8 Pawn, what changed in each, and what is coming next: Knight, Bishop and beyond."
+seo_description: "Every DepthVision release, from the first beta to v0.9 Knight, what changed in each, and what is coming next: Bishop and beyond."
 description: "DepthVision is ChessDepth's chess vision AI. Each new version is named after a chess piece, rising with its strength. Here is every release and what comes next."
 permalink: /ai/versions/
 page_css: ai
@@ -9,7 +9,7 @@ crumb: DepthVision versions
 ---
 <section class="ai-hero cd-hero-bg ai-v2-hero">
   <div class="ai-hero-in max-w-6xl mx-auto px-4 text-center">
-    <p class="ai-status"><span class="ai-dot" aria-hidden="true"></span>Current version: v0.8 Pawn</p>
+    <p class="ai-status"><span class="ai-dot" aria-hidden="true"></span>Current version: v0.9 Knight</p>
     <h1 class="ai-title"><span class="ai-brand"><i class="fas fa-eye" aria-hidden="true"></i>DepthVision versions</span><span class="ai-tag">Each release is named after a chess piece, rising with its strength</span></h1>
     <p class="ai-lead ai-lead-c"><a href="/ai/" class="underline">DepthVision</a> is ChessDepth's chess vision AI: it reads a position from a picture and finds and explains the best move. It runs entirely in your browser.</p>
   </div>
@@ -19,8 +19,20 @@ crumb: DepthVision versions
   <h2 class="dv-h">Releases</h2>
   <ol class="dv-list">
     <li class="dv-item is-now">
+      <div class="dv-badge"><span class="dv-piece">♘</span><span>v0.9</span></div>
+      <div><h3>Knight <small>22 December 2026 · current</small></h3>
+        <p>Stronger recognition of real screenshots, and two new skills.</p>
+        <ul>
+          <li><b>A sharper piece network</b>, retrained on 480,000 more squares drawn the way apps and websites really look: arrows, circles, move dots, check glows, last-move highlights, wooden and marble boards, coordinates and phone screenshots.</li>
+          <li><b>Reads the board's coordinates</b> (a–h and 1–8) from the corner squares to tell which side is at the bottom, so boards seen from Black's side come out the right way round.</li>
+          <li><b>Several diagrams on one page:</b> on a book page or worksheet it finds every diagram, numbers them, and you tap a number to read another.</li>
+          <li><b>Smarter chess rules:</b> a side can't have more extra pieces than missing pawns, so impossible readings are corrected.</li>
+        </ul>
+        <p class="dv-stats">On our 480 test boards Knight reads 389 perfectly, up from 351 for Pawn. On realistic screenshots with arrows and highlights: 70 of 80 (Pawn: 57). On book diagrams: 54 of 60 (Pawn: 49). On flat screen boards: 60 of 60 (Pawn: 56). Every real test photo still reads perfectly.</p></div>
+    </li>
+    <li class="dv-item">
       <div class="dv-badge"><span class="dv-piece">♙</span><span>v0.8</span></div>
-      <div><h3>Pawn <small>December 2026 · current</small></h3>
+      <div><h3>Pawn <small>December 2026</small></h3>
         <p>The first named release. ChessDepth AI becomes <b>DepthVision</b>.</p>
         <ul>
           <li><b>Why this move?</b> Every best move now comes with a plain-language explanation: what it captures or attacks, forks, pins and discovered attacks, what it defends against, what the main line wins, and the plan behind quiet moves.</li>
@@ -39,7 +51,6 @@ crumb: DepthVision versions
 
   <h2 class="dv-h">Coming next</h2>
   <ol class="dv-list dv-next">
-    <li class="dv-item"><div class="dv-badge"><span class="dv-piece">♘</span><span>v0.9</span></div><div><h3>Knight</h3><p>Better recognition: a network retrained on real screenshots that players send us with the <b>Send the corrected position</b> button, plus more apps, websites and book styles. Every corrected board you send makes Knight stronger.</p></div></li>
     <li class="dv-item"><div class="dv-badge"><span class="dv-piece">♗</span><span>v1.0</span></div><div><h3>Bishop</h3><p>Photos of real 3D boards: take a picture of the board in front of you, from the side or above, and get the position and the best move.</p></div></li>
     <li class="dv-item"><div class="dv-badge"><span class="dv-piece">♖</span><span>later</span></div><div><h3>Rook, Queen and King</h3><p>Planned: whole games from a series of photos or a score sheet, deeper coaching explanations and a full training companion. Names are reserved for the releases that earn them.</p></div></li>
   </ol>

@@ -118,3 +118,43 @@ function checker(g, w, h, x0, y0, s) {
   for (const d of diffs) if (sgn * d > 0.25 * contrast) agree++;
   return (agree * 64) / diffs.length + Math.min(4, contrast / 20);
 }
+
+// v0.9 Knight: every board on the page (a book page or worksheet can hold several diagrams).
+// Find the best board, blank it out, look again; stop when what is left no longer looks like a board.
+// Returns boards in reading order (top to bottom, then left to right), each {x, y, size, confidence}.
+export function findBoards(g, w, h, max = 6) {
+  const work = Float32Array.from(g), out = [];
+  const blank = (b) => {   // fill a board (and a small margin) with the grey around it so it can't be found again
+    const m = Math.round(b.size * 0.04), x0 = Math.max(0, Math.round(b.x) - m), y0 = Math.max(0, Math.round(b.y) - m);
+    const x1 = Math.min(w, Math.round(b.x + b.size) + m), y1 = Math.min(h, Math.round(b.y + b.size) + m);
+    let s = 0, n = 0;
+    for (let x = x0; x < x1; x++) { if (y0 > 0) { s += work[(y0 - 1) * w + x]; n++; } if (y1 < h) { s += work[y1 * w + x]; n++; } }
+    const fill = n ? s / n : 255;
+    for (let y = y0; y < y1; y++) work.fill(fill, y * w + x0, y * w + x1);
+  };
+  const fits = (b) => b && b.confidence >= 0.5 && !out.some((o) => overlap(o, b) > 0.2) && (!out.length || (b.size >= 0.6 * out[0].size && b.size <= 1.6 * out[0].size));
+  // 1) the clearest boards on the whole page, one after another
+  for (let k = 0; k < max; k++) {
+    const b = findBoard(work, w, h);
+    if (!b || !(out.length ? fits(b) : true)) break;
+    out.push(b); blank(b);
+  }
+  // 2) if the page holds diagrams, look for the rest in windows a little larger than one diagram
+  // (only when there is room on the page for another diagram of the same size)
+  if (out.length && (w - out[0].size >= 0.9 * out[0].size || h - out[0].size >= 0.9 * out[0].size)) {
+    const S = out[0].size, win = Math.round(1.6 * S), step = Math.max(8, Math.round(0.5 * S));
+    for (let y = 0; y + 0.9 * S <= h && out.length < max; y += step) for (let x = 0; x + 0.9 * S <= w && out.length < max; x += step) {
+      const ww = Math.min(win, w - x), hh = Math.min(win, h - y); if (ww < 0.9 * S || hh < 0.9 * S) continue;
+      const sub = new Float32Array(ww * hh); for (let r = 0; r < hh; r++) sub.set(work.subarray((y + r) * w + x, (y + r) * w + x + ww), r * ww);
+      const b = findBoard(sub, ww, hh); if (!b) continue;
+      const bb = { x: b.x + x, y: b.y + y, size: b.size, confidence: b.confidence };
+      if (bb.confidence >= 0.7 && fits(bb)) { out.push(bb); blank(bb); }
+    }
+  }
+  const rowTol = out.length ? Math.min(...out.map((o) => o.size)) * 0.5 : 0;
+  return out.sort((a, b) => (Math.abs(a.y - b.y) < rowTol ? a.x - b.x : a.y - b.y));
+}
+function overlap(a, b) {
+  const ix = Math.max(0, Math.min(a.x + a.size, b.x + b.size) - Math.max(a.x, b.x)), iy = Math.max(0, Math.min(a.y + a.size, b.y + b.size) - Math.max(a.y, b.y));
+  return (ix * iy) / Math.min(a.size * a.size, b.size * b.size);
+}

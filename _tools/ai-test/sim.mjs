@@ -22,8 +22,9 @@ async function load(site, detectPath) {
   };
   const model = await import(pathToFileURL(path.join(site, 'assets/js/ai/model.js')).href + '?' + key);
   const detect = await import(pathToFileURL(detectPath || path.join(site, 'assets/js/ai/detect.js')).href + '?' + key);
+  let dec = null; try { dec = await import(pathToFileURL(path.join(site, 'assets/js/ai/decide.js')).href + '?' + key); } catch (e) { dec = null; }
   await model.loadModel('/assets/ai/');
-  return (mods[key] = { model, detect });
+  return (mods[key] = { model, detect, dec });
 }
 
 export function decodeImage(p) {
@@ -59,7 +60,7 @@ function draw(img, sx, sy, sw, sh, ow, oh) {
 const gray = (im) => { const g = new Float32Array(im.w * im.h); for (let i = 0; i < g.length; i++) g[i] = 0.299 * im.rgb[i * 3] + 0.587 * im.rgb[i * 3 + 1] + 0.114 * im.rgb[i * 3 + 2]; return g; };
 
 export async function read(file, opt = {}) {
-  const site = opt.site || REPO, { model, detect } = await load(site, opt.detect);
+  const site = opt.site || REPO, { model, detect, dec } = await load(site, opt.detect);
   const img = decodeImage(file);
   const sc = Math.min(1, 900 / Math.max(img.w, img.h)), cw = Math.round(img.w * sc), ch = Math.round(img.h * sc);
   const small = sc === 1 ? img : draw(img, 0, 0, img.w, img.h, cw, ch);
@@ -106,12 +107,13 @@ export async function read(file, opt = {}) {
     const e = L.map((v) => Math.exp(v / 5)), sum = e.reduce((a, c) => a + c, 0);
     P[i] = e.map((v) => v / sum);
   });
-  const res = decide(P);
+  const ori = model.readOrientation ? model.readOrientation([0, 7, 56, 63].map((i) => { const r = i >> 3, c = i & 7; return gray(draw(big, c * 64, r * 64, 64, 64, 64, 64)); })) : null;
+  const res = dec ? dec.decide(P, opt.noOri ? null : ori) : decide(P);
   const C = model.CLASSES;
   // placement in FEN order from White's side
   const at = Array(64).fill('.');
   res.pick.forEach((v, i) => { const r = i >> 3, c = i & 7; const j = res.whiteBottom ? i : (7 - r) * 8 + (7 - c); at[j] = C[v]; });
-  return { box, found: found0, changed, whiteBottom: res.whiteBottom, raw: res.pick.map((v) => C[v]).join(''), board: at.join(''), unsure: res.unsure.length };
+  return { box, found: found0, changed, whiteBottom: res.whiteBottom, raw: res.pick.map((v) => C[v]).join(''), board: at.join(''), unsure: res.unsure.length, ori, oriSource: res.oriSource };
 }
 
 function decide(P) {   // copy of app.js decide()

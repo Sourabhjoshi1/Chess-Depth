@@ -482,3 +482,14 @@ html.dark .dv-list { border-color: #312e81; }
 .ai-demo-nudge a { color: #4338ca; font-weight: 600; text-decoration: underline; }
 html.dark .ai-demo-nudge { color: #cbd5e1; }
 html.dark .ai-demo-nudge a { color: #a5b4fc; }
+/* v0.9 Knight: choose one of several diagrams on a page */
+.ai-boards { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .6rem; font-size: .85rem; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: .5rem; padding: .45rem .6rem; }
+.ai-boards span { font-weight: 600; margin-right: .2rem; }
+.ai-board-pick { min-width: 2rem; padding: .25rem .55rem; border-radius: .4rem; border: 1px solid #93c5fd; background: #fff; color: #1d4ed8; font-weight: 700; cursor: pointer; }
+.ai-board-pick.is-on { background: #2563eb; border-color: #2563eb; color: #fff; }
+.ai-board-pick:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+html.dark .ai-boards { background: #172554; border-color: #1e40af; color: #bfdbfe; }
+html.dark .ai-board-pick { background: #0f172a; color: #93c5fd; border-color: #1e40af; }
+html.dark .ai-board-pick.is-on { background: #2563eb; color: #fff; }
+.dv-stats { margin-top: .6rem; font-size: .88rem; color: #3730a3; background: #eef2ff; border-radius: .5rem; padding: .55rem .75rem; }
+html.dark .dv-stats { color: #c7d2fe; background: #1e1b4b; }

@@ -26,7 +26,7 @@ def piece(setname, sym, px):
     return _cache[k]
 
 test_boards = set()
-for d in ['/home/claude/ai/btest', '/home/claude/ai/stest']:
+for d in ['/home/claude/ai/btest', '/home/claude/ai/stest', '/home/claude/ai/rtest', '/home/claude/ai/rhtest', '/home/claude/ai/hbtest', '/home/claude/ai/hstest']:
     test_boards |= {c['board'] for c in json.load(open(d + '/cases.json'))}
 POS = []
 for f in glob.glob('/home/claude/site/repo/assets/lab/puzzles/shards/r*.json'):
@@ -89,7 +89,34 @@ _tex = {}
 def texture(f):
     if f not in _tex: _tex[f] = Image.open(f).convert('RGB')
     return _tex[f]
-TEXP = float(os.environ.get('TEXP', '0'))
+TEXP = float(os.environ.get('TEXP', '0.3'))
+ACOL = [(21, 120, 27), (136, 32, 32), (0, 48, 136), (230, 143, 0), (155, 199, 0), (255, 170, 0), (0, 120, 220)]
+def annotate(img, b, sq):
+    """Lichess/Chess.com style marks drawn over the board: arrows, circles, move dots and rings."""
+    ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov); al = random.randint(110, 200)
+    cen = lambda i: ((i % 8 + 0.5) * sq, (i // 8 + 0.5) * sq)
+    for _ in range(random.choice([0, 1, 1, 2, 3])):   # arrows
+        a, z = random.randrange(64), random.randrange(64)
+        if a == z: continue
+        (x0, y0), (x1, y1) = cen(a), cen(z); col = random.choice(ACOL) + (al,); w = max(2, int(sq * random.uniform(0.12, 0.22)))
+        L = max(1.0, ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5); ux, uy = (x1 - x0) / L, (y1 - y0) / L; hl = sq * 0.42
+        bx, by = x1 - ux * hl, y1 - uy * hl
+        d.line([(x0, y0), (bx, by)], fill=col, width=w)
+        px, py = -uy, ux; hw = sq * 0.3
+        d.polygon([(x1, y1), (bx + px * hw, by + py * hw), (bx - px * hw, by - py * hw)], fill=col)
+    for _ in range(random.choice([0, 0, 1, 2])):   # circles around squares
+        i = random.randrange(64); x, y = cen(i); rr = sq * 0.45
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=random.choice(ACOL) + (al,), width=max(2, int(sq * 0.08)))
+    if random.random() < 0.5:   # legal-move dots on empty squares, rings on occupied ones
+        dc = random.choice([(20, 85, 30, 90), (0, 0, 0, 40), (0, 0, 0, 25), (80, 80, 80, 70)])
+        for i in random.sample(range(64), random.randint(2, 12)):
+            x, y = cen(i)
+            if b[i] == '.':
+                rr = sq * random.uniform(0.12, 0.2); d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=dc)
+            elif random.random() < 0.5:
+                rr = sq * 0.48; d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=dc, width=max(2, int(sq * 0.08)))
+    return Image.alpha_composite(img, ov)
+
 def screen_board(b, S, pset):
     sq = S / 8
     if random.random() < 0.6: lt, dk = random.choice(PAL)
@@ -114,10 +141,18 @@ def screen_board(b, S, pset):
         f = ImageFont.truetype(FONT, max(6, int(sq * random.uniform(0.15, 0.24))))
         for c in range(8): d.text((round((c + 1) * sq) - 2, S - 2), 'abcdefgh'[c], font=f, anchor='rd', fill=lt if c % 2 == 0 else dk)
         for r in range(8): d.text((2, round(r * sq) + 1), str(8 - r), font=f, anchor='lt', fill=dk if r % 2 == 0 else lt)
-    img = img.convert('RGBA'); scale = random.uniform(0.85, 1.0)
+    img = img.convert('RGBA')
+    if random.random() < 0.15:   # check: red glow under a king
+        ks = [i for i, p in enumerate(b) if p in 'Kk']
+        if ks:
+            r, c = divmod(random.choice(ks), 8); gl = Image.new('RGBA', (int(sq), int(sq)), (0, 0, 0, 0)); gd = ImageDraw.Draw(gl)
+            for t in range(10, 0, -1): gd.ellipse([sq / 2 - t * sq / 20, sq / 2 - t * sq / 20, sq / 2 + t * sq / 20, sq / 2 + t * sq / 20], fill=(255, 0, 0, int(25 * (11 - t))))
+            img.alpha_composite(gl, (int(c * sq), int(r * sq)))
+    scale = random.uniform(0.85, 1.0)
     for i, p in enumerate(b):
         if p == '.': continue
         r, c = divmod(i, 8); ps = int(sq * scale); img.alpha_composite(piece(pset, p, ps), (int(c * sq + (sq - ps) / 2), int(r * sq + (sq - ps) / 2)))
+    if random.random() < 0.3: img = annotate(img, b, sq)
     img = img.convert('RGB')
     if random.random() < 0.25:
         bio = io.BytesIO(); img.save(bio, 'JPEG', quality=random.randint(40, 90)); img = Image.open(bio).convert('RGB')
@@ -151,6 +186,7 @@ while made < N:
     else:
         pset = random.choice(SETS); img = screen_board(b, S, pset)
         pad = random.randint(0, 40); page = Image.new('RGB', (S + 2 * pad, S + 2 * pad), rcol()); page.paste(img, (pad, pad)); x = y = pad
+    if os.environ.get('DUMP') and made < 8: page.save(os.environ['DUMP'] + f'/p{made}.png')
     X.append(crops(page, x, y, S, flip)); Y.append(np.array([CL.index(p) for p in b], np.uint8)); made += 1
 X = np.concatenate(X); Y = np.concatenate(Y)
 np.savez_compressed(OUT, X=X, Y=Y)

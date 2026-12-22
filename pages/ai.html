@@ -18,8 +18,12 @@ faq:
     a: "Open [chessdepth.in/ai](https://www.chessdepth.in/ai/), then choose an image, take a photo or paste a screenshot with Ctrl+V. Check that the board matches your picture and pick White or Black to move. The best move appears by itself at the top, with an arrow on the board."
   - q: "Does DepthVision explain the best move?"
     a: "Yes. Since v0.8 Pawn every best move comes with a short explanation in plain language: what it captures or attacks, any fork, pin or discovered attack, what it defends against, what the main line wins, and the plan behind quiet moves."
+  - q: "Can DepthVision read a page with several diagrams?"
+    a: "Yes. Since v0.9 Knight it finds every diagram on a book page or worksheet and numbers them. It reads the first one, and you tap a number to read another."
+  - q: "How does DepthVision know which side is at the bottom?"
+    a: "If the board shows coordinates (a–h and 1–8), v0.9 Knight reads them from the corner squares. Otherwise it looks at the pieces: which way the pawns face and where the kings stand. You can always turn the board with the Flip button."
   - q: "What do the version names mean?"
-    a: "Each DepthVision release is named after a chess piece, rising with its strength: v0.8 Pawn, v0.9 Knight (better recognition from real screenshots), v1.0 Bishop (photos of real 3D boards), then Rook, Queen and King. See [all versions](/ai/versions/)."
+    a: "Each DepthVision release is named after a chess piece, rising with its strength: v0.8 Pawn, v0.9 Knight (the current version: stronger recognition of real screenshots, coordinates and several diagrams per page), v1.0 Bishop (photos of real 3D boards), then Rook, Queen and King. See [all versions](/ai/versions/)."
   - q: "Is ChessDepth AI free? Do I need an account?"
     a: "Yes, it is free during the beta and you don't need an account or sign-up. Just open the page and add an image."
   - q: "Which pictures does it read?"
@@ -40,7 +44,7 @@ faq:
 
   <section class="ai-hero cd-hero-bg ai-v2-hero">
     <div class="ai-hero-in max-w-6xl mx-auto px-4 text-center">
-      <p class="ai-status"><span class="ai-dot" aria-hidden="true"></span>Free · no sign-up · <a href="/ai/versions/" class="ai-ver-link">v0.8 Pawn</a></p>
+      <p class="ai-status"><span class="ai-dot" aria-hidden="true"></span>Free · no sign-up · <a href="/ai/versions/" class="ai-ver-link">v0.9 Knight</a></p>
       <h1 class="ai-title"><span class="ai-brand"><i class="fas fa-eye" aria-hidden="true"></i>DepthVision</span><span class="ai-tag">Find the best move from any chess picture</span></h1>
       <p class="ai-lead ai-lead-c">Add a screenshot, a book diagram or a photo of a printed board. You get the board and the best move in a few seconds.</p>
     </div>
@@ -67,6 +71,7 @@ faq:
             <button type="button" data-example="/assets/ai/examples/example-1.png"><i class="fas fa-desktop" aria-hidden="true"></i> Screenshot</button>
             <button type="button" data-example="/assets/ai/examples/example-2.png"><i class="fas fa-book" aria-hidden="true"></i> Book diagram</button>
             <button type="button" data-example="/assets/ai/examples/example-3.jpg"><i class="fas fa-chess-board" aria-hidden="true"></i> Wooden board</button>
+            <button type="button" data-example="/assets/ai/examples/example-4.png"><i class="fas fa-file-alt" aria-hidden="true"></i> Book page (4 diagrams)</button>
           </div>
           <p class="ai-drop-small"><i class="fas fa-lock" aria-hidden="true"></i> Your picture stays on your device. Everything runs in your browser.</p>
         </div>
@@ -196,7 +201,7 @@ faq:
         <a href="#ai-faq">Questions</a>
         <a href="#report">Report a wrong read</a>
       </nav>
-      <p class="ai-beta-note"><i class="fas fa-flask"></i> DepthVision v0.8 Pawn: works best with clear, flat 2D boards (screenshots, book diagrams and photos of printed pages). v0.9 Knight brings better recognition and v1.0 Bishop photos of real 3D boards. <a href="/ai/versions/">See all versions</a>.</p>
+      <p class="ai-beta-note"><i class="fas fa-flask"></i> DepthVision v0.9 Knight: works best with clear, flat 2D boards (screenshots, book diagrams and photos of printed pages), including arrows, highlights and pages with several diagrams. v1.0 Bishop brings photos of real 3D boards. <a href="/ai/versions/">See all versions</a>.</p>
     </div>
   </section>
   <script>
@@ -220,7 +225,7 @@ faq:
     <h2 class="ai-h2">What you'll get</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
       <div class="ai-feature"><i class="fas fa-chess-board"></i><h3>A clean 2D board</h3><p>Every piece recognised and placed on a standard ChessDepth board, whatever the original style.</p></div>
-      <div class="ai-feature"><i class="fas fa-th"></i><h3>Coordinates</h3><p>Files a–h and ranks 1–8, with the board turned the right way round for White and Black.</p></div>
+      <div class="ai-feature"><i class="fas fa-th"></i><h3>Coordinates</h3><p>Files a–h and ranks 1–8, with the board turned the right way round: Knight reads the coordinates in your picture when it has them.</p></div>
       <div class="ai-feature"><i class="fas fa-code"></i><h3>The FEN</h3><p>The position in standard notation, ready to copy into Lichess, Chess.com or any chess program.</p></div>
       <div class="ai-feature"><i class="fas fa-microscope"></i><h3>The best move</h3><p>Stockfish's best move appears by itself, with an arrow on the board and who is better. Open Lichess to go deeper.</p></div>
     </div>
@@ -243,7 +248,7 @@ faq:
   </section>
 
   <section class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-3 gap-8">
-    <div class="ai-note"><h3>Screenshots and diagrams first</h3><p>v0.8 Pawn reads clear 2D images (websites, apps and book diagrams). Photos of real 3D boards come in v1.0 Bishop.</p></div>
+    <div class="ai-note"><h3>Screenshots and diagrams first</h3><p>v0.9 Knight reads clear 2D images (websites, apps and book diagrams), even with arrows, move dots and highlights. Photos of real 3D boards come in v1.0 Bishop.</p></div>
     <div class="ai-note"><h3>Your images stay with you</h3><p>The recognition runs inside your browser, so your pictures are never uploaded. If a read is wrong you can choose to send us the corrected squares to help training; nothing is sent unless you press that button.</p></div>
     <div class="ai-note"><h3>Made for coaches and students</h3><p>Turn positions from books, worksheets and games into boards you can study, share and practise from.</p></div>
   </section>
@@ -251,7 +256,7 @@ faq:
   <div id="ai-faq" class="cd-faq-section max-w-4xl mx-auto px-4 pb-12">{% include faq.html title="ChessDepth AI: frequently asked questions" %}</div>
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","@id":"{{ '/ai/' | absolute_url }}#app","name":"DepthVision","alternateName":["ChessDepth AI","ChessDepth AI best move finder","Chess screenshot to FEN"],"url":"{{ '/ai/' | absolute_url }}","description":{{ page.description | jsonify }},"applicationCategory":"GameApplication","applicationSubCategory":"Chess analysis","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"0.8 Pawn (beta)","image":"{{ '/assets/images/og-ai.jpg' | absolute_url }}","featureList":["Reads chess positions from screenshots, book diagrams and photos of printed boards","Shows the best move automatically, with an evaluation, the main line and a plain-language explanation of why it works","Board editor to fix any piece","FEN export and one-click Lichess analysis","Runs in the browser; images are not uploaded"],"publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en"}
+  {"@context":"https://schema.org","@type":"WebApplication","@id":"{{ '/ai/' | absolute_url }}#app","name":"DepthVision","alternateName":["ChessDepth AI","ChessDepth AI best move finder","Chess screenshot to FEN"],"url":"{{ '/ai/' | absolute_url }}","description":{{ page.description | jsonify }},"applicationCategory":"GameApplication","applicationSubCategory":"Chess analysis","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"0.9 Knight (beta)","image":"{{ '/assets/images/og-ai.jpg' | absolute_url }}","featureList":["Reads chess positions from screenshots, book diagrams and photos of printed boards","Finds every diagram on a book page or worksheet","Reads board coordinates to tell which side is at the bottom","Shows the best move automatically, with an evaluation, the main line and a plain-language explanation of why it works","Board editor to fix any piece","FEN export and one-click Lichess analysis","Runs in the browser; images are not uploaded"],"publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en"}
   </script>
 
   <div class="px-4">{% include demo-cta.html where="ai" title="Want to find these moves yourself, in your own games?" lead="DepthVision shows the best move. A coach teaches you how to find it at the board. Book a free 30-minute demo class with a ChessDepth coach." %}</div>

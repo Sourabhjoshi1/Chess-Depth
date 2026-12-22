@@ -1,7 +1,8 @@
 // DepthVision (ChessDepth AI) - turn a screenshot or diagram into a board and a FEN, entirely in the browser.
-import { loadModel, classify, CLASSES } from "./model.js";
+import { loadModel, classify, readOrientation, CLASSES } from "./model.js";
+import { decide } from "./decide.js";
 import { explainMove } from "./explain.js";
-import { toGray, findBoard } from "./detect.js";
+import { toGray, findBoards } from "./detect.js";
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.0.0/dist/esm/chess.js";
 import { initAnalysis } from "./analysis.js";
 
@@ -15,11 +16,11 @@ const ui = {
   send: $("ai-send"), sendBtn: $("ai-send-btn"), sendMsg: $("ai-send-msg"), srcCol: $("ai-src-col"),
   bm: $("ai-bm"), bmMove: $("ai-bm-move"), bmEval: $("ai-bm-eval"), bmFill: $("ai-bm-fill"), bmLine: $("ai-bm-line"), bmWhy: $("ai-bm-why"), arrow: $("ai-arrow-line"),
 };
-const VERSION = "v0.8";
+const VERSION = "v0.9";
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const track = (n, p) => { try { if (typeof window.gtag === "function") window.gtag("event", n, p || {}); } catch (e) { /* ignore */ } };
 let img = null, box = null, turn = "w", whiteBottom = true, edited = false, scaleShown = 1, drawing = null;
-let lastCrops = null, lastRead = "", runId = 0;
+let lastCrops = null, lastRead = "", runId = 0, boards = [], boardIdx = 0;
 const modelReady = loadModel().catch((e) => { console.error(e); return null; });
 
 // ---------- input: upload, drop, paste, examples ----------
@@ -49,7 +50,7 @@ function loadUrl(url, how) {
 function say(t, kind) { ui.status.textContent = t; ui.status.className = "ai-status-line " + (kind || ""); }
 
 // ---------- pipeline ----------
-async function run(manualBox) {
+async function run(manualBox, keepBoards) {
   const id = ++runId;
   ui.drop.classList.add("hidden"); ui.work.classList.remove("hidden"); ui.srcCol.classList.remove("hidden"); edited = false; ui.fb.classList.remove("hidden");
   ui.good.disabled = false; ui.bad.disabled = false; ui.fb.querySelector("span").textContent = "Did it read the position correctly?";
@@ -62,16 +63,17 @@ async function run(manualBox) {
   const cw = Math.round(img.naturalWidth * sc), ch = Math.round(img.naturalHeight * sc);
   const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
   const ctx = cv.getContext("2d", { willReadFrequently: true }); ctx.drawImage(img, 0, 0, cw, ch);
+  if (!keepBoards) { boards = []; boardIdx = 0; }
   if (manualBox) box = manualBox;
   else {
-    const found = findBoard(toGray(ctx, cw, ch), cw, ch);
-    box = found ? { x: found.x / sc, y: found.y / sc, size: found.size / sc } : null;
+    boards = findBoards(toGray(ctx, cw, ch), cw, ch).map((f) => ({ x: f.x / sc, y: f.y / sc, size: f.size / sc }));
+    const found = boards[0] || null; box = found ? { ...found } : null;
     if (!box) {   // fall back: assume the image is (mostly) the board
       const s = Math.min(img.naturalWidth, img.naturalHeight);
       box = { x: (img.naturalWidth - s) / 2, y: (img.naturalHeight - s) / 2, size: s };
     }
   }
-  drawSource();
+  drawSource(); showBoardPicker();
   const model = await modelReady;
   if (!model) return say("The recognition model couldn't load. Please refresh the page and try again.", "bad");
   say("Step 2 of 3 · Reading the pieces…"); await new Promise((r) => setTimeout(r, 20));
@@ -94,12 +96,14 @@ async function run(manualBox) {
     probs[i] = e.map((v) => v / sum);
   });
   lastCrops = cropBytes(big);
-  const res = decide(probs);
+  // v0.9: read the board's coordinates (if it shows any) from the four corner squares to tell which side is at the bottom
+  const ori = readOrientation([0, 7, 56, 63].map((i) => fullCrop(big, i)));
+  const res = decide(probs, ori);
   lastRead = res.pick.map((v) => CLASSES[v]).join("");
   whiteBottom = res.whiteBottom; turn = "w";
   showResult(res);
   const ms = Math.round(performance.now() - t0);
-  track("ai_result", { pieces: res.count, unsure: res.unsure.length, ms, refined: fit.changed, version: VERSION });
+  track("ai_result", { pieces: res.count, unsure: res.unsure.length, ms, refined: fit.changed, version: VERSION, boards: boards.length, side: res.oriSource });
   say(res.count ? `Board ready: ${res.count} pieces found${res.unsure.length ? `. Please check the orange squares.` : "."} Step 3 of 3 · Finding the best move…` : "No pieces found. Try drawing a box around the board.", res.count ? "ok" : "bad");
 }
 
@@ -122,6 +126,15 @@ function grayCrop(big, i, dx = 0, dy = 0) {
   return px;
 }
 // probabilities for the listed squares (all 64 by default), each downscaled the same way
+// a whole square at full size (64x64 grey), for the coordinate reader
+const fullCanvas = document.createElement("canvas"); fullCanvas.width = fullCanvas.height = 64;
+const fullCtx = fullCanvas.getContext("2d", { willReadFrequently: true });
+function fullCrop(big, i) {
+  const r = i >> 3, c = i & 7; fullCtx.drawImage(big, c * 64, r * 64, 64, 64, 0, 0, 64, 64);
+  const d = fullCtx.getImageData(0, 0, 64, 64).data, px = new Float32Array(4096);
+  for (let k = 0, j = 0; k < 4096; k++, j += 4) px[k] = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+  return px;
+}
 function readSquares(big, list, dx, dy, both) {
   const idx = list || Array.from({ length: 64 }, (_, i) => i);
   return idx.map((i) => classify(grayCrop(big, i, dx, dy), both));
@@ -158,35 +171,6 @@ async function refine(b0, P, manual, id) {
   }
   return { box: best, changed };
 }
-
-// choose a piece for every square, apply simple chess sense, and work out which side is at the bottom
-function decide(P) {
-  const pick = P.map((p) => { let b = 0; p.forEach((v, i) => { if (v > p[b]) b = i; }); return b; });
-  // pawns can't stand on the first or last rank (checked before the king rule so it can't add a king)
-  pick.forEach((v, i) => { const r = Math.floor(i / 8); if ((v === 1 || v === 7) && (r === 0 || r === 7)) pick[i] = second(P[i], [1, 6, 7, 12]); });
-  // at most eight pawns a side: turn the least certain extras into the model's second choice
-  for (const pw of [1, 7]) {
-    const idx = pick.map((v, i) => (v === pw ? i : -1)).filter((i) => i >= 0);
-    if (idx.length > 8) { idx.sort((a, b) => P[b][pw] - P[a][pw]); idx.slice(8).forEach((i) => { pick[i] = second(P[i], [pw]); }); }
-  }
-  // exactly one king of each colour: keep the most confident; if none was read, take the likeliest occupied square
-  for (const k of [6, 12]) {
-    const idx = pick.map((v, i) => (v === k ? i : -1)).filter((i) => i >= 0);
-    if (idx.length > 1) { idx.sort((a, b) => P[b][k] - P[a][k]); idx.slice(1).forEach((i) => { pick[i] = second(P[i], [k, 6, 12]); }); }
-    if (!idx.length) {
-      let bi = -1; pick.forEach((v, i) => { if (v && v !== 6 && v !== 12 && (bi < 0 || P[i][k] > P[bi][k])) bi = i; });
-      if (bi >= 0 && P[bi][k] > 0.02) pick[bi] = k;
-    }
-  }
-  // which side is at the bottom? white pawns and king usually sit lower when White is at the bottom
-  let score = 0;
-  pick.forEach((v, i) => { const r = Math.floor(i / 8); const w = r - 3.5; if (v === 1) score += w; else if (v === 7) score -= w; else if (v === 6) score += 0.5 * w; else if (v === 12) score -= 0.5 * w; });
-  const whiteBottom = score > -3; // most diagrams are from White's side: only flip on clear evidence
-  const unsure = []; let count = 0;
-  pick.forEach((v, i) => { if (v) count++; if (P[i][v] < 0.75) unsure.push(i); });
-  return { pick, P, whiteBottom, unsure, count };
-}
-function second(p, exclude) { let b = -1; p.forEach((v, i) => { if (!exclude.includes(i) && (b < 0 || v > p[b])) b = i; }); return b; }
 
 // ---------- output ----------
 const SQ = (i, wb) => { const r = Math.floor(i / 8), c = i % 8; return wb ? "abcdefgh"[c] + (8 - r) : "abcdefgh"[7 - c] + (r + 1); };
@@ -353,12 +337,32 @@ ui.bad.addEventListener("click", () => {
   if (lastCrops) { ui.send.classList.remove("hidden"); ui.sendBtn.disabled = false; ui.sendMsg.textContent = ""; }
 });
 
+// ---------- several diagrams on one page: let the visitor pick one ----------
+function showBoardPicker() {
+  let el = document.getElementById("ai-boards");
+  if (!el) { el = document.createElement("div"); el.id = "ai-boards"; el.className = "ai-boards"; ui.src.parentElement.insertAdjacentElement("beforebegin", el); }
+  if (boards.length < 2) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+  el.classList.remove("hidden");
+  el.innerHTML = `<span>${boards.length} diagrams found. Read:</span>` + boards.map((_, k) => `<button type="button" class="ai-board-pick${k === boardIdx ? " is-on" : ""}" data-k="${k}" aria-pressed="${k === boardIdx}">${k + 1}</button>`).join("");
+  el.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    const k = +b.dataset.k; if (k === boardIdx) return;
+    boardIdx = k; track("ai_board_pick", { k, n: boards.length }); run({ ...boards[k] }, true);
+  }));
+}
+
 // ---------- source image with the board box; draw a new box by dragging ----------
 function drawSource() {
   const maxW = ui.src.parentElement.clientWidth || 480;
   scaleShown = Math.min(1, maxW / img.naturalWidth, 520 / img.naturalHeight);
   ui.src.width = Math.round(img.naturalWidth * scaleShown); ui.src.height = Math.round(img.naturalHeight * scaleShown);
   const ctx = ui.src.getContext("2d"); ctx.drawImage(img, 0, 0, ui.src.width, ui.src.height);
+  if (boards.length > 1) boards.forEach((b, k) => {   // the other diagrams, numbered
+    if (k === boardIdx) return;
+    ctx.strokeStyle = "rgba(37,99,235,.8)"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+    ctx.strokeRect(b.x * scaleShown, b.y * scaleShown, b.size * scaleShown, b.size * scaleShown); ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(37,99,235,.9)"; ctx.fillRect(b.x * scaleShown, b.y * scaleShown, 22, 22);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 14px sans-serif"; ctx.fillText(String(k + 1), b.x * scaleShown + 7, b.y * scaleShown + 16);
+  });
   if (box) {
     ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 3;
     ctx.strokeRect(box.x * scaleShown, box.y * scaleShown, box.size * scaleShown, box.size * scaleShown);
