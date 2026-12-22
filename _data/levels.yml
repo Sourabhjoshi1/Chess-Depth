@@ -1,4 +1,4 @@
-# The four level groups shown on the Courses page, each split into the nine ChessDepth levels (sublevels).
+# The four level groups shown on the Courses page, each split into the ten ChessDepth levels (sublevels).
 # syllabus: free PDF in downloads/syllabus/ (built by _tools/syllabus). Levels without one show "Syllabus coming soon".
 # Rating bands match the quiz levels in _data/quizzes.yml (Student Area), so a student sees the same level everywhere.
 - id: beginner
@@ -58,7 +58,8 @@
   name: Elite
   ratings: "2000+"
   sublevels:
-    - { name: "Elite", ratings: "2000+", sessions: 36, syllabus: "/downloads/syllabus/ChessDepth_Elite_Syllabus.pdf" }
+    - { name: "Elite", ratings: "2000 to 2200", sessions: 36, syllabus: "/downloads/syllabus/ChessDepth_Elite_Syllabus.pdf" }
+    - { name: "Elite Plus", ratings: "2200+" }   # added Dec 2026; add sessions and syllabus when they are ready
   icon: fa-chess-king
   color: "#ef4444"
   for: "For strong tournament players working towards titles and rating norms."

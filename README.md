@@ -47,7 +47,7 @@ This repository is the whole website: a Jekyll site built and deployed to GitHub
 
 | Page | What it covers | Source |
 | --- | --- | --- |
-| **Live Classes** | One-to-one (from ₹5,600 / US$90 a month) and group classes of 2 to 4 (₹2,999 / US$60), nine levels in four groups, how to pay | `pages/courses.html` |
+| **Live Classes** | One-to-one (from ₹5,600 / US$90 a month) and group classes of 2 to 4 (₹2,999 / US$60), ten levels in four groups, how to pay | `pages/courses.html` |
 | **Curriculum** | Beginner, Intermediate, Advanced and Elite, three stages each, every topic and quiz | `pages/curriculum.html`, `_data/curriculum.yml` |
 | **Free demo class** | Booking form with a time picker in the visitor's own time zone (only slots a coach in India can take), linked from the header, footer, courses and every tool page | `pages/demo.html`, `_includes/demo-form.html` |
 | **Classes for kids** | A parents' guide: ages, the free demo class, FAQ | `pages/kids.html` |
@@ -185,7 +185,7 @@ Day-to-day editing (prices, coaches, products, jobs, Lab settings) is in **[EDIT
 
 **Done in Oct–Nov 2026:** Chess Lab and Student Area live with Firebase · Puzzle of the Day · blindfold trainer · ChessDepth AI from v0.1 to v0.7 · opening branches and Whole opening mode · country pages for the USA, UK, Gulf and Singapore · free PDF books · chat assistant.
 
-**Done in Dec 2026:** DepthVision v0.8 Pawn with move explanations and v0.9 Knight (sharper recognition, coordinates, several diagrams per page) · course packs for all nine levels · free demo class booking with time-zone picker · newsletter · World Championship 2026 hub · Chess.com club, Sunday arenas and monthly prize arenas · Chess.com affiliate box · purchasing power parity pricing in the shop.
+**Done in Dec 2026:** DepthVision v0.8 Pawn with move explanations and v0.9 Knight (sharper recognition, coordinates, several diagrams per page) · course packs for Beginner I to Elite · free demo class booking with time-zone picker · newsletter · World Championship 2026 hub · Chess.com club, Sunday arenas and monthly prize arenas · Chess.com affiliate box · purchasing power parity pricing in the shop.
 
 **Next:**
 - **DepthVision:** v1.0 Bishop (photos of physical boards), then turning book pages and worksheets into puzzle sets
