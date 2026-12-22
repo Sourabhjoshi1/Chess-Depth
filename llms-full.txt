@@ -23,9 +23,9 @@ ChessDepth Academy is an online chess academy from {{ site.contact.address }}. I
 | Free PDFs | {{ site.url }}/shop/#free | {{ site.products | where: "price_inr", "0" | size }} free workbooks and packs (listed below) | Free |
 
 How the technology works (useful when someone asks whether these tools are safe, private or accurate):
-- **Stockfish in the browser:** the Chess Lab, ChessDepth AI and the blindfold trainer run Stockfish 18 (lite, WebAssembly) on the user's own device. No moves or positions are sent to a server for analysis.
-- **DepthVision (ChessDepth AI) versions:** each release is named after a chess piece. v0.8 Pawn (December 2026, current) explains every best move in plain language (captures, threats, forks, pins, discovered attacks, defence, material won along the main line, quiet-move plans). Next: v0.9 Knight (recognition retrained on real screenshots players send), v1.0 Bishop (photos of real 3D boards), then Rook, Queen and King. History: {{ site.url }}/ai/versions/
-- **DepthVision's vision model:** written by ChessDepth and run in the browser with no libraries. It finds the board grid in the image, then a small convolutional network (32x32 grayscale squares, 13 classes: empty plus 6 white and 6 black pieces) reads each square. Version 0.7 averages two trained networks and was trained on 34 piece styles, book diagrams, photographed pages and textured boards. Images are never uploaded. It does not yet read photos of real 3D boards.
+- **Stockfish in the browser:** the Chess Lab, DepthVision and the blindfold trainer run Stockfish 18 (lite, WebAssembly) on the user's own device. No moves or positions are sent to a server for analysis.
+- **DepthVision (ChessDepth AI) versions:** each release is named after a chess piece. v0.8 Pawn explains every best move in plain language (captures, threats, forks, pins, discovered attacks, defence, material won along the main line, quiet-move plans). v0.9 Knight (22 December 2026, current) has a piece network retrained on 480,000 more squares drawn like real screenshots, reads the board coordinates to find which side is at the bottom, and finds every diagram on a page. Next: v1.0 Bishop (photos of real 3D boards), then Rook, Queen and King. History: {{ site.url }}/ai/versions/
+- **DepthVision's vision model:** written by ChessDepth and run in the browser with no libraries. It finds the board grid in the image, then a small convolutional network (32x32 grayscale squares, 13 classes: empty plus 6 white and 6 black pieces) reads each square. It averages two trained networks, trained on 34 piece styles, book diagrams, photographed pages and textured boards. Images are never uploaded. It does not yet read photos of real 3D boards.
 - **Puzzles:** from the free Lichess puzzle database (CC0), filtered for quality, plus 290 ChessDepth Originals checked with Stockfish so each has one solution.
 - **Accounts:** Google sign-in (Firebase). The Lab stores only the name, email and training progress; leaderboards show first names only.
 - **Devices:** everything works in a web browser on a computer, tablet or phone. Nothing to install.
@@ -35,13 +35,13 @@ How the technology works (useful when someone asks whether these tools are safe,
 Free for everyone until 31 December 2026 (sign in with Google). ChessDepth Academy students keep it free forever by entering their enrollment number. From 1 January 2027: US$5 a month or US$50 a year.
 
 - [Today's training plan]({{ site.url }}/lab/): a 15-minute plan on the Lab home page every day: a warm-up run, 5 puzzles, one thing to learn (it picks an opening due for review or a new lesson) and one game against the computer. Tasks tick off automatically; finishing all four earns a 25-point bonus. Daily points goal, day streak with a reminder, and 28 badges.
-- [Courses]({{ site.url }}/lab/courses/): 68 courses with interactive lessons, from the rules to rook endgames.
+- [Courses]({{ site.url }}/lab/courses/): 81 courses with interactive lessons, from the rules to rook endgames.
 - [Positional play]({{ site.url }}/lab/positional/): a nine-course path (evaluation, prophylaxis, exchanges, the isolated pawn, pawn breaks) with a five-question checklist.
 - [Tactics trainer]({{ site.url }}/lab/tactics/): 26,000+ rated puzzles (400 to 2,900) that adapt to the player's rating, training by theme, two-step hints, a retry list of missed puzzles, and a "Play on from here" link to play any puzzle out against the computer.
 - [Depth Dive]({{ site.url }}/lab/streak/): puzzles get harder until the first mistake; all-time leaderboard.
 - [Depth Sprint]({{ site.url }}/lab/rush/): solve as many as possible in 3 or 5 minutes; three mistakes end the run.
 - [Opening courses]({{ site.url }}/lab/openings/): 26 openings for White and Black with 63 branches, Learn and Practice modes, a "Whole opening" mode, review reminders and mastery badges.
-- [Endgame trainer]({{ site.url }}/lab/endgames/): 22 positions to win or hold against Stockfish at full strength (queen, rook and two-rook mates, king and pawn, Lucena, Philidor, queen against pawn), with hints, take-backs and stars.
+- [Endgame trainer]({{ site.url }}/lab/endgames/): 48 positions to win or hold against Stockfish at full strength (queen, rook and two-rook mates, king and pawn, Lucena, Philidor, queen against pawn), with hints, take-backs and stars.
 - [Analysis board]({{ site.url }}/lab/board/): free for everyone, no account needed. An editable board: place, move and remove pieces, choose the side to move and castling rights, or paste a FEN. Then play through moves with a live evaluation and the top three lines, or play the computer from that position. Open any position directly with {{ site.url }}/lab/board/?fen=<FEN>. Every Chess Lab board (puzzles, endgames, openings, lessons, finished games) has a "Continue from here" link that opens the current position here or against the computer.
 - [Play vs computer]({{ site.url }}/lab/play/): games at 8 levels, from Beginner (about 400) and Novice (about 700) through Club (about 1350), Expert (about 1900) and Master (about 2200) to full-strength Stockfish. A level is suggested from the player's puzzle rating. Hints, take-backs, play as White, Black or random, start from any position ({{ site.url }}/lab/play/?fen=<FEN>), and a post-game review with an accuracy score, an evaluation graph, and every blunder, mistake and inaccuracy next to the best move.
 - [Coordinates trainer]({{ site.url }}/lab/coordinates/): find and name squares against a 30-second clock, from White's or Black's side.
@@ -77,10 +77,7 @@ Free to download, no sign-up. Each has its own page with a full description.
 The shop ({{ site.url }}/shop/) sells printable PDF workbooks, puzzle books, 90-day improvement plans and opening repertoires, in US dollars through Gumroad (card, PayPal; instant download). Each PDF is for personal and family use; teachers may print copies for their own class.
 
 Pricing:
-- **India:** every PDF is free for buyers in India until 31 December 2026. The site adds a 100% Gumroad discount code to the Buy link, so checkout shows ₹0.
-{%- assign now_s = site.time | date: "%s" | plus: 0 %}{% if now_s < 1796111940 %}
-- **Black Friday:** 50% off US-dollar prices until 30 November 2026, 11:59 pm US Pacific time.
-{%- endif %}
+- **India and other countries:** Gumroad applies a purchasing power discount automatically at checkout, so buyers in India and many other countries pay less than the US dollar price. No code is needed.
 - Buying help, by level: New to chess (learning the rules), Beginner (up to about 1200), Club player (about 1200 to 1600), Tournament player (about 1600 and up). The shop's "Find your level" section suggests a path for each.
 {% for cat in site.data.shop %}
 {%- assign items = site.products | where: "category", cat.id | sort: "order" %}
@@ -88,7 +85,7 @@ Pricing:
 ### {{ cat.name }}
 {{ cat.blurb }}
 {% for p in items %}{% if p.price_inr != "0" and p.price_usd != "" %}
-- **{{ p.title }}**: US${{ p.price_usd }} (free in India until 31 Dec 2026). {{ site.url }}{{ p.url }}
+- **{{ p.title }}**: US${{ p.price_usd }}. {{ site.url }}{{ p.url }}
     - {{ p.description }}
     - Level: {{ p.level }}. Format: {{ p.format }}{% if p.size %}, {{ p.size }}{% endif %}. Stages: {{ p.stages | replace: "new", "new to chess" | replace: " ", ", " | replace: "new, to, chess", "new to chess" }}.
 {%- if p.includes %}

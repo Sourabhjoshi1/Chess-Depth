@@ -20,7 +20,7 @@ Chess is more fun with company, so we are starting **ChessDepth Sunday**: a free
   <figcaption>Share this poster with your chess friends.</figcaption>
 </figure>
 
-<div class="cd-highlight" style="border-left:4px solid #6366f1;background:#eef2ff;color:#1f2937;border-radius:.5rem;padding:1rem 1.2rem;margin:1.5rem 0">
+<div class="cd-highlight">
 <strong>At a glance</strong>
 <ul style="margin:.5rem 0 0">
 <li><strong>When:</strong> Sunday 20 December 2026, 7:00 pm IST (1:30 pm UTC, 2:30 pm CET, 8:30 am in New York, 9:30 pm in Singapore)</li>

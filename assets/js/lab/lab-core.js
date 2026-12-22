@@ -58,7 +58,7 @@ function applyName(r) {
   user.name = pn || en || user.googleName || "";
   user.nameSource = pn ? "player" : en ? "enrollment" : "google";
   user.playerName = pn;
-  acct(user.uid ? { displayName: user.name, photoURL: user.photoURL, email: user.email } : null);
+  acct(user.uid ? { displayName: user.name, photoURL: user.photoURL, email: user.email, player: true } : null);
 }
 export function cleanPlayerName(raw) { return String(raw || "").replace(/[<>"`{}\[\]\\]/g, "").replace(/\s+/g, " ").trim().slice(0, 30); }
 export async function setPlayerName(raw) {

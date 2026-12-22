@@ -24,7 +24,7 @@ faq:
     a: "If the board shows coordinates (a–h and 1–8), v0.9 Knight reads them from the corner squares. Otherwise it looks at the pieces: which way the pawns face and where the kings stand. If it picks the wrong side, press **Swap sides**. **Flip board** only turns your view and never changes the position."
   - q: "What do the version names mean?"
     a: "Each DepthVision release is named after a chess piece, rising with its strength: v0.8 Pawn, v0.9 Knight (the current version: stronger recognition of real screenshots, coordinates and several diagrams per page), v1.0 Bishop (photos of real 3D boards), then Rook, Queen and King. See [all versions](/ai/versions/)."
-  - q: "Is ChessDepth AI free? Do I need an account?"
+  - q: "Is DepthVision free? Do I need an account?"
     a: "Yes, it is free during the beta and you don't need an account or sign-up. Just open the page and add an image."
   - q: "Which pictures does it read?"
     a: "Screenshots from chess websites and apps, diagrams from chess books and magazines, and phone photos of printed diagrams or flat 2D boards. Photos of real 3D boards are not supported yet; they are coming next."
@@ -254,7 +254,7 @@ faq:
     <div class="ai-note"><h3>Made for coaches and students</h3><p>Turn positions from books, worksheets and games into boards you can study, share and practise from.</p></div>
   </section>
 
-  <div id="ai-faq" class="cd-faq-section max-w-4xl mx-auto px-4 pb-12">{% include faq.html title="ChessDepth AI: frequently asked questions" %}</div>
+  <div id="ai-faq" class="cd-faq-section max-w-4xl mx-auto px-4 pb-12">{% include faq.html title="DepthVision: frequently asked questions" %}</div>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","@id":"{{ '/ai/' | absolute_url }}#app","name":"DepthVision","alternateName":["ChessDepth AI","ChessDepth AI best move finder","Chess screenshot to FEN"],"url":"{{ '/ai/' | absolute_url }}","description":{{ page.description | jsonify }},"applicationCategory":"GameApplication","applicationSubCategory":"Chess analysis","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"0.9 Knight (beta)","image":"{{ '/assets/images/og-ai.jpg' | absolute_url }}","featureList":["Reads chess positions from screenshots, book diagrams and photos of printed boards","Finds every diagram on a book page or worksheet","Reads board coordinates to tell which side is at the bottom","Shows the best move automatically, with an evaluation, the main line and a plain-language explanation of why it works","Board editor to fix any piece","FEN export and one-click Lichess analysis","Runs in the browser; images are not uploaded"],"publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en"}

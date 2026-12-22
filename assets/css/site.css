@@ -518,3 +518,20 @@ html.dark .nl-box { background: #2a1a0e; border-color: #7c2d12; color: #f3f4f6; 
 html.dark .nl-pop { background: #111827; color: #f3f4f6; border-color: #374151; }
 html.dark .nl-fields input { background: #0f172a; color: #f3f4f6; border-color: #475569; }
 .cd-demo-title-sm { font-size: 1.5rem !important; }
+
+/* Highlight box in blog posts */
+.cd-highlight { border-left: 4px solid #6366f1; background: #eef2ff; color: #1f2937; border-radius: .5rem; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+.cd-highlight ul { margin: .5rem 0 0; }
+
+/* Readable contrast for small text and coloured buttons (day mode) */
+.cd-demo-form label > span, .cd-demo-form legend > span, .ai-stepper li, .op-mv, .op-no, .pd-lvl small, .pd-state.pd-notstarted, .sp-was { color: #6b7280; }
+.pd-lvl.is-current small { color: #e0e7ff; }
+.lab-today-head .lab-hero-kicker { color: #4f46e5; }
+.hm-do-eyebrow, .hm-do-card h3 small, .cs-eyebrow, .cu-kicker { color: #86612b; }
+#beginner .cu-lv-k { color: #047857; } #intermediate .cu-lv-k { color: #1d4ed8; } #advanced .cu-lv-k { color: #6d28d9; } #elite .cu-lv-k { color: #b91c1c; }
+.pdfo-dl, .pdfo .pdfo-dl, .sp-card .sp-download, .sp-path .sp-download, .sp-sticky .sp-download, .sp-badge, .cd-demo-wa, .dp-share { background: #15803d; }
+.pdfo .pdfo-dl:hover, .sp-card .sp-download:hover, .sp-path .sp-download:hover, .cd-demo-wa:hover { background: #166534; }
+.bf-start, .bf-jump a.bf-jump-main, .bf-stage-group:nth-child(3) .bf-stage-h span { background: #c2410c; border-color: #c2410c; }
+.bf-start:hover, .bf-jump a.bf-jump-main:hover { background: #9a3412; }
+.cc-aff-btn { background: #3f7a1f; } .cc-aff-btn:hover { background: #33651a; }
+.cd-prose a { overflow-wrap: anywhere; }

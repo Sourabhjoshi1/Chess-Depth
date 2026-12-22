@@ -146,6 +146,9 @@ body_class: "bg-gray-50 text-gray-800"
 
         const form = event.target;
         const formData = new FormData(form);
+        const sendBtn = form.querySelector('button[type=submit]');
+        if (sendBtn.disabled) return;
+        sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
 
         // Your Formspree endpoint (make sure this is correct)
         const formspreeEndpoint = 'https://formspree.io/f/xqaleznp'; 
@@ -165,13 +168,7 @@ body_class: "bg-gray-50 text-gray-800"
                 form.classList.add('hidden'); // Hide the form
                 const thankYouMessage = document.getElementById('thankYouMessage');
                 thankYouMessage.classList.remove('hidden'); // Show thank you message
-
-                // Optional: Hide thank you message and show form again after a few seconds
-                setTimeout(() => {
-                    thankYouMessage.classList.add('hidden');
-                    form.classList.remove('hidden');
-                    form.reset(); // Clear the form
-                }, 5000); // Hide after 5 seconds
+                form.reset();
             } else {
                 // Form submission failed
                 cdFormMessage(form, 'Sorry, your message could not be sent. Please try again, or WhatsApp us on +91 98230 29262.');
@@ -179,6 +176,8 @@ body_class: "bg-gray-50 text-gray-800"
         } catch (error) {
             console.error('Error submitting form:', error);
             cdFormMessage(form, 'Could not send your message. Please check your internet connection, or WhatsApp us on +91 98230 29262.');
+        } finally {
+            sendBtn.disabled = false; sendBtn.textContent = 'Send Message';
         }
     }
     

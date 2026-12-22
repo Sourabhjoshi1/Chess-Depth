@@ -2,7 +2,7 @@
 title: "Sindarov vs Gukesh: the 2026 World Championship, All 13 Games Annotated"
 stages: "club tournament"
 image: "/assets/images/shop/wcc-2026.jpg"
-seo_title: "Sindarov vs Gukesh: the 2026 World Championship, All 13 Games Annotated | ChessDepth"
+seo_title: "Sindarov vs Gukesh 2026: All 13 Games Annotated (PDF)"
 seo_description: "Sindarov vs Gukesh: all 13 games of the 2026 World Chess Championship annotated, with turning-point diagrams, lessons and 23 puzzles. PDF, $14.99."
 category: "annotated"
 order: 1

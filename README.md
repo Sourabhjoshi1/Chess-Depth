@@ -61,7 +61,7 @@ This repository is the whole website: a Jekyll site built and deployed to GitHub
 
 | Tool | What it does | Source |
 | --- | --- | --- |
-| **Chess Lab** | Free for signed-in users until 31 Dec 2026, then US$5 a month or US$50 a year. 68 interactive courses, a positional-play path, a tactics trainer (26,000+ rated Lichess puzzles plus 290 ChessDepth Originals), **Depth Dive** (puzzles get harder until your first mistake), **Depth Sprint** (timed), an endgame trainer against Stockfish, a coordinates trainer, points, levels (Pawn to King) and a progress page | `pages/lab/`, `assets/js/lab/` |
+| **Chess Lab** | Free for signed-in users until 31 Dec 2026, then US$5 a month or US$50 a year. 81 interactive courses, a positional-play path, a tactics trainer (26,000+ rated Lichess puzzles plus 290 ChessDepth Originals), **Depth Dive** (puzzles get harder until your first mistake), **Depth Sprint** (timed), an endgame trainer against Stockfish, a coordinates trainer, points, levels (Pawn to King) and a progress page | `pages/lab/`, `assets/js/lab/` |
 | **Opening courses** | 26 openings for White and Black, each with a main line and 2 to 3 **branches** (63 in total). Learn or practise one line, or play the **Whole opening** with the lines in random order | `assets/lab/openings.json`, `_tools/opening-branches/` |
 | **Blindfold trainer** | 10 visualisation drills, a 28-day plan, a daily blindfold puzzle, games against Stockfish, four printable workbooks | `pages/blindfold.html` |
 | **Puzzle of the Day** | A new puzzle every day (India time), easier on Monday, harder by Sunday | `assets/js/daily.js`, `assets/lab/daily.json` |
@@ -134,6 +134,7 @@ llms.txt, llms-full.txt   Summaries for AI assistants (Liquid templates)
 
 - **Train my weaknesses** (`assets/js/lab/trainer.js`, Tactics page): estimates the student's strength in ten theme groups, relative to their puzzle rating, and picks the next area by Thompson sampling (a bandit). It aims for about 72% clean solves and brings missed puzzles back after 1, 3, 7 and 21 days. It runs in the browser; the estimates are stored in the student's own private progress.
 - **Saving progress:** Firestore refuses lists inside lists, so `lab-core.js` saves progress through `pack.js` and reads it back with `unpack()`. Never save progress without it. Failed saves send a `lab_save_error` event to Analytics.
+- **Test before publishing:** the site builds locally with `jekyll build -d /tmp/site` (needs `jekyll-redirect-from` and `jekyll-sitemap`). Numbers repeated in several places (81 Lab courses, 15 free PDFs, the current DepthVision version) are in the menu, home page, shop description, `llms.txt` and `llms-full.txt`: change them together.
 - **Two tabs or devices:** each change is kept in the browser at once, then saved. If another tab or device has saved in between, `merge.js` joins both sets of changes. Unsaved changes are picked up on the next visit.
 
 ---

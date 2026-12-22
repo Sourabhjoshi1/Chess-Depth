@@ -22,7 +22,7 @@ Good news from London. Our student **Revaan Ranjan**, aged eight, has qualified 
   <figcaption>Revaan with his trophy and his "Qualifier – U10 Minor" card.</figcaption>
 </figure>
 
-<div class="cd-highlight" style="border-left:4px solid #6366f1;background:#eef2ff;color:#1f2937;border-radius:.5rem;padding:1rem 1.2rem;margin:1.5rem 0">
+<div class="cd-highlight">
 <strong>Highlights</strong>
 <ul style="margin:.5rem 0 0">
 <li>Qualified for the LJCC Under-10 Minor Finals, to be played in December</li>

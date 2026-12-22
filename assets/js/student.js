@@ -108,7 +108,7 @@ async function start() {
     const pn = String((saved && saved.playerName) || "").trim(), name = pn || en || user.displayName || "Student";
     $("user-name").textContent = name.split(" ")[0];
     $("user-initial").textContent = (name[0] || "S").toUpperCase();
-    acct({ displayName: name, photoURL: user.photoURL, email: user.email });
+    acct({ displayName: name, photoURL: user.photoURL, email: user.email, player: true });
     let btn = document.getElementById("st-name-edit");
     if (!btn) {
       btn = document.createElement("button"); btn.id = "st-name-edit"; btn.type = "button"; btn.className = "st-name-edit"; btn.innerHTML = '<i class="fas fa-pen" aria-hidden="true"></i> Change name';
@@ -128,7 +128,8 @@ async function start() {
     try {
       const snap = await getDoc(doc(db, "labProgress", user.uid)); if (!snap.exists()) return;
       const p = snap.data(), d = new Date(), key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-      const today = (p.days || {})[key] || 0, goal = p.goal || 50, streak = (p.streak && p.streak.count) || 0;
+      const today = (p.days || {})[key] || 0, goal = p.goal || 50, y = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1), ykey = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
+      const st = p.streak || {}, streak = st.last === key || st.last === ykey ? st.count || 0 : 0;   // a missed day ends the streak
       ov("ov-lab", `<b class="st-num">${(p.points || 0).toLocaleString("en-US")}</b> points · <i class="fas fa-fire st-fire"></i> ${plural(streak, "day")} streak · ${today >= goal ? "daily goal reached" : `${goal - today} points to today's goal`}`);
     } catch (e) { /* not a Lab member yet */ }
   }

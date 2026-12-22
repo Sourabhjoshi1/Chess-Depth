@@ -130,10 +130,9 @@
       chips([{ label: "One-to-one with a coach", value: "one" }, { label: "Small group (2 to 4 students)", value: "group" }, { label: "Not sure, help me choose", value: "?" }], function (v) {
         if (v !== "?") { A.format = v; askPlace(); return; }
         var adv = A.level === "Advanced" || A.level === "Elite";
-        A.format = (A.age && A.age < 8) || adv ? "one" : "group";
+        A.format = adv ? "one" : "group";
         var why = A.format === "one"
-          ? (adv ? "At " + A.level + " level, lessons built around your own games and openings help most, so I'd suggest one-to-one."
-                 : "Young children learn best with a coach's full attention, so I'd suggest one-to-one.")
+          ? "At " + A.level + " level, lessons built around " + (A.who === "child" ? "your child's" : "your") + " own games and openings help most, so I'd suggest one-to-one."
           : "A small group is great value, and learning alongside other players keeps it fun. One-to-one is better if you want a plan built only around " + (A.who === "child" ? "your child's" : "your") + " games.";
         say(why).then(askPlace);
       });
@@ -159,7 +158,7 @@
       var who = A.who === "child" ? "my child" + (A.age ? " (age group " + ({ 4: "under 5", 6: "5 to 7", 10: "8 to 12", 15: "13 to 17" }[A.age]) + ")" : "") : "myself";
       var msg = "Hi ChessDepth, I'd like a free demo class for " + who + ". Level: " + A.level + ". Format: " + (one ? "one-to-one" : "group") + ". Based " + (A.place === "in" ? "in India" : "outside India") + ".";
       links([
-        { label: "Book the free demo", href: CFG.register, icon: "fas fa-calendar-check", main: true, event: "book_demo_click" },
+        { label: "Book the free demo", href: "/demo/", icon: "fas fa-calendar-check", main: true, event: "book_demo_click" },
         { label: "Send this on WhatsApp", href: WA + encodeURIComponent(msg), icon: "fab fa-whatsapp" },
         { label: "See what each level covers", href: "/courses/#levels", icon: "fas fa-layer-group" }
       ]);
@@ -169,37 +168,37 @@
 
   /* ---------- typed questions ---------- */
   var FAQ = [
-    { k: /fee|price|cost|charge|how much|rate|₹|\$|inr|usd|dollar|rupee|afford|expensive|discount/, a: function () {
+    { k: /refund|cancel|\bstop|\bpause|\bmiss(ed|ing)?\b|reschedul|\bleave\b/, a: "The refund and cancellation terms, including missed and rescheduled classes, are on our Refunds page.",
+      l: [{ label: "Refunds and cancellations", href: "/refunds/", icon: "fas fa-file-lines" }] },
+    { k: /\bfees?\b|pric(e|ing)|\bcosts?\b|charge|how much (is|are|do|does|will|for)|\brates?\b|₹|\$|\binr\b|\busd\b|dollar|rupee|afford|expensive|discount/, a: function () {
         return "<b>One-to-one:</b> from ₹5,600 or US$90 a month, depending on the coach.<br><b>Group (2 to 4 students):</b> ₹2,999 or US$60 a month.<br>Both include 8 to 10 live classes of 60 to 70 minutes. The first demo class is free."; },
       l: [{ label: "Fees and plans", href: "/courses/#fees", icon: "fas fa-tag" }] },
     { k: /demo|trial|free class|\btry\b/, a: "The first class is a free 30-minute demo. The coach checks the level and suggests the right course. There's no obligation to join.",
-      l: [{ label: "Book the free demo", href: "@register", icon: "fas fa-calendar-check", main: true, event: "book_demo_click" }] },
-    { k: /\bai\b|photo|scan|picture|camera|image|screenshot|vision/, a: "ChessDepth AI turns a photo or screenshot of a chess position into a board you can analyse. It's free to try.",
-      l: [{ label: "Try ChessDepth AI", href: "/ai/", icon: "fas fa-camera" }] },
-    { k: /lab|puzzle|tactic|practice|tool|blindfold|quiz|worksheet|homework|tournament/, a: "Students get an AI-generated summary after every class, worksheets, a quiz every eight sessions, club tournaments and free access to the Chess Lab and our other training tools.",
+      l: [{ label: "Book the free demo", href: "/demo/", icon: "fas fa-calendar-check", main: true, event: "book_demo_click" }] },
+    { k: /\bai\b|photo|scan|picture|camera|image|screenshot|vision/, a: "DepthVision AI turns a photo or screenshot of a chess position into a board you can analyse. It's free to try.",
+      l: [{ label: "Try DepthVision", href: "/ai/", icon: "fas fa-camera" }] },
+    { k: /\blab\b|puzzle|tactic|practi[cs]e|\btools?\b|blindfold|quiz|worksheet|homework|tournament/, a: "Students get an AI-generated summary after every class, worksheets, a quiz every eight sessions, club tournaments and free access to the Chess Lab and our other training tools.",
       l: [{ label: "Open the Chess Lab", href: "/lab/", icon: "fas fa-flask" }] },
-    { k: /abroad|usa|america|uk|england|dubai|uae|singapore|canada|australia|overseas|outside india|nri/, a: "Yes, we teach students around the world. Fees are in US dollars (one-to-one from $90, group $60 a month) and class times are set to your time zone." },
-    { k: /refund|cancel|stop|pause|miss|reschedul|leave/, a: "The refund and cancellation terms, including missed and rescheduled classes, are on our Refunds page.",
-      l: [{ label: "Refunds and cancellations", href: "/refunds/", icon: "fas fa-file-lines" }] },
-    { k: /pay|payment|upi|card|wise|bank|transfer|paypal|invoice|gst|tax/, a: "Fees are paid monthly, in advance. In India you pay by UPI or bank transfer, and we send the details on WhatsApp when you enrol. Outside India you can pay in your own currency with Wise.",
+    { k: /abroad|\busa?\b.*(class|live|from|based)|\busa\b|america|\buk\b|england|london|europe|dubai|\buae\b|saudi|qatar|singapore|canada|australia|overseas|outside india|\bnri\b/, a: "Yes, we teach students around the world. Fees are in US dollars (one-to-one from $90, group $60 a month) and class times are set to your time zone." },
+    { k: /\bpay|\bupi\b|\bcards?\b|\bwise\b|\bbank\b|transfer|invoice|\bgst\b|\btax/, a: "Fees are paid monthly, in advance. In India you pay by UPI or bank transfer, and we send the details on WhatsApp when you enrol. Outside India you can pay in your own currency with Wise.",
       l: [{ label: "How to pay", href: "/courses/#pay", icon: "fas fa-credit-card" }] },
     { k: /job|career|hiring|work with you|join as/, a: "We're always glad to hear from good coaches. See the Careers page for open roles.", l: [{ label: "Careers", href: "/careers/", icon: "fas fa-briefcase" }] },
-    { k: /coach|teacher|trainer|tutor|\bim\b|master|fide|who teaches/, a: "Our coaches include a Grandmaster, an International Master and FIDE-rated players. You can read about each of them on the Coaches page.",
+    { k: /coach|teacher|trainer|tutor|\b[gi]m\b|master|\bfide\b|who teaches/, a: "Our coaches include a Grandmaster, an International Master and FIDE-rated players. You can read about each of them on the Coaches page.",
       l: [{ label: "Meet the coaches", href: "/coaches/", icon: "fas fa-user-tie" }] },
     { k: /group|batch|one.?to.?one|1.?on.?1|private|personal|individual|difference|which is better/, a: "<b>One-to-one</b> is built entirely around one student's games, openings and pace. <b>Group classes</b> have 2 to 4 students at a similar level and cost less. Both follow the same nine levels.",
       l: [{ label: "Compare the two", href: "/courses/#compare", icon: "fas fa-scale-balanced" }] },
-    { k: /level|beginner|intermediate|advanced|elite|rating|elo|syllabus|curriculum|learn|cover/, a: "There are nine levels in four groups: Beginner I (0 to 600) and Beginner II (600 to 800); Intermediate 1, 2 and 3 (800 to 1400, in steps of 200); Advanced 1, 2 and 3 (1400 to 2000); and Elite (2000+). You don't need to choose: the coach places you in the free demo.",
+    { k: /level|beginner|intermediate|advanced|elite|rat(ing|ed)|\belo\b|syllabus|curriculum|learn|cover/, a: "There are nine levels in four groups: Beginner I (0 to 600) and Beginner II (600 to 800); Intermediate 1, 2 and 3 (800 to 1400, in steps of 200); Advanced 1, 2 and 3 (1400 to 2000); and Elite (2000+). You don't need to choose: the coach places you in the free demo.",
       l: [{ label: "What each level covers", href: "/courses/#levels", icon: "fas fa-layer-group" }] },
-    { k: /age|old|kid|child|son|daughter|young|year/, a: "Most children can start from about 5 years old, as long as they can sit with a short game or puzzle for 20 to 30 minutes. We teach adults too.",
+    { k: /\bages?\b|\bold\b|\bkids?\b|child|\bson\b|daughter|young|\byears?\b/, a: "Most children can start from about 5 years old, as long as they can sit with a short game or puzzle for 20 to 30 minutes. We teach adults too.",
       l: [{ label: "Classes for kids", href: "/chess-classes-for-kids/", icon: "fas fa-child" }] },
-    { k: /time|timing|schedule|slot|when|hour|weekend|timezone|time zone|day/, a: "Class times are flexible, with no fixed hours. We fix a time that suits you, including weekends and other time zones, when you book the demo." },
-    { k: /online|offline|zoom|meet|video|in person|location|where|centre|center|physical|laptop|device/, a: "All classes are live and online, so you can join from anywhere with a laptop or tablet and a steady internet connection. The coach teaches on a shared board and you can ask questions as you go." },
-    { k: /contact|phone|call|whatsapp|talk|human|person|email|number|reach/, a: "You can talk to us directly on WhatsApp or call " + CFG.phoneDisplay + ".",
+    { k: /\btimes?\b|timing|schedule|\bslots?\b|\bwhen\b|\bhours?\b|weekend|timezone|\bdays?\b/, a: "Class times are flexible, with no fixed hours. We fix a time that suits you, including weekends and other time zones, when you book the demo." },
+    { k: /online|offline|zoom|\bmeet\b|video|in person|location|\bwhere\b|cent(re|er)|physical|laptop|device/, a: "All classes are live and online, so you can join from anywhere with a laptop or tablet and a steady internet connection. The coach teaches on a shared board and you can ask questions as you go." },
+    { k: /contact|phone|\bcall\b|whatsapp|\btalk\b|human|\bperson\b|email|number|\breach\b/, a: "You can talk to us directly on WhatsApp or call " + CFG.phoneDisplay + ".",
       l: [{ label: "Chat on WhatsApp", href: "@wa", icon: "fab fa-whatsapp" }] },
     { k: /^(hi|hello|hey|namaste|hii+|good (morning|evening|afternoon))\b/, a: "Hello! Ask me anything about our classes, or tap “Start again” at the top to get a class suggestion." },
-    { k: /thank|thanks|great|ok(ay)?$|cool|nice/, a: "You're welcome! Whenever you're ready, the first demo class is free.", l: [{ label: "Book the free demo", href: "@register", icon: "fas fa-calendar-check", main: true, event: "book_demo_click" }] }
+    { k: /thank|thanks|great|ok(ay)?$|cool|nice/, a: "You're welcome! Whenever you're ready, the first demo class is free.", l: [{ label: "Book the free demo", href: "/demo/", icon: "fas fa-calendar-check", main: true, event: "book_demo_click" }] }
   ];
-  function fix(l) { return l.map(function (x) { var y = {}; for (var k in x) y[k] = x[k]; if (y.href === "@register") y.href = CFG.register; if (y.href === "@wa") y.href = WA + CFG.waText; return y; }); }
+  function fix(l) { return l.map(function (x) { var y = {}; for (var k in x) y[k] = x[k]; if (y.href === "@wa") y.href = WA + CFG.waText; return y; }); }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var q = input.value.trim(); if (!q) return; input.value = ""; me(q); started = true;

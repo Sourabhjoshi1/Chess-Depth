@@ -62,7 +62,8 @@ faq:
     {%- assign has_syl = false %}{% for s in l.sublevels %}{% if site.data.syllabus[s.name] %}{% assign has_syl = true %}{% endif %}{% endfor %}
     {%- if has_syl %}
     {%- for s in l.sublevels %}{% assign d = site.data.syllabus[s.name] %}{% if d %}
-    <div class="cu-course" id="{{ s.name | slugify }}">
+    {%- assign sid = s.name | slugify %}
+    <div class="cu-course"{% if sid != l.id %} id="{{ sid }}"{% endif %}>
       <div class="cu-course-head">
         <h3>{{ s.name }} <small>Rating {{ s.ratings }} · {{ d.sessions }} sessions</small></h3>
         {%- if s.syllabus %}<a class="cu-dl" href="{{ s.syllabus }}" download data-pdf="syllabus-{{ s.name | slugify }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download the syllabus</a>{% endif %}

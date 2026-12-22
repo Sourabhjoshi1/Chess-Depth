@@ -126,3 +126,32 @@ html.dark img.rounded-full { border-color: #334155; }
 }
 html.dark .cd-topbar .cd-theme-btn { background: transparent; border-color: rgba(255,255,255,.18); color: #e9dcc4; }
 html.dark .cd-soon { color: #e9dcc4; border-color: #b08a4e; }
+
+/* ---------- Readability fixes: small text, links and labels that were too dark at night ---------- */
+html.dark .cd-highlight { background: #1e2547; color: #dbe2f0; }
+html.dark .cd-demo-form label > span, html.dark .cd-demo-form legend > span, html.dark .ai-stepper li, html.dark .kd-price span,
+html.dark .cs-panel-body h4, html.dark .cs-note, html.dark small.cs-small, html.dark .dm-or, html.dark .rg-other, html.dark .cr-lede, html.dark #cr-count, html.dark .cr-meta, html.dark .cr-meta > span:not(.cr-tag),
+html.dark .tt-points-note, html.dark .tt-points-note b, html.dark .cd-continue-l, html.dark .po-sub, html.dark .bfp-bn small, html.dark .dv-item h3 small,
+html.dark .lab-ring small, html.dark .lab-today-goal p, html.dark .lab-streak-line, html.dark .lab-plan-head h3 small, html.dark .lab-plan-count, html.dark .lab-plan small, html.dark .lab-next-item small, html.dark .lab-h3 small, html.dark .lab-badges-strip p, html.dark .lab-badges-next small,
+html.dark .tt-stats dt, html.dark #pl-top small, html.dark .pl-label, html.dark #pl-level-note,
+html.dark .pd-small, html.dark .pd-small a, html.dark .pd-label, html.dark .pd-unit, html.dark .pd-cal-key, html.dark .pd-empty, html.dark .pd-lvl, html.dark .pd-lvl small, html.dark .pd-badge b, html.dark .pd-badge small, html.dark .pd-state.pd-notstarted,
+html.dark .op-item-meta, html.dark .op-badge, html.dark .op-vars-h, html.dark .op-mv, html.dark .op-no, html.dark .rv-fine, html.dark .rv-fine a, html.dark .rv-loading { color: #9fabbf; }
+html.dark .lab-plan-head h3, html.dark #pl-level-note b, html.dark .pd-lvl.is-current, html.dark .pd-badge.is-on b { color: #f1f5f9; }
+html.dark .cd-demo-note a, html.dark .cs-steps a, html.dark .cs-wrap li p a, html.dark .cu-wrap p a:not(.cu-btn), html.dark .dm-trust a, html.dark .dv-wrap li a, html.dark .dv-badge, html.dark .bf-eyebrow, html.dark .bf-label, html.dark .bf-num, html.dark .op-group, html.dark .cr-badge.cr-start, html.dark .cr-resume, html.dark .cr-step, html.dark .cr-eyebrow, html.dark .blog-author-kicker, html.dark .sp-card-meta, html.dark .lab-today-head .lab-hero-kicker { color: #a5b4fc; }
+html.dark .blog-card p.uppercase.tracking-wide { color: #a5b4fc !important; }
+html.dark .hm-do-eyebrow, html.dark .hm-do-card h3 small, html.dark .cs-eyebrow, html.dark .cu-kicker { color: #d2ad6e; }
+html.dark #beginner .cu-lv-k { color: #6ee7b7; } html.dark #intermediate .cu-lv-k { color: #93c5fd; } html.dark #advanced .cu-lv-k { color: #c4b5fd; } html.dark #elite .cu-lv-k { color: #fca5a5; }
+html.dark .cr-tag { color: #c7d2fe; } html.dark .cr-lv-beginner, html.dark .cr-tag-basics { color: #86efac; } html.dark .cr-lv-intermediate { color: #93c5fd; } html.dark .cr-lv-advanced { color: #fca5a5; } html.dark .cr-tag-tactics, html.dark .cr-tag-thinking { color: #fcd34d; } html.dark .cr-tag-endgames { color: #67e8f9; } html.dark .cr-tag-vision { color: #f0abfc; }
+html.dark .dm-quick-wa { color: #4ade80; }
+html.dark .cu-wrap .cu-start a, html.dark .cs-plan-reg a, html.dark .cs-pay a:not(.cs-btn), html.dark .po-wrap a:not(.lab-btn):not(.po-card), html.dark .po-page em { color: #a5b4fc; }
+html.dark .pd-lvl.is-current small { color: #e0e7ff; }
+html.dark .bf-jump a.bf-jump-main { background: #c2410c; border-color: #c2410c; }
+html.dark #cr-summary small, html.dark #po-summary small, html.dark button[data-cat] > span, html.dark .po-read li > span, html.dark .po-stage > p, html.dark .rg-clock small, html.dark .sp-was { color: #9fabbf; }
+html.dark .po-card em, html.dark .po-card small a, html.dark small a[href^="/lab/learn/"], html.dark a[href^="/lab/"] > em, html.dark .cs-wrap li p a[href="/register/"], html.dark .cs-steps li a { color: #a5b4fc; }
+/* Chess Lab boxes that stayed white at night */
+html.dark .lab-plan-list a, html.dark .pd-week-grid > div, html.dark .lab-badge.is-locked, html.dark .cr-search, html.dark .cr-sort select { background: #1b2740; border-color: #2c3a55; color: #e2e8f0; }
+html.dark .lab-plan-list li.is-done a { background: rgba(34,197,94,.12); border-color: #166534; } html.dark .lab-plan-list li.is-done b { color: #cbd5e1; }
+html.dark .lab-plan.is-done .lab-plan-count { color: #4ade80; }
+html.dark .lab-band, html.dark .lab-enroll-panel { background: #0f172a; border-color: #273449; }
+html.dark .pd-week-grid b { color: #f1f5f9; } html.dark .pd-week-grid span { color: #cbd5e1; } html.dark .pd-week-grid small, html.dark .pd-same { color: #9fabbf; }
+html.dark li p a[href="/register/"] { color: #a5b4fc; }

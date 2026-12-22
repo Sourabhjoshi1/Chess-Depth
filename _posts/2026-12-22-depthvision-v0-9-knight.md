@@ -12,7 +12,7 @@ image_alt: "DepthVision v0.9 Knight: sharper on real screenshots, reads board co
 
 [DepthVision](/ai/) turns a picture of a chess position into a board you can analyse, with the best move and a plain-language explanation of why it works. Each release is named after a chess piece, and today the Pawn becomes a **Knight**.
 
-<div class="cd-highlight" style="border-left:4px solid #6366f1;background:#eef2ff;color:#1f2937;border-radius:.5rem;padding:1rem 1.2rem;margin:1.5rem 0">
+<div class="cd-highlight">
 <strong>New in v0.9 Knight</strong>
 <ul style="margin:.5rem 0 0">
 <li><strong>Sharper on real screenshots</strong>, even with arrows, move dots and highlights on the board</li>

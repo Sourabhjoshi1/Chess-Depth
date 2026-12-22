@@ -2,7 +2,7 @@
 title: "Junior Tournament Chess: The 12-Week Course (5-Book Bundle)"
 stages: "beginner club tournament"
 image: "/assets/images/shop/junior-tournament-chess.jpg"
-seo_title: "Junior Tournament Chess: 12-Week Chess Course for Kids (PDF Bundle)"
+seo_title: "Junior Tournament Chess: 12-Week Course for Kids (PDF)"
 seo_description: "A complete 12-week chess course for young tournament players rated 800 to 1500: lessons, 360 puzzles, tournament rules, tests and a parent tracker. Printable PDFs."
 category: "plans"
 order: 0

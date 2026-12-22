@@ -40,7 +40,7 @@
         <div class="cd-demo-grid">
           <div class="cd-f cd-f-wide">
             <label for="dName">Student's name</label>
-            <input id="dName" name="studentName" type="text" autocomplete="name" required>
+            <input id="dName" name="studentName" type="text" autocomplete="off" required>
           </div>
           <div class="cd-f cd-f-wide cd-parent-only">
             <label for="dParent">Your name <span>(parent)</span></label>
@@ -74,12 +74,22 @@
               <option value="Australia" data-code="+61">Australia</option>
               <option value="United Arab Emirates" data-code="+971">United Arab Emirates</option>
               <option value="Singapore" data-code="+65">Singapore</option>
+              <option value="Saudi Arabia" data-code="+966">Saudi Arabia</option>
+              <option value="Qatar" data-code="+974">Qatar</option>
+              <option value="Kuwait" data-code="+965">Kuwait</option>
+              <option value="Bahrain" data-code="+973">Bahrain</option>
+              <option value="Oman" data-code="+968">Oman</option>
+              <option value="Ireland" data-code="+353">Ireland</option>
+              <option value="Germany" data-code="+49">Germany</option>
+              <option value="Netherlands" data-code="+31">Netherlands</option>
+              <option value="Malaysia" data-code="+60">Malaysia</option>
+              <option value="New Zealand" data-code="+64">New Zealand</option>
               <option value="Other" data-code="+">Other</option>
             </select>
           </div>
           <div class="cd-f">
             <label for="dPhone">WhatsApp number</label>
-            <input id="dPhone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required pattern="^\+?[0-9\s\-()]{8,}$">
+            <input id="dPhone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required pattern="\+?[0-9\s\-\(\)]{8,}">
           </div>
           <div class="cd-f cd-f-wide">
             <label for="dEmail">Email</label>
@@ -152,7 +162,9 @@
   try { form.timezone.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   // Guess the country from the time zone, and keep the phone placeholder's code in step.
   var tz = form.timezone.value;
-  var guess = /Kolkata|Calcutta/.test(tz) ? 'India' : /London/.test(tz) ? 'United Kingdom' : /Dubai/.test(tz) ? 'United Arab Emirates' : /Singapore/.test(tz) ? 'Singapore' : /Australia/.test(tz) ? 'Australia' : /Toronto|Vancouver|Edmonton|Winnipeg|Halifax/.test(tz) ? 'Canada' : /^America\//.test(tz) ? 'United States' : tz ? 'Other' : 'India';
+  var US_TZ = /^America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Boise|Indiana|Kentucky|Menominee|North_Dakota|Juneau)|^Pacific\/Honolulu/;
+  var MORE = [['Riyadh', 'Saudi Arabia'], ['Qatar', 'Qatar'], ['Kuwait', 'Kuwait'], ['Bahrain', 'Bahrain'], ['Muscat', 'Oman'], ['Dublin', 'Ireland'], ['Berlin', 'Germany'], ['Amsterdam', 'Netherlands'], ['Kuala_Lumpur', 'Malaysia'], ['Auckland', 'New Zealand']];
+  var guess = /Kolkata|Calcutta/.test(tz) ? 'India' : /London/.test(tz) ? 'United Kingdom' : /Dubai/.test(tz) ? 'United Arab Emirates' : /Singapore/.test(tz) ? 'Singapore' : /Australia/.test(tz) ? 'Australia' : /Toronto|Vancouver|Edmonton|Winnipeg|Halifax/.test(tz) ? 'Canada' : US_TZ.test(tz) ? 'United States' : (MORE.filter(function (x) { return tz.indexOf(x[0]) > -1; })[0] || [0, tz ? 'Other' : 'India'])[1];
   country.value = guess;
   function syncCode() {
     var code = country.selectedOptions[0].dataset.code || '+';
@@ -161,7 +173,10 @@
   }
   country.addEventListener('change', syncCode); syncCode();
   // Parent / student toggle
-  function syncWho() { form.classList.toggle('is-student', form.filledBy.value === 'Student'); }
+  function syncWho() {
+    var st = form.filledBy.value === 'Student'; form.classList.toggle('is-student', st);
+    form.studentName.autocomplete = st ? 'name' : 'off';   // so the browser doesn't fill a parent's own name in as the student
+  }
   form.querySelectorAll('input[name=filledBy]').forEach(function (r) { r.addEventListener('change', syncWho); }); syncWho();
   // ?type=1-on-1 or ?type=Group from the Courses page preselects the class type
   try { var ty = new URLSearchParams(location.search).get('type'); if (ty) form.querySelectorAll('input[name=classType]').forEach(function (r) { if (r.value === ty) r.checked = true; }); if (ty === '1-on-1') form.interestedIn.value = 'Private 1-on-1 coaching'; } catch (e) {}

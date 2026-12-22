@@ -2,7 +2,7 @@
 title: "ChessDepth Club: Monthly Training Pack + Full Chess Lab"
 stages: "beginner club tournament"
 image: "/assets/images/shop/chessdepth-club.jpg"
-seo_title: "ChessDepth Club: Monthly Training Pack + Full Chess Lab | ChessDepth"
+seo_title: "ChessDepth Club: Monthly Training Pack + Chess Lab"
 seo_description: "Join the ChessDepth Club: 100 new chess puzzles and a themed lesson every month, plus full Chess Lab access. From $20 a month; cancel any time."
 category: "club"
 order: 1

@@ -43,7 +43,7 @@
     } else if (href.indexOf("wa.me/") !== -1) {
       var demo = /demo/i.test(label) || a.classList.contains("cd-demo-btn") || a.classList.contains("cd-hdr-cta") || a.classList.contains("demo-button");
       gtag("event", demo ? "book_demo_click" : "whatsapp_click", { link_location: where, link_text: label, page_path: location.pathname });
-    } else if (/#inquiry$/.test(href)) {
+    } else if (/#inquiry$|^\/demo\//.test(href)) {
       gtag("event", "book_demo_click", { link_location: where, link_text: label, page_path: location.pathname });
     } else if (href.indexOf("tel:") === 0) {
       gtag("event", "phone_click", { link_location: where, page_path: location.pathname });
@@ -62,8 +62,9 @@
     if (p.length === 3 && Date.now() > new Date(p[0], p[1] - 1, p[2], 23, 59, 59).getTime()) el.remove();
   });
 
-  // "Inquire" buttons on the Courses page: remember which course, so the demo form can preselect it
-  document.addEventListener('click', function (e) {
+  // Demo buttons on the class cards of the Courses page: remember which one, so the demo form can preselect it
+  // (only there: elsewhere the nearest heading is an article or section title, not a class)
+  if (location.pathname === '/courses/') document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="/#inquiry"], a[href^="/demo/"]');
     if (!a) return;
     var card = a.closest('[class*="course"], article, .rounded-lg'); var h = card && card.querySelector('h2, h3');
@@ -164,7 +165,11 @@
     }
     window.cdAccount = {
       set: function (u) {
-        var a = u ? { name: u.displayName || u.name || "Student", photo: u.photoURL || "", email: u.email || "" } : null;
+        var a = u ? { name: u.displayName || u.name || "Student", photo: u.photoURL || "", email: u.email || "" } : null, old = read();
+        // Children often use a parent's Google account. Once the player's own name is known (u.player), pages that only
+        // know the Google name (reviews, blindfold) must not put the parent's name back.
+        if (a && u.player) a.player = true;
+        else if (a && old && old.player && old.email === a.email) { a.name = old.name; a.player = true; }
         try { if (a) localStorage.setItem(KEY, JSON.stringify(a)); else localStorage.removeItem(KEY); } catch (e) {}
         render(a);
       }
