@@ -157,7 +157,7 @@ async function run(st, prog) {
     if (sel === "all" && queue.length) {
       statusEl.className = "op-status ok";
       statusEl.innerHTML = `<b>Line ${done} done.</b> Next line…`;
-      busy = true; setTimeout(() => { if (course && sel === "all") startLine(); }, 1400);
+      busy = true; const my = runId; setTimeout(() => { if (my === runId) startLine(); }, 1400);
       return;
     }
     complete();

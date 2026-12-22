@@ -110,11 +110,12 @@ async function run(st, prog) {
     } catch (e) { busy = false; setStatus("The computer couldn't start on this device. Try another browser.", "bad"); return; }
     if (t !== token || !G || G.over) return;
     if (!uci || uci === "(none)") { busy = false; checkEnd(); return; }
+    if (view != null) { view = null; sync(); }   // looking at an earlier move when the reply came: return to the game first
     board.play(uci); G.ucis.push(uci); renderMoves(); save(); busy = false;
     if (!checkEnd()) setStatus(board.game.inCheck() ? "<b>Check!</b> Your move." : "Your move.");
   }
   function checkEnd() {
-    const g = board.game; let res = null, why = "";
+    const g = rebuild(); let res = null, why = "";   // the full game, so repetitions count after a take-back or a reload
     if (g.isCheckmate()) { res = g.turn() === G.me ? "l" : "w"; why = "Checkmate"; }
     else if (g.isStalemate()) { res = "d"; why = "Stalemate"; }
     else if (g.isInsufficientMaterial()) { res = "d"; why = "Not enough material to checkmate"; }
@@ -167,7 +168,7 @@ async function run(st, prog) {
       const loss = Math.max(0, before - after), capped = Math.min(loss, 600);
       lossSum += Math.abs(before) > 700 && Math.abs(after) > 700 && Math.sign(before) === Math.sign(after) ? 0 : capped;
       const kind = loss >= 300 ? "blunder" : loss >= 150 ? "mistake" : loss >= 70 ? "inaccuracy" : null;
-      if (kind && !(before > 700 && after > 400) && !(before < -700)) marks.push({ ply: i + 1, i, kind, loss, san: sans[i], best: bests[i] ? uciToSan(fens[i], bests[i]) : null, bestUci: bests[i], before, after });
+      if (kind && bests[i] !== G.ucis[i] && !(before > 700 && after > 400) && !(before < -700)) marks.push({ ply: i + 1, i, kind, loss, san: sans[i], best: bests[i] ? uciToSan(fens[i], bests[i]) : null, bestUci: bests[i], before, after });
     }
     const acpl = mine ? lossSum / mine : 0, accuracy = Math.max(0, Math.min(100, Math.round(103 * Math.exp(-0.0045 * acpl) - 3)));
     const count = (k) => marks.filter((m) => m.kind === k).length;

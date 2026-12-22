@@ -9,9 +9,9 @@ async function today(st, prog) {
   const box = document.getElementById("lab-today"); if (!box) return;
   if (!(st.user && st.access && prog)) { box.classList.add("hidden"); return; }
   const goal = prog.goal || 50, got = (prog.days || {})[dayKey()] || 0, pct = Math.min(100, Math.round((got / goal) * 100));
-  const P = prog.puzzle, missed = (P.missed || []).length;
+  const P = prog.puzzle, missed = (P.missed || []).filter((m) => (m.due || 0) <= Date.now()).length;
   const steps = [];
-  if (missed) steps.push([`/lab/tactics/?set=missed`, "fa-redo", `Retry ${missed} missed puzzle${missed > 1 ? "s" : ""}`, "Solve them cleanly to clear the list."]);
+  if (missed) steps.push([`/lab/tactics/?set=missed`, "fa-redo", `${missed} missed puzzle${missed > 1 ? "s" : ""} due for review`, "Solve them again so they stick."]);
   try {
     const data = await fetch("/assets/lab/openings.json").then((r) => r.json());
     const due = data.courses.filter((c) => { const r = prog.openings[c.id]; return r && r.learned && r.perfect < 2 && r.last && Date.now() - r.last > 3 * 86400000; });
@@ -53,8 +53,9 @@ async function today(st, prog) {
 
 // The player's name. Many children sign in with a parent's Google account, so the Lab lets them set their own name.
 function nameKey(st) { return "cd-lab-name-ok-" + (st.user && st.user.uid); }
+function nameOk(st) { try { return localStorage.getItem(nameKey(st)); } catch (e) { return null; } }
 function nameLine(st) {
-  const u = st.user, ask = u.nameSource === "google" && !localStorage.getItem(nameKey(st));
+  const u = st.user, ask = u.nameSource === "google" && !nameOk(st);
   const form = `<form class="lab-name-form" data-name-form hidden><label for="lab-player-name">Player's name</label><div><input id="lab-player-name" maxlength="30" autocomplete="off" placeholder="e.g. Aarav" value="${esc(u.playerName || "")}"><button type="submit">Save</button><button type="button" data-name-cancel class="lab-name-cancel">Cancel</button></div><p class="lab-name-msg" role="status"></p></form>`;
   if (ask) return `<div class="lab-name-ask" data-name-ask><p><i class="fas fa-user-edit" aria-hidden="true"></i> <b>Who is training?</b> This account shows the name from Google (${esc(u.googleName || "no name")}). If a child is using a parent's account, enter the player's own name. It is used on your progress, badges and the leaderboards.</p><div class="lab-name-ask-btns"><button type="button" data-name-edit>Enter the player's name</button><button type="button" data-name-ok class="lab-name-cancel">${esc(firstName(u))} is right</button></div></div>${form}`;
   const src = u.nameSource === "enrollment" ? "from your academy enrollment" : u.nameSource === "player" ? "" : "from your Google account";

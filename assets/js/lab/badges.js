@@ -30,7 +30,7 @@ export const BADGES = [
   { id: "win-l4", icon: "fa-trophy", name: "Club challenger", desc: "Beat the computer at level 4 or higher", test: (p) => bestBeaten(p) >= 4 },
   { id: "win-l6", icon: "fa-medal", name: "Expert slayer", desc: "Beat the computer at level 6 or higher", test: (p) => bestBeaten(p) >= 6 },
   { id: "eg-5", icon: "fa-chess-king", name: "Endgame apprentice", desc: "Complete 5 endgame positions", test: (p) => egPositions(p) >= 5 },
-  { id: "eg-all", icon: "fa-chess-king", name: "Endgame expert", desc: "Complete all 22 endgame positions", test: (p) => egPositions(p) >= 22 },
+  { id: "eg-all", icon: "fa-chess-king", name: "Endgame expert", desc: "Complete all 48 endgame positions", test: (p) => egPositions(p) >= 48 },
   { id: "open-1", icon: "fa-book-open", name: "Opening scholar", desc: "Master an opening course", test: (p) => openingsMastered(p) >= 1 },
   { id: "open-5", icon: "fa-book", name: "Repertoire builder", desc: "Master 5 opening courses", test: (p) => openingsMastered(p) >= 5 },
   { id: "level-bishop", icon: "fa-chess-bishop", name: "Bishop level", desc: "Reach 600 points", test: (p) => p.points >= 600 },

@@ -2,6 +2,7 @@
 import { startLabPage, esc } from "./shell.js";
 import { levelFor, LEVELS, leaderboard, weekKey, resetDemoProgress, dayKey, firstName, checkPlan } from "./lab-core.js";
 import { BADGES, checkBadges } from "./badges.js";
+import * as TR from "./trainer.js";
 
 const THEMES = { fork: "Fork", pin: "Pin", skewer: "Skewer", discoveredAttack: "Discovered attack", deflection: "Deflection", attraction: "Decoy", hangingPiece: "Hanging piece", sacrifice: "Sacrifice", mateIn1: "Mate in 1", mateIn2: "Mate in 2", mateIn3: "Mate in 3", backRankMate: "Back-rank mate", promotion: "Promotion", endgame: "Endgame", rookEndgame: "Rook endgame", pawnEndgame: "Pawn endgame", middlegame: "Middlegame", opening: "Opening", defensiveMove: "Defensive move", quietMove: "Quiet move", advancedPawn: "Advanced pawn", kingsideAttack: "Kingside attack", exposedKing: "Exposed king", intermezzo: "Zwischenzug", clearance: "Clearance", doubleCheck: "Double check", trappedPiece: "Trapped piece", capturingDefender: "Capture the defender", interference: "Interference", xRayAttack: "X-ray", smotheredMate: "Smothered mate" };
 
@@ -70,10 +71,15 @@ async function run(st, prog) {
   const th = Object.entries(P.byTheme).filter(([, r]) => r.a >= 3 && true).map(([t, r]) => ({ t, s: r.s, a: r.a, pct: Math.round((r.s / r.a) * 100) }));
   const strong = th.slice().sort((a, b) => b.pct - a.pct || b.a - a.a).slice(0, 4), weakList = th.slice().sort((a, b) => a.pct - b.pct || b.a - a.a).filter((r) => !strong.slice(0, 2).includes(r)).slice(0, 4);
   const row = (r, link) => `<div class="pd-theme"><span class="pd-theme-name">${link ? `<a href="/lab/tactics/?theme=${encodeURIComponent(r.t)}">${esc(THEMES[r.t] || r.t)}</a>` : esc(THEMES[r.t] || r.t)}</span><span class="pd-theme-bar"><span style="width:${r.pct}%" class="${r.pct >= 70 ? "good" : r.pct >= 40 ? "mid" : "low"}"></span></span><span class="pd-theme-pct">${r.pct}% <small>(${r.s}/${r.a})</small></span></div>`;
+  // The trainer's estimate for each area, weakest first.
+  function areas() {
+    const s = TR.summary(P), rows = s.rows.filter((r) => r.known); if (!rows.length) return "";
+    return `<h3 class="pd-h3 pd-h3-weak"><i class="fas fa-chart-bar"></i> Strength by area <small>${s.known} of ${s.total} measured, weakest first</small></h3><ul class="pd-list">${rows.map((r) => `<li><span><a href="/lab/tactics/?area=${r.g}">${esc(r.name)}</a></span><span>${r.rating} <small>(${r.s}/${r.a})</small></span></li>`).join("")}</ul>`;
+  }
   set("pd-themes", th.length >= 2 ? `<h3 class="pd-h3"><i class="fas fa-arrow-up"></i> Strongest</h3>${strong.map((r) => row(r)).join("")}
       <h3 class="pd-h3 pd-h3-weak"><i class="fas fa-crosshairs"></i> Needs work <small>tap a theme to train it</small></h3>${weakList.map((r) => row(r, true)).join("")}
       ${weakList[0] ? `<a class="lab-btn-o pd-train" href="/lab/tactics/?theme=${encodeURIComponent(weakList[0].t)}"><i class="fas fa-bolt"></i>Train ${esc(THEMES[weakList[0].t] || weakList[0].t)} now</a>` : ""}`
-    : `<p class="pd-empty">Solve at least 3 puzzles of a theme to see your strongest and weakest themes here.</p>`);
+    + areas() : areas() || `<p class="pd-empty">Solve at least 3 puzzles of a theme to see your strongest and weakest themes here.</p>`);
 
   // Openings
   const data = await fetch("/assets/lab/openings.json").then((r) => r.json());
@@ -189,7 +195,7 @@ function openReport(st, prog, W, strong, weak, bestWin, earnedN) {
     <div class="pd-rp-cols">
       <div><h3>Strengths</h3><ul>${strong.slice(0, 3).map((r) => `<li>${esc(T(r.t))}: ${r.pct}% (${r.s}/${r.a})</li>`).join("") || "<li>Not enough puzzles yet</li>"}</ul></div>
       <div><h3>To work on</h3><ul>${weak.slice(0, 3).map((r) => `<li>${esc(T(r.t))}: ${r.pct}% (${r.s}/${r.a})</li>`).join("") || "<li>Not enough puzzles yet</li>"}</ul></div>
-      <div><h3>Courses</h3><ul><li>${lessons} lessons completed</li><li>${op} opening course${op === 1 ? "" : "s"} mastered</li><li>${eg} of 22 endgame positions</li><li>${earnedN} badge${earnedN === 1 ? "" : "s"} earned</li></ul></div>
+      <div><h3>Courses</h3><ul><li>${lessons} lessons completed</li><li>${op} opening course${op === 1 ? "" : "s"} mastered</li><li>${eg} of 48 endgame positions</li><li>${earnedN} badge${earnedN === 1 ? "" : "s"} earned</li></ul></div>
     </div>
     <h3>Coach's suggestions</h3><ol class="pd-rp-adv">${advice.slice(0, 3).map((a) => `<li>${esc(a)}</li>`).join("")}</ol>
     <p class="pd-rp-foot">ChessDepth Academy · chessdepth.in · info@chessdepth.in</p>

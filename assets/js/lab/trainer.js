@@ -90,10 +90,12 @@ export function note(P, kind, g, puzzle, clean) {
 export function summary(P) {
   const T = memory(P);
   const rows = IDS.map((g) => ({ g, name: GROUPS[g][0], ...T.g[g], known: T.g[g].a >= 5, rating: Math.round(P.rating + T.g[g].m) })).sort((a, b) => b.known - a.known || a.m - b.m);
-  return { rows, known: rows.filter((r) => r.known).length, total: IDS.length, due: dueMissed(P).length };
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0); const day = T.log.filter((x) => x.t >= d0.getTime());
+  return { today: { n: day.length, clean: day.filter((x) => x.c).length }, rows, known: rows.filter((r) => r.known).length, total: IDS.length, due: dueMissed(P).length };
 }
 export function reason(P, kind, g) {
   if (kind === "review") return "You missed this puzzle before, so it came back for review.";
+  if (kind === "focus") return `You chose to train ${GROUPS[g][0].toLowerCase()}.`;
   const r = memory(P).g[g], name = GROUPS[g][0].toLowerCase();
   if (r.a < 5) return `Finding out how strong you are in ${name}.`;
   if (kind === "mix") return `For variety: ${name}.`;

@@ -12,7 +12,7 @@ async function run(st, prog) {
   const $ = (id) => document.getElementById(id);
   const ui = { time: $("pr-time"), score: $("pr-score"), lives: $("pr-lives"), status: $("pr-status"), sub: $("pr-sub"), start: $("pr-start"), stop: $("pr-stop"), recap: $("pr-recap"), lb: $("pr-leaderboard"), lbMode: $("pr-lb-mode") };
   const R = prog.rush;
-  let minutes = 3, running = false, score = 0, wrong = 0, cur = null, step = 0, busy = false, endAt = 0, tick = null, used = new Set(), results = [];
+  let minutes = 3, runNo = 0, running = false, score = 0, wrong = 0, cur = null, step = 0, busy = false, endAt = 0, tick = null, used = new Set(), results = [];
   await loadIndex(); puzzlesNear(START, 2);
   const board = await makeBoard($("pr-board"), { onUserMove, canDrag: () => running && cur && !busy });
 
@@ -32,11 +32,11 @@ async function run(st, prog) {
   }
   async function nextPuzzle() {
     if (!running) return;
-    busy = true; cur = await pick(); step = 0;
+    const my = runNo; busy = true; const p = await pick(); if (!running || my !== runNo) return; cur = p; step = 0;
     board.load(cur.fen);
     const solver = board.game.turn() === "w" ? "b" : "w"; board.orient(solver);
     setStatus(`Puzzle ${score + wrong + 1}`, `${solver === "w" ? "White" : "Black"} to move.`, "");
-    await wait(300); if (!running) return;
+    await wait(300); if (!running || my !== runNo) return;
     board.play(cur.moves[0]); step = 1; busy = false;
   }
   function onUserMove(mv) {
@@ -47,17 +47,17 @@ async function run(st, prog) {
     if (ok) {
       g.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); step++;
       if (step >= cur.moves.length) { score++; results.push({ p: cur, ok: true }); renderTop(); setStatus("Solved!", "", "ok"); busy = true; setTimeout(() => { busy = false; nextPuzzle(); }, 250); return true; }
-      busy = true; setTimeout(() => { if (!running) return; board.play(cur.moves[step]); step++; busy = false; }, 280);
+      busy = true; const my = runNo; setTimeout(() => { if (!running || my !== runNo) return; board.play(cur.moves[step]); step++; busy = false; }, 280);
       return true;
     }
     wrong++; results.push({ p: cur, ok: false, fen: g.fen(), answer: uciToSan(g.fen(), exp) }); renderTop();
     setStatus("Not that one", `The move was ${uciToSan(g.fen(), exp)}.`, "bad");
-    if (wrong >= LIVES) { setTimeout(() => end("Three mistakes"), 50); return false; }
+    if (wrong >= LIVES) { busy = true; setTimeout(() => end("Three mistakes"), 50); return false; }
     busy = true; setTimeout(() => { busy = false; nextPuzzle(); }, 900);
     return false;
   }
   async function start() {
-    running = true; score = 0; wrong = 0; used = new Set(); results = []; endAt = Date.now() + minutes * 60000;
+    running = true; runNo++; score = 0; wrong = 0; used = new Set(); results = []; endAt = Date.now() + minutes * 60000;
     ui.start.classList.add("hidden"); ui.stop.classList.remove("hidden"); ui.recap.innerHTML = "";
     document.querySelectorAll(".pr-modes button").forEach((b) => (b.disabled = true));
     clearInterval(tick); tick = setInterval(() => { renderTop(); if (Date.now() >= endAt) end("Time's up"); }, 200);

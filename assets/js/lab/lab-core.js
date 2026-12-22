@@ -5,6 +5,7 @@
 //   "demo"     - everything stored in this browser; open with ?demo=1 (for testing before launch).
 //   "closed"   - Firebase not set up yet and no demo requested: the Lab shows "opening soon".
 import { pack, unpack } from "./pack.js";
+import { merge3, clone, assignInPlace } from "./merge.js";
 import { firebaseConfig } from "../firebase-config.js";
 import { checkBadges } from "./badges.js";
 
@@ -22,6 +23,7 @@ const LS = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } },
   del(k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } },
+  works() { try { localStorage.setItem("cd-t", "1"); const ok = localStorage.getItem("cd-t") === "1"; localStorage.removeItem("cd-t"); return ok; } catch (e) { return false; } },
 };
 
 let mode = "closed", user = null, access = false, fb = null, progress = null, saveTimer = null, academy = false, enrollmentNo = null;
@@ -35,8 +37,8 @@ export function promoEnd() {
 }
 export function promoActive() { const e = promoEnd(); return !!e && Date.now() <= e.getTime(); }
 export function promoLabel() { const e = promoEnd(); return e ? e.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : ""; }
-let paid = false;
-export function state() { return { mode, user, access, paid, academy, enrollment: enrollmentNo, promo: promoActive(), admin: !!(user && isAdminEmail(user.email)) }; }
+let paid = false, accessError = false;
+export function state() { return { mode, user, access, accessError, paid, academy, enrollment: enrollmentNo, promo: promoActive(), admin: !!(user && isAdminEmail(user.email)) }; }
 let adminFor = null; // email whose SHA-256 matched CFG.adminHashes
 function isAdminEmail(email) { return !!email && adminFor === String(email).toLowerCase(); }
 async function checkAdmin(email) {
@@ -100,17 +102,40 @@ function blankProgress() {
     rush: { best3: 0, best5: 0, runs: 0, history: [] }, coords: { best: {}, runs: 0 }, endgames: {}, lessons: {}, days: {}, goal: 50,
     play: { games: 0, w: 0, d: 0, l: 0, byLevel: {}, history: [] }, badges: {}, plans: {} };
 }
+const yesterdayOf = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d; };
 function normalise(p) {
   const b = blankProgress(); p = p || {};
   const out = { ...b, ...p, puzzle: { ...b.puzzle, ...(p.puzzle || {}) }, streak: { ...b.streak, ...(p.streak || {}) }, pstreak: { ...b.pstreak, ...(p.pstreak || {}) }, rush: { ...b.rush, ...(p.rush || {}) }, coords: { ...b.coords, ...(p.coords || {}) }, endgames: p.endgames || {}, lessons: p.lessons || {}, days: p.days || {}, week: { ...b.week, ...(p.week || {}) }, openings: p.openings || {}, log: p.log || [], play: { ...b.play, ...(p.play || {}) }, badges: p.badges || {}, plans: p.plans || {}, studies: p.studies || {} };
   if (out.week.key !== weekKey()) out.week = { key: weekKey(), points: 0 };
+  // A day streak ends when a whole day is missed.
+  if (out.streak.last && out.streak.last !== dayKey() && out.streak.last !== dayKey(yesterdayOf())) out.streak.count = 0;
   return out;
 }
+// How saving works: every change is written to this browser straight away (so closing the tab or losing the connection
+// can't lose it), then to the database a moment later. Before writing, the database copy is checked: if another tab or
+// device has saved in the meantime, both sets of changes are merged instead of overwriting each other.
+const TAB = Math.random().toString(36).slice(2, 10);
+let adopted = {}, base = null, dirty = false, saving = false, retryTimer = null, backup = null, savedFor = null;
+let revNo = 0; const newRev = () => TAB + Date.now().toString(36) + (revNo++).toString(36);
+const pendingPrefix = (uid) => "cd-lab-pending-" + uid + "-";
+function pendingKeys(uid) { try { return Object.keys(localStorage).filter((k) => k.startsWith(pendingPrefix(uid))); } catch (e) { return []; } }
+const fromDb = (snap) => normalise(snap.exists() ? unpack(snap.data()) : null);
 export async function loadProgress() {
   if (progress) return progress;
   if (mode === "firebase" && user) {
-    const snap = await fb.getDoc(fb.doc(fb.db, "labProgress", user.uid));
-    progress = normalise(snap.exists() ? unpack(snap.data()) : null);
+    const uid = user.uid, cur = fromDb(await fb.getDoc(fb.doc(fb.db, "labProgress", uid)));
+    if (progress) return progress;                       // another call finished first
+    if (!user || user.uid !== uid) throw new Error("The account changed while loading");
+    base = clone(cur); progress = cur; savedFor = uid; backup = null; dirty = false;
+    // Changes an earlier visit could not save (tab closed, no connection).
+    for (const k of pendingKeys(uid)) {
+      try {
+        const p = JSON.parse(LS.get(k)); if (k.endsWith(TAB) || !p || (!p.closed && Date.now() - p.t < 8000)) continue;   // a tab that is still open saves its own
+        LS.del(k); if (p.mine.rev && p.mine.rev === cur.rev) continue;   // it did reach the database
+        adopted[p.mine.rev] = p.mine; assignInPlace(progress, normalise(merge3(p.base, p.mine, progress))); dirty = true;
+      } catch (e) { LS.del(k); }
+    }
+    if (dirty) saveProgress();
   } else {
     let p = null; try { p = JSON.parse(LS.get("cd-lab-progress-demo") || "null"); } catch (e) { p = null; }
     progress = normalise(p);
@@ -119,24 +144,48 @@ export async function loadProgress() {
 }
 export function saveProgress() {
   if (!progress) return;
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
-    if (mode === "firebase" && user) {
-      try {
-        await fb.setDoc(fb.doc(fb.db, "labProgress", user.uid), pack(progress));
-        await fb.setDoc(fb.doc(fb.db, "leaderboard", user.uid), { name: firstName(user), week: progress.week.key, weeklyPoints: progress.week.points, points: progress.points, level: levelFor(progress.points).name, updated: fb.serverTimestamp() });
-      } catch (e) { console.error("Could not save Lab progress:", e); track("lab_save_error", { code: String(e.code || "invalid").slice(0, 40) }); }
-    } else {
-      LS.set("cd-lab-progress-demo", JSON.stringify(progress));
-    }
-  }, 400);
+  if (mode !== "firebase") { LS.set("cd-lab-progress-demo", JSON.stringify(progress)); return; }
+  if (!user) return;
+  progress.rev = newRev();                               // a mark for this exact version, so it is clear later whether it was saved
+  dirty = true; backup = clone(progress);
+  keep(user.uid);
+  clearTimeout(saveTimer); saveTimer = setTimeout(flush, 400);
 }
+function keep(uid, closed) { LS.set(pendingPrefix(uid) + TAB, JSON.stringify({ t: Date.now(), closed: !!closed, base, mine: backup })); }
+async function flush() {
+  clearTimeout(saveTimer); clearTimeout(retryTimer); retryTimer = null;
+  if (!progress || !dirty || saving || mode !== "firebase" || !user || user.uid !== savedFor) return;
+  const uid = user.uid, key = pendingPrefix(uid) + TAB, ref = fb.doc(fb.db, "labProgress", uid);
+  let denied = false; saving = true;
+  try {
+    if (backup && LS.works() && LS.get(key) === null) base = backup;     // another tab has already taken over and saved these changes
+    const theirs = fromDb(await fb.getDoc(ref));
+    if (!progress || !user || user.uid !== uid) return;
+    if (theirs.rev && adopted[theirs.rev]) base = adopted[theirs.rev];   // a closed page finished its save after we had picked up its changes
+    if (theirs.rev !== base.rev) assignInPlace(progress, normalise(merge3(base, progress, theirs)));
+    progress.rev = newRev();
+    const now = clone(progress); dirty = false; backup = now; keep(uid);
+    await fb.setDoc(ref, pack(now));
+    base = now;
+    if (!dirty) { LS.del(key); backup = null; }
+    fb.setDoc(fb.doc(fb.db, "leaderboard", uid), { name: firstName(user), week: now.week.key, weeklyPoints: now.week.points, points: now.points, level: levelFor(now.points).name, updated: fb.serverTimestamp() }).catch((e) => console.warn("Could not update the leaderboard:", e.code || e));
+    document.dispatchEvent(new CustomEvent("cdlab:saved", { detail: { ok: true } }));
+  } catch (e) {
+    dirty = true; console.error("Could not save Lab progress:", e);
+    track("lab_save_error", { code: String(e.code || "invalid").slice(0, 40) });
+    document.dispatchEvent(new CustomEvent("cdlab:saved", { detail: { ok: false } }));
+    denied = e.code === "permission-denied"; if (!denied) retryTimer = setTimeout(flush, 20000);
+  } finally { saving = false; if (dirty && progress && !retryTimer && !denied) saveTimer = setTimeout(flush, 400); }
+}
+addEventListener("pagehide", () => { if (backup && user && user.uid === savedFor && LS.get(pendingPrefix(user.uid) + TAB) !== null) keep(user.uid, true); });
+addEventListener("online", flush);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
 
 // Add points (and keep the streak and weekly total up to date). Returns what changed.
 export function award(points, reason) {
   const p = progress; if (!p) return null;
   const before = levelFor(p.points);
-  const today = dayKey(), yesterday = dayKey(new Date(Date.now() - 86400000));
+  const today = dayKey(), yesterday = dayKey(yesterdayOf());
   let streakBonus = 0;
   if (p.streak.last !== today) {
     p.streak.count = p.streak.last === yesterday ? p.streak.count + 1 : 1;
@@ -151,6 +200,7 @@ export function award(points, reason) {
   p.days = p.days || {}; p.days[today] = (p.days[today] || 0) + total;
   const keys = Object.keys(p.days); if (keys.length > 400) keys.sort().slice(0, keys.length - 400).forEach((k) => delete p.days[k]);
   if (total > 0) { p.log.unshift({ t: Date.now(), pts: total, why: reason + (streakBonus ? " (+" + streakBonus + " streak bonus)" : "") }); p.log = p.log.slice(0, 40); }
+  if (LEARN.test(reason) && !/^Puzzle/.test(reason)) p.learnDay = today;   // for the daily plan: the points log only keeps 40 entries
   const fresh = checkBadges(p);
   saveProgress();
   const after = levelFor(p.points);
@@ -162,11 +212,12 @@ export function award(points, reason) {
 
 // ---------- daily training plan ----------
 // Four tasks for today, worked out from what the member has done today. Completing all four pays a one-off bonus.
+const LEARN = /lesson|endgame|opening|learn|practice|course|positional|coordinates|whole|study/i;
 const isToday = (t) => dayKey(new Date(t)) === dayKey();
 export function planToday(p) {
   const today = dayKey(), pz = ((p.puzzle.daily || {})[today]) || { a: 0, s: 0 };
   const warm = (p.rush.history || []).some((h) => isToday(h[0])) || (p.pstreak.history || []).some((h) => isToday(h[0]));
-  const learn = (p.log || []).some((l) => isToday(l.t) && /lesson|endgame|opening|learn|practice|course|positional|coordinates|whole|study/i.test(l.why) && !/^Puzzle/.test(l.why));
+  const learn = p.learnDay === today || (p.log || []).some((l) => isToday(l.t) && LEARN.test(l.why) && !/^Puzzle/.test(l.why));
   const game = (p.play.history || []).some((h) => isToday(h[0]));
   return [
     { id: "warm", done: warm, title: "Warm up", sub: "One Depth Sprint or Depth Dive run", href: "/lab/rush/", icon: "fa-stopwatch" },
@@ -251,7 +302,7 @@ export async function signIn() {
 }
 export async function signOut() {
   if (mode === "demo") { LS.del("cd-lab-demo-user"); user = null; access = false; paid = false; academy = false; enrollmentNo = null; progress = null; emit(); return; }
-  if (mode === "firebase") await fb.signOut(fb.auth);
+  if (mode === "firebase") { await Promise.race([flush(), new Promise((r) => setTimeout(r, 2500))]); await fb.signOut(fb.auth); }
 }
 export function unlockDemo() { if (mode !== "demo") return; LS.set("cd-lab-demo-access", "1"); paid = true; access = true; emit(); }
 export function exitDemo() { ["cd-lab-demo", "cd-lab-demo-user", "cd-lab-demo-access", "cd-lab-demo-enrollment"].forEach(LS.del); location.href = location.pathname; }
@@ -276,7 +327,7 @@ async function checkAccess(u) {
       } catch (err) { /* not linked to this account */ }
     }
     return { paid: isPaid, academy: isAcademy, enrollment: isAcademy ? d.enrollment : null, playerName: String(d.playerName || "").trim(), enrollName };
-  } catch (e) { console.warn("Access check failed:", e.code || e); return { paid: false, academy: false, enrollment: null, playerName: "", enrollName: "" }; }
+  } catch (e) { console.warn("Access check failed:", e.code || e); return { paid: false, academy: false, enrollment: null, playerName: "", enrollName: "", error: true }; }
 }
 
 // ChessDepth Academy students unlock the Lab for free, forever, with their enrollment number.
@@ -285,7 +336,7 @@ export async function claimEnrollment(raw) {
   const no = normalizeEnrollment(raw);
   if (!/^[A-Z0-9][A-Z0-9_.-]{1,39}$/.test(no)) throw new Error("Please enter your enrollment number exactly as given by the academy.");
   if (!user) throw new Error("Please sign in first.");
-  if (mode === "demo") { LS.set("cd-lab-demo-enrollment", no); enrollmentNo = no; academy = true; access = true; progress = null; emit(); return no; }
+  if (mode === "demo") { LS.set("cd-lab-demo-enrollment", no); enrollmentNo = no; academy = true; access = true; emit(); return no; }
   if (mode !== "firebase") throw new Error("The Chess Lab isn't connected yet.");
   try {
     await fb.updateDoc(fb.doc(fb.db, "enrollments", no), { claimedBy: user.uid, claimedEmail: user.email || "", claimedAt: fb.serverTimestamp() });
@@ -294,7 +345,7 @@ export async function claimEnrollment(raw) {
   }
   await fb.setDoc(fb.doc(fb.db, "students", user.uid), { enrollment: no }, { merge: true });
   const r = await checkAccess(user);
-  paid = r.paid; academy = r.academy; enrollmentNo = r.enrollment; applyName(r); access = paid || academy || promoActive(); progress = null; emit();
+  paid = r.paid; academy = r.academy; enrollmentNo = r.enrollment; applyName(r); access = paid || academy || promoActive(); emit();   // keep the progress object: open pages are using it
   track("lab_enrollment_linked", {});
   return no;
 }
@@ -313,14 +364,16 @@ async function initFirebase() {
   await new Promise((resolve) => {
     let first = true;
     fb.onAuthStateChanged(fb.auth, async (u) => {
+      const before = user && user.uid;
       user = u ? { uid: u.uid, name: u.displayName || "", googleName: u.displayName || "", email: u.email || "", photoURL: u.photoURL || "" } : null;
       acct(u);
       await checkAdmin(user && user.email);
       const r = user ? await checkAccess(user) : { paid: false, academy: false, enrollment: null };
       paid = r.paid; academy = r.academy; enrollmentNo = r.enrollment;
       applyName(r);
+      accessError = !!r.error;
       access = !!user && (paid || academy || promoActive());
-      progress = null;
+      if (before !== (user && user.uid)) { progress = null; dirty = false; }
       if (first) { first = false; resolve(); } else emit();
     });
   });

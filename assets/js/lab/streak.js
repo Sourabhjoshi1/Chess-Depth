@@ -67,7 +67,7 @@ async function run(st, prog) {
       busy = true; setTimeout(() => { board.play(cur.moves[step]); step++; busy = false; setStatus(`Puzzle ${score + 1}`, "Good! Find the next move.", "ok"); }, 400);
       return true;
     }
-    setTimeout(() => end(mv), 50);
+    busy = true; setTimeout(() => end(mv), 50);
     return false;
   }
 

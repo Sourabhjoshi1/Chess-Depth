@@ -27,16 +27,18 @@ export function bestMove(fen, movetime = 500) {
   return job;
 }
 // Top lines at full strength (MultiPV). Returns [{ move, score, pv, depth }] best first; score is from the side to move.
+let analysing = false;
 export function topLines(fen, movetime = 1000, lines = 3) {
+  if (analysing && worker) worker.postMessage("stop");   // the position has changed: finish the old search now
   const job = queue.then(() => loadEngine()).then((w) => new Promise((resolve) => {
-    const got = {};
+    const got = {}; analysing = true;
     w.onmessage = (e) => {
       const l = String(e.data);
       if (l.startsWith("info") && / pv /.test(l)) {
         const k = Number((l.match(/ multipv (\d+)/) || [0, 1])[1]), m = l.match(/ score (cp|mate) (-?\d+)/), d = Number((l.match(/ depth (\d+)/) || [0, 0])[1]);
         if (m) { const pv = l.split(" pv ")[1].trim().split(/\s+/); got[k] = { move: pv[0], pv, depth: d, score: m[1] === "cp" ? { cp: Number(m[2]) } : { mate: Number(m[2]) } }; }
       }
-      if (l.startsWith("bestmove")) { w.postMessage("setoption name MultiPV value 1"); resolve(Object.keys(got).sort((a, b) => a - b).map((k) => got[k])); }
+      if (l.startsWith("bestmove")) { analysing = false; w.postMessage("setoption name MultiPV value 1"); resolve(Object.keys(got).sort((a, b) => a - b).map((k) => got[k])); }
     };
     w.postMessage("setoption name UCI_LimitStrength value false"); w.postMessage("setoption name Skill Level value 20");
     w.postMessage(`setoption name MultiPV value ${lines}`);

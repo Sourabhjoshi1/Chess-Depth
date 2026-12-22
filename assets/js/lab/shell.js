@@ -98,8 +98,9 @@ export async function startLabPage({ toolName, ready, publicPage }) {
   const gate = $("#lab-gate"), app = $("#lab-app");
   let st = await initLab(), started = false;
   async function render() {
-    let prog = null;
-    if (st.user && st.access) { try { prog = await loadProgress(); } catch (e) { console.error(e); } }
+    let prog = null, failed = false;
+    if (st.user && st.access) { try { prog = await loadProgress(); } catch (e) { console.error(e); failed = true; } }
+    if (st.user && !st.access && st.accessError) failed = true;
     renderBar(st, prog);
     if (publicPage) { publicPage(st, prog); return; }
     if (st.user && st.access && prog) {
@@ -107,13 +108,15 @@ export async function startLabPage({ toolName, ready, publicPage }) {
       if (!started) { started = true; ready(st, prog); }
     } else {
       app.classList.add("hidden"); gate.classList.remove("hidden");
-      gate.innerHTML = gateHTML(st, toolName);
+      gate.innerHTML = failed ? `<div class="lab-gate-card"><p class="lab-gate-kicker"><i class="fas fa-wifi"></i> Connection problem</p><h2>We couldn't load your progress</h2>
+        <p>Your progress is safe. Check your internet connection, then try again.</p><button type="button" class="lab-btn" data-act="reload"><i class="fas fa-redo"></i>Try again</button></div>` : gateHTML(st, toolName);
     }
   }
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-act]"); if (!b) return;
     const act = b.dataset.act;
     if (act === "signin") { e.preventDefault(); track("lab_signin_click", { page_path: location.pathname }); try { await signIn(); } catch (err) { const m = $("[data-msg]"); if (m) m.textContent = "Sign-in didn't work. Please try again."; } }
+    if (act === "reload") { e.preventDefault(); location.reload(); }
     if (act === "signout") { e.preventDefault(); await signOut(); }
     if (act === "unlock") { e.preventDefault(); unlockDemo(); }
     if (act === "pay") track("lab_upgrade_click", { page_path: location.pathname, method: CFG.paymentLink ? "payment_link" : "whatsapp" });
@@ -133,6 +136,11 @@ export async function startLabPage({ toolName, ready, publicPage }) {
     try { const no = await claimEnrollment(f.no.value); msg.classList.add("ok"); msg.textContent = `Linked to ${no}. The Chess Lab is now free for you, forever.`; toast(`<b>🎓 Welcome, academy student!</b> Everything is unlocked.`); }
     catch (err) { msg.classList.add("bad"); msg.textContent = err.message; }
     finally { btn.disabled = false; }
+  });
+  let warned = false;
+  document.addEventListener("cdlab:saved", (e) => {
+    if (e.detail.ok) { if (warned) toast("<b>Saved.</b> Your progress is up to date."); warned = false; }
+    else if (!warned) { warned = true; toast("<b>Not saved yet.</b> Your progress is kept on this device and we'll keep trying."); }
   });
   document.addEventListener("cdlab:points", (e) => {
     const p = e.detail.progress; renderBar(st, p);

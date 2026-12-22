@@ -29,9 +29,11 @@ async function run(st, prog) {
   };
   ui.theme.innerHTML = `<option value="">All themes</option>` + FILTER_THEMES.map((t) => `<option value="${t}">${themeLabel(t)}</option>`).join("");
   P.missed = Array.isArray(P.missed) ? P.missed : [];
+  let focus = "";   // "Train my weaknesses": one area only, or "" for the mix
   T.memory(P);   // the trainer learns from every puzzle, whichever set is chosen
   const params = new URLSearchParams(location.search);
   if (params.get("set") === "trainer") ui.set.value = "trainer";
+  if (T.GROUPS[params.get("area")]) { ui.set.value = "trainer"; focus = params.get("area"); }
   if (params.get("set") === "missed" && P.missed.length) ui.set.value = "missed";
   if (params.get("set") === "originals") ui.set.value = "originals";
   if (params.get("theme") && FILTER_THEMES.includes(params.get("theme"))) ui.theme.value = params.get("theme");
@@ -40,8 +42,10 @@ async function run(st, prog) {
     box.classList.toggle("hidden", !on); if (!on) return;
     const s = T.summary(P);
     box.innerHTML = `<h2 class="tt-tr-h"><i class="fas fa-crosshairs" aria-hidden="true"></i> Your areas <small>${s.known} of ${s.total} measured</small></h2>
+      ${s.today.n ? `<p class="tt-tr-today"><b>Today:</b> ${s.today.clean} of ${s.today.n} solved cleanly</p>` : ""}
       <p class="tt-tr-p">Picks puzzles for your weaker areas, at a level you should solve about 7 times in 10. Missed puzzles come back after 1, 3, 7 and 21 days${s.due ? ` (${s.due} due now)` : ""}.</p>
-      <ul class="tt-tr-list">${s.rows.map((r) => `<li class="${r.known ? "" : "is-new"}"><span>${esc(r.name)}</span>${r.known ? `<b>${r.rating}</b><small>${r.s}/${r.a} clean</small>` : `<small>${r.a ? `${r.a} of 5 puzzles` : "not measured yet"}</small>`}</li>`).join("")}</ul>`;
+      ${focus ? `<p class="tt-tr-focus">Training only <b>${esc(T.GROUPS[focus][0].toLowerCase())}</b>. <button type="button" class="lab-link-btn" data-focus="">Back to mixed</button></p>` : `<p class="tt-tr-p">Tap an area to train only that.</p>`}
+      <ul class="tt-tr-list">${s.rows.map((r) => `<li class="${r.known ? "" : "is-new"}${focus === r.g ? " is-on" : ""}"><button type="button" data-focus="${r.g}" aria-pressed="${focus === r.g}">${esc(r.name)}</button>${r.known ? `<b>${r.rating}</b><small>${r.s}/${r.a} clean</small>` : `<small>${r.a ? `${r.a} of 5 puzzles` : "not measured yet"}</small>`}</li>`).join("")}</ul>`;
   }
   function renderSetOptions() {
     let o = ui.set.querySelector('option[value="missed"]');
@@ -53,7 +57,7 @@ async function run(st, prog) {
   }
   renderSetOptions();
 
-  let cur = null, step = 0, mistakes = 0, hinted = 0, done = false, busy = false, startFen = "";
+  let runNo = 0, cur = null, step = 0, mistakes = 0, hinted = 0, done = false, busy = false, startFen = "";
   const board = await makeBoard(el, { onUserMove, canDrag: () => cur && !done && !busy, continueHere: () => cur && done && !busy });
 
   function updateStats() {
@@ -66,7 +70,7 @@ async function run(st, prog) {
 
   // Train my weaknesses: trainer.js chooses the area and level, this finds a fresh puzzle for it.
   async function pickTrainer() {
-    const c = T.choose(P);
+    const c = focus ? { kind: "focus", order: [focus] } : T.choose(P);
     if (c.kind === "review") { const m = c.puzzle; return { ...m, moves: m.moves.slice(), themes: m.themes.slice(), retry: true, kind: "review", group: "" }; }
     const seen = new Set(P.seen);
     for (const g of c.order) {
@@ -117,10 +121,13 @@ async function run(st, prog) {
   }
 
   async function next() {
-    busy = true; done = false; mistakes = 0; hinted = 0; step = 0;
+    const my = ++runNo; busy = true; done = false; mistakes = 0; hinted = 0; step = 0;
     ui.info.innerHTML = ""; ui.next.classList.add("hidden"); ui.hint.disabled = false; ui.show.disabled = false;
     ui.hint.innerHTML = `<i class="far fa-lightbulb"></i>Hint`;
-    cur = await pickPuzzle();
+    let picked = null;
+    try { picked = await pickPuzzle(); } catch (e) { if (my !== runNo) return; cur = null; setStatus("Couldn't load a puzzle", "Check your internet connection, then press Next puzzle.", "bad"); ui.next.classList.remove("hidden"); ui.hint.disabled = ui.show.disabled = true; return; }
+    if (my !== runNo) return;   // the set or filter changed while this was loading
+    cur = picked;
     if (!cur) { setStatus("No puzzles match these filters", "Try another theme."); busy = false; return; }
     board.load(cur.fen);
     const solverColor = cur.opponentFirst ? (board.game.turn() === "w" ? "b" : "w") : board.game.turn();
@@ -128,7 +135,7 @@ async function run(st, prog) {
     const side = solverColor === "w" ? "White" : "Black";
     setStatus(`${side} to move`, (cur.kind === "review" ? "Review: " : cur.retry ? "Retry: " : "") + (cur.title || "Find the best move."), "");
     if (cur.opponentFirst) {
-      await wait(500); board.play(cur.moves[0]); step = 1;
+      await wait(500); if (my !== runNo) return; board.play(cur.moves[0]); step = 1;
     }
     startFen = board.game.fen();
     busy = false;
@@ -138,7 +145,7 @@ async function run(st, prog) {
     if (!cur || done || busy) return false;
     const expected = cur.moves[step];
     const g = board.game;
-    const isExpected = mv.uci === expected || (expected.length === 5 && mv.uci === expected.slice(0, 4) + "q" && expected[4] === "q");
+    const isExpected = mv.uci === expected;
     let alsoMate = false;
     if (!isExpected && step === cur.moves.length - 1) {
       const t = g.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); alsoMate = t && g.isCheckmate(); g.undo();
@@ -147,8 +154,8 @@ async function run(st, prog) {
       g.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); step++;
       if (step >= cur.moves.length) { finish(true); return true; }
       setStatus("Correct! Keep going", "Your opponent replies…", "ok");
-      busy = true;
-      setTimeout(() => { board.play(cur.moves[step]); step++; busy = false; setStatus("Your move", "Find the follow-up.", "ok"); }, 450);
+      busy = true; const my = runNo;
+      setTimeout(() => { if (my !== runNo) return; board.play(cur.moves[step]); step++; busy = false; setStatus("Your move", "Find the follow-up.", "ok"); }, 450);
       return true;
     }
     mistakes++;
@@ -167,11 +174,11 @@ async function run(st, prog) {
     const before = P.rating;
     if (!cur.retry) T.learn(P, cur, clean, before);
     if (cur.kind) T.note(P, cur.kind, cur.group, cur, clean);
-    if (!isReview) P.rating = Math.max(400, Math.min(3000, P.rating + k * (score - exp)));   // a puzzle you have seen before says nothing new about your strength
-    P.attempted++; if (solved) P.solved++;
+    if (!cur.retry) P.rating = Math.max(400, Math.min(3000, P.rating + k * (score - exp)));   // a puzzle you have seen before says nothing new about your strength
+    if (!cur.retry) P.attempted++; if (solved) P.solved++;
     P.cleanRun = clean ? (P.cleanRun || 0) + 1 : 0; P.bestRun = Math.max(P.bestRun || 0, P.cleanRun);
-    for (const t of cur.themes) { const r = (P.byTheme[t] = P.byTheme[t] || { s: 0, a: 0 }); r.a++; if (clean) r.s++; }
-    P.history.push([Date.now(), Math.round(P.rating)]); P.history = P.history.slice(-120);
+    if (!cur.retry) for (const t of cur.themes) { const r = (P.byTheme[t] = P.byTheme[t] || { s: 0, a: 0 }); r.a++; if (clean) r.s++; }
+    if (!cur.retry) P.history.push([Date.now(), Math.round(P.rating)]); P.history = P.history.slice(-120);
     { const dk = new Date(), k = dk.getFullYear() + "-" + String(dk.getMonth() + 1).padStart(2, "0") + "-" + String(dk.getDate()).padStart(2, "0"); P.daily = P.daily || {}; const r = (P.daily[k] = P.daily[k] || { a: 0, s: 0 }); r.a++; if (clean) r.s++; const ks = Object.keys(P.daily).sort(); if (ks.length > 120) ks.slice(0, ks.length - 120).forEach((x) => delete P.daily[x]); }
     P.seen.push(cur.id); P.seen = P.seen.slice(-3000);
     let pts = 0;
@@ -188,7 +195,7 @@ async function run(st, prog) {
     const res = pts ? award(pts, `Puzzle ${clean ? "solved" : "completed"} (${cur.rating})`) : (saveProgress(), { added: 0 });
     const diff = Math.round(P.rating - before);
     setStatus(clean ? "Solved!" : solved ? "Completed" : "Solution shown", clean ? `+${res.added} points` + (P.cleanRun % 5 === 0 ? " (5 in a row bonus!)" : "") : solved ? `+${res.added} points. Solve it without mistakes for full points.` : "No points this time. You'll get the next one!", clean ? "ok" : solved ? "" : "bad");
-    ui.info.innerHTML = `${why ? `<p class="tt-why"><b>Why this puzzle:</b> ${esc(why)}</p>` : ""}${isReview ? `<p>${rev === "learned" ? "Learned! It leaves your review list." : rev === "later" ? "Good. It comes back after a longer gap." : "It comes back tomorrow."} Reviews don't change your rating.</p>` : ""}<p><b>Puzzle rating:</b> ${cur.rating}</p><p><b>Themes:</b> ${cur.themes.map(themeLabel).map(esc).join(", ")}</p><p><b>Your rating:</b> ${Math.round(P.rating)} <span class="${diff >= 0 ? "tt-up" : "tt-down"}">(${diff >= 0 ? "+" : ""}${diff})</span></p>${isReview ? "" : !clean ? `<p class="tt-retry"><i class="fas fa-redo"></i> ${cur.kind ? "Added to your review list. It comes back tomorrow." : 'Added to your missed puzzles. Choose "Retry my missed puzzles" to try it again later.'}</p>` : cur.retry ? `<p class="tt-retry ok"><i class="fas fa-check"></i> Taken off your missed list.</p>` : ""}
+    ui.info.innerHTML = `${why ? `<p class="tt-why"><b>Why this puzzle:</b> ${esc(why)}</p>` : ""}${isReview ? `<p>${rev === "learned" ? "Learned! It leaves your review list." : rev === "later" ? "Good. It comes back after a longer gap." : "It comes back tomorrow."}</p>` : ""}<p><b>Puzzle rating:</b> ${cur.rating}</p><p><b>Themes:</b> ${cur.themes.map(themeLabel).map(esc).join(", ")}</p><p><b>Your rating:</b> ${Math.round(P.rating)} ${cur.retry ? "<small>(no change: you have seen this puzzle before)</small>" : `<span class="${diff >= 0 ? "tt-up" : "tt-down"}">(${diff >= 0 ? "+" : ""}${diff})</span>`}</p>${isReview ? "" : !clean ? `<p class="tt-retry"><i class="fas fa-redo"></i> ${cur.kind ? "Added to your review list. It comes back tomorrow." : 'Added to your missed puzzles. Choose "Retry my missed puzzles" to try it again later.'}</p>` : cur.retry ? `<p class="tt-retry ok"><i class="fas fa-check"></i> Taken off your missed list.</p>` : ""}
       <p class="tt-links"><a href="/lab/play/?fen=${encodeURIComponent(board.game.fen())}"><i class="fas fa-chess"></i> Play on from here</a> · <a href="https://lichess.org/analysis/standard/${encodeURIComponent(startFen).replace(/%20/g, "_")}" target="_blank" rel="noopener"><i class="fas fa-search"></i> Analyse on Lichess</a>${cur.opponentFirst ? ` · <a href="https://lichess.org/training/${esc(cur.id)}" target="_blank" rel="noopener">Puzzle on Lichess</a>` : ""}</p>
       ${cur.opponentFirst ? `<p class="tt-credit">Puzzle from the Lichess database (CC0)</p>` : `<p class="tt-credit">ChessDepth Original</p>`}`;
     updateStats();
@@ -211,13 +218,18 @@ async function run(st, prog) {
     }
   });
   ui.show.addEventListener("click", async () => {
-    if (!cur || done || busy) return; busy = true; mistakes++;
+    if (!cur || done || busy) return; busy = true; mistakes++; const my = runNo;
+    ui.hint.disabled = ui.show.disabled = true;
     const line = [];
-    while (step < cur.moves.length) { line.push(uciToSan(board.game.fen(), cur.moves[step])); board.play(cur.moves[step]); step++; await wait(550); }
+    while (step < cur.moves.length) { line.push(uciToSan(board.game.fen(), cur.moves[step])); board.play(cur.moves[step]); step++; await wait(550); if (my !== runNo) return; }
     busy = false; finish(false);
     ui.info.insertAdjacentHTML("afterbegin", `<p><b>Solution:</b> ${esc(line.join(" "))}</p>`);
   });
   ui.next.addEventListener("click", next);
+  document.getElementById("tt-trainer").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-focus]"); if (!b) return;
+    focus = b.dataset.focus === focus ? "" : b.dataset.focus; track("lab_trainer_focus", { area: focus || "mixed" }); renderTrainer(); next();
+  });
   [ui.set, ui.theme, ui.level].forEach((s) => s.addEventListener("change", () => { renderSetOptions(); next(); }));
   // Keyboard: N or Enter = next puzzle, H = hint.
   document.addEventListener("keydown", (e) => {

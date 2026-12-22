@@ -1023,3 +1023,9 @@ html.dark .lab-link-btn { color: #a5b4fc; }
 .tt-why { background: #eef2ff; color: #3730a3; border-radius: 8px; padding: .4rem .6rem; }
 html.dark .tt-trainer { background: #1e293b; } html.dark .tt-tr-h, html.dark .tt-tr-list li { color: #e2e8f0; } html.dark .tt-tr-list li { border-color: #334155; }
 html.dark .tt-tr-p, html.dark .tt-tr-list small, html.dark .tt-tr-h small, html.dark .tt-tr-list li.is-new { color: #94a3b8; } html.dark .tt-why { background: #1e1b4b; color: #c7d2fe; }
+.tt-tr-list button { text-align: left; background: none; border: 0; padding: .1rem 0; color: inherit; cursor: pointer; font: inherit; text-decoration: underline; text-decoration-color: #c7d2fe; text-underline-offset: 3px; }
+.tt-tr-list button:hover, .tt-tr-list button:focus-visible { color: #4f46e5; } .tt-tr-list li.is-on { background: #eef2ff; border-radius: 6px; padding-left: .4rem; padding-right: .4rem; }
+.tt-tr-today { font-size: .86rem; color: #15803d; margin-top: .2rem; } .tt-tr-focus { font-size: .86rem; color: #3730a3; margin: .2rem 0 .4rem; }
+html.dark .tt-tr-list li.is-on { background: #1e1b4b; } html.dark .tt-tr-today { color: #86efac; } html.dark .tt-tr-focus { color: #c7d2fe; }
+.tt-filters #tt-filters-lichess.hidden { display: none; }
+.tt-tr-list { list-style: none; margin: 0; padding: 0; }
