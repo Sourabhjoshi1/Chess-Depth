@@ -484,6 +484,7 @@ html.dark .ai-demo-nudge { color: #cbd5e1; }
 html.dark .ai-demo-nudge a { color: #a5b4fc; }
 /* v0.9 Knight: choose one of several diagrams on a page */
 .ai-boards { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .6rem; font-size: .85rem; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: .5rem; padding: .45rem .6rem; }
+.ai-boards.hidden { display: none; }
 .ai-boards span { font-weight: 600; margin-right: .2rem; }
 .ai-board-pick { min-width: 2rem; padding: .25rem .55rem; border-radius: .4rem; border: 1px solid #93c5fd; background: #fff; color: #1d4ed8; font-weight: 700; cursor: pointer; }
 .ai-board-pick.is-on { background: #2563eb; border-color: #2563eb; color: #fff; }
