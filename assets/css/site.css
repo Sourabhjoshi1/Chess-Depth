@@ -535,3 +535,32 @@ html.dark .nl-fields input { background: #0f172a; color: #f3f4f6; border-color: 
 .bf-start:hover, .bf-jump a.bf-jump-main:hover { background: #9a3412; }
 .cc-aff-btn { background: #3f7a1f; } .cc-aff-btn:hover { background: #33651a; }
 .cd-prose a { overflow-wrap: anywhere; }
+
+/* ===== One header size on every page (Dec 2026) =====
+   Main pages share --hero-h and one heading size on tablets and computers. Articles and products need
+   room for longer text, so each of those groups has its own fixed size. On phones, text decides the height. */
+:root { --hero-h: 22rem; --hero-post-h: 26rem; --hero-product-h: 36rem; }
+.hm-hero-in .cd-hero-lead { max-width: 48rem; }
+.hm-hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 1.2rem; margin-top: 1.7rem; }
+@media (min-width: 900px) {
+  .cd-hero-inner { max-width: 72rem; min-height: var(--hero-h); padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .cd-hero-title, .lab-hero-title, .ai-v2-hero .ai-brand { font-size: clamp(2.4rem, 4vw, 3rem); }
+  .cd-hero-lead { font-size: 1.125rem; line-height: 1.6; max-width: 52rem; margin-top: .8rem; }
+  .rg-hero .cd-hero-title { font-size: clamp(2rem, 3.3vw, 2.3rem); }  /* long country names stay on one line */
+  .cd-hero .kd-hero-cta { margin-top: 1.3rem; }
+  .cd-hero .kd-hero-facts { margin-top: 1rem; }
+  .lab-hero-inner { min-height: var(--hero-h); padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .cd-hero-bg.ai-v2-hero > .ai-hero-in { min-height: var(--hero-h); padding-top: 1.5rem; padding-bottom: 1.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .cd-hero-bg.ai-hero-over > .ai-hero-in { min-height: calc(var(--hero-h) + 4.25rem); padding-bottom: 5.75rem; }  /* the tool card covers the last 4.25rem */
+  .cd-wrap.sp-hero-in { min-height: var(--hero-h); padding-top: 1.5rem; padding-bottom: 1.5rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .sp-hero-title { font-size: clamp(2.1rem, 3.4vw, 2.6rem); } .sp-hero-lead { font-size: 1.05rem; line-height: 1.6; margin-top: .8rem; } .sp-hero-cta { margin-top: 1.2rem; }
+  .sp-hero-stack { transform: scale(.8); transform-origin: right center; top: 50%; margin-top: -10.5rem; }
+  .blog-hero .hero-text { min-height: var(--hero-post-h); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .blog-hero .hero-text.hero-std { min-height: var(--hero-h); }
+  .sp-detail-hero { min-height: var(--hero-product-h); display: flex; align-items: center; } .sp-detail-hero > .sp-detail { width: 100%; }
+}
+.sp-trust-bar { border-bottom: 1px solid #e5e7eb; background: #fff; }
+.sp-trust-bar .sp-trust { margin: 0; padding-top: 1.2rem; padding-bottom: 1.2rem; border-top: 0; color: #1f2937; }
+.sp-trust-bar .sp-trust span { color: #4b5563; } .sp-trust-bar .sp-trust i { background: #eef2ff; color: #4f46e5; }
+html.dark .sp-trust-bar { background: #111827; border-color: #273449; } html.dark .sp-trust-bar .sp-trust { color: #f1f5f9; }
+html.dark .sp-trust-bar .sp-trust span { color: #cbd5e1; } html.dark .sp-trust-bar .sp-trust i { background: #1e293b; color: #a5b4fc; }

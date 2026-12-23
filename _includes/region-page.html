@@ -3,7 +3,7 @@
 {%- capture wa_key %}{{ page.region }}_wa{% endcapture -%}
 {%- capture wa %}https://wa.me/{{ site.contact.phone_intl }}?text={{ site.data.regions[wa_key] }}{% endcapture %}{% assign wa = wa | strip -%}
 
-<section class="cd-hero cd-hero-bg">
+<section class="cd-hero cd-hero-bg rg-hero">
   <div class="cd-hero-inner">
     <p class="cd-hero-eyebrow">{{ r.eyebrow }}</p>
     <h1 class="cd-hero-title">{{ r.h1 }}</h1>
