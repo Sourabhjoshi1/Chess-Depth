@@ -78,7 +78,7 @@ s=[ref, Spacer(1,4), Paragraph('LETTER OF ADMISSION', EYE), Paragraph('Welcome t
             ]),
    Spacer(1,3),
    Paragraph('Please keep this letter, as the scholar number is used for all academy records. Our class rules, refund policy and terms are at www.chessdepth.in/refunds and www.chessdepth.in/terms. We look forward to helping '+S['first']+' grow as a player.', P),
-   KeepTogether([Paragraph('With warm regards,', st('wr',parent=P,spaceAfter=2)), Paragraph('Sourabh Joshi', SIGN), Paragraph('Founder and Head Coach, ChessDepth Academy', SM)])]
+   KeepTogether([Paragraph('With warm regards,', st('wr',parent=P,spaceAfter=2)), Paragraph('Sourabh Joshi', SIGN), Paragraph('Founder and Coach, ChessDepth Academy', SM)])]
 
 doc=BaseDocTemplate(S['out'], pagesize=A4, leftMargin=M, rightMargin=M, topMargin=44*mm, bottomMargin=22*mm,
     title='Letter of Admission: '+S['student'], author='ChessDepth Academy', subject='Admission to ChessDepth Academy')
