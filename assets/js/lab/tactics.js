@@ -4,17 +4,12 @@ import { award, saveProgress, track } from "./lab-core.js";
 import { makeBoard, uciToSan, PIECE_NAMES } from "./board.js";
 import { puzzlesNear } from "./puzzles.js";
 import * as T from "./trainer.js";
+import { COLLECTIONS, loadOriginals, inCollection } from "./originals-data.js";
 
 const BANDS = [["beginner", 0, 800], ["intermediate", 800, 1400], ["advanced", 1400, 2000], ["expert", 2000, 9999]];
 const THEME_LABELS = { fork: "Fork", pin: "Pin", skewer: "Skewer", discoveredAttack: "Discovered attack", doubleCheck: "Double check", deflection: "Deflection", attraction: "Decoy", hangingPiece: "Hanging piece", trappedPiece: "Trapped piece", backRankMate: "Back-rank mate", smotheredMate: "Smothered mate", mateIn1: "Mate in 1", mateIn2: "Mate in 2", mateIn3: "Mate in 3", sacrifice: "Sacrifice", intermezzo: "Zwischenzug", xRayAttack: "X-ray", clearance: "Clearance", interference: "Interference", quietMove: "Quiet move", defensiveMove: "Defensive move", promotion: "Promotion", advancedPawn: "Advanced pawn", endgame: "Endgame", rookEndgame: "Rook endgame", pawnEndgame: "Pawn endgame", opening: "Opening", middlegame: "Middlegame", kingsideAttack: "Kingside attack", capturingDefender: "Capture the defender", exposedKing: "Exposed king" };
 const FILTER_THEMES = ["fork", "pin", "skewer", "discoveredAttack", "deflection", "attraction", "hangingPiece", "sacrifice", "mateIn1", "mateIn2", "mateIn3", "backRankMate", "promotion", "rookEndgame", "pawnEndgame", "defensiveMove", "quietMove", "intermezzo"];
 export const themeLabel = (t) => THEME_LABELS[t] || t;
-
-const cache = {};
-async function loadOriginals() {
-  if (!cache.originals) cache.originals = fetch("/assets/lab/originals.json").then((r) => r.json()).then((d) => d.puzzles.map(([id, fen, moves, rating, themes, title]) => ({ id, fen, moves: moves.split(" "), rating, themes: themes.split(" "), title, opponentFirst: false })));
-  return cache.originals;
-}
 
 startLabPage({ toolName: "the Tactics trainer", ready: run });
 
@@ -25,9 +20,10 @@ async function run(st, prog) {
     status: document.getElementById("tt-status"), sub: document.getElementById("tt-sub"),
     rating: document.getElementById("tt-rating"), solved: document.getElementById("tt-solved"), run: document.getElementById("tt-run"),
     info: document.getElementById("tt-info"), hint: document.getElementById("tt-hint"), show: document.getElementById("tt-show"), next: document.getElementById("tt-next"),
-    set: document.getElementById("tt-set"), theme: document.getElementById("tt-theme"), level: document.getElementById("tt-level"),
+    set: document.getElementById("tt-set"), theme: document.getElementById("tt-theme"), level: document.getElementById("tt-level"), col: document.getElementById("tt-col"),
   };
   ui.theme.innerHTML = `<option value="">All themes</option>` + FILTER_THEMES.map((t) => `<option value="${t}">${themeLabel(t)}</option>`).join("");
+  ui.col.innerHTML = `<option value="">All Originals</option>` + Object.entries(COLLECTIONS).map(([k, c]) => `<option value="${k}">${c[0]}</option>`).join("");
   P.missed = Array.isArray(P.missed) ? P.missed : [];
   let focus = "";   // "Train my weaknesses": one area only, or "" for the mix
   T.memory(P);   // the trainer learns from every puzzle, whichever set is chosen
@@ -35,7 +31,7 @@ async function run(st, prog) {
   if (params.get("set") === "trainer") ui.set.value = "trainer";
   if (T.GROUPS[params.get("area")]) { ui.set.value = "trainer"; focus = params.get("area"); }
   if (params.get("set") === "missed" && P.missed.length) ui.set.value = "missed";
-  if (params.get("set") === "originals") ui.set.value = "originals";
+  if (params.get("set") === "originals") { ui.set.value = "originals"; if (COLLECTIONS[params.get("col")]) ui.col.value = params.get("col"); }
   if (params.get("theme") && FILTER_THEMES.includes(params.get("theme"))) ui.theme.value = params.get("theme");
   function renderTrainer() {
     const box = document.getElementById("tt-trainer"), on = ui.set.value === "trainer";
@@ -52,7 +48,8 @@ async function run(st, prog) {
     if (!o) { o = document.createElement("option"); o.value = "missed"; ui.set.appendChild(o); }
     o.textContent = `Retry my missed puzzles (${P.missed.length})`; o.disabled = !P.missed.length;
     if (!P.missed.length && ui.set.value === "missed") ui.set.value = "lichess";
-    document.getElementById("tt-filters-lichess").classList.toggle("hidden", ui.set.value === "missed" || ui.set.value === "trainer");
+    document.getElementById("tt-filters-lichess").classList.toggle("hidden", ui.set.value === "missed" || ui.set.value === "trainer" || (ui.set.value === "originals" && !!ui.col.value));
+    document.getElementById("tt-col-box").classList.toggle("hidden", ui.set.value !== "originals");
     renderTrainer();
   }
   renderSetOptions();
@@ -94,6 +91,13 @@ async function run(st, prog) {
     }
     if (ui.set.value === "originals") {
       // Originals respect the theme and difficulty filters too; if a filter leaves nothing, it is relaxed.
+      // A collection runs from easy to hard, fresh puzzles first.
+      if (ui.col.value) {
+        const l = inCollection(await loadOriginals(), ui.col.value), fresh = l.filter((p) => !P.seen.includes(p.id));
+        document.getElementById("tt-col-note").textContent = `${l.length - fresh.length} of ${l.length} tried in this collection.`;
+        return fresh[0] || l[Math.floor(Math.random() * l.length)];
+      }
+      document.getElementById("tt-col-note").textContent = "";
       const all = await loadOriginals(), theme = ui.theme.value, band = BANDS.find((x) => x[0] === ui.level.value);
       let pool = all.filter((p) => (!theme || p.themes.includes(theme)) && (!band || (p.rating >= band[1] && p.rating < band[2])));
       if (!pool.length) pool = all.filter((p) => !theme || p.themes.includes(theme));
@@ -230,7 +234,7 @@ async function run(st, prog) {
     const b = e.target.closest("[data-focus]"); if (!b) return;
     focus = b.dataset.focus === focus ? "" : b.dataset.focus; track("lab_trainer_focus", { area: focus || "mixed" }); renderTrainer(); next();
   });
-  [ui.set, ui.theme, ui.level].forEach((s) => s.addEventListener("change", () => { renderSetOptions(); next(); }));
+  [ui.set, ui.theme, ui.level, ui.col].forEach((s) => s.addEventListener("change", () => { renderSetOptions(); next(); }));
   // Keyboard: N or Enter = next puzzle, H = hint.
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input, select, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;

@@ -19,6 +19,7 @@ head_scripts:
       </div>
       <aside class="tt-side">
         <h1 class="lab-h1">Tactics trainer</h1>
+        <p class="tt-col-note">Want our own puzzles? <a href="/lab/originals/">Open ChessDepth Originals</a></p>
         <div class="tt-status"><p id="tt-status" class="tt-status-main">Loading puzzle…</p><p id="tt-sub" class="tt-status-sub"></p></div>
         <div class="tt-actions">
           <button type="button" id="tt-hint" class="lab-btn-o"><i class="far fa-lightbulb"></i>Hint</button>
@@ -34,8 +35,12 @@ head_scripts:
         <div id="tt-trainer" class="tt-trainer hidden"></div>
         <div class="tt-filters">
           <label>Puzzle set
-            <select id="tt-set"><option value="lichess">All puzzles (match my rating)</option><option value="trainer">Train my weaknesses (picks for you)</option><option value="originals">ChessDepth Originals (290)</option></select>
+            <select id="tt-set"><option value="lichess">All puzzles (match my rating)</option><option value="trainer">Train my weaknesses (picks for you)</option><option value="originals">ChessDepth Originals (482)</option></select>
           </label>
+          <div id="tt-col-box" class="hidden">
+            <label>Collection <select id="tt-col"></select></label>
+            <p class="tt-col-note"><span id="tt-col-note"></span> <a href="/lab/originals/">See all collections</a></p>
+          </div>
           <div id="tt-filters-lichess">
             <label>Theme <select id="tt-theme"></select></label>
             <label>Difficulty

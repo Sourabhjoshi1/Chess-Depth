@@ -12,7 +12,7 @@
         <a href="/lab/play/" class="lab-tab lab-tab-drill" {% if page.url == '/lab/play/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-chess"></i></span><span class="lab-tab-tx">Play</span></a>
       </div>
       <div class="lab-tab-row">
-        <a href="/lab/tactics/" class="lab-tab lab-tab-puzzle" {% if page.url == '/lab/tactics/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-bolt"></i></span><span class="lab-tab-tx">Tactics</span></a>
+        <a href="/lab/tactics/" class="lab-tab lab-tab-puzzle" {% if page.url == '/lab/tactics/' or page.url == '/lab/originals/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-bolt"></i></span><span class="lab-tab-tx">Tactics</span></a>
         <a href="/lab/streak/" class="lab-tab lab-tab-puzzle" {% if page.url == '/lab/streak/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-fire-alt"></i></span><span class="lab-tab-tx">Depth Dive</span></a>
         <a href="/lab/rush/" class="lab-tab lab-tab-puzzle" {% if page.url == '/lab/rush/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-stopwatch"></i></span><span class="lab-tab-tx">Depth Sprint</span></a>
         <a href="/lab/board/" class="lab-tab lab-tab-drill" {% if page.url == '/lab/board/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-chess-board"></i></span><span class="lab-tab-tx"><span class="t-long">Analysis board</span><span class="t-short">Board</span></span></a>

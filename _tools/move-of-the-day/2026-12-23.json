@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-23",
+  "fen": "2bqnrk1/5p1p/5PpQ/3pP1P1/2pP1R2/2P5/6BP/1q3NK1 b - - 1 28",
+  "move": "Qe1",
+  "mark": "!",
+  "line": ["Rh4", "Qxh4", "Qxh4"],
+  "white": "Viswanathan Anand",
+  "black": "Magnus Carlsen",
+  "event": "World Championship 2013, Chennai (Game 9)",
+  "explain": "White threatens Rh4 and mate on h7. The new queen covers h4, so 29.Rh4 is met by 29...Qxh4 and Black stays a rook up. The natural 28...Qd1? loses to 29.Rh4 Qh5 30.Rxh5 gxh5 31.Ne3. Anand resigned.",
+  "idea": "When you are far ahead, give some material back to stop the attack."
+}

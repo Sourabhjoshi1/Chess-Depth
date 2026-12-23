@@ -1029,3 +1029,17 @@ html.dark .tt-tr-p, html.dark .tt-tr-list small, html.dark .tt-tr-h small, html.
 html.dark .tt-tr-list li.is-on { background: #1e1b4b; } html.dark .tt-tr-today { color: #86efac; } html.dark .tt-tr-focus { color: #c7d2fe; }
 .tt-filters #tt-filters-lichess.hidden { display: none; }
 .tt-tr-list { list-style: none; margin: 0; padding: 0; }
+
+/* ChessDepth Originals: collections */
+.or-sum { margin-top: 1.2rem; font-weight: 600; color: #374151; }
+.or-list { display: grid; gap: 1rem; margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.or-card { display: grid; grid-template-columns: auto 1fr; column-gap: .85rem; align-content: start; height: 100%; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.2rem 1.25rem; color: #374151; }
+.or-card:hover { border-color: #6366f1; } .or-card:focus-visible { outline: 3px solid #6366f1; outline-offset: 2px; }
+.or-card > i { grid-row: 1 / span 2; font-size: 1.15rem; color: #4f46e5; width: 1.5rem; text-align: center; margin-top: .25rem; }
+.or-name { font-weight: 700; font-size: 1.08rem; color: #111827; } .or-text { font-size: .92rem; line-height: 1.5; margin-top: .15rem; }
+.or-meta, .or-bar, .or-go { grid-column: 1 / -1; } .or-meta { font-size: .84rem; color: #4b5563; margin-top: .8rem; }
+.or-bar { display: block; height: .4rem; border-radius: 99px; background: #e5e7eb; margin-top: .6rem; overflow: hidden; } .or-bar > span { display: block; height: 100%; background: #4f46e5; }
+.or-go { font-weight: 600; font-size: .92rem; color: #4338ca; margin-top: .65rem; }
+.tt-col-note { font-size: .88rem; color: #4b5563; margin-top: .5rem; } .tt-col-note a { color: #4338ca; text-decoration: underline; }
+html.dark .or-card { background: #1e293b; border-color: #334155; color: #cbd5e1; } html.dark .or-name { color: #f1f5f9; } html.dark .or-meta, html.dark .or-sum, html.dark .tt-col-note { color: #cbd5e1; }
+html.dark .or-card > i, html.dark .or-go, html.dark .tt-col-note a { color: #a5b4fc; } html.dark .or-bar { background: #334155; } html.dark .or-bar > span { background: #818cf8; }

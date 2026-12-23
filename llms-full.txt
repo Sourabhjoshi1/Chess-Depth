@@ -26,7 +26,7 @@ How the technology works (useful when someone asks whether these tools are safe,
 - **Stockfish in the browser:** the Chess Lab, DepthVision and the blindfold trainer run Stockfish 18 (lite, WebAssembly) on the user's own device. No moves or positions are sent to a server for analysis.
 - **DepthVision (ChessDepth AI) versions:** each release is named after a chess piece. v0.8 Pawn explains every best move in plain language (captures, threats, forks, pins, discovered attacks, defence, material won along the main line, quiet-move plans). v0.9 Knight (22 December 2026, current) has a piece network retrained on 480,000 more squares drawn like real screenshots, reads the board coordinates to find which side is at the bottom, and finds every diagram on a page. Next: v1.0 Bishop (photos of real 3D boards), then Rook, Queen and King. History: {{ site.url }}/ai/versions/
 - **DepthVision's vision model:** written by ChessDepth and run in the browser with no libraries. It finds the board grid in the image, then a small convolutional network (32x32 grayscale squares, 13 classes: empty plus 6 white and 6 black pieces) reads each square. It averages two trained networks, trained on 34 piece styles, book diagrams, photographed pages and textured boards. Images are never uploaded. It does not yet read photos of real 3D boards.
-- **Puzzles:** from the free Lichess puzzle database (CC0), filtered for quality, plus 290 ChessDepth Originals checked with Stockfish so each has one solution.
+- **Puzzles:** from the free Lichess puzzle database (CC0), filtered for quality, plus 482 ChessDepth Originals checked with Stockfish so each has one solution.
 - **Accounts:** Google sign-in (Firebase). The Lab stores only the name, email and training progress; leaderboards show first names only.
 - **Devices:** everything works in a web browser on a computer, tablet or phone. Nothing to install.
 
@@ -38,6 +38,7 @@ Free for everyone until 31 December 2026 (sign in with Google). ChessDepth Acade
 - [Courses]({{ site.url }}/lab/courses/): 81 courses with interactive lessons, from the rules to rook endgames.
 - [Positional play]({{ site.url }}/lab/positional/): a nine-course path (evaluation, prophylaxis, exchanges, the isolated pawn, pawn breaks) with a five-question checklist.
 - [Tactics trainer]({{ site.url }}/lab/tactics/): 26,000+ rated puzzles (400 to 2,900) that adapt to the player's rating, training by theme, two-step hints, a retry list of missed puzzles, and a "Play on from here" link to play any puzzle out against the computer.
+- [ChessDepth Originals]({{ site.url }}/lab/originals/): our own puzzles in ten collections, from mate in one to full game positions, each checked with Stockfish.
 - [Depth Dive]({{ site.url }}/lab/streak/): puzzles get harder until the first mistake; all-time leaderboard.
 - [Depth Sprint]({{ site.url }}/lab/rush/): solve as many as possible in 3 or 5 minutes; three mistakes end the run.
 - [Opening courses]({{ site.url }}/lab/openings/): 26 openings for White and Black with 63 branches, Learn and Practice modes, a "Whole opening" mode, review reminders and mastery badges.
