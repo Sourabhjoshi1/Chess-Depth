@@ -497,3 +497,7 @@ html.dark .dv-stats { color: #c7d2fe; background: #1e1b4b; }
 
 /* Tool page: the chat button stays, without its "Need help choosing a class?" label */
 .cda-fab-tip { display: none !important; }
+
+/* "DepthVision AI" stays on one line on phones */
+.ai-hero .ai-brand { white-space: nowrap; }
+@media (max-width: 480px) { .ai-hero .ai-brand { font-size: 9.2vw; gap: .5rem; } }
