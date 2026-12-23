@@ -494,3 +494,6 @@ html.dark .ai-board-pick { background: #0f172a; color: #93c5fd; border-color: #1
 html.dark .ai-board-pick.is-on { background: #2563eb; color: #fff; }
 .dv-stats { margin-top: .6rem; font-size: .88rem; color: #3730a3; background: #eef2ff; border-radius: .5rem; padding: .55rem .75rem; }
 html.dark .dv-stats { color: #c7d2fe; background: #1e1b4b; }
+
+/* Tool page: the chat button stays, without its "Need help choosing a class?" label */
+.cda-fab-tip { display: none !important; }

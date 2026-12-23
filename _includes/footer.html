@@ -1,6 +1,6 @@
 {%- capture wa %}{% include whatsapp-url.html %}{% endcapture %}{% assign wa = wa | strip %}
 <footer class="cd-footer bg-gray-800 text-gray-300 pb-6 mt-10">
-    <div class="max-w-6xl mx-auto px-4">{% include newsletter.html variant="footer" where="footer" %}</div>
+    {% unless page.no_promo %}<div class="max-w-6xl mx-auto px-4">{% include newsletter.html variant="footer" where="footer" %}</div>{% endunless %}
     <div class="max-w-6xl mx-auto px-4 cd-foot-grid">
       <div class="cd-foot-brand">
         <a href="/" class="cd-brand cd-foot-logo-link" aria-label="{{ site.title }} home">{% include logo-mark.html %}<span class="cd-brand-text"><span class="cd-brand-name">{{ site.title }}</span>{% if site.tagline %}<span class="cd-brand-sub">{{ site.tagline }}</span>{% endif %}</span></a>

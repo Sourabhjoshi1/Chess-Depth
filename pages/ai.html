@@ -10,6 +10,7 @@ head_scripts:
     type: module
 permalink: /ai/
 page_css: ai
+no_promo: true   # no newsletter, offers or class prompts on the tool page
 crumb: DepthVision
 faq:
   - q: "What is DepthVision?"
@@ -96,14 +97,11 @@ faq:
               <p id="ai-best-out" class="ai-bm-note">Reading the board first…</p>
               <p id="ai-bm-line" class="ai-bm-line"></p>
               <div id="ai-bm-why" class="ai-why" aria-live="polite"></div>
-              <p class="ai-demo-nudge"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Learn to find moves like this yourself: <a href="/demo/" onclick="try{gtag('event','demo_cta_click',{where:'ai-best-move'})}catch(e){}">book a free demo class</a></p>
               <div class="ai-row ai-bm-actions">
                 <a id="ai-lichess" class="ai-btn" target="_blank" rel="noopener"><i class="fas fa-chess-knight"></i> Analyse on Lichess</a>
                 <button type="button" id="ai-best" class="ai-ghost-btn"><i class="fas fa-hourglass-half"></i> Think longer</button>
               </div>
               <button type="button" id="ai-go-play" class="ai-go-play"><i class="fas fa-play" aria-hidden="true"></i> Play moves from this position</button>
-              {%- assign ai_pdf = "/shop/" | append: site.data.pdf_offers.ai | append: "/" %}{% assign ai_p = site.products | where: "url", ai_pdf | first %}
-              <p class="ai-pdf-tip"><i class="fas fa-file-pdf" aria-hidden="true"></i> Train your eye for moves like this: <a href="{{ ai_p.download }}" class="sp-buy sp-download" data-product="{{ ai_p.title | escape }}" data-offer="ai-best-move" download>download {{ ai_p.title | remove: " (Free)" }}, free</a></p>
             </div>
 
             <div class="ai-v2-board">
@@ -195,8 +193,6 @@ faq:
         </div>
       </div>
 
-      {% include pdf-offer.html p=site.data.pdf_offers.ai where="ai-page" kicker="Free PDF: practise finding the best move yourself" %}
-
       <nav class="ai-v2-jump" aria-label="On this page">
         <a href="#how-it-works">How it works</a>
         <a href="#ai-faq">Questions</a>
@@ -248,10 +244,9 @@ faq:
     </div>
   </section>
 
-  <section class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-3 gap-8">
+  <section class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-8">
     <div class="ai-note"><h3>Screenshots and diagrams first</h3><p>v0.9 Knight reads clear 2D images (websites, apps and book diagrams), even with arrows, move dots and highlights. Photos of real 3D boards come in v1.0 Bishop.</p></div>
     <div class="ai-note"><h3>Your images stay with you</h3><p>The recognition runs inside your browser, so your pictures are never uploaded. If a read is wrong you can choose to send us the corrected squares to help training; nothing is sent unless you press that button.</p></div>
-    <div class="ai-note"><h3>Made for coaches and students</h3><p>Turn positions from books, worksheets and games into boards you can study, share and practise from.</p></div>
   </section>
 
   <div id="ai-faq" class="cd-faq-section max-w-4xl mx-auto px-4 pb-12">{% include faq.html title="DepthVision: frequently asked questions" %}</div>
@@ -259,9 +254,6 @@ faq:
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","@id":"{{ '/ai/' | absolute_url }}#app","name":"DepthVision","alternateName":["ChessDepth AI","ChessDepth AI best move finder","Chess screenshot to FEN"],"url":"{{ '/ai/' | absolute_url }}","description":{{ page.description | jsonify }},"applicationCategory":"GameApplication","applicationSubCategory":"Chess analysis","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"0.9 Knight (beta)","image":"{{ '/assets/images/og-ai.jpg' | absolute_url }}","featureList":["Reads chess positions from screenshots, book diagrams and photos of printed boards","Finds every diagram on a book page or worksheet","Reads board coordinates to tell which side is at the bottom","Shows the best move automatically, with an evaluation, the main line and a plain-language explanation of why it works","Board editor to fix any piece","FEN export and one-click Lichess analysis","Runs in the browser; images are not uploaded"],"publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en"}
   </script>
-
-  <div class="px-4">{% include demo-cta.html where="ai" title="Want to find these moves yourself, in your own games?" lead="DepthVision shows the best move. A coach teaches you how to find it at the board. Book a free 30-minute demo class with a ChessDepth coach." %}</div>
-  <div class="px-4">{% include chesscom-affiliate.html where="ai" lead="Found the best move? Now play it in real games. A Chess.com membership gives you unlimited game reviews, puzzles and lessons, and you can join our club's ChessDepth Sunday arena." %}</div>
 
   <section class="px-4 pb-8" id="report">
     <div class="max-w-4xl mx-auto ai-cta">
