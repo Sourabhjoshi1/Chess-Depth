@@ -30,38 +30,30 @@
       desc: Worksheets, books and study packs
 - title: Chess Lab
   children:
-    - title: Chess Lab home
+    - title: Lab home
       url: /lab/
-      icon: fa-flask
-      desc: Today's training plan, streak and badges
-    - title: Courses
+      icon: fa-home
+      desc: Start today's training
+    - title: Learn
       url: /lab/courses/
       icon: fa-graduation-cap
-      desc: 81 courses with interactive lessons
-    - title: Positional play
-      url: /lab/positional/
-      icon: fa-chess-knight
-      desc: A learning path, checklist and practice
+      desc: Lessons, openings, endgames and free guides
     - title: Puzzles
       url: /lab/tactics/
-      icon: fa-bolt
-      desc: Tactics trainer, Depth Dive and Depth Sprint
-    - title: Play vs computer
+      icon: fa-puzzle-piece
+      desc: Puzzles that match your level
+    - title: Play
       url: /lab/play/
       icon: fa-chess
-      desc: Eight levels, hints and a game review
-    - title: Analysis board
-      url: /lab/board/
-      icon: fa-chess-board
-      desc: Set up any position and analyse it
+      desc: Play the computer or analyse a game
     - title: Blindfold trainer
       url: /blindfold/
       icon: fa-eye-slash
-      desc: Drills and a daily challenge, no board
-    - title: Free resources
-      url: /lab/resources/
-      icon: fa-toolbox
-      desc: Roadmap, game analyser, guides and books
+      desc: Learn to play without seeing the board
+    - title: Progress
+      url: /lab/progress/
+      icon: fa-chart-line
+      desc: Your rating, badges and report
 - title: DepthVision AI
   url: /ai/
   badge: v0.9
