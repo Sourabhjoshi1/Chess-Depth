@@ -53,15 +53,17 @@ const DRILL_IDS = DRILLS.map((d) => d.id);
 document.querySelectorAll(".bf-pick").forEach((b) => b.addEventListener("click", () => showDrill(b.dataset.drill, true)));
 document.querySelectorAll(".bf-levels button").forEach((b) => b.addEventListener("click", () => setLevel(b.dataset.level)));
 function setLevel(l) {
-  level = l; store.set("level", level);
+  level = l; store.set("level", level); hideAfter();
   document.querySelectorAll(".bf-levels button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.level === level)));
   Object.values(stoppers).forEach((s) => s()); refreshBests();
 }
-function showDrill(d, scroll) {
-  drill = d; Object.values(stoppers).forEach((s) => s());
+function showDrill(d, scroll, quiet) {
+  drill = d; hideAfter(); Object.values(stoppers).forEach((s) => s());
   document.querySelectorAll(".bf-pick").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.drill === d)));
   document.querySelectorAll(".bf-drill").forEach((el) => el.classList.toggle("hidden", el.dataset.drill !== d));
-  try { history.replaceState(null, "", "#" + d); } catch (e) { /* */ }
+  if (!quiet) try { history.replaceState(null, "", "#" + d); } catch (e) { /* */ }
+  const chip = document.querySelector(`.bf-pick[data-drill="${d}"]`), strip = document.querySelector(".bf-stages");   // phones: the list scrolls sideways
+  if (chip && strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: chip.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft - 16, behavior: quiet ? "auto" : "smooth" });
   if (scroll) $("bf-panel").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function refreshBests() {
@@ -80,6 +82,50 @@ function toast(html) {
   requestAnimationFrame(() => t.classList.add("is-on")); setTimeout(() => { t.classList.remove("is-on"); setTimeout(() => t.remove(), 400); }, 3200);
 }
 
+// ---------- the trick behind each drill, open until the first round is played (on phones one tap away, so the drill stays in view) ----------
+const TRICKS = {
+  colours: "Count the letter: a is 1, b is 2, up to h, which is 8. If the letter and the number are <b>both odd or both even</b>, the square is <b>dark</b>. If one is odd and one is even, it is <b>light</b>. Example: e4 is 5 and 4, so it is light.",
+  squares: "Find the <b>letter first</b>, then go up to the number. The d and e files are the middle of the board. When you sit on Black's side, the a-file is on your <b>right</b>.",
+  diagonals: "Two squares are on the same diagonal when they are the <b>same distance apart both ways</b>. Example: from c1 to f4 is 3 to the side and 3 up, so a bishop can go there.",
+  knight: "A knight <b>changes colour with every move</b>. If both squares have the same colour, the answer is 2 or 4. If the colours are different, it is 1, 3 or 5.",
+  memory: "Look in the same order every time: <b>kings, queens, rooks, bishops and knights, then pawns</b>. Say each one quietly: \"White king g1, black king g8.\"",
+  hear: "Put each piece on the board in your head <b>as you hear it</b>. After the last piece, go round once more before you hide the text.",
+  moves: "After every move, ask: <b>which square did it leave, and what does it attack now?</b> Forgetting the empty square is the most common mistake.",
+  puzzles: "Before the pieces vanish, say where the <b>enemy king</b> is and which squares it can run to. Then look for checks and captures first.",
+  mates: "With two rooks, one rook <b>holds a row</b> and the other gives check on the next one. With a queen or one rook, bring your own king closer first.",
+  play: "Start with an opening you know. After every computer move, say aloud <b>where the piece came from and what it attacks</b>. Peeking is fine, just try to peek less each game.",
+};
+document.querySelectorAll(".bf-drill").forEach((el) => {
+  const id = el.dataset.drill, h = el.querySelector(".bf-head"); if (!h || !TRICKS[id]) return;
+  h.insertAdjacentHTML("beforeend", `<details class="bf-trick"${store.get(`rounds-${id}`) || innerWidth < 1024 ? "" : " open"}><summary><i class="fas fa-lightbulb"></i> Coach's trick</summary><p>${TRICKS[id]}</p></details>`);
+});
+
+// ---------- after a round: how far the medal is, and what to do next ----------
+function hideAfter() { const b = $("bf-after"); if (b) b.classList.add("hidden"); }
+function showAfter(d) {
+  const box = $("bf-after"); if (!box || d !== drill) return;
+  const info = DRILLS.find((x) => x.id === d), k = LEVELS.indexOf(level), have = store.get(`${d}-${level}`), need = info.medal, won = have >= need, medal = MEDAL_NAMES[k].toLowerCase();
+  const best = /^best/.test(info.metric);   // best score or streak, or a count of good rounds
+  const line = won ? `You have the <b>${medal} medal</b> for ${info.name}.`
+    : best ? `Reach <b>${need}</b> to win the <b>${medal} medal</b>. Your best is ${have}.`
+    : `<b>${need - have} more</b> ${{ "perfect rounds": need - have === 1 ? "perfect round" : "perfect rounds", "mates delivered": need - have === 1 ? "checkmate" : "checkmates", "games won": need - have === 1 ? "win" : "wins" }[info.metric] || ""} for the <b>${medal} medal</b>.`;
+  const plan = planDay(store.get("plan-day", 1)), done = store.get("plan-done", []), left = plan.drills.filter((x) => !done.includes(x)), inPlan = plan.drills.includes(d);
+  const nameOf = (id) => DRILLS.find((x) => x.id === id).name, dl = store.get("daily-last", null), playedDaily = dl && dl.date === ymd(new Date());
+  const btns = [];
+  if (inPlan && left.length) btns.push(`<button type="button" class="bf-start" data-go="${left[0]}" data-lv="${plan.level}">Next: ${nameOf(left[0])} <i class="fas fa-arrow-right"></i></button>`);
+  else if (inPlan && !playedDaily) btns.push(`<button type="button" class="bf-start" data-daily>Solve today's puzzle <i class="fas fa-arrow-right"></i></button>`);
+  if (won && k < 2) btns.push(`<button type="button" class="bf-ghost" data-go="${d}" data-lv="${LEVELS[k + 1]}">Try ${cap(LEVELS[k + 1])}</button>`);
+  if (!inPlan || !left.length) { const nx = DRILLS[DRILL_IDS.indexOf(d) + 1]; if (nx) btns.push(`<button type="button" class="bf-ghost" data-go="${nx.id}">Go to ${nx.name}</button>`); }
+  const planLine = inPlan ? (left.length ? `Today's plan: ${plan.drills.length - left.length} of ${plan.drills.length} done.` : `<i class="fas fa-check-circle"></i> Today's plan is finished. Well done!`) : "";
+  box.innerHTML = `<div class="bf-after-tx"><i class="fas fa-medal bf-after-m${won ? k : ""}" aria-hidden="true"></i><div><p>${line}</p><span class="bf-after-bar"><span style="width:${Math.min(100, Math.round((have / need) * 100))}%"></span></span>${planLine ? `<p class="bf-after-plan">${planLine}</p>` : ""}</div></div><div class="bf-row">${btns.join("")}</div>`;
+  box.classList.remove("hidden");
+  if (info.stage === 1) setTimeout(() => box.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);   // later stages show the position again, so the board stays in view
+}
+if ($("bf-panel")) $("bf-panel").addEventListener("click", (e) => {
+  if (e.target.closest("[data-daily]")) { $("bp-daily-btn").click(); return; }
+  if (e.target.closest(".bf-drill .bf-start")) hideAfter();
+}, true);
+
 // every finished round is counted (for coaches), marks the day as trained and ticks off today's plan
 function roundDone(d) {
   store.set(`rounds-${d}`, store.get(`rounds-${d}`) + 1); store.set("last", Date.now());
@@ -91,7 +137,7 @@ function roundDone(d) {
     done.push(d); store.set("plan-done", done);
     if (plan.drills.every((x) => done.includes(x))) { store.set("plan-complete", today); toast(`<i class="fas fa-check-circle"></i> Day ${plan.day} of the plan done. See you tomorrow!`); }
   }
-  renderPath(); sync();
+  renderPath(); sync(); showAfter(d);
 }
 // move the plan on to the next day once a day's session is complete; a new day clears the ticks
 function planSync() {
@@ -153,7 +199,7 @@ function renderPath() {
   $("bp-plan-week").textContent = finished ? "You finished all 28 days." : `${plan.weekTitle} · suggested level: ${cap(plan.level)}`;
   $("bp-plan-dots").innerHTML = Array.from({ length: 28 }, (_, i) => `<span class="${i + 1 < plan.day || (i + 1 === plan.day && store.get("plan-complete", "")) ? "is-done" : i + 1 === plan.day ? "is-now" : ""}"></span>`).join("");
   $("bp-plan-list").innerHTML = plan.drills.map((id) => { const d = DRILLS.find((x) => x.id === id), ok = done.includes(id);
-    return `<button type="button" class="bp-task${ok ? " is-done" : ""}" data-go="${id}" data-lv="${plan.level}"><i class="fas ${ok ? "fa-check-circle" : d.icon}"></i><span>${d.name}</span></button>`; }).join("");
+    return `<button type="button" class="bp-task${ok ? " is-done" : ""}" data-go="${id}" data-lv="${plan.level}"><i class="fas ${ok ? "fa-check-circle" : d.icon}"></i><span class="bp-task-tx"><b>${d.name}</b><small>${ok ? "Done" : d.blurb}</small></span></button>`; }).join("");
   $("bp-plan-btn").classList.toggle("hidden", !!store.get("plan-complete", "") || !!finished);
   $("bp-plan-done").classList.toggle("hidden", !store.get("plan-complete", "") || !!finished);
   $("bp-plan-reset").classList.toggle("hidden", !finished);
@@ -163,6 +209,10 @@ function renderPath() {
   $("bp-daily-status").innerHTML = playedToday ? (dl.solved ? `<b class="bf-ok"><i class="fas fa-check-circle"></i> Solved today!</b>` : `<b class="bf-no">Missed today.</b> New puzzle tomorrow.`) : "One blindfold puzzle a day, the same for every student.";
   $("bp-daily-streak").textContent = dailyStreak(solved);
   $("bp-daily-btn").innerHTML = playedToday ? `<i class="fas fa-redo"></i> Replay for practice` : `<i class="fas fa-play"></i> Solve today's puzzle`;
+  // main button at the top of the page
+  if ($("bh-go")) { const begun = done.length > 0 || plan.day > 1, over = !!store.get("plan-complete", "") || !!finished;
+    $("bh-go").querySelector("span").textContent = over ? (playedToday ? "Practise more" : "Solve today's puzzle") : begun ? (done.length ? "Continue today's session" : `Start day ${plan.day}`) : "Start day 1"; }
+  document.querySelectorAll(".bf-pick").forEach((b) => { const p = b.querySelector(".bf-pdots"); if (p) p.innerHTML = m.byDrill[b.dataset.drill].map((ok, k) => `<i class="bp-m bp-m${k}${ok ? " is-on" : ""}"></i>`).join(""); });
   // medal grid
   $("bp-grid").innerHTML = [1, 2, 3].map((st) => `<div class="bp-stage"><p class="bp-stage-h">Stage ${st} · ${STAGES[st]}</p>${DRILLS.filter((d) => d.stage === st).map((d) =>
     `<button type="button" class="bp-row" data-go="${d.id}"><i class="fas ${d.icon}"></i><span class="bp-name">${d.name}</span><span class="bp-dots">${m.byDrill[d.id].map((ok, k) => `<i class="bp-m bp-m${k}${ok ? " is-on" : ""}" title="${MEDAL_NAMES[k]}: ${d.metric} of ${d.medal}+ on ${cap(LEVELS[k])}"></i>`).join("")}</span></button>`).join("")}</div>`).join("");
@@ -175,6 +225,12 @@ document.addEventListener("click", (e) => {
   const go = e.target.closest("[data-go]"); if (!go) return;
   if (go.dataset.lv) setLevel(go.dataset.lv);
   showDrill(go.dataset.go, true);
+});
+if ($("bh-go")) $("bh-go").addEventListener("click", () => {
+  const today = ymd(new Date()), dl = store.get("daily-last", null);
+  if (!store.get("plan-complete", "")) $("bp-plan-btn").click();
+  else if (!(dl && dl.date === today)) $("bp-daily-btn").click();
+  else $("bf-panel").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 if ($("bp-plan-btn")) {
   $("bp-plan-btn").addEventListener("click", () => {
@@ -302,7 +358,7 @@ function askAll(qs, ui) {
 // =====================================================================
 (() => {
   const time = { easy: 60, medium: 45, hard: 30 };
-  let timer = null, score = 0, current = null, left = 0, wrong = 0;
+  let timer = null, score = 0, current = null, left = 0, wrong = 0, missed = [];
   const btns = document.querySelectorAll('[data-drill="colours"] .bf-ans');
   const newSquare = () => { let s; do { s = sqName(rnd(8), rnd(8)); } while (s === current); current = s; $("col-square").textContent = s; speak(s.split("").join(" ")); };
   const isLight = (s) => (FILES.indexOf(s[0]) + Number(s[1])) % 2 === 0;   // a1 (0+1) is dark, h1 (7+1) is light
@@ -310,13 +366,13 @@ function askAll(qs, ui) {
   stoppers.colours = () => { if (timer) { stop(); $("col-msg").textContent = ""; } };
   function finish() {
     stop(); const best = saveBest("colours", score);
-    $("col-square").textContent = "⏱"; $("col-msg").innerHTML = `Time! <b>${score}</b> correct, ${wrong} wrong.` + (best ? ` <b class="bf-ok">New best!</b>` : "");
+    $("col-square").textContent = "⏱"; $("col-msg").innerHTML = `Time! <b>${score}</b> correct, ${wrong} wrong.` + (best ? ` <b class="bf-ok">New best!</b>` : "") + (missed.length ? `<span class="bf-review">Look at these again: ${[...new Set(missed)].slice(0, 6).map((s) => `<b>${s}</b> is ${isLight(s) ? "light" : "dark"}`).join(", ")}.</span>` : "");
     $("col-start").innerHTML = '<i class="fas fa-redo"></i> Play again'; roundDone("colours"); track("blindfold_round", { drill: "colours", level, score });
   }
   function answer(a) {
     if (!timer) return;
     const ok = (a === "light") === isLight(current);
-    if (ok) score++; else { wrong++; left = Math.max(0, left - 3); }
+    if (ok) score++; else { wrong++; missed.push(current); left = Math.max(0, left - 3); }
     $("col-score").textContent = score;
     $("col-msg").innerHTML = ok ? '<b class="bf-ok">✓</b>' : `<b class="bf-no">✗</b> ${current} is ${isLight(current) ? "light" : "dark"} (−3 s)`;
     const sq = $("col-square"); sq.classList.remove("bf-flash-ok", "bf-flash-no"); void sq.offsetWidth; sq.classList.add(ok ? "bf-flash-ok" : "bf-flash-no");
@@ -329,7 +385,7 @@ function askAll(qs, ui) {
     if (e.key === "d" || e.key === "D" || e.key === "ArrowRight") { e.preventDefault(); answer("dark"); }
   });
   $("col-start").addEventListener("click", () => {
-    score = 0; wrong = 0; left = time[level]; $("col-score").textContent = 0; $("col-time").textContent = left; $("col-msg").textContent = "";
+    score = 0; wrong = 0; missed = []; left = time[level]; $("col-score").textContent = 0; $("col-time").textContent = left; $("col-msg").textContent = "";
     btns.forEach((b) => { b.disabled = false; }); $("col-start").classList.add("hidden"); newSquare();
     timer = setInterval(() => { left--; $("col-time").textContent = Math.max(0, left); if (left <= 0) finish(); }, 1000);
   });
@@ -648,26 +704,26 @@ function lineHTML(sans, startIndex = 0) {   // "1. e4 e5 2. Nf3", the newest mov
 // =====================================================================
 (() => {
   const cfg = { easy: { secs: 45, flip: 0 }, medium: { secs: 45, flip: -1 }, hard: { secs: 30, flip: 5 } };
-  const board = $("sq-board"); let timer = null, score = 0, left = 0, target = null, n = 0, busy = false;
+  const board = $("sq-board"); let timer = null, score = 0, left = 0, target = null, n = 0, busy = false, missed = [];
   board.setPosition({}, false);
   const say = () => { $("sq-side").innerHTML = board.orientation === "black" ? '<i class="fas fa-sync-alt"></i> You are looking from <b>Black’s side</b>' : 'You are looking from <b>White’s side</b>'; };
   function next() { let s; do { s = sqName(rnd(8), rnd(8)); } while (s === target); target = s; $("sq-target").textContent = s; speak(s.split("").join(" ")); }
   function stop() { clearInterval(timer); timer = null; $("sq-start").classList.remove("hidden"); }
   stoppers.squares = () => { if (timer) { stop(); $("sq-msg").textContent = ""; } };
   $("sq-start").addEventListener("click", () => {
-    const c = cfg[level]; score = 0; n = 0; left = c.secs; $("sq-score").textContent = 0; $("sq-time").textContent = left; $("sq-msg").textContent = "";
+    const c = cfg[level]; score = 0; n = 0; missed = []; left = c.secs; $("sq-score").textContent = 0; $("sq-time").textContent = left; $("sq-msg").textContent = "";
     board.orientation = c.flip === -1 ? pickOne(["white", "black"]) : "white"; say();
     $("sq-start").classList.add("hidden"); next();
     timer = setInterval(() => { left--; $("sq-time").textContent = Math.max(0, left); if (left <= 0) {
       stop(); const best = saveBest("squares", score); mark(board, {});
-      $("sq-target").textContent = "⏱"; $("sq-msg").innerHTML = `Time! <b>${score}</b> squares found.` + (best ? ' <b class="bf-ok">New best!</b>' : "");
+      $("sq-target").textContent = "⏱"; $("sq-msg").innerHTML = `Time! <b>${score}</b> squares found.` + (best ? ' <b class="bf-ok">New best!</b>' : "") + (missed.length ? `<span class="bf-review">Tricky ones for you: <b>${[...new Set(missed)].slice(0, 6).join(", ")}</b>.</span>` : "");
       $("sq-start").innerHTML = '<i class="fas fa-redo"></i> Play again'; roundDone("squares"); track("blindfold_round", { drill: "squares", level, score });
     } }, 1000);
   });
   board.addEventListener("click", (e) => {
     if (!timer || busy) return; const s = squareFromEvent(board, e); if (!s) return;
     const ok = s === target, c = cfg[level];
-    if (ok) score++; else left = Math.max(0, left - 2);
+    if (ok) score++; else { missed.push(target); left = Math.max(0, left - 2); }
     $("sq-score").textContent = score; n++;
     mark(board, ok ? { [s]: "good" } : { [s]: "bad", [target]: "good" });
     $("sq-msg").innerHTML = ok ? '<b class="bf-ok">✓</b>' : `<b class="bf-no">✗</b> That was ${s}. ${target} is marked in green (−2 s).`;
@@ -1135,10 +1191,53 @@ const eloLevel = (e) => (e < 1000 ? "easy" : e < 1600 ? "medium" : "hard");
   $("pl-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("pl-end").dataset.pgn || ""); $("pl-copy").innerHTML = '<i class="fas fa-check"></i> Copied'; setTimeout(() => { $("pl-copy").innerHTML = '<i class="far fa-copy"></i> Copy PGN'; }, 1500); } catch (e) { /* clipboard blocked */ } });
 })();
 
+// =====================================================================
+// Banner: a ten-second taste. Look at a few pieces, hide them, tap where one stood. One more piece every time.
+// =====================================================================
+(() => {
+  const board = $("bd-board"), text = $("bd-text"), btn = $("bd-btn"); if (!board) return;
+  let n = 3, game = null, target = null, phase = "look", streak = 0;
+  const near = (a, b) => Math.max(Math.abs(FILES.indexOf(a[0]) - FILES.indexOf(b[0])), Math.abs(a[1] - b[1])) < 2;
+  function deal() {
+    const set = [["k", "w"], ["k", "b"], ...shuffle([["q", "w"], ["r", "b"], ["n", "w"], ["b", "b"], ["r", "w"], ["n", "b"]]).slice(0, n - 2)];
+    for (let t = 0; t < 400; t++) {
+      const g = new Chess(); g.clear(); const used = [];
+      try { for (const [type, color] of set) { let s; do { s = sqName(rnd(8), rnd(8)); } while (used.includes(s)); used.push(s); g.put({ type, color }, s); } } catch (e) { continue; }
+      if (near(used[0], used[1]) || g.isAttacked(used[0], "b") || g.isAttacked(used[1], "w")) continue;
+      game = g; return;
+    }
+  }
+  function look() {
+    phase = "look"; deal(); mark(board, {}); board.setPosition(posObj(game), false);
+    text.innerHTML = streak ? `<b>${n} pieces now.</b> Look at where they stand.` : `<b>Try it now.</b> Look at the ${n} pieces.`;
+    btn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide the pieces'; btn.classList.remove("hidden");
+  }
+  btn.addEventListener("click", () => {
+    if (phase === "done") { look(); return; }
+    phase = "ask"; target = pickOne(pieces(game)); board.setPosition({}, false); mark(board, {});
+    text.innerHTML = `Where was the <b>${COLOUR[target.color]} ${NAMES[target.type]}</b>? Tap the square.`; btn.classList.add("hidden");
+  });
+  board.addEventListener("click", (e) => {
+    if (phase !== "ask") return; const s = squareFromEvent(board, e); if (!s) return;
+    const ok = s === target.square; phase = "done"; board.setPosition(posObj(game), false);
+    setTimeout(() => mark(board, ok ? { [s]: "good" } : { [s]: "bad", [target.square]: "good" }), 30);
+    if (ok) { streak++; n = Math.min(8, n + 1); } else { streak = 0; n = Math.max(3, n - 1); }
+    text.innerHTML = ok ? `<b>Yes, ${target.square}!</b> ${streak === 1 ? "You just saw a piece that wasn't there." : `${streak} in a row.`}` : `<b>It was on ${target.square}.</b> That's normal. It gets easier every day.`;
+    btn.innerHTML = ok ? '<i class="fas fa-plus"></i> Add one more piece' : '<i class="fas fa-redo"></i> Try again'; btn.classList.remove("hidden");
+    track("blindfold_taste", { ok, pieces: game.board().flat().filter(Boolean).length });
+  });
+  if (board.setPosition) look(); else customElements.whenDefined("chess-board").then(look);
+})();
+
 // ---------- start ----------
 level = store.get("level", "easy");
 document.querySelectorAll(".bf-levels button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.level === level)));
 planSync(); refreshBests();
 const fromHash = location.hash.slice(1);
-showDrill(DRILL_IDS.includes(fromHash) ? fromHash : "colours", false);
+{ // open on the next step of today's plan, unless a link asked for one drill
+  const plan = planDay(store.get("plan-day", 1)), done = store.get("plan-done", []), asked = DRILL_IDS.includes(fromHash);
+  if (!asked && store.get("level", null) === null) setLevel(plan.level);
+  showDrill(asked ? fromHash : plan.drills.find((x) => !done.includes(x)) || plan.drills[0], asked, true);
+}
 if (fromHash === "daily" && $("bp-daily-btn")) $("bp-daily-btn").click();
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (DRILL_IDS.includes(h) && h !== drill) showDrill(h, true); });

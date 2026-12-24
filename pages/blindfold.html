@@ -18,44 +18,32 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 {%- capture wa %}{% include whatsapp-url.html %}{% endcapture %}{% assign wa = wa | strip -%}
 {% include lab-bar.html %}
 
-  {% include page-hero.html eyebrow="ChessDepth's signature trainer" title="Blindfold Chess Training" lead="See the board in your head. Ten drills in three stages, a 28-day plan and a daily challenge take you from naming square colours to playing a whole game without seeing the pieces." %}
-
-  <nav class="bf-jump" aria-label="On this page">
-    <a href="#drills" class="bf-jump-main"><i class="fas fa-play"></i> Start a drill</a>
-    <a href="#bf-panel" onclick="var b=document.querySelector('.bf-pick[data-drill=play]');if(b){b.click();}"><i class="fas fa-robot"></i> Play a blindfold game</a>
-    <a href="#path"><i class="fas fa-calendar-check"></i> 28-day plan</a>
-    <a href="#pdfs"><i class="fas fa-file-pdf"></i> Free PDFs</a>
-    <a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a>
-  </nav>
-
-  {%- assign bf1 = site.data.blindfold_pdfs | first %}{% assign bf1b = bf1.books | first %}
-  <p class="pdfo-strip"><span><i class="fas fa-file-pdf" aria-hidden="true"></i> <b>Prefer paper?</b> 12 free blindfold workbooks, three for each level, with answers.</span>
-    <a href="{{ bf1b.file }}" class="sp-buy sp-download pdfo-dl" data-product="Blindfold workbook {{ bf1.level }} {{ bf1b.n }}" data-offer="blindfold-top" download><i class="fas fa-download" aria-hidden="true"></i> Download the {{ bf1.level | downcase }} workbook</a>
-    <a href="#pdfs" class="pdfo-more">See all 12</a></p>
-
-  <!-- ============ WHY ============ -->
-  <section class="px-4 pt-12">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-5 bf-whys">
-      <div class="bf-why"><i class="fas fa-eye-slash"></i><h2>Why train blindfold?</h2><p>Every time you calculate, you move pieces in your head. Blindfold drills make that picture sharper, so you see more moves ahead and blunder less.</p></div>
-      <div class="bf-why"><i class="fas fa-stopwatch"></i><h2>10 minutes a day</h2><p>Follow the 28-day plan: three short drills a day, one stage at a time. Earn a medal on each level before you move up.</p></div>
-      <div class="bf-why"><i class="fas fa-child"></i><h2>For every level</h2><p>Kids start with square colours and knight routes. Club players stretch their calculation with blindfold puzzles, mates and full games.</p></div>
+  <!-- ============ HERO: try it in ten seconds ============ -->
+  <section class="bf-hero">
+    <div class="bf-hero-in">
+      <div class="bf-hero-tx">
+        <p class="bf-hero-eye">ChessDepth's signature trainer</p>
+        <h1>Blindfold Chess Training</h1>
+        <p class="bf-hero-lead">Learn to see the board in your head. Start with one square, finish with a whole game, about 10 minutes a day.</p>
+        <div class="bf-hero-btns">
+          <button type="button" class="bf-start" id="bh-go"><i class="fas fa-play"></i> <span>Start day 1</span></button>
+          <a href="#drills" class="bf-hero-link">See all ten drills</a>
+        </div>
+      </div>
+      <div class="bf-demo" id="bf-demo">
+        <p class="bf-demo-q" id="bd-text" aria-live="polite"><b>Try it now.</b> Look at the pieces.</p>
+        <chess-board id="bd-board" class="bf-board" hide-notation></chess-board>
+        <div class="bf-demo-act"><button type="button" class="bf-demo-btn" id="bd-btn"><i class="fas fa-eye-slash"></i> Hide the pieces</button></div>
+      </div>
     </div>
   </section>
 
   <!-- ============ YOUR PATH ============ -->
-  <section class="px-4 pt-12" id="path">
+  <section class="px-4 pt-10" id="path">
     <div class="max-w-6xl mx-auto bp">
-      <div class="bp-card bp-rank-card">
-        <p class="bf-label">Your blindfold rank</p>
-        <p class="bp-rank" id="bp-rank">Beginner</p>
-        <div class="bp-progress"><span id="bp-bar"></span></div>
-        <p class="bp-small"><b id="bp-medals">0 medals</b> · <span id="bp-next"></span></p>
-        <div class="bp-streak"><i class="fas fa-fire"></i><b id="bp-streak">0</b> <span id="bp-streak-l">days in a row</span></div>
-      </div>
       <div class="bp-card bp-plan-card">
-        <div class="bp-plan-top"><div><p class="bf-label">28-day mastery plan</p><p class="bp-plan-day" id="bp-plan-day">Day 1 of 28</p><p class="bp-small" id="bp-plan-week"></p></div></div>
+        <div class="bp-plan-top"><div><p class="bf-label">Your 28-day plan</p><p class="bp-plan-day" id="bp-plan-day">Day 1 of 28</p><p class="bp-small" id="bp-plan-week"></p></div></div>
         <div class="bp-dots-row" id="bp-plan-dots" aria-hidden="true"></div>
-        <p class="bp-small bp-today">Today's session:</p>
         <div class="bp-tasks" id="bp-plan-list"></div>
         <button type="button" class="bf-start bp-go" id="bp-plan-btn"><i class="fas fa-play"></i> Start today's session</button>
         <p class="bp-done hidden" id="bp-plan-done"><i class="fas fa-check-circle"></i> Today's session is done. The next day unlocks tomorrow.</p>
@@ -68,6 +56,13 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
         <p class="bp-small"><i class="fas fa-fire" style="color:#f97316"></i> Daily streak: <b id="bp-daily-streak">0</b></p>
         <button type="button" class="bf-start bp-go" id="bp-daily-btn"><i class="fas fa-play"></i> Solve today's puzzle</button>
       </div>
+      <div class="bp-card bp-rank-card">
+        <p class="bf-label">Your blindfold rank</p>
+        <p class="bp-rank" id="bp-rank">Beginner</p>
+        <div class="bp-progress"><span id="bp-bar"></span></div>
+        <p class="bp-small"><b id="bp-medals">0 medals</b> · <span id="bp-next"></span></p>
+        <div class="bp-streak"><i class="fas fa-fire"></i><b id="bp-streak">0</b> <span id="bp-streak-l">days in a row</span></div>
+      </div>
       <details class="bp-card bp-medals-card">
         <summary><span><i class="fas fa-medal"></i> Your medals</span><span class="bp-small">Bronze on Easy, silver on Medium, gold on Hard. Tap a drill to train it.</span></summary>
         <div class="bp-grid" id="bp-grid"></div>
@@ -75,37 +70,30 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
     </div>
   </section>
 
-  <!-- ============ DRILL PICKER ============ -->
-  <section class="px-4 pt-12 pb-4" id="drills">
+  <!-- ============ TRAINER ============ -->
+  <section class="px-4 pt-12 pb-12" id="drills">
     <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-8">
-        <p class="bf-eyebrow mb-2">Choose a drill</p>
-        <h2 class="text-3xl font-bold text-gray-900">Three stages to blindfold mastery</h2>
-      </div>
+      <div class="bf-work-h"><h2>Ten drills, one skill at a time</h2><p>Do them in order, or pick any one.</p></div>
+      <div class="bf-work">
       <div class="bf-stages" role="tablist" aria-label="Blindfold drills">
         <div class="bf-stage-group"><p class="bf-stage-h"><span>Stage 1</span> See the board</p><div class="bf-picker">
-          <button type="button" role="tab" class="bf-pick" data-drill="colours" aria-selected="true"><span class="bf-num">1</span><i class="fas fa-chess-board"></i><b>Square Colours</b><span>Light or dark? Name it fast.</span></button>
-          <button type="button" role="tab" class="bf-pick" data-drill="squares" aria-selected="false"><span class="bf-num">2</span><i class="fas fa-crosshairs"></i><b>Find the Square</b><span>Tap e5 on a board with no letters.</span></button>
-          <button type="button" role="tab" class="bf-pick" data-drill="diagonals" aria-selected="false"><span class="bf-num">3</span><i class="fas fa-slash"></i><b>Lines &amp; Diagonals</b><span>Bishop and queen geometry.</span></button>
-          <button type="button" role="tab" class="bf-pick" data-drill="knight" aria-selected="false"><span class="bf-num">4</span><i class="fas fa-chess-knight"></i><b>Knight Routes</b><span>Fewest moves from A to B.</span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="colours" aria-selected="true"><i class="fas fa-chess-board"></i><span class="bf-pick-tx"><b>Square Colours</b><small>Light or dark? Name it fast.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="squares" aria-selected="false"><i class="fas fa-crosshairs"></i><span class="bf-pick-tx"><b>Find the Square</b><small>Tap e5 on a board with no letters.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="diagonals" aria-selected="false"><i class="fas fa-slash"></i><span class="bf-pick-tx"><b>Lines &amp; Diagonals</b><small>Bishop and queen geometry.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="knight" aria-selected="false"><i class="fas fa-chess-knight"></i><span class="bf-pick-tx"><b>Knight Routes</b><small>Fewest moves from A to B.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
         </div></div>
         <div class="bf-stage-group"><p class="bf-stage-h"><span>Stage 2</span> Hold the position</p><div class="bf-picker">
-          <button type="button" role="tab" class="bf-pick" data-drill="memory" aria-selected="false"><span class="bf-num">5</span><i class="fas fa-brain"></i><b>Remember the Position</b><span>Look, then answer with it hidden.</span></button>
-          <button type="button" role="tab" class="bf-pick" data-drill="hear" aria-selected="false"><span class="bf-num">6</span><i class="fas fa-headphones"></i><b>Hear the Position</b><span>Build it from words alone.</span></button>
-          <button type="button" role="tab" class="bf-pick" data-drill="moves" aria-selected="false"><span class="bf-num">7</span><i class="fas fa-list-ol"></i><b>Follow the Moves</b><span>Play an opening in your head.</span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="memory" aria-selected="false"><i class="fas fa-brain"></i><span class="bf-pick-tx"><b>Remember the Position</b><small>Look, then answer with it hidden.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="hear" aria-selected="false"><i class="fas fa-headphones"></i><span class="bf-pick-tx"><b>Hear the Position</b><small>Build it from words alone.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="moves" aria-selected="false"><i class="fas fa-list-ol"></i><span class="bf-pick-tx"><b>Follow the Moves</b><small>Play an opening in your head.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
         </div></div>
         <div class="bf-stage-group"><p class="bf-stage-h"><span>Stage 3</span> Calculate blind</p><div class="bf-picker">
-          <button type="button" role="tab" class="bf-pick" data-drill="puzzles" aria-selected="false"><span class="bf-num">8</span><i class="fas fa-eye-slash"></i><b>Blindfold Puzzles</b><span>Solve with the pieces gone.</span></button>
-          <button type="button" role="tab" class="bf-pick" data-drill="mates" aria-selected="false"><span class="bf-num">9</span><i class="fas fa-chess-king"></i><b>Blindfold Mates</b><span>Checkmate a lone king, blind.</span></button>
-          <button type="button" role="tab" class="bf-pick" data-drill="play" aria-selected="false"><span class="bf-num">10</span><i class="fas fa-robot"></i><b>Play Blindfold</b><span>A whole game vs Stockfish.</span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="puzzles" aria-selected="false"><i class="fas fa-eye-slash"></i><span class="bf-pick-tx"><b>Blindfold Puzzles</b><small>Solve with the pieces gone.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="mates" aria-selected="false"><i class="fas fa-chess-king"></i><span class="bf-pick-tx"><b>Blindfold Mates</b><small>Checkmate a lone king, blind.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="bf-pick" data-drill="play" aria-selected="false"><i class="fas fa-robot"></i><span class="bf-pick-tx"><b>Play Blindfold</b><small>A whole game vs Stockfish.</small></span><span class="bf-pdots" aria-hidden="true"></span></button>
         </div></div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ TRAINER ============ -->
-  <section class="px-4 pb-16">
-    <div class="max-w-6xl mx-auto bf-panel" id="bf-panel">
+    <div class="bf-panel" id="bf-panel">
       <div class="bf-toolbar">
         <div class="bf-levels" role="group" aria-label="Level">
           <span>Level:</span>
@@ -118,7 +106,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- 1. Square colours -->
       <div class="bf-drill" data-drill="colours">
-        <div class="bf-head"><h3>Square Colours</h3><p>A square name appears. Is it a <b>light</b> or a <b>dark</b> square? Answer as many as you can before time runs out. Keyboard: <kbd>L</kbd> light, <kbd>D</kbd> dark.</p></div>
+        <div class="bf-head"><h3>Square Colours</h3><p>A square name appears. Is it <b>light</b> or <b>dark</b>? Answer as many as you can before the time runs out.<span class="bf-keys"> Keys: <kbd>L</kbd> light, <kbd>D</kbd> dark.</span></p></div>
         <div class="bf-stage bf-center">
           <div class="bf-score-row"><div><p class="bf-label">Score</p><p class="bf-big" id="col-score">0</p></div><div><p class="bf-label">Time</p><p class="bf-big" id="col-time">60</p></div><div><p class="bf-label">Your best</p><p class="bf-big bf-best" id="col-best" data-best="colours">0</p></div></div>
           <p class="bf-square" id="col-square" aria-live="polite">e4</p>
@@ -130,7 +118,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- Find the square -->
       <div class="bf-drill hidden" data-drill="squares">
-        <div class="bf-head"><h3>Find the Square</h3><p>A square name appears. <b>Tap it</b> on a board that has no letters or numbers. On Medium you may be looking from Black's side, and on Hard the board turns round every five squares. A wrong tap costs 2 seconds.</p></div>
+        <div class="bf-head"><h3>Find the Square</h3><p>A square name appears. <b>Tap it</b> on a board with no letters or numbers. A wrong tap costs 2 seconds.</p></div>
         <div class="bf-stage bf-split">
           <div class="bf-board-col"><chess-board id="sq-board" class="bf-board" hide-notation></chess-board></div>
           <div class="bf-side">
@@ -145,7 +133,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- Lines and diagonals -->
       <div class="bf-drill hidden" data-drill="diagonals">
-        <div class="bf-head"><h3>Lines &amp; Diagonals</h3><p>Bishops, rooks and queens move along lines. Answer ten questions about them <b>without looking at the board</b>. After each answer the board lights up to show you why.</p></div>
+        <div class="bf-head"><h3>Lines &amp; Diagonals</h3><p>Answer ten questions about bishops, rooks and queens <b>without looking at a board</b>. After each answer the board shows you why.</p></div>
         <div class="bf-stage bf-split">
           <div class="bf-board-col"><chess-board id="dg-board" class="bf-board"></chess-board></div>
           <div class="bf-side">
@@ -160,7 +148,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- 2. Knight routes -->
       <div class="bf-drill hidden" data-drill="knight">
-        <div class="bf-head"><h3>Knight Routes</h3><p>A knight stands on one square. What is the <b>fewest number of moves</b> it needs to reach the target? Work it out without a board. Ten questions per round.</p></div>
+        <div class="bf-head"><h3>Knight Routes</h3><p>How many moves does the knight need to reach the target square? Find the <b>fewest</b>. Ten questions.</p></div>
         <div class="bf-stage bf-center">
           <div class="bf-score-row"><div><p class="bf-label">Question</p><p class="bf-big" id="kn-q">0/10</p></div><div><p class="bf-label">Correct</p><p class="bf-big" id="kn-score">0</p></div><div><p class="bf-label">Your best</p><p class="bf-big bf-best" id="kn-best" data-best="knight">0</p></div></div>
           <p class="bf-question" id="kn-text" aria-live="polite">Press Start.</p>
@@ -172,7 +160,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- 3. Remember the position -->
       <div class="bf-drill hidden" data-drill="memory">
-        <div class="bf-head"><h3>Remember the Position</h3><p>Study a real position from a game. When the time is up the pieces disappear, and you answer questions about it: what stands where, which pieces attack and defend. Tap the board when a question asks for a square.</p></div>
+        <div class="bf-head"><h3>Remember the Position</h3><p>Look at a position from a real game. Then the pieces disappear and you answer questions about it.</p></div>
         <div class="bf-stage bf-split">
           <div class="bf-board-col"><div class="bf-timer"><span id="mem-bar"></span></div><chess-board id="mem-board" class="bf-board"></chess-board></div>
           <div class="bf-side">
@@ -187,7 +175,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- Hear the position -->
       <div class="bf-drill hidden" data-drill="hear">
-        <div class="bf-head"><h3>Hear the Position</h3><p>This is how blindfold players read chess books: a position is described in words, like <em>"White: King g1, Rook e1"</em>, and you build it in your head. The board stays empty. Turn on <b>Read aloud</b> to hear it.</p></div>
+        <div class="bf-head"><h3>Hear the Position</h3><p>A position is told to you in words, like <em>"White: King g1, Rook e1"</em>. Build it in your head. Turn on <b>Read aloud</b> to hear it.</p></div>
         <div class="bf-stage bf-split">
           <div class="bf-board-col"><div class="bf-timer"><span id="hr-bar"></span></div><chess-board id="hr-board" class="bf-board"></chess-board></div>
           <div class="bf-side">
@@ -203,7 +191,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- 4. Follow the moves -->
       <div class="bf-drill hidden" data-drill="moves">
-        <div class="bf-head"><h3>Follow the Moves</h3><p>A real opening is played from the starting position, one move at a time, without showing the pieces. Keep the position in your head, then answer questions about where things stand. On Medium and Hard the board is hidden, and on Hard you only see the latest move.</p></div>
+        <div class="bf-head"><h3>Follow the Moves</h3><p>An opening is played one move at a time, without the pieces. Keep the position in your head, then answer questions.</p></div>
         <div class="bf-stage bf-split">
           <div class="bf-board-col"><div class="bf-hidden-board hidden" id="mv-cover"><i class="fas fa-eye-slash"></i><span>Board hidden. Picture it!</span></div><chess-board id="mv-board" class="bf-board"></chess-board></div>
           <div class="bf-side">
@@ -219,7 +207,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- 5. Blindfold puzzles -->
       <div class="bf-drill hidden" data-drill="puzzles">
-        <div class="bf-head"><h3>Blindfold Puzzles</h3><p>Memorise the position, then the pieces vanish. Find the winning move: tap the piece's square and then where it goes, or type the move (like <b>Nf7+</b>). Your opponent's replies are announced. Each peek costs a point.</p></div>
+        <div class="bf-head"><h3>Blindfold Puzzles</h3><p>Look at the position. When the pieces vanish, find the winning move: tap the piece's square, then where it goes, or type it (like <b>Nf7</b>).</p></div>
         <div class="bf-stage bf-split">
           <div class="bf-board-col"><div class="bf-timer"><span id="pz-bar"></span></div><chess-board id="pz-board" class="bf-board"></chess-board></div>
           <div class="bf-side">
@@ -238,7 +226,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- Blindfold mates -->
       <div class="bf-drill hidden" data-drill="mates">
-        <div class="bf-head"><h3>Blindfold Mates</h3><p>Every player must know the basic mates. Now do them blind: <b>two rooks</b> on Easy, <b>king and queen</b> on Medium, <b>king and rook</b> on Hard. Memorise the position, then checkmate the black king within the move limit. The computer runs for the centre.</p></div>
+        <div class="bf-head"><h3>Blindfold Mates</h3><p>Checkmate a lone king without seeing the pieces: <b>two rooks</b> on Easy, <b>king and queen</b> on Medium, <b>king and rook</b> on Hard.</p></div>
         <div class="bf-stage bf-split">
           <div class="bf-board-col"><div class="bf-timer"><span id="mt-bar"></span></div><chess-board id="mt-board" class="bf-board"></chess-board></div>
           <div class="bf-side">
@@ -256,7 +244,7 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
 
       <!-- Play blindfold -->
       <div class="bf-drill hidden" data-drill="play">
-        <div class="bf-head"><h3>Play Blindfold</h3><p>The final test: a <b>whole game</b> against <b>Stockfish</b>, set to any strength from beginner to grandmaster, without seeing the pieces. Choose how you enter moves and how much help you get. Stuck? <b>Peek</b> for two seconds or <b>show the board</b>, then hide it again and carry on.</p></div>
+        <div class="bf-head"><h3>Play Blindfold</h3><p>Play a <b>whole game</b> without seeing the pieces. Choose how strong the computer is. If you get lost, peek or show the board, then carry on.</p></div>
         <div class="bf-stage bf-split">
           <div class="bf-board-col"><chess-board id="pl-board" class="bf-board"></chess-board></div>
           <div class="bf-side">
@@ -287,31 +275,19 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
           </div>
         </div>
       </div>
+      <div class="bf-after hidden" id="bf-after" role="status"></div>
+    </div>
+      </div>
     </div>
     <p class="text-center text-sm text-gray-500 mt-4">Your progress is saved on this device, and in your <a href="/student/#blindfold" class="text-indigo-700 underline">Student Area</a> when you are signed in.</p>
-  </section>
-
-  <div class="px-4">{% include demo-cta.html where="blindfold" title="Train your calculation with a coach" lead="Visualization is the base of calculation. In a free 30-minute demo class, a ChessDepth coach checks your level and shows you how to train it in real positions." %}</div>
-  <div class="px-4">{% include chesscom-affiliate.html where="blindfold" lead="Ready to take your board vision into real games? A Chess.com membership adds unlimited puzzles, lessons and game reviews, and you can play in our club's ChessDepth Sunday arena." %}</div>
-
-  <section class="px-4 pb-16" id="pdfs">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-8">
-        <p class="bf-eyebrow mb-2">Practise on paper</p>
-        <h2 class="text-3xl font-bold text-gray-900">Free blindfold workbooks for every level</h2>
-        <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Twelve free workbooks, three for each level. Print one and train away from the screen: read each position, picture it, and solve it in your head. Every workbook has a practice log and the answers at the back.</p>
-      </div>
-      {% include blindfold-pdfs.html %}
-    </div>
   </section>
 
   <!-- ============ GUIDE ============ -->
   <section class="py-16 px-4 bg-white" id="guide">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-10">
-        <p class="bf-eyebrow mb-2">The method</p>
-        <h2 class="text-3xl font-bold text-gray-900 mb-3">How to master blindfold chess</h2>
-        <p class="text-gray-600 max-w-2xl mx-auto">Blindfold chess isn't a party trick. It's the same skill you use every time you calculate a line. Here is the order our coaches teach it in.</p>
+                <h2 class="text-3xl font-bold text-gray-900 mb-3">How to get better, step by step</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Every time you think ahead, you move pieces in your head. Train that picture and you see more moves and blunder less. This is the order our coaches teach it in.</p>
       </div>
       <ol class="bf-steps">
         {%- for st in site.data.blindfold.steps %}
@@ -339,6 +315,22 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <section class="px-4 py-14" id="pdfs">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Free blindfold workbooks for every level</h2>
+        <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Print one and train away from the screen. The answers are at the back.</p>
+      </div>
+      {% include blindfold-pdfs.html %}
+    </div>
+  </section>
+
+  <div class="px-4">{% include demo-cta.html where="blindfold" title="Train your calculation with a coach" lead="Visualization is the base of calculation. In a free 30-minute demo class, a ChessDepth coach checks your level and shows you how to train it in real positions." %}</div>
+  <section class="px-4 pt-4 pb-12"><div class="max-w-5xl mx-auto">
       <div class="mt-14" id="faq">
         <h2 class="text-2xl font-bold text-gray-900 mb-5 text-center">Blindfold chess: frequently asked questions</h2>
         <div class="bf-faq">
@@ -348,8 +340,8 @@ seo_description: "Free blindfold chess training: 10 visualization drills, a 28-d
         </div>
         <p class="text-center mt-6 text-gray-600">Want the full method with examples? Read our guide: <a href="/blog/how-to-play-blindfold-chess/" class="text-indigo-700 font-semibold underline">How to Play Blindfold Chess, Step by Step</a>.</p>
       </div>
-      <p class="text-center mt-10"><a href="/student/#blindfold" class="text-indigo-700 font-semibold hover:underline">Your progress in the Student Area <i class="fas fa-arrow-right text-sm ml-1"></i></a></p>
-    </div>
-  </section>
+  </div></section>
+  <div class="px-4">{% include chesscom-affiliate.html where="blindfold" lead="Ready to take your board vision into real games? A Chess.com membership adds unlimited puzzles, lessons and game reviews, and you can play in our club's ChessDepth Sunday arena." %}</div>
+
 
   <script type="module" src="/assets/js/blindfold.js?v={{ site.time | date: '%s' }}"></script>
