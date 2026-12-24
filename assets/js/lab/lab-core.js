@@ -266,6 +266,11 @@ export function awardBlindfold({ drill, level, good, newMedals = 0, medals = 0 }
   const r = award(pts, `Blindfold: ${drill}${newMedals ? " and a new medal" : ""}`);
   return { ...r, full: false };
 }
+// Medals and rounds from before points were counted (or from another device) show on the Progress page too. No points for them.
+export function syncBlindfold(medals, rounds) {
+  const p = progress; if (!p || !access) return; const b = p.blind = { rounds: 0, best: 0, on: {}, ...(p.blind || {}) };
+  if (medals > b.best || rounds > b.rounds) { b.best = Math.max(b.best, medals); b.rounds = Math.max(b.rounds, rounds); saveProgress(); }
+}
 // The Blindfold leaderboard is open to everyone who signs in (the trainer is free), so it has its own table.
 export async function postBlindfold(medals, rounds) {
   if (mode !== "firebase" || !user || !(rounds > 0)) return;

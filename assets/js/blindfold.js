@@ -194,6 +194,7 @@ async function labStart() {
     const s = m.state(); if (!s.user) return;
     if (s.access) await m.loadProgress();
     lab = m; const q = labQueue; labQueue = []; q.forEach((r) => labPay(r));
+    m.syncBlindfold(medalTotal(), totalRounds());
     await postBoard();
   } catch (e) { console.warn("Chess Lab points are not available:", e.code || e); }
   loadBoard();
