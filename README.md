@@ -90,7 +90,7 @@ Test and training kits: `_tools/ai-test/`, `_tools/ai-train/`.
   - **Course packs:** the full Academy course for every level as printable PDFs (theory book and practice file for every session, plus the syllabus): Beginner I and II US$19, Intermediate 1 to 3 US$29, Advanced 1 to 3 US$39, Elite US$49.
   - **Also:** worksheet packs, 90-day improvement plans, opening repertoires, puzzle books, the Junior Tournament Chess course, the annotated World Championship 2026, the ChessDepth Club membership and a coach's game review.
   - **Pricing:** prices are in US dollars. Gumroad's purchasing power parity lowers the price automatically for buyers in India and other lower-cost countries; there are no country discount codes.
-- **Blog:** 35 articles on improvement, teaching, events and chess news (`_posts/`). Every post ends with a newsletter sign-up and, where it fits, a Chess.com membership box.
+- **Blog:** 36 articles on improvement, teaching, events and chess news (`_posts/`). Every post ends with a newsletter sign-up and, where it fits, a Chess.com membership box.
 - **Newsletter:** sign-up in the footer, in blog posts and after free PDF downloads; subscribers become Gumroad followers (`_includes/newsletter.html`).
 - **Chess.com affiliate:** a Chess.com membership box on the AI, blindfold, Chess Lab and blog pages, using [go.chess.com/ChessDepth](https://go.chess.com/ChessDepth) (set in `_config.yml`, disclosed in the terms). Source: `_includes/chesscom-affiliate.html`.
 - **For AI assistants:** [`/llms.txt`](https://www.chessdepth.in/llms.txt) and [`/llms-full.txt`](https://www.chessdepth.in/llms-full.txt), built from the site's own pages and FAQs.
