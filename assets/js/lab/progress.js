@@ -113,7 +113,7 @@ async function run(st, prog) {
       <div><b>${W.cur.puzzles}</b><span>puzzles solved</span>${delta(W.cur.puzzles, W.prev.puzzles)}</div>
       <div><b>${W.cur.games}</b><span>games played</span>${delta(W.cur.games, W.prev.games)}</div>
       <div><b>${W.cur.plans}</b><span>daily plans done</span>${delta(W.cur.plans, W.prev.plans)}</div>
-      <div><b>${W.ratingChange >= 0 ? "+" : ""}${W.ratingChange}</b><span>puzzle rating</span><small>${W.ratingChange ? "change this week" : "no rated puzzles yet"}</small></div>
+      <div><b>${W.ratingChange >= 0 ? "+" : ""}${W.ratingChange}</b><span>puzzle rating</span><small>${W.rated ? "change this week" : "no rated puzzles this week"}</small></div>
     </div>${W.cur.active === 0 ? `<p class="pd-tip"><i class="fas fa-lightbulb"></i> A new week: <a href="/lab/">today's training plan</a> takes about 15 minutes.</p>` : ""}`);
 
   // Badges
@@ -147,8 +147,8 @@ function weekStats(prog) {
   };
   const now = new Date(); now.setHours(24, 0, 0, 0);
   const H = prog.puzzle.history || [], before = H.filter((x) => x[0] < start.getTime()), inWeek = H.filter((x) => x[0] >= start.getTime());
-  const ratingChange = inWeek.length ? inWeek[inWeek.length - 1][1] - (before.length ? before[before.length - 1][1] : inWeek[0][1]) : 0;
-  return { start, cur: sum(start, now), prev: sum(prevStart, start), ratingChange };
+  const ratingChange = inWeek.length ? inWeek[inWeek.length - 1][1] - (before.length ? before[before.length - 1][1] : H.length < 120 ? 1000 : inWeek[0][1]) : 0;
+  return { start, rated: inWeek.length, cur: sum(start, now), prev: sum(prevStart, start), ratingChange };
 }
 function last30(prog) {
   const o = { points: 0, active: 0, puzzles: 0, tried: 0, games: 0, wins: 0 }, from = Date.now() - 30 * 86400000;

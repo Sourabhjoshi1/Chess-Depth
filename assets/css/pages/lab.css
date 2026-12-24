@@ -1090,3 +1090,14 @@ html.dark .is-asking { border-color: #f87171; color: #fecaca; background: #3b1a1
 @media (max-width: 420px) { .lab-bar .lab-tab-row { gap: .1rem; } .lab-bar .lab-tab-row .lab-tab { letter-spacing: -.01em; } }
 @media (min-width: 1200px) { .cr-seg button { padding: .35rem .6rem; } }
 html.dark .ln-back a, html.dark .ln-course { color: #a5b4fc; } html.dark .ln-task .fa-hand-pointer { color: #a5b4fc; }
+/* Analysis board on narrow screens: the board first, then the panel with the evaluation. */
+@media (max-width: 860px) { .ab-page .ai-v2-grid.ab-grid { grid-template-columns: 1fr; grid-template-areas: "board" "bm" "side"; } }
+#ai-aboard { aspect-ratio: 1 / 1; min-height: 0; }
+/* Tablets and small laptops: tab names in full instead of cut off with dots. */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .lab-bar .lab-tab-row .lab-tab { font-size: .78rem; gap: .4rem; padding-left: .35rem; padding-right: .2rem; }
+  .lab-bar .lab-tab-row .lab-tab .t-long { display: none; } .lab-bar .lab-tab-row .lab-tab .t-short { display: inline; }
+}
+@media (max-width: 560px) { .lab-bar .lab-tab-row { gap: .1rem; } .lab-bar .lab-tab-row .lab-tab { font-size: .64rem; padding-left: 0; padding-right: 0; letter-spacing: -.01em; } }
+.pr-scores { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pr-scores > div { min-width: 0; }
+@media (min-width: 900px) and (max-width: 1050px) { .pr-lives { gap: .15rem; font-size: 1.1rem; } .pr-scores > div { padding: .6rem; } .pr-scores .ps-score { font-size: 1.45rem; } }

@@ -129,13 +129,14 @@ export function explainMove(Chess, fen, uci, pv = [], score = {}) {
   // 5) quiet move: the plan behind it
   if (out.length === 0) {
     const [tf, tr] = fr(mv.to), central = tf >= 2 && tf <= 5 && tr >= 2 && tr <= 5;
+    const edge = (s) => { const [f, r] = fr(s); return Math.min(f, 7 - f) + Math.min(r, 7 - r); };   // how far from the edge: bigger is more central
     const backRank = me === "w" ? 0 : 7, homeRank = (FILES.indexOf(mv.from[0]) >= 0) && Number(mv.from[1]) - 1 === backRank;
     if ((mv.piece === "n" || mv.piece === "b") && homeRank) out.push(`It develops the ${piece}${central ? " towards the centre" : ""}, getting another piece into the game.`);
     else if (mv.piece === "p" && central && Math.abs(tr - fr(mv.from)[1]) >= 1 && "cdef".includes(mv.to[0])) out.push(`The pawn claims space in the centre.`);
     else if (mv.piece === "r") {
       const file = mv.to[0]; let pawns = 0; for (let r = 0; r < 8; r++) { const p = after[FILES.indexOf(file)][r]; if (p && p.type === "p") pawns++; }
       out.push(pawns === 0 ? `The rook moves to the open ${file}-file, where it has room to work.` : `The rook moves to a more active square.`);
-    } else if (mv.piece === "k" && material(after, me) + material(after, them) <= 26) out.push(`In the endgame the king is a strong piece: it walks towards the action.`);
+    } else if (mv.piece === "k" && material(after, me) + material(after, them) <= 26 && edge(mv.to) > edge(mv.from)) out.push(`In the endgame the king is a strong piece: it walks towards the action.`);
     else if (mv.piece === "p") {
       let passed = true; const [pf, pr] = fr(mv.to), dir = me === "w" ? 1 : -1;
       for (let x = pf - 1; x <= pf + 1; x++) for (let y = pr + dir; y >= 0 && y < 8; y += dir) { if (x < 0 || x > 7) continue; const p = after[x][y]; if (p && p.type === "p" && p.color === them) passed = false; }
