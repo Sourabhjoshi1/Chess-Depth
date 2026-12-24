@@ -173,7 +173,7 @@ function mergeRemote(remote) {   // keep the better of this device and the accou
     const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
     onAuthStateChanged(auth, async (user) => {
       try { if (window.cdAccount) window.cdAccount.set(user); } catch (e) { /* header chip only */ }
-      if (!user) { cloud = null; lab = null; acctEl.innerHTML = `<i class="fas fa-user-circle"></i> <a href="/student/">Sign in</a> to save your progress to your Student Area`; $("bl-list").innerHTML = `<p><a href="/student/">Sign in with Google</a> to see the leaderboard and join it. It's free.</p>`; return; }
+      if (!user) { cloud = null; lab = null; acctEl.innerHTML = `<i class="fas fa-user-circle"></i> <a href="/student/">Sign in</a> to save your progress to your Student Area`; $("bl-list").innerHTML = `<p><a href="/student/">Sign in with Google</a> to see Chess Entropy and join it. It's free.</p>`; return; }
       const ref = doc(db, "students", user.uid);
       try { const snap = await getDoc(ref); mergeRemote((snap.exists() && snap.data().blindfold) || {}); planSync(); refreshBests(); } catch (e) { /* offline: keep local scores */ }
       cloud = (o) => setDoc(ref, { blindfold: { ...o, updatedAt: serverTimestamp() } }, { merge: true }).catch(() => {});
@@ -219,7 +219,7 @@ async function loadBoard() {
     const rows = await lab.blindfoldBoard(), mine = rows.findIndex((r) => r.me), top = rows.slice(0, 10);
     const li = (r, i) => `<li class="${r.me ? "is-me" : ""}"><span class="bl-n">${i + 1}</span><span class="bl-name">${esc(r.name)}${r.me ? " (you)" : ""}<small>${rankOf(r.medals).title}</small></span><span class="bl-m"><i class="fas fa-medal"></i> ${r.medals}</span></li>`;
     box.innerHTML = (top.length ? `<ol>${top.map(li).join("")}${mine >= 10 ? li(rows[mine], mine) : ""}</ol>` : "") + (mine < 0 ? `<p>Finish one round and your name appears here.</p>` : "");
-  } catch (e) { box.innerHTML = `<p>The leaderboard couldn't load right now. Please try again in a minute.</p>`; }
+  } catch (e) { box.innerHTML = `<p>Chess Entropy couldn't load right now. Please try again in a minute.</p>`; }
 }
 
 // ---------- your path: rank, streak, today's plan, daily challenge, medals ----------

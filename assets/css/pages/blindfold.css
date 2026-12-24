@@ -347,3 +347,4 @@ html.dark .bf-after { background: #1e2947; } html.dark .bf-after-tx { color: #ee
 .bf-after-pts { font-weight: 700; margin-top: .45rem; color: #4338ca; } .bf-after-pts i { color: #ca8a04; }
 html.dark .bl-tx h2, html.dark .bl-name, html.dark .bl-m { color: #eef2ff; } html.dark .bl-tx p, html.dark .bl-list p, html.dark .bl-name small, html.dark .bl-n { color: #cbd5e1; } html.dark .bl-list { background: #162032; border-color: #334155; } html.dark .bl-list li { border-color: #263349; } html.dark .bl-list li.is-me { background: #1e2947; } html.dark .bl-list a, html.dark .bf-after-pts { color: #a5b4fc; }
 @media (max-width: 860px) { .bl { grid-template-columns: minmax(0, 1fr); } }
+.bl-tx .bl-sub { font-weight: 600; color: #4338ca; margin-top: .2rem; } html.dark .bl-tx .bl-sub { color: #a5b4fc; }
