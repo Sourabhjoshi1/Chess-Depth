@@ -1146,3 +1146,11 @@ html.dark .lab-level { background: #162032; } html.dark .lab-level h2, html.dark
 @media (max-width: 760px) { .lab-chip-link.is-tool, .lab-bar:has(.lab-subnav) .lab-me small, .lab-bar:has(.lab-subnav) .lab-me-bar { display: none; } .lab-bar .lab-bar-status { flex-wrap: wrap; gap: .4rem; } }
 html.dark .lab-h3 { color: #f1f5f9; }
 @media (max-width: 760px) { .lab-hero .lab-hero-inner { padding-top: 2.2rem; } }
+
+/* Blindfold trainer: its own main button */
+.lab-bar .lab-tab-blind, .lab-group.lab-tab-blind { --fam: #a21caf; --fam-soft: rgba(162, 28, 175, .11); }
+html.dark .lab-bar .lab-tab-blind, html.dark .lab-group.lab-tab-blind { --fam: #e879f9; --fam-soft: rgba(232, 121, 249, .15); }
+.lab-group:first-child { grid-row: span 4; } @media (max-width: 760px) { .lab-group:first-child { grid-row: auto; } }
+@media (max-width: 480px) { .lab-bar .lab-nav .lab-tab { font-size: .72rem; letter-spacing: -.01em; } }
+.lab-bar-status:empty { display: none; }
+@media (min-width: 761px) and (max-width: 960px) { .lab-bar .lab-nav { gap: .15rem; } .lab-bar .lab-nav .lab-tab { font-size: .92rem; padding-right: .6rem; gap: .4rem; } }

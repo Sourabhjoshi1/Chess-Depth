@@ -8,6 +8,7 @@ permalink: /blindfold/
 redirect_from:
   - /resources/blindfold/
 page_css: blindfold
+page_css2: lab
 head_scripts:
   - src: "https://cdn.jsdelivr.net/npm/chessboard-element@1.2.0/bundled/chessboard-element.bundled.js"
     type: module
@@ -15,6 +16,7 @@ seo_title: "Blindfold Chess Training Online: Free Trainer and Drills"
 seo_description: "Free blindfold chess training: 10 visualization drills, a 28-day plan, a daily blindfold puzzle and full blindfold games against the computer from 400 to 2800 Elo."
 ---
 {%- capture wa %}{% include whatsapp-url.html %}{% endcapture %}{% assign wa = wa | strip -%}
+{% include lab-bar.html %}
 
   {% include page-hero.html eyebrow="New · Free online blindfold chess trainer" title="Blindfold Chess Training" lead="See the board in your head. Ten drills in three stages, a 28-day plan and a daily challenge take you from naming square colours to playing a whole game without seeing the pieces." %}
 

@@ -42,14 +42,14 @@
       url: /lab/tactics/
       icon: fa-puzzle-piece
       desc: Puzzles that match your level
-    - title: Play
-      url: /lab/play/
-      icon: fa-chess
-      desc: Play the computer or analyse a game
     - title: Blindfold trainer
       url: /blindfold/
       icon: fa-eye-slash
       desc: Learn to play without seeing the board
+    - title: Play
+      url: /lab/play/
+      icon: fa-chess
+      desc: Play the computer or analyse a game
     - title: Progress
       url: /lab/progress/
       icon: fa-chart-line
