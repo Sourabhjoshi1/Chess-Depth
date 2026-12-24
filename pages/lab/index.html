@@ -8,12 +8,11 @@ crumb: Chess Lab
 seo_title: "Chess Lab: Free Online Chess Training | ChessDepth"
 ---
 {% include lab-bar.html %}
-<section class="lab-hero cd-hero-bg">
+<section class="lab-hero cd-hero-bg" id="lab-hero">
   <div class="cd-wrap lab-hero-inner">
     <div>
-      <p class="lab-hero-kicker"><i class="fas fa-crown"></i> Membership</p>
       <h1 class="lab-hero-title">The Chess Lab</h1>
-      <p class="lab-hero-lead">Your training room between classes. Solve puzzles that adapt to your level, learn openings move by move, earn points and watch your progress grow.</p>
+      <p class="lab-hero-lead">Learn, solve puzzles and play, all in one place. About 15 minutes a day is enough.</p>
       <div class="lab-hero-cta" id="lab-hero-cta"></div>
     </div>
     <div class="lab-hero-art" aria-hidden="true">
@@ -24,98 +23,48 @@ seo_title: "Chess Lab: Free Online Chess Training | ChessDepth"
 
 <section class="cd-wrap lab-section lab-today hidden" id="lab-today" aria-label="Your training today"></section>
 
-<section class="cd-wrap lab-section">
-  <h2 class="lab-h2">What's inside</h2>
-  <p class="lab-sub"><a href="/lab/courses/" class="lab-tool-link">Browse all 81 courses: interactive lessons, openings, tactics, endgames and board vision</a></p>
-  <div class="lab-tools">
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-bolt"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>Tactics trainer</h3>
-      <p>Thousands of rated puzzles that adapt to your level. Train by theme (forks, pins, mates…), use hints, and build your puzzle rating.</p>
-      <ul><li>26,000+ puzzles, rated 400 to 2,900</li><li>Plus 482 <a href="/lab/originals/">ChessDepth Originals</a></li><li><b>Train my weaknesses:</b> finds your weaker areas and picks puzzles for them</li><li>Missed puzzles come back for review after 1, 3, 7 and 21 days</li><li>Two-step hints, points and a clean-run bonus</li></ul>
-      <a href="/lab/tactics/" class="lab-tool-link" data-open>Open tactics trainer</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-chess-rook"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>ChessDepth Originals <span class="lab-new">New</span></h3>
-      <p>Our own puzzles, found nowhere else. Pick a set and start solving. Your progress is saved.</p>
-      <ul><li>482 puzzles in ten sets</li><li>Find the winning move in real game positions</li><li>Easy ones first, then harder</li></ul>
-      <a href="/lab/originals/" class="lab-tool-link" data-open>Open the puzzles</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-fire-alt"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>Depth Dive</h3>
-      <p>How many puzzles can you solve in a row? Each one is a little harder, and one mistake ends the run. Beat your best and climb the all-time leaderboard.</p>
-      <ul><li>Starts easy, climbs to expert level</li><li>One skip per run</li><li>All-time leaderboard of the deepest dives</li></ul>
-      <a href="/lab/streak/" class="lab-tool-link" data-open>Play Depth Dive</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-stopwatch"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>Depth Sprint <span class="lab-new">New</span></h3>
-      <p>Beat the clock: solve as many puzzles as you can in 3 or 5 minutes. They get harder as you go, and three mistakes end the run.</p>
-      <ul><li>3-minute and 5-minute modes</li><li>Review the puzzles you missed</li><li>All-time leaderboard for each mode</li></ul>
-      <a href="/lab/rush/" class="lab-tool-link" data-open>Play Depth Sprint</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-book-open"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>Opening courses</h3>
-      <p>Learn 26 popular openings, for White and Black, move by move with a coach's explanation of every key move, then practise them from memory to master them.</p>
-      <ul><li>Ruy Lopez, Italian, London, Catalan, Sicilian, Caro-Kann, Nimzo-Indian, Grünfeld and more</li><li>Learn and Practice modes</li><li>Review reminders and mastery badges</li></ul>
-      <a href="/lab/openings/" class="lab-tool-link" data-open>Open opening courses</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-chess-king"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>Endgame trainer <span class="lab-new">New</span></h3>
-      <p>Win and save the endgames every player must know, against Stockfish at full strength, with a step-by-step method for each one.</p>
-      <ul><li>Queen, rook and two-rook checkmates</li><li>King and pawn, Lucena, Philidor, queen against pawn</li><li>Hints from Stockfish, take-backs and stars</li></ul>
-      <a href="/lab/endgames/" class="lab-tool-link" data-open>Open endgame trainer</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-chess"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>Play vs computer <span class="lab-new">New</span></h3>
-      <p>Play real games against the computer at eight levels, from first-game beginner to full Stockfish, then get a move-by-move review of your mistakes.</p>
-      <ul><li>8 levels, with one suggested for you</li><li>Hints, take-backs and play from any puzzle position</li><li>Game review: accuracy, blunders and the best move</li></ul>
-      <a href="/lab/play/" class="lab-tool-link" data-open>Play a game</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-chess-board"></i><span class="lab-lock is-open"><i class="fas fa-unlock"></i> Free for everyone</span></div>
-      <h3>Analysis board <span class="lab-new">New</span></h3>
-      <p>Set up any position on an editable board or paste a FEN, play through the moves with a live evaluation, then carry on against the computer from there.</p>
-      <ul><li>Place, move and remove pieces, choose who is to move</li><li>Top three moves and the evaluation after every move</li><li>"Continue from here" on every Lab board</li></ul>
-      <a href="/lab/board/" class="lab-tool-link">Open the analysis board</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-th"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>Coordinates trainer <span class="lab-new">New</span></h3>
-      <p>Learn the board until every square is automatic: find squares and name them against a 30-second clock, from White's and Black's side.</p>
-      <ul><li>Find the square and Name the square drills</li><li>Play as White, Black or both</li><li>Perfect for our Beginner course</li></ul>
-      <a href="/lab/coordinates/" class="lab-tool-link" data-open>Open coordinates trainer</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-chart-line"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>Progress and reports</h3>
-      <p>A daily training plan, your weekly summary, puzzle rating, strongest and weakest themes, badges, and a one-page report to share with parents and coaches.</p>
-      <ul><li>Today's 15-minute training plan with a bonus</li><li>This week vs last week, rating chart and calendar</li><li>28 badges and a printable progress report</li></ul>
-      <a href="/lab/progress/" class="lab-tool-link" data-open>Open my progress</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-chess-knight"></i><span class="lab-lock" data-lock><i class="fas fa-lock"></i> Members</span></div>
-      <h3>Positional play <span class="lab-new">New</span></h3>
-      <p>What to do when there is no tactic. A learning path of nine courses, from evaluating a position to pawn breaks, with a checklist to use in your own games.</p>
-      <ul><li>Prophylaxis, exchanges, the isolated pawn, pawn breaks</li><li>Five-question positional checklist</li><li>Quiet-move and defensive puzzles</li></ul>
-      <a href="/lab/positional/" class="lab-tool-link">Open positional play</a>
-    </article>
-    <article class="lab-tool">
-      <div class="lab-tool-top"><i class="fas fa-toolbox"></i><span class="lab-lock is-open"><i class="fas fa-unlock"></i> Free for everyone</span></div>
-      <h3>Free resources</h3>
-      <p>Everything from our old Resources page now lives in the Lab, with no sign-in needed: a study roadmap for your level, tools and guides chosen by our coaches.</p>
-      <ul><li>Lichess game analyser and board editor</li><li>Opening, tactics and endgame guides</li><li>Training plans, book list and free PDFs</li></ul>
-      <a href="/lab/resources/" class="lab-tool-link">Open free resources</a>
-    </article>
+<section class="cd-wrap lab-section" id="lab-tools">
+  <h2 class="lab-h2">What do you want to do?</h2>
+  <p class="lab-sub" id="lab-free-note"></p>
+  <div class="lab-groups">
+    <section class="lab-group lab-tab-learn">
+      <h3><span class="lab-tab-ic"><i class="fas fa-graduation-cap"></i></span>Learn</h3>
+      <ul>
+        <li><a href="/lab/courses/"><span><b>Lessons</b><small>Short lessons with a board. Start here if you are new.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/openings/"><span><b>Openings</b><small>Learn how to start a game, move by move.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/endgames/"><span><b>Endgames</b><small>Learn to win when few pieces are left.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/positional/"><span><b>Strategy</b><small>What to do when there is nothing to capture.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/coordinates/"><span><b>Learn the squares</b><small>Find e4 or g7 in a second.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/study/"><span><b>Studies</b><small>Save your own games and notes.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/resources/"><span><b>Free guides</b><small>PDFs, books and training plans.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+      </ul>
+    </section>
+    <section class="lab-group lab-tab-puzzle">
+      <h3><span class="lab-tab-ic"><i class="fas fa-puzzle-piece"></i></span>Solve puzzles</h3>
+      <ul>
+        <li><a href="/lab/tactics/"><span><b>Tactics</b><small>Puzzles that match your level. Hints if you are stuck.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/originals/"><span><b>ChessDepth Originals</b><small>482 puzzles made by us. Easy ones first.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/streak/"><span><b>Depth Dive</b><small>How many can you solve in a row?</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/rush/"><span><b>Depth Sprint</b><small>How many can you solve in 3 minutes?</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+      </ul>
+    </section>
+    <section class="lab-group lab-tab-drill">
+      <h3><span class="lab-tab-ic"><i class="fas fa-chess"></i></span>Play</h3>
+      <ul>
+        <li><a href="/lab/play/"><span><b>Play the computer</b><small>8 levels, from first game to very strong.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/board/"><span><b>Analysis board</b><small>Set up any position and see the best move.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+      </ul>
+    </section>
+    <section class="lab-group lab-tab-you">
+      <h3><span class="lab-tab-ic"><i class="fas fa-chart-line"></i></span>See your progress</h3>
+      <ul>
+        <li><a href="/lab/progress/"><span><b>My progress</b><small>Your rating, badges and a report for parents.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+      </ul>
+    </section>
   </div>
 </section>
 
-<section class="lab-band">
+<section class="lab-band" id="lab-join">
   <div class="cd-wrap lab-section">
     <h2 class="lab-h2">How to join</h2>
     <ol class="lab-steps">

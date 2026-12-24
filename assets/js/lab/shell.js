@@ -14,16 +14,10 @@ function enrollForm(compact) {
 function gateHTML(st, toolName) {
   const tool = esc(toolName || "the Chess Lab");
   const features = `<ul class="lab-gate-list">
-      <li><i class="fas fa-bolt"></i>Tactics trainer with thousands of rated puzzles</li>
-      <li><i class="fas fa-fire-alt"></i>Depth Dive and timed Depth Sprint, with all-time leaderboards</li>
-      <li><i class="fas fa-chess"></i>Play the computer at 8 levels, with a game review</li>
-      <li><i class="fas fa-chess-king"></i>Endgame trainer against Stockfish</li>
-      <li><i class="fas fa-th"></i>Coordinates trainer for learning the board</li>
-      <li><i class="fas fa-book-open"></i>Opening courses you learn move by move</li>
-      <li><i class="fas fa-layer-group"></i>Studies like on Lichess: chapters, variations, arrows and quizzes your coach can share</li>
-      <li><i class="fas fa-clipboard-check"></i>A daily training plan, streaks and badges</li>
-      <li><i class="fas fa-chart-line"></i>Progress dashboard and reports for parents and coaches</li>
-      <li><i class="fas fa-trophy"></i>Weekly leaderboard</li></ul>`;
+      <li><i class="fas fa-graduation-cap"></i>Learn with short lessons, openings and endgames</li>
+      <li><i class="fas fa-puzzle-piece"></i>Solve puzzles that match your level</li>
+      <li><i class="fas fa-chess"></i>Play the computer at 8 levels</li>
+      <li><i class="fas fa-chart-line"></i>See your progress and share a report</li></ul>`;
   if (st.offline) return problemCard("We couldn't reach the sign-in service", "Check your internet connection, then try again. Your progress is safe.");
   if (st.mode === "closed") {
     return `<div class="lab-gate-card"><p class="lab-gate-kicker">Opening soon</p><h2>The Chess Lab is almost ready</h2>
@@ -32,8 +26,8 @@ function gateHTML(st, toolName) {
   }
   if (!st.user) {
     if (promoActive()) return `<div class="lab-gate-card"><p class="lab-gate-kicker"><i class="fas fa-gift"></i> Launch offer</p><h2>Free until ${esc(promoLabel())}</h2>
-      <p>Every Chess Lab feature is free during our launch. Just sign in with Google to open ${tool}.</p>${features}
-      <button type="button" class="lab-btn lab-google" data-act="signin">${googleIcon()}${st.mode === "demo" ? "Sign in (demo)" : "Sign in with Google"}</button>
+      <p>Every Chess Lab feature is free during our launch. Just sign in with Google to open ${tool}.</p>
+      <button type="button" class="lab-btn lab-google" data-act="signin">${googleIcon()}${st.mode === "demo" ? "Sign in (demo)" : "Sign in with Google"}</button>${features}
       <p class="lab-gate-small" data-msg>No payment needed. After the offer, your progress stays saved.</p>
       <p class="lab-gate-academy"><i class="fas fa-graduation-cap"></i> ChessDepth Academy students: after signing in, link your enrollment number to keep the Lab free forever.</p></div>`;
     return `<div class="lab-gate-card"><p class="lab-gate-kicker"><i class="fas fa-lock"></i> Members only</p><h2>Sign in to open ${tool}</h2>
@@ -71,11 +65,35 @@ function planBtn(st, link, wa, label) {
     : `<a class="lab-btn" data-act="pay" href="${esc(wa)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i>${label}</a>`;
 }
 
+// "How it works": three short steps for each tool. Open on the first visit, and always behind the Help button.
+const HELP = {
+  tactics: ["Look at who is to move. It is written next to the board.", "Drag a piece, or tap it and then tap a square.", "Stuck? Press Hint. Puzzles get easier or harder to match you."],
+  originals: ["Pick a set, for example Mate in one.", "Solve the puzzles. Easy ones come first.", "Come back any time. We remember where you stopped."],
+  streak: ["Press Start and solve the puzzle.", "Every puzzle is a little harder than the last.", "One wrong move ends the run. Try to beat your best."],
+  rush: ["Choose 3 or 5 minutes and press Start.", "Solve as many puzzles as you can.", "Three mistakes end the run. You can try the missed ones again later."],
+  openings: ["Pick an opening from the list.", "Learn: play the moves we show you and read why.", "Practice: play the same moves without help."],
+  endgames: ["Pick a lesson and read the goal.", "Play against the computer until you win or draw as the goal says.", "Made a mistake? Press Take back and try again."],
+  learn: ["Read the short text.", "Make the move on the board, or choose an answer.", "Press Next. You can stop and come back later."],
+  coordinates: ["Press Start. You will see a square name, like e4.", "Tap that square on the board.", "Find as many as you can in 30 seconds."],
+  play: ["Choose a level and a colour, then press Start.", "Drag a piece, or tap it and then tap a square. You can use Hint and Take back.", "After the game, press Review my game to see your mistakes."],
+  board: ["Put the pieces on the board, or paste a position code (FEN).", "Press Analyse & play moves.", "See who is better and the best moves."],
+  study: ["Make a new study, or paste a game (PGN).", "Play moves on the board and write notes.", "Share the link with your coach or friends."],
+  progress: ["Points and days show how much you train.", "Your puzzle rating goes up when you solve harder puzzles.", "Press the report button to share it with a parent or coach."],
+};
+const helpKey = () => { const k = location.pathname.split("/")[2] || ""; return HELP[k] ? k : null; };
+function toggleHelp(open) {
+  const box = $("#lab-help"), k = helpKey(); if (!box || !k) return;
+  box.classList.toggle("hidden", !open);
+  if (open) box.innerHTML = `<div class="cd-wrap"><h2>How it works</h2><ol>${HELP[k].map((t) => `<li>${esc(t)}</li>`).join("")}</ol><button type="button" class="lab-btn" data-act="help-close">Got it</button></div>`;
+  const b = $("[data-act=help]"); if (b) b.setAttribute("aria-expanded", String(open));
+}
+function firstHelp() { const k = helpKey(); if (!k) return; let seen = true; try { seen = !!localStorage.getItem("cd-lab-help-" + k); } catch (e) { /* private window */ } if (!seen) toggleHelp(true); }
+
 function renderBar(st, prog) {
   const bar = $("#lab-bar-status"); if (!bar) return;
   if (st.mode === "demo") $("#lab-demo-banner")?.classList.remove("hidden");
   const offer = $("#lab-offer-banner");
-  if (offer) { const on = promoActive() && !st.paid; offer.classList.toggle("hidden", !on); if (on) offer.innerHTML = `<i class="fas fa-gift"></i> <b>Launch offer:</b> every Chess Lab feature is free until ${esc(promoLabel())}${st.user ? "." : ". Just sign in."}`; }
+  if (offer) { const on = promoActive() && !st.paid && !st.academy && (!st.user || location.pathname === "/lab/"); offer.classList.toggle("hidden", !on); if (on) offer.innerHTML = `<i class="fas fa-gift"></i> <b>Launch offer:</b> every Chess Lab feature is free until ${esc(promoLabel())}${st.user ? "." : ". Just sign in."}`; }
   const panel = $("#lab-enroll-panel");
   if (panel && (!st.user || st.academy)) { panel.classList.add("hidden"); panel.innerHTML = ""; }
   if (!st.user) { bar.innerHTML = ""; return; }
@@ -88,8 +106,9 @@ function renderBar(st, prog) {
     </div>
     <span class="lab-stat lab-stat-pts" title="Total points"><i class="fas fa-star"></i><b data-points>${prog.points}</b><small>points</small></span>
     <span class="lab-stat lab-stat-fire${days ? "" : " is-cold"}" title="Days in a row"><i class="fas fa-fire"></i><b>${days}</b><small>${days === 1 ? "day" : "days"}</small></span>
+    ${helpKey() ? `<button type="button" class="lab-chip lab-chip-help" data-act="help" aria-controls="lab-help" aria-expanded="${!$("#lab-help")?.classList.contains("hidden")}"><i class="fas fa-question-circle"></i>Help</button>` : ""}
     ${st.academy ? `<span class="lab-chip lab-chip-academy" title="Linked to enrollment ${esc(st.enrollment || "")}"><i class="fas fa-graduation-cap"></i>Academy</span>`
-      : `<button type="button" class="lab-chip lab-chip-link" data-act="enroll-open"><i class="fas fa-graduation-cap"></i>Academy student?</button>`}`;
+      : `<button type="button" class="lab-chip lab-chip-link${helpKey() ? " is-tool" : ""}" data-act="enroll-open"><i class="fas fa-graduation-cap"></i>Academy student?</button>`}`;
 }
 
 export function toast(html, kind) {
@@ -111,7 +130,7 @@ export async function startLabPage({ toolName, ready, publicPage }) {
     if (st.user && st.access && prog) {
       gate.innerHTML = ""; gate.classList.add("hidden"); app.classList.remove("hidden");
       if (!started) {
-        started = true;
+        started = true; firstHelp();
         // A tool that cannot load its puzzles or lessons says so, instead of staying half empty.
         Promise.resolve().then(() => ready(st, prog)).catch((e) => { console.error(e); app.classList.add("hidden"); gate.classList.remove("hidden"); gate.innerHTML = problemCard("This page couldn't load fully", "Check your internet connection, then try again. Your progress is safe."); });
       }
@@ -124,6 +143,8 @@ export async function startLabPage({ toolName, ready, publicPage }) {
     const b = e.target.closest("[data-act]"); if (!b) return;
     const act = b.dataset.act;
     if (act === "signin") { e.preventDefault(); track("lab_signin_click", { page_path: location.pathname }); try { await signIn(); } catch (err) { const m = $("[data-msg]"); if (m) m.textContent = "Sign-in didn't work. Please try again."; } }
+    if (act === "help") { e.preventDefault(); toggleHelp($("#lab-help").classList.contains("hidden")); }
+    if (act === "help-close") { e.preventDefault(); toggleHelp(false); try { localStorage.setItem("cd-lab-help-" + helpKey(), "1"); } catch (x) { /* private window */ } }
     if (act === "reload") { e.preventDefault(); location.reload(); }
     if (act === "signout") { e.preventDefault(); await signOut(); }
     if (act === "unlock") { e.preventDefault(); unlockDemo(); }
@@ -166,3 +187,6 @@ export async function startLabPage({ toolName, ready, publicPage }) {
   await render();
 }
 export { esc };
+
+// Phones: the row of tools scrolls sideways, so bring the open one into view.
+{ const cur = document.querySelector(".lab-subnav [aria-current]"); if (cur) { const r = cur.parentElement; r.scrollLeft = cur.offsetLeft - r.offsetLeft - (r.clientWidth - cur.offsetWidth) / 2; } }

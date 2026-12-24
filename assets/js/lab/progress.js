@@ -147,7 +147,7 @@ function weekStats(prog) {
   };
   const now = new Date(); now.setHours(24, 0, 0, 0);
   const H = prog.puzzle.history || [], before = H.filter((x) => x[0] < start.getTime()), inWeek = H.filter((x) => x[0] >= start.getTime());
-  const ratingChange = inWeek.length ? inWeek[inWeek.length - 1][1] - (before.length ? before[before.length - 1][1] : H.length < 120 ? 1000 : inWeek[0][1]) : 0;
+  const ratingChange = inWeek.length ? inWeek[inWeek.length - 1][1] - (before.length ? before[before.length - 1][1] : inWeek[0][1]) : 0;
   return { start, rated: inWeek.length, cur: sum(start, now), prev: sum(prevStart, start), ratingChange };
 }
 function last30(prog) {

@@ -1,28 +1,44 @@
 {%- include lab-config.html -%}
+{%- assign lab_u = page.url -%}
+{%- if lab_u == '/lab/learn/' -%}{%- assign lab_u = '/lab/courses/' -%}{%- endif -%}
+{%- assign lab_g = '' -%}
+{%- if lab_u == '/lab/courses/' or lab_u == '/lab/openings/' or lab_u == '/lab/endgames/' or lab_u == '/lab/positional/' or lab_u == '/lab/coordinates/' or lab_u == '/lab/study/' or lab_u == '/lab/resources/' -%}{%- assign lab_g = 'learn' -%}{%- endif -%}
+{%- if lab_u == '/lab/tactics/' or lab_u == '/lab/originals/' or lab_u == '/lab/streak/' or lab_u == '/lab/rush/' -%}{%- assign lab_g = 'puzzle' -%}{%- endif -%}
+{%- if lab_u == '/lab/play/' or lab_u == '/lab/board/' -%}{%- assign lab_g = 'drill' -%}{%- endif -%}
+{%- if lab_u == '/lab/progress/' -%}{%- assign lab_g = 'you' -%}{%- endif -%}
 <div class="lab-bar">
   <div class="cd-wrap lab-bar-inner">
-    <nav class="lab-tabs lab-tabs-2" aria-label="Chess Lab">
-      <div class="lab-tab-row">
-        <a href="/lab/" class="lab-tab lab-tab-home" {% if page.url == '/lab/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-flask"></i></span><span class="lab-tab-tx">Chess Lab</span></a>
-        <a href="/lab/courses/" class="lab-tab lab-tab-learn" {% if page.url == '/lab/courses/' or page.url == '/lab/learn/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-graduation-cap"></i></span><span class="lab-tab-tx">Courses</span></a>
-        <a href="/lab/positional/" class="lab-tab lab-tab-learn" {% if page.url == '/lab/positional/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-chess-knight"></i></span><span class="lab-tab-tx"><span class="t-long">Positional</span><span class="t-short">Strategy</span></span></a>
-        <a href="/lab/openings/" class="lab-tab lab-tab-learn" {% if page.url == '/lab/openings/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-book-open"></i></span><span class="lab-tab-tx">Openings</span></a>
-        <a href="/lab/endgames/" class="lab-tab lab-tab-learn" {% if page.url == '/lab/endgames/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-chess-king"></i></span><span class="lab-tab-tx"><span class="t-long">Endgames</span><span class="t-short">Endings</span></span></a>
-        <a href="/lab/study/" class="lab-tab lab-tab-learn" {% if page.url == '/lab/study/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-layer-group"></i></span><span class="lab-tab-tx">Studies</span></a>
-        <a href="/lab/play/" class="lab-tab lab-tab-drill" {% if page.url == '/lab/play/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-chess"></i></span><span class="lab-tab-tx">Play</span></a>
+    <nav aria-label="Chess Lab">
+      <div class="lab-nav">
+        <a href="/lab/" class="lab-tab lab-tab-home{% if lab_u == '/lab/' %} is-on{% endif %}"{% if lab_u == '/lab/' %} aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-home"></i></span><span>Home</span></a>
+        <a href="/lab/courses/" class="lab-tab lab-tab-learn{% if lab_g == 'learn' %} is-on{% endif %}"><span class="lab-tab-ic"><i class="fas fa-graduation-cap"></i></span><span>Learn</span></a>
+        <a href="/lab/tactics/" class="lab-tab lab-tab-puzzle{% if lab_g == 'puzzle' %} is-on{% endif %}"><span class="lab-tab-ic"><i class="fas fa-puzzle-piece"></i></span><span>Puzzles</span></a>
+        <a href="/lab/play/" class="lab-tab lab-tab-drill{% if lab_g == 'drill' %} is-on{% endif %}"><span class="lab-tab-ic"><i class="fas fa-chess"></i></span><span>Play</span></a>
+        <a href="/lab/progress/" class="lab-tab lab-tab-you{% if lab_g == 'you' %} is-on{% endif %}"{% if page.url == '/lab/progress/' %} aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-chart-line"></i></span><span>Progress</span></a>
       </div>
-      <div class="lab-tab-row">
-        <a href="/lab/tactics/" class="lab-tab lab-tab-puzzle" {% if page.url == '/lab/tactics/' or page.url == '/lab/originals/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-bolt"></i></span><span class="lab-tab-tx">Tactics</span></a>
-        <a href="/lab/streak/" class="lab-tab lab-tab-puzzle" {% if page.url == '/lab/streak/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-fire-alt"></i></span><span class="lab-tab-tx">Depth Dive</span></a>
-        <a href="/lab/rush/" class="lab-tab lab-tab-puzzle" {% if page.url == '/lab/rush/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-stopwatch"></i></span><span class="lab-tab-tx">Depth Sprint</span></a>
-        <a href="/lab/board/" class="lab-tab lab-tab-drill" {% if page.url == '/lab/board/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-chess-board"></i></span><span class="lab-tab-tx"><span class="t-long">Analysis board</span><span class="t-short">Board</span></span></a>
-        <a href="/lab/coordinates/" class="lab-tab lab-tab-drill" {% if page.url == '/lab/coordinates/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-th"></i></span><span class="lab-tab-tx"><span class="t-long">Coordinates</span><span class="t-short">Squares</span></span></a>
-        <a href="/lab/progress/" class="lab-tab lab-tab-you" {% if page.url == '/lab/progress/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-chart-line"></i></span><span class="lab-tab-tx">Progress</span></a>
-        <a href="/lab/resources/" class="lab-tab lab-tab-you" {% if page.url == '/lab/resources/' %}aria-current="page"{% endif %}><span class="lab-tab-ic"><i class="fas fa-toolbox"></i></span><span class="lab-tab-tx"><span class="t-long">Free resources</span><span class="t-short">Freebies</span></span></a>
-      </div>
+      {% if lab_g == 'learn' %}<div class="lab-subnav lab-tab-learn">
+        <a href="/lab/courses/"{% if lab_u == '/lab/courses/' %} aria-current="page"{% endif %}>Lessons</a>
+        <a href="/lab/openings/"{% if lab_u == '/lab/openings/' %} aria-current="page"{% endif %}>Openings</a>
+        <a href="/lab/endgames/"{% if lab_u == '/lab/endgames/' %} aria-current="page"{% endif %}>Endgames</a>
+        <a href="/lab/positional/"{% if lab_u == '/lab/positional/' %} aria-current="page"{% endif %}>Strategy</a>
+        <a href="/lab/coordinates/"{% if lab_u == '/lab/coordinates/' %} aria-current="page"{% endif %}>Learn the squares</a>
+        <a href="/lab/study/"{% if lab_u == '/lab/study/' %} aria-current="page"{% endif %}>Studies</a>
+        <a href="/lab/resources/"{% if lab_u == '/lab/resources/' %} aria-current="page"{% endif %}>Free guides</a>
+      </div>{% endif %}
+      {% if lab_g == 'puzzle' %}<div class="lab-subnav lab-tab-puzzle">
+        <a href="/lab/tactics/"{% if lab_u == '/lab/tactics/' %} aria-current="page"{% endif %}>Tactics</a>
+        <a href="/lab/originals/"{% if lab_u == '/lab/originals/' %} aria-current="page"{% endif %}>ChessDepth Originals</a>
+        <a href="/lab/streak/"{% if lab_u == '/lab/streak/' %} aria-current="page"{% endif %}>Depth Dive</a>
+        <a href="/lab/rush/"{% if lab_u == '/lab/rush/' %} aria-current="page"{% endif %}>Depth Sprint</a>
+      </div>{% endif %}
+      {% if lab_g == 'drill' %}<div class="lab-subnav lab-tab-drill">
+        <a href="/lab/play/"{% if lab_u == '/lab/play/' %} aria-current="page"{% endif %}>Play the computer</a>
+        <a href="/lab/board/"{% if lab_u == '/lab/board/' %} aria-current="page"{% endif %}>Analysis board</a>
+      </div>{% endif %}
     </nav>
     <div id="lab-bar-status" class="lab-bar-status" aria-live="polite"></div>
   </div>
+  <div id="lab-help" class="lab-help hidden"></div>
   <div id="lab-enroll-panel" class="lab-enroll-panel hidden"></div>
   <div id="lab-offer-banner" class="lab-offer hidden" role="status"></div>
   <div id="lab-demo-banner" class="lab-demo hidden">Demo mode: progress is saved only in this browser. <button type="button" data-act="exit-demo">Leave demo</button></div>
