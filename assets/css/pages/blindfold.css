@@ -335,3 +335,14 @@ html.dark .bf-after { background: #1e2947; } html.dark .bf-after-tx { color: #ee
 .bf-after { scroll-margin-bottom: 1.5rem; }
 /* No class prompts on the trainer page (the chat button itself stays) */
 .cda .cda-fab-tip { display: none !important; }
+
+/* Leaderboard */
+.bl { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.5rem 3rem; align-items: start; }
+.bl-tx h2 { font-size: 1.6rem; font-weight: 700; color: #1e1b4b; } .bl-tx p { color: #4b5563; margin-top: .5rem; max-width: 26rem; }
+.bl-list { background: #fff; border: 1px solid #dfe3f1; border-radius: .8rem; padding: .5rem 1.1rem; min-height: 4rem; } .bl-list p { padding: .7rem 0; color: #4b5563; } .bl-list a { color: #4338ca; text-decoration: underline; }
+.bl-list ol { list-style: none; margin: 0; padding: 0; } .bl-list li { display: flex; align-items: center; gap: .9rem; padding: .6rem 0; border-bottom: 1px solid #eceef7; } .bl-list li:last-child { border-bottom: 0; }
+.bl-n { width: 1.8rem; text-align: center; font-weight: 700; color: #6b7280; } .bl-name { flex: 1; min-width: 0; font-weight: 600; color: #1f2937; overflow-wrap: anywhere; } .bl-name small { display: block; font-weight: 400; color: #6b7280; }
+.bl-m { font-weight: 700; color: #1f2937; } .bl-m i { color: #ca8a04; } .bl-list li.is-me { background: #eef2ff; margin: 0 -1.1rem; padding-left: 1.1rem; padding-right: 1.1rem; }
+.bf-after-pts { font-weight: 700; margin-top: .45rem; color: #4338ca; } .bf-after-pts i { color: #ca8a04; }
+html.dark .bl-tx h2, html.dark .bl-name, html.dark .bl-m { color: #eef2ff; } html.dark .bl-tx p, html.dark .bl-list p, html.dark .bl-name small, html.dark .bl-n { color: #cbd5e1; } html.dark .bl-list { background: #162032; border-color: #334155; } html.dark .bl-list li { border-color: #263349; } html.dark .bl-list li.is-me { background: #1e2947; } html.dark .bl-list a, html.dark .bf-after-pts { color: #a5b4fc; }
+@media (max-width: 860px) { .bl { grid-template-columns: minmax(0, 1fr); } }

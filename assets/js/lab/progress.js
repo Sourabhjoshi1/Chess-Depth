@@ -1,4 +1,5 @@
 // ChessDepth Chess Lab - Progress dashboard.
+import { rankOf } from "../blindfold-meta.js";
 import { startLabPage, esc } from "./shell.js";
 import { levelFor, LEVELS, leaderboard, weekKey, resetDemoProgress, dayKey, firstName, checkPlan } from "./lab-core.js";
 import { BADGES, checkBadges } from "./badges.js";
@@ -27,6 +28,8 @@ async function run(st, prog) {
   set("pd-rush", `<p class="pd-label">Depth Sprint best</p><p class="pd-big"><i class="fas fa-stopwatch"></i> ${RU.best3 || 0} <small class="pd-unit">3 min</small></p><p class="pd-small">${RU.runs ? `5 min: ${RU.best5 || 0} · ${RU.runs} runs` : `<a href="/lab/rush/">Play your first rush</a>`}</p>`);
   const cf = Math.max(CO["find-w"] || 0, CO["find-b"] || 0, CO["find-r"] || 0), cn = Math.max(CO["name-w"] || 0, CO["name-b"] || 0, CO["name-r"] || 0);
   set("pd-coords", `<p class="pd-label">Coordinates best</p><p class="pd-big"><i class="fas fa-th"></i> ${cf}</p><p class="pd-small">${(prog.coords || {}).runs ? `Find the square · Name the square: ${cn}` : `<a href="/lab/coordinates/">Try the 30-second drill</a>`}</p>`);
+  const BF = prog.blind || {};
+  set("pd-blind", `<p class="pd-label">Blindfold rank</p><p class="pd-big"><i class="fas fa-eye-slash"></i> ${rankOf(BF.best || 0).title}</p><p class="pd-small">${BF.rounds ? `${BF.best || 0} of 30 medals · ${BF.rounds} ${BF.rounds === 1 ? "round" : "rounds"}` : `<a href="/blindfold/">Try your first drill</a>`}</p>`);
   const EG = prog.endgames || {}; let egPos = 0, egStars = 0; Object.values(EG).forEach((r) => Object.values(r.stars || {}).forEach((n) => { if (n) { egPos++; egStars += n; } }));
   set("pd-endgames", `<p class="pd-label">Endgames</p><p class="pd-big"><i class="fas fa-chess-king"></i> ${egPos} <small class="pd-unit">of 48</small></p><p class="pd-small">${egPos ? `${egStars} stars earned` : `<a href="/lab/endgames/">Start with the queen mate</a>`}</p>`);
 

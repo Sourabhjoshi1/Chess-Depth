@@ -72,8 +72,9 @@ function refreshBests() {
 }
 function saveBest(key, value) { const k = `${key}-${level}`; if (value > store.get(k)) { const before = medals((x) => store.get(x)).total; store.set(k, value); medalCheck(before); refreshBests(); sync(); return true; } return false; }
 function addOne(key, lv = level) { const before = medals((x) => store.get(x)).total; store.set(`${key}-${lv}`, store.get(`${key}-${lv}`) + 1); medalCheck(before); refreshBests(); sync(); }
+let newMedals = 0;   // won since the last finished round, for Chess Lab points
 function medalCheck(before) {
-  const after = medals((x) => store.get(x)).total; if (after <= before) return;
+  const after = medals((x) => store.get(x)).total; if (after <= before) return; newMedals += after - before;
   const r0 = rankOf(before), r1 = rankOf(after);
   toast(r1.index > r0.index ? `<i class="fas fa-crown"></i> New rank: <b>${r1.title}</b>!` : `<i class="fas fa-medal"></i> Medal earned! ${after} of ${DRILLS.length * 3}`);
 }
@@ -127,7 +128,7 @@ if ($("bf-panel")) $("bf-panel").addEventListener("click", (e) => {
 }, true);
 
 // every finished round is counted (for coaches), marks the day as trained and ticks off today's plan
-function roundDone(d) {
+function roundDone(d, good = true) {
   store.set(`rounds-${d}`, store.get(`rounds-${d}`) + 1); store.set("last", Date.now());
   const today = ymd(new Date()), days = store.get("days", []);
   if (!days.includes(today)) { days.push(today); store.set("days", days.slice(-120)); }
@@ -137,7 +138,7 @@ function roundDone(d) {
     done.push(d); store.set("plan-done", done);
     if (plan.drills.every((x) => done.includes(x))) { store.set("plan-complete", today); toast(`<i class="fas fa-check-circle"></i> Day ${plan.day} of the plan done. See you tomorrow!`); }
   }
-  renderPath(); sync(); showAfter(d);
+  renderPath(); sync(); showAfter(d); labRound(d, good);
 }
 // move the plan on to the next day once a day's session is complete; a new day clears the ticks
 function planSync() {
@@ -172,15 +173,53 @@ function mergeRemote(remote) {   // keep the better of this device and the accou
     const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
     onAuthStateChanged(auth, async (user) => {
       try { if (window.cdAccount) window.cdAccount.set(user); } catch (e) { /* header chip only */ }
-      if (!user) { cloud = null; acctEl.innerHTML = `<i class="fas fa-user-circle"></i> <a href="/student/">Sign in</a> to save your progress to your Student Area`; return; }
+      if (!user) { cloud = null; lab = null; acctEl.innerHTML = `<i class="fas fa-user-circle"></i> <a href="/student/">Sign in</a> to save your progress to your Student Area`; $("bl-list").innerHTML = `<p><a href="/student/">Sign in with Google</a> to see the leaderboard and join it. It's free.</p>`; return; }
       const ref = doc(db, "students", user.uid);
       try { const snap = await getDoc(ref); mergeRemote((snap.exists() && snap.data().blindfold) || {}); planSync(); refreshBests(); } catch (e) { /* offline: keep local scores */ }
       cloud = (o) => setDoc(ref, { blindfold: { ...o, updatedAt: serverTimestamp() } }, { merge: true }).catch(() => {});
       sync();
       acctEl.innerHTML = `<i class="fas fa-check-circle"></i> Saving to <a href="/student/#blindfold">${(user.displayName || "your").split(" ")[0]}'s Student Area</a>`;
+      labStart();
     });
   } catch (e) { acctEl.textContent = ""; }
 })();
+
+// ---------- Chess Lab points and the leaderboard (after sign-in) ----------
+let lab = null, labQueue = [];
+const totalRounds = () => DRILL_IDS.reduce((n, d) => n + store.get(`rounds-${d}`), 0);
+const medalTotal = () => medals((x) => store.get(x)).total;
+async function labStart() {
+  try {
+    const m = await import("/assets/js/lab/lab-core.js"); if (m.state().mode !== "firebase") await m.initLab();
+    const s = m.state(); if (!s.user) return;
+    if (s.access) await m.loadProgress();
+    lab = m; const q = labQueue; labQueue = []; q.forEach((r) => labPay(r));
+    await postBoard();
+  } catch (e) { console.warn("Chess Lab points are not available:", e.code || e); }
+  loadBoard();
+}
+function labRound(d, good) {
+  const r = { d, drill: DRILLS.find((x) => x.id === d).name, level, good, newMedals, medals: medalTotal() }; newMedals = 0;
+  if (!lab) { if (labQueue.length < 20) labQueue.push(r); return; }
+  labPay(r); postBoard().then(loadBoard);
+}
+function labPay(r) {
+  const res = lab.awardBlindfold(r); if (!res) return;
+  const tx = $("bf-after").querySelector(".bf-after-tx > div"); if (!tx || r.d !== drill) return;
+  if (res.added) tx.insertAdjacentHTML("beforeend", `<p class="bf-after-pts"><i class="fas fa-star"></i> +${res.added} Chess Lab points</p>`);
+  else if (res.full) tx.insertAdjacentHTML("beforeend", `<p class="bf-after-plan">You have today's full Chess Lab points for blindfold. More tomorrow!</p>`);
+}
+async function postBoard() { try { await lab.postBlindfold(medalTotal(), totalRounds()); } catch (e) { console.warn("Blindfold leaderboard:", e.code || e); } }
+async function loadBoard() {
+  const box = $("bl-list"); if (!box) return;
+  const esc = (s) => String(s || "Student").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  try {
+    if (!lab) throw new Error("not ready");
+    const rows = await lab.blindfoldBoard(), mine = rows.findIndex((r) => r.me), top = rows.slice(0, 10);
+    const li = (r, i) => `<li class="${r.me ? "is-me" : ""}"><span class="bl-n">${i + 1}</span><span class="bl-name">${esc(r.name)}${r.me ? " (you)" : ""}<small>${rankOf(r.medals).title}</small></span><span class="bl-m"><i class="fas fa-medal"></i> ${r.medals}</span></li>`;
+    box.innerHTML = (top.length ? `<ol>${top.map(li).join("")}${mine >= 10 ? li(rows[mine], mine) : ""}</ol>` : "") + (mine < 0 ? `<p>Finish one round and your name appears here.</p>` : "");
+  } catch (e) { box.innerHTML = `<p>The leaderboard couldn't load right now. Please try again in a minute.</p>`; }
+}
 
 // ---------- your path: rank, streak, today's plan, daily challenge, medals ----------
 function renderPath() {
@@ -367,7 +406,7 @@ function askAll(qs, ui) {
   function finish() {
     stop(); const best = saveBest("colours", score);
     $("col-square").textContent = "⏱"; $("col-msg").innerHTML = `Time! <b>${score}</b> correct, ${wrong} wrong.` + (best ? ` <b class="bf-ok">New best!</b>` : "") + (missed.length ? `<span class="bf-review">Look at these again: ${[...new Set(missed)].slice(0, 6).map((s) => `<b>${s}</b> is ${isLight(s) ? "light" : "dark"}`).join(", ")}.</span>` : "");
-    $("col-start").innerHTML = '<i class="fas fa-redo"></i> Play again'; roundDone("colours"); track("blindfold_round", { drill: "colours", level, score });
+    $("col-start").innerHTML = '<i class="fas fa-redo"></i> Play again'; roundDone("colours", score >= 5 && score > wrong); track("blindfold_round", { drill: "colours", level, score });
   }
   function answer(a) {
     if (!timer) return;
@@ -416,7 +455,7 @@ function askAll(qs, ui) {
       active = false; const best = saveBest("knight", score);
       $("kn-text").innerHTML = `Round over: <b>${score}/10</b>` + (best ? ' <b class="bf-ok">New best!</b>' : "");
       $("kn-answers").innerHTML = ""; $("kn-start").innerHTML = '<i class="fas fa-redo"></i> Play again'; $("kn-start").classList.remove("hidden");
-      roundDone("knight"); track("blindfold_round", { drill: "knight", level, score }); return;
+      roundDone("knight", score >= 4); track("blindfold_round", { drill: "knight", level, score }); return;
     }
     const [lo, hi] = ranges[level]; let from, to, path;
     do { from = [rnd(8), rnd(8)]; to = [rnd(8), rnd(8)]; path = route(from, to); } while (path.length - 1 < lo || path.length - 1 > hi);
@@ -491,7 +530,7 @@ function countdown(bar, seconds, skipBtn) {
     board.setPosition(posObj(game), false); mark(board, {});
     const perfect = right === qs.length;
     if (perfect) addOne("memory");
-    roundDone("memory");
+    roundDone("memory", right > 0);
     $("mem-score").textContent = `${right}/${qs.length}`;
     $("mem-text").innerHTML = perfect ? `<b class="bf-ok">Perfect round!</b> Here's the position again.` : `You got <b>${right} of ${qs.length}</b>. Here's the position again. Have a look at what you missed.`;
     $("mem-answers").innerHTML = ""; $("mem-start").innerHTML = '<i class="fas fa-redo"></i> Next position'; $("mem-start").classList.remove("hidden");
@@ -546,7 +585,7 @@ function countdown(bar, seconds, skipBtn) {
     $("mv-list").innerHTML = listHTML(sans, "all");
     const perfect = right === qs.length;
     if (perfect) addOne("moves");
-    roundDone("moves");
+    roundDone("moves", right > 0);
     $("mv-score").textContent = `${right}/${qs.length}`;
     $("mv-text").innerHTML = (perfect ? '<b class="bf-ok">Perfect round!</b> ' : `You got <b>${right} of ${qs.length}</b>. `) + `This was the <b>${course.name}</b>.`;
     $("mv-answers").innerHTML = ""; $("mv-start").innerHTML = '<i class="fas fa-redo"></i> Next game'; $("mv-start").classList.remove("hidden");
@@ -650,7 +689,7 @@ function countdown(bar, seconds, skipBtn) {
     $("pz-msg").innerHTML = `<a href="https://lichess.org/training/${pz.id}" target="_blank" rel="noopener">Open this puzzle on Lichess</a>`;
     speak("Not quite.");
     if (state.daily) store.set("daily-last", { date: ymd(new Date()), solved: false });
-    roundDone("puzzles");
+    roundDone("puzzles", false);
     track("blindfold_puzzle", { level, result: "failed", peeks: state.peeks, rating: pz.rating });
     streak = 0; $("pz-score").textContent = 0; $("pz-start").innerHTML = '<i class="fas fa-forward"></i> Next puzzle'; end();
   }
@@ -717,7 +756,7 @@ function lineHTML(sans, startIndex = 0) {   // "1. e4 e5 2. Nf3", the newest mov
     timer = setInterval(() => { left--; $("sq-time").textContent = Math.max(0, left); if (left <= 0) {
       stop(); const best = saveBest("squares", score); mark(board, {});
       $("sq-target").textContent = "⏱"; $("sq-msg").innerHTML = `Time! <b>${score}</b> squares found.` + (best ? ' <b class="bf-ok">New best!</b>' : "") + (missed.length ? `<span class="bf-review">Tricky ones for you: <b>${[...new Set(missed)].slice(0, 6).join(", ")}</b>.</span>` : "");
-      $("sq-start").innerHTML = '<i class="fas fa-redo"></i> Play again'; roundDone("squares"); track("blindfold_round", { drill: "squares", level, score });
+      $("sq-start").innerHTML = '<i class="fas fa-redo"></i> Play again'; roundDone("squares", score >= 3); track("blindfold_round", { drill: "squares", level, score });
     } }, 1000);
   });
   board.addEventListener("click", (e) => {
@@ -788,7 +827,7 @@ function lineHTML(sans, startIndex = 0) {   // "1. e4 e5 2. Nf3", the newest mov
       active = false; const best = saveBest("diagonals", score);
       $("dg-text").innerHTML = `Round over: <b>${score}/10</b>` + (best ? ' <b class="bf-ok">New best!</b>' : "");
       $("dg-answers").innerHTML = ""; $("dg-start").innerHTML = '<i class="fas fa-redo"></i> Play again'; $("dg-start").classList.remove("hidden");
-      roundDone("diagonals"); track("blindfold_round", { drill: "diagonals", level, score }); return;
+      roundDone("diagonals", score >= 4); track("blindfold_round", { drill: "diagonals", level, score }); return;
     }
     const Q = make(); q++; $("dg-q").textContent = `${q}/10`;
     $("dg-text").innerHTML = Q.text; speak(Q.say);
@@ -849,7 +888,7 @@ function lineHTML(sans, startIndex = 0) {   // "1. e4 e5 2. Nf3", the newest mov
     if (my !== run) return;
     board.setPosition(posObj(game), false); mark(board, {}); $("hr-card").classList.remove("hidden");
     const perfect = right === qs.length; if (perfect) addOne("hear");
-    roundDone("hear");
+    roundDone("hear", right > 0);
     $("hr-score").textContent = `${right}/${qs.length}`;
     $("hr-text").innerHTML = perfect ? '<b class="bf-ok">Perfect round!</b> This is the position you built.' : `You got <b>${right} of ${qs.length}</b>. Here is the real position. Compare it with your picture.`;
     $("hr-answers").innerHTML = ""; $("hr-start").innerHTML = '<i class="fas fa-redo"></i> Next position'; $("hr-start").classList.remove("hidden");
@@ -983,7 +1022,7 @@ function engineMove(g, lvl) {
     $("mt-list").innerHTML = lineHTML(state.sans);
     $("mt-text").innerHTML = won ? `<b class="bf-ok">${text}</b>` : `<b class="bf-no">${text}</b>`; $("mt-msg").textContent = "";
     if (won) addOne("mates"); speak(won ? "Checkmate!" : "Not this time.");
-    roundDone("mates"); track("blindfold_round", { drill: "mates", level, score: won ? 1 : 0 });
+    roundDone("mates", won); track("blindfold_round", { drill: "mates", level, score: won ? 1 : 0 });
     $("mt-start").innerHTML = '<i class="fas fa-redo"></i> New position'; state = null;
   }
   $("mt-peek").addEventListener("click", () => { if (!state || !state.blind) return; state.peeks++; $("mt-peeks").textContent = state.peeks; board.setPosition(posObj(state.g), false); $("mt-peek").disabled = true; setTimeout(() => { if (state && state.blind) board.setPosition({}, false); $("mt-peek").disabled = false; }, 1500); });
@@ -1158,7 +1197,7 @@ const eloLevel = (e) => (e < 1000 ? "easy" : e < 1600 ? "medium" : "hard");
     $("pl-end").dataset.pgn = `[Event "ChessDepth Blindfold"]\n[White "${st.me === "w" ? "You" : "Computer " + st.elo}"]\n[Black "${st.me === "b" ? "You" : "Computer " + st.elo}"]\n\n${pgn}`;
     $("pl-end").classList.remove("hidden");
     speak(won ? "Checkmate! You won." : text.replace(/<[^>]+>/g, ""));
-    roundDone("play"); track("blindfold_game_end", { elo: st.elo, won, moves: st.sans.length, peeks: st.peeks, views: st.views, takebacks: st.takebacks, engine: st.engine });
+    roundDone("play", won || st.sans.length >= 20); track("blindfold_game_end", { elo: st.elo, won, moves: st.sans.length, peeks: st.peeks, views: st.views, takebacks: st.takebacks, engine: st.engine });
   }
   // board taps (work on the empty board too)
   board.addEventListener("click", (e) => {

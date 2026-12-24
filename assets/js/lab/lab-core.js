@@ -71,6 +71,7 @@ export async function setPlayerName(raw) {
   const r = await checkAccess(user); applyName(r);
   const first = firstName(user);
   // Update the name on the leaderboards straight away (only members can write there).
+  fb.updateDoc(fb.doc(fb.db, "blindBoard", user.uid), { name: first.slice(0, 30), updated: fb.serverTimestamp() }).catch(() => {});   // only if they are on it already
   for (const col of ["leaderboard", "streakBoard"]) { fb.setDoc(fb.doc(fb.db, col, user.uid), { name: first }, { merge: true }).catch(() => {}); }
   emit(); track("lab_player_name_set", { source: n ? "player" : "reset" });
   return n;
@@ -216,11 +217,11 @@ const LEARN = /lesson|endgame|opening|learn|practice|course|positional|coordinat
 const isToday = (t) => dayKey(new Date(t)) === dayKey();
 export function planToday(p) {
   const today = dayKey(), pz = ((p.puzzle.daily || {})[today]) || { a: 0, s: 0 };
-  const warm = (p.rush.history || []).some((h) => isToday(h[0])) || (p.pstreak.history || []).some((h) => isToday(h[0]));
+  const warm = (p.rush.history || []).some((h) => isToday(h[0])) || (p.pstreak.history || []).some((h) => isToday(h[0])) || !!((p.blind || {}).on || {})[today];
   const learn = p.learnDay === today || (p.log || []).some((l) => isToday(l.t) && LEARN.test(l.why) && !/^Puzzle/.test(l.why));
   const game = (p.play.history || []).some((h) => isToday(h[0]));
   return [
-    { id: "warm", done: warm, title: "Warm up", sub: "One Depth Sprint or Depth Dive run", href: "/lab/rush/", icon: "fa-stopwatch" },
+    { id: "warm", done: warm, title: "Warm up", sub: "A Depth Sprint, a Depth Dive or a blindfold round", href: "/lab/rush/", icon: "fa-stopwatch" },
     { id: "puzzles", done: pz.a >= 5, title: "Solve 5 puzzles", sub: `${Math.min(pz.a, 5)} of 5 done today`, href: "/lab/tactics/", icon: "fa-bolt", count: Math.min(pz.a, 5), of: 5 },
     { id: "learn", done: learn, title: "Learn something new", sub: "A lesson, an opening or an endgame", href: "/lab/courses/", icon: "fa-graduation-cap" },
     { id: "play", done: game, title: "Play a game", sub: "Against the computer, at your level", href: "/lab/play/", icon: "fa-chess" },
@@ -247,6 +248,34 @@ export function recordStreakRun(score) {
       .catch((e) => console.warn("Could not save best streak:", e.code || e));
   }
   return { newBest };
+}
+
+// ---------- Blindfold training ----------
+// A finished round pays by level, a new medal pays extra. There is a daily limit so points can't be farmed.
+const BLIND_PTS = { easy: 5, medium: 8, hard: 12 }, BLIND_MEDAL = 20, BLIND_DAY = 60;
+// good: the round was a real try (not all wrong). Returns { added, full } or null when points are not available.
+export function awardBlindfold({ drill, level, good, newMedals = 0, medals = 0 }) {
+  const p = progress; if (!p || !access) return null;
+  const today = dayKey(), b = p.blind = { rounds: 0, best: 0, on: {}, ...(p.blind || {}) };
+  b.rounds++; b.best = Math.max(b.best || 0, medals);
+  const had = b.on[today] || 0, room = Math.max(0, BLIND_DAY - had), round = good ? Math.min(room, BLIND_PTS[level] || 5) : 0;
+  const pts = round + BLIND_MEDAL * newMedals;                 // medals are won once, so they are outside the limit
+  if (round || !(today in b.on)) b.on[today] = had + round;
+  const keys = Object.keys(b.on).sort(); keys.slice(0, -7).forEach((k) => delete b.on[k]);
+  if (!pts) { saveProgress(); setTimeout(checkPlan, 0); return { added: 0, full: good && !room }; }
+  const r = award(pts, `Blindfold: ${drill}${newMedals ? " and a new medal" : ""}`);
+  return { ...r, full: false };
+}
+// The Blindfold leaderboard is open to everyone who signs in (the trainer is free), so it has its own table.
+export async function postBlindfold(medals, rounds) {
+  if (mode !== "firebase" || !user || !(rounds > 0)) return;
+  await fb.setDoc(fb.doc(fb.db, "blindBoard", user.uid), { name: firstName(user).slice(0, 30), medals: Math.min(30, medals), rounds: Math.min(100000, Math.round(rounds)), updated: fb.serverTimestamp() });
+}
+export async function blindfoldBoard() {
+  if (mode !== "firebase" || !user) return [];
+  const snap = await fb.getDocs(fb.query(fb.collection(fb.db, "blindBoard"), fb.orderBy("medals", "desc"), fb.limit(50)));
+  const rows = []; snap.forEach((d) => rows.push({ ...d.data(), me: d.id === user.uid }));
+  return rows.sort((a, b) => b.medals - a.medals || b.rounds - a.rounds);
 }
 
 // ---------- All-time records (Depth Sprint, Coordinates): one row per member in streakBoard ----------

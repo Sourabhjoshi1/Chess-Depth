@@ -139,6 +139,19 @@ service cloud.firestore {
       allow write: if request.auth != null && request.auth.uid == uid && hasLab();
     }
 
+    // Blindfold leaderboard (first name, medals, rounds). The trainer is free, so anyone signed in can read it;
+    // each player writes only their own row.
+    match /blindBoard/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'medals', 'rounds', 'updated'])
+        && request.resource.data.name is string && request.resource.data.name.matches('^[^ ]{1,30}$')
+        && request.resource.data.medals is int && request.resource.data.medals >= 0 && request.resource.data.medals <= 30
+        && request.resource.data.rounds is int && request.resource.data.rounds >= 1 && request.resource.data.rounds <= 100000
+        && request.resource.data.updated == request.time;
+      allow delete: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+    }
+
     // Blog read counts: anyone can read them; a visit can only add exactly one.
     match /postViews/{slug} {
       allow read: if true;
