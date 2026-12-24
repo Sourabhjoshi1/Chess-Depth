@@ -100,7 +100,7 @@ async function run(st, prog) {
       // A collection runs from easy to hard, fresh puzzles first.
       if (ui.col.value) {
         const l = inCollection(await loadOriginals(), ui.col.value), fresh = l.filter((p) => !P.seen.includes(p.id));
-        document.getElementById("tt-col-note").textContent = `${l.length - fresh.length} of ${l.length} tried in this collection.`;
+        document.getElementById("tt-col-note").textContent = `${l.length - fresh.length} of ${l.length} tried in this set.`;
         return fresh[0] || { ...l[Math.floor(Math.random() * l.length)], retry: true, again: true };   // seen before: practice only, the rating stays
       }
       document.getElementById("tt-col-note").textContent = "";

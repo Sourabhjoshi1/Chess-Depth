@@ -2,16 +2,16 @@
 const has = (...t) => (p) => t.some((x) => p.themes.includes(x));
 // key: [name, icon, one line, which puzzles belong to it]
 export const COLLECTIONS = {
-  games: ["Missed in the game", "fa-search", "Full positions where one natural move went wrong. Find the punishment.", (p) => p.id.startsWith("cdg-")],
-  mate1: ["Mate in one", "fa-crown", "Spot the finish at a glance.", has("mateIn1")],
-  mate2: ["Mate in two and three", "fa-chess-king", "See the whole mating line before you move.", has("mateIn2", "mateIn3")],
-  forks: ["Forks", "fa-code-branch", "One move, two targets.", has("fork")],
-  lines: ["Pins and skewers", "fa-arrows-alt-h", "Use the pieces that stand on one line.", has("pin", "skewer")],
-  discovered: ["Discovered attacks", "fa-unlock-alt", "Move one piece to open the line for another.", has("discoveredAttack", "doubleCheck")],
-  sacrifice: ["Sacrifices", "fa-gift", "Give something up to get more back.", has("sacrifice")],
-  quiet: ["Quiet moves", "fa-feather-alt", "The strongest move is not a check or a capture.", has("quietMove")],
-  endgames: ["Endgames and promotion", "fa-chess-pawn", "Win with rooks, pawns and a new queen.", has("promotion", "rookEndgame", "pawnEndgame")],
-  hard: ["The hard ones", "fa-mountain", "Rated 1700 and above. Take your time.", (p) => p.rating >= 1700],
+  games: ["Missed in the game", "fa-search", "Your opponent just made a mistake. Find the winning move.", (p) => p.id.startsWith("cdg-")],
+  mate1: ["Mate in one", "fa-crown", "Find the move that ends the game.", has("mateIn1")],
+  mate2: ["Mate in two and three", "fa-chess-king", "Checkmate in two or three moves.", has("mateIn2", "mateIn3")],
+  forks: ["Forks", "fa-code-branch", "Attack two pieces with one move.", has("fork")],
+  lines: ["Pins and skewers", "fa-arrows-alt-h", "Attack two pieces standing in a line.", has("pin", "skewer")],
+  discovered: ["Discovered attacks", "fa-unlock-alt", "Move one piece so the piece behind it attacks.", has("discoveredAttack", "doubleCheck")],
+  sacrifice: ["Sacrifices", "fa-gift", "Give up a piece to win something bigger.", has("sacrifice")],
+  quiet: ["Quiet moves", "fa-feather-alt", "The best move is not a check or a capture.", has("quietMove")],
+  endgames: ["Endgames and promotion", "fa-chess-pawn", "Win with few pieces left, or get a new queen.", has("promotion", "rookEndgame", "pawnEndgame")],
+  hard: ["The hard ones", "fa-mountain", "For strong players. Take your time.", (p) => p.rating >= 1700],
 };
 let cache = null;
 export function loadOriginals() {
