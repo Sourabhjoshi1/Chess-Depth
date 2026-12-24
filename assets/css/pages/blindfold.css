@@ -333,3 +333,5 @@ html.dark .bf-after { background: #1e2947; } html.dark .bf-after-tx { color: #ee
 @media (max-width: 860px) { .bf-hero { padding-top: 1.7rem; padding-bottom: 1.8rem; } }
 @media (max-width: 639px) { #pdfs { overflow: hidden; } #pdfs .bfp-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } #pdfs .bfp-grid .bfp-card { flex: 0 0 84%; scroll-snap-align: center; } }
 .bf-after { scroll-margin-bottom: 1.5rem; }
+/* No class prompts on the trainer page (the chat button itself stays) */
+.cda .cda-fab-tip { display: none !important; }
