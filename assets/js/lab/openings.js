@@ -21,8 +21,8 @@ async function run(st, prog) {
   const movesEl = $("op-moves"), noteEl = $("op-note"), statusEl = $("op-status");
   const learnBtn = $("op-learn"), practiceBtn = $("op-practice"), restartBtn = $("op-restart");
   // sel: index of the chosen line, or "all" for the whole opening. queue: lines still to play in this run.
-  let fresh = new Set(), course = null, mode = "learn", sel = 0, queue = [], cur = null, idx = 0, mistakes = 0, tries = 0, busy = false, finished = false, runId = 0, done = 0;
-  const board = await makeBoard($("op-board"), { onUserMove, canDrag: () => course && cur && !busy && !finished && isMine(idx), continueHere: () => !!course && !busy });
+  let ready = false, fresh = new Set(), course = null, mode = "learn", sel = 0, queue = [], cur = null, idx = 0, mistakes = 0, tries = 0, busy = false, finished = false, runId = 0, done = 0;
+  const board = await makeBoard($("op-board"), { onUserMove, canDrag: () => course && cur && !busy && !finished && isMine(idx), continueHere: () => !!course && finished });
 
   function rec(id) { const r = (O[id] = O[id] || { learned: false, practiced: 0, perfect: 0, best: null, last: null }); r.vars = r.vars || {}; return r; }
   // progress of one line: the main line keeps the original fields, branches live in r.vars
@@ -85,6 +85,7 @@ async function run(st, prog) {
     course = c; mode = m || mode; sel = s != null ? s : changed ? 0 : sel;
     if (sel !== "all" && !c.variations[sel]) sel = 0;
     title.textContent = c.name; intro.textContent = c.intro;
+    if (changed && ready) history.replaceState(null, "", "#" + c.id);   // so a refresh or a shared link opens the same course
     learnBtn.classList.toggle("is-active", mode === "learn"); practiceBtn.classList.toggle("is-active", mode === "practice");
     board.orient(c.side);
     if (sel === "all") {
@@ -206,7 +207,9 @@ async function run(st, prog) {
     track("lab_opening", { course: course.id, mode, mistakes, line: whole ? "all" : cur.id });
   }
 
-  list.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (!b) return; startCourse(courses.find((c) => c.id === b.dataset.id), b.dataset.mode, 0); });
+  // On phones the course is below the list: go to it when one is chosen.
+  const toCourse = () => { if (matchMedia("(max-width: 759px)").matches) title.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  list.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (!b) return; toCourse(); startCourse(courses.find((c) => c.id === b.dataset.id), b.dataset.mode, 0); });
   varsEl.addEventListener("click", (e) => { const b = e.target.closest("[data-var]"); if (!b || !course) return; startCourse(course, mode, b.dataset.var === "all" ? "all" : +b.dataset.var); });
   learnBtn.addEventListener("click", () => course && startCourse(course, "learn", sel));
   practiceBtn.addEventListener("click", () => course && startCourse(course, "practice", sel));
@@ -215,6 +218,8 @@ async function run(st, prog) {
   // A link like /lab/openings/#scotch opens that course directly.
   const fromHash = courses.find((c) => c.id === decodeURIComponent(location.hash.slice(1)));
   if (fromHash) setTimeout(() => { const b = list.querySelector(`[data-id="${fromHash.id}"]`); if (b) b.scrollIntoView({ block: "nearest" }); }, 50);
-  startCourse(fromHash || courses[0], "learn", 0);
+  // Without a link, go on with the opening you studied last.
+  const recent = courses.filter((c) => O[c.id] && O[c.id].last).sort((a, b) => O[b.id].last - O[a.id].last)[0];
+  startCourse(fromHash || recent || courses[0], "learn", 0); ready = true;
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

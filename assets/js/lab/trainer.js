@@ -65,6 +65,14 @@ export function review(P, id, clean, now = Date.now()) {
 }
 export const schedule = (now = Date.now()) => ({ box: 0, due: now + REVIEW_DAYS[0] * DAY });
 
+// Put a puzzle on the retry list (used by the Tactics trainer, Depth Dive and Depth Sprint). Returns true if it is new there.
+export function addMissed(P, p) {
+  P.missed = Array.isArray(P.missed) ? P.missed : [];
+  if (P.missed.some((m) => m.id === p.id)) return false;
+  P.missed.unshift({ id: p.id, fen: p.fen, moves: p.moves, rating: p.rating, themes: p.themes, title: p.title || "", opponentFirst: !!p.opponentFirst, ...schedule() });
+  P.missed = P.missed.slice(0, 60); return true;
+}
+
 // ---------- what to train next ----------
 // Returns { kind: "review", puzzle } or { kind: "weak" | "test" | "mix", order: [group ids to try] , group }.
 export function choose(P, rnd = Math.random, now = Date.now()) {

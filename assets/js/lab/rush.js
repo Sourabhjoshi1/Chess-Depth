@@ -3,6 +3,7 @@ import { startLabPage, toast, esc } from "./shell.js";
 import { award, saveProgress, track, postRecord, recordBoard } from "./lab-core.js";
 import { makeBoard, uciToSan } from "./board.js";
 import { puzzlesNear, loadIndex } from "./puzzles.js";
+import { addMissed } from "./trainer.js";
 
 const START = 600, STEP = 45, MAX = 2600, LIVES = 3;
 
@@ -32,7 +33,11 @@ async function run(st, prog) {
   }
   async function nextPuzzle() {
     if (!running) return;
-    const my = runNo; busy = true; const p = await pick(); if (!running || my !== runNo) return; cur = p; step = 0;
+    const my = runNo; busy = true; let p;
+    try { p = await pick(); } catch (e) { p = null; }
+    if (!running || my !== runNo) return;
+    if (!p) { setStatus("Connection problem", "Trying to load the next puzzle again…", "bad"); setTimeout(() => { if (my === runNo) nextPuzzle(); }, 1500); return; }
+    cur = p; step = 0;
     board.load(cur.fen);
     const solver = board.game.turn() === "w" ? "b" : "w"; board.orient(solver);
     setStatus(`Puzzle ${score + wrong + 1}`, `${solver === "w" ? "White" : "Black"} to move.`, "");
@@ -46,17 +51,21 @@ async function run(st, prog) {
     if (!ok && step === cur.moves.length - 1) { const t = g.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); ok = !!(t && g.isCheckmate()); g.undo(); }
     if (ok) {
       g.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); step++;
-      if (step >= cur.moves.length) { score++; results.push({ p: cur, ok: true }); renderTop(); setStatus("Solved!", "", "ok"); busy = true; setTimeout(() => { busy = false; nextPuzzle(); }, 250); return true; }
+      if (step >= cur.moves.length) { score++; results.push({ p: cur, ok: true }); renderTop(); setStatus("Solved!", "", "ok"); busy = true; const my = runNo; setTimeout(() => { if (my === runNo) nextPuzzle(); }, 250); return true; }
       busy = true; const my = runNo; setTimeout(() => { if (!running || my !== runNo) return; board.play(cur.moves[step]); step++; busy = false; }, 280);
       return true;
     }
     wrong++; results.push({ p: cur, ok: false, fen: g.fen(), answer: uciToSan(g.fen(), exp) }); renderTop();
     setStatus("Not that one", `The move was ${uciToSan(g.fen(), exp)}.`, "bad");
-    if (wrong >= LIVES) { busy = true; setTimeout(() => end("Three mistakes"), 50); return false; }
-    busy = true; setTimeout(() => { busy = false; nextPuzzle(); }, 900);
+    if (wrong >= LIVES) { busy = true; const my = runNo; setTimeout(() => { if (my === runNo) end("Three mistakes"); }, 50); return false; }
+    busy = true; { const my = runNo; setTimeout(() => { if (my === runNo) nextPuzzle(); }, 900); }
     return false;
   }
   async function start() {
+    if (running) return;
+    ui.start.disabled = true; setStatus("Get ready…", "Loading the first puzzles.", ""); board.reveal();
+    try { await puzzlesNear(START, 2); } catch (e) { ui.start.disabled = false; setStatus("Couldn't load the puzzles", "Check your internet connection, then press Start again.", "bad"); return; }
+    ui.start.disabled = false;
     running = true; runNo++; score = 0; wrong = 0; used = new Set(); results = []; endAt = Date.now() + minutes * 60000;
     ui.start.classList.add("hidden"); ui.stop.classList.remove("hidden"); ui.recap.innerHTML = "";
     document.querySelectorAll(".pr-modes button").forEach((b) => (b.disabled = true));
@@ -75,10 +84,10 @@ async function run(st, prog) {
     const res = pts ? award(pts, `Depth Sprint ${minutes} min: ${score} solved`) : (saveProgress(), { added: 0 });
     setStatus(`${reason}! ${score} solved`, newBest && score ? "New personal best!" : `Your best (${minutes} min): ${R[key] || 0}`, newBest && score ? "ok" : "");
     if (newBest && score) toast(`<b>New Depth Sprint best!</b> ${score} in ${minutes} minutes.`);
-    const missed = results.filter((r) => !r.ok);
+    const missed = results.filter((r) => !r.ok); missed.forEach((r) => addMissed(prog.puzzle, r.p)); if (missed.length) saveProgress();
     ui.recap.innerHTML = `${res.added ? `<p><b>Points:</b> +${res.added}</p>` : ""}
       <p><b>Hardest solved:</b> ${results.filter((r) => r.ok).reduce((m, r) => Math.max(m, r.p.rating), 0) || "–"}</p>
-      ${missed.length ? `<p><b>Puzzles you missed:</b></p><ul class="pr-missed">${missed.map((r) => `<li>${r.p.rating} · answer <b>${esc(r.answer)}</b> · <a href="https://lichess.org/training/${esc(r.p.id)}" target="_blank" rel="noopener">see it on Lichess</a></li>`).join("")}</ul>` : ""}`;
+      ${missed.length ? `<p><b>Puzzles you missed:</b></p><ul class="pr-missed">${missed.map((r) => `<li>${r.p.rating} · answer <b>${esc(r.answer)}</b> · <a href="https://lichess.org/training/${esc(r.p.id)}" target="_blank" rel="noopener">see it on Lichess</a></li>`).join("")}</ul><p class="pr-later"><a href="/lab/tactics/?set=missed">Try them again in the Tactics trainer</a>. They are on your missed list.</p>` : ""}`;
     track("lab_rush_end", { minutes, score, new_best: newBest });
     busy = false; loadBoard();
   }

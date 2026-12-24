@@ -26,6 +26,16 @@ export async function makeBoard(el, { onUserMove, canDrag, continueHere }) {
   const draw = enableDrawing(el);
 
   const flipped = () => el.orientation === "black";
+  // The board library cannot slide in a piece that was not on the board before (a promoted queen, or a captured piece
+  // coming back after a take-back): it stops with an error and leaves the old picture. Those positions are set at once.
+  function setPos(animate) {
+    const next = game.fen().split(" ")[0], count = {};
+    if (animate) {
+      Object.values(el.position || {}).forEach((p) => (count[p] = (count[p] || 0) + 1));
+      for (const p of game.board().flat()) if (p) { const k = p.color + p.type.toUpperCase(); if (!count[k]) { animate = false; break; } count[k]--; }
+    }
+    el.setPosition(next, animate);
+  }
   function boardRect() { return el.getBoundingClientRect(); }
   function squareAt(clientX, clientY) {
     const r = boardRect(), s = r.width / 8;
@@ -94,7 +104,7 @@ export async function makeBoard(el, { onUserMove, canDrag, continueHere }) {
       b.style.cssText = "aspect-ratio:1;border:0;background:none;cursor:pointer;color:#111827;font-size:min(9vw,2.6rem);line-height:1;padding:0;";
       b.addEventListener("click", () => {
         closePicker(); if (!canDrag()) { render(); return; }
-        if (attempt(source, target, p)) el.setPosition(game.fen().split(" ")[0], true);
+        if (attempt(source, target, p)) setPos(true);
         render();
       });
       picker.append(b);
@@ -124,7 +134,7 @@ export async function makeBoard(el, { onUserMove, canDrag, continueHere }) {
     if (!attempt(source, target)) { setAction("snapback"); render(); return; }
     render();
   });
-  el.addEventListener("snap-end", () => el.setPosition(game.fen().split(" ")[0], false));
+  el.addEventListener("snap-end", () => setPos(false));
 
   // ---- Tap / click to move: tap a piece, then tap a square
   let down = null;
@@ -138,7 +148,7 @@ export async function makeBoard(el, { onUserMove, canDrag, continueHere }) {
     if (!sq) return;
     if (selected && sq !== selected && !ownPiece(sq)) {
       const from = selected; selected = null;
-      if (attempt(from, sq)) el.setPosition(game.fen().split(" ")[0], true);
+      if (attempt(from, sq)) setPos(true);
       render(); return;
     }
     selected = ownPiece(sq) && sq !== selected ? sq : null;
@@ -147,19 +157,30 @@ export async function makeBoard(el, { onUserMove, canDrag, continueHere }) {
 
   return {
     game,
-    load(fen) { closePicker(); game.load(fen); selected = null; lastMove = null; draw.clear(); el.setPosition(game.fen().split(" ")[0], false); render(); },
+    load(fen) { closePicker(); game.load(fen); selected = null; lastMove = null; draw.clear(); setPos(false); render(); },
     orient(color) { el.orientation = color === "b" ? "black" : "white"; render(); draw.render(); },
     play(uciOrSan) {
       closePicker();
       const mv = /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(uciOrSan) ? { from: uciOrSan.slice(0, 2), to: uciOrSan.slice(2, 4), promotion: uciOrSan[4] } : uciOrSan;
       const m = game.move(mv); selected = null; if (m) lastMove = { from: m.from, to: m.to };
       draw.render();
-      el.setPosition(game.fen().split(" ")[0], true); render(); return m;
+      setPos(true); render(); return m;
     },
-    sync() { closePicker(); selected = null; el.setPosition(game.fen().split(" ")[0], false); render(); },
+    // On phones the buttons are below the board: bring the board back into view when a new position appears.
+    reveal() {
+      const r = el.getBoundingClientRect(), top = stickyHeight();
+      if (r.top < top || r.top > innerHeight * 0.5) scrollTo({ top: Math.max(0, scrollY + r.top - top - 10), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    },
+    sync() { closePicker(); selected = null; setPos(false); render(); },
     draw,
-    undo() { game.undo(); selected = null; lastMove = null; draw.clear(); el.setPosition(game.fen().split(" ")[0], true); render(); },
+    undo() { game.undo(); selected = null; lastMove = null; draw.clear(); setPos(true); render(); },
   };
+}
+
+// Height of the site header when it stays at the top of the screen.
+export function stickyHeight() {
+  const h = document.querySelector("header"); if (!h) return 0;
+  const p = getComputedStyle(h).position; return p === "sticky" || p === "fixed" ? h.offsetHeight : 0;
 }
 
 // Convert a UCI move to SAN in the given position (without changing it).

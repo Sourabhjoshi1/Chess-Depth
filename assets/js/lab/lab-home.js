@@ -14,7 +14,7 @@ async function today(st, prog) {
   if (missed) steps.push([`/lab/tactics/?set=missed`, "fa-redo", `${missed} missed puzzle${missed > 1 ? "s" : ""} due for review`, "Solve them again so they stick."]);
   try {
     const data = await fetch("/assets/lab/openings.json").then((r) => r.json());
-    const due = data.courses.filter((c) => { const r = prog.openings[c.id]; return r && r.learned && r.perfect < 2 && r.last && Date.now() - r.last > 3 * 86400000; });
+    const due = data.courses.filter((c) => { const r = prog.openings[c.id]; return r && r.learned && !(r.whole >= 1) && r.perfect < 2 && r.last && Date.now() - r.last > 3 * 86400000; });
     if (due.length) steps.push([`/lab/openings/#${due[0].id}`, "fa-bell", `${due.length} opening${due.length > 1 ? "s" : ""} due for review`, `Start with ${due[0].name}.`]);
   } catch (e) { /* openings list unavailable */ }
   const weak = Object.entries(P.byTheme || {}).filter(([t, r]) => r.a >= 4 && THEMES[t]).map(([t, r]) => [t, r.s / r.a]).sort((a, b) => a[1] - b[1])[0];
@@ -82,7 +82,9 @@ startLabPage({
     const unlocked = st.user && st.access;
     document.querySelectorAll("[data-lock]").forEach((e) => { e.innerHTML = unlocked ? '<i class="fas fa-unlock"></i> Unlocked' : promoActive() ? '<i class="fas fa-gift"></i> Free now' : '<i class="fas fa-lock"></i> Members'; e.classList.toggle("is-open", !!unlocked || promoActive()); });
     price.innerHTML = (promoActive() ? `<b>Launch offer:</b> every feature is free until ${esc(promoLabel())}, just sign in. ` : "") + `<b>ChessDepth Academy students: free forever</b> with your enrollment number. ` + (CFG.priceMonth ? `Membership for everyone else${promoActive() ? " after the offer" : ""}: <b>US$${esc(CFG.priceMonth)} a month</b>, or <b>US$${esc(CFG.priceYear)} a year</b> (2 months free).` : CFG.price ? `Membership for everyone else: <b>${esc(CFG.price)}</b>` : "Membership pricing for everyone else will be announced soon.");
-    if (st.mode === "closed") {
+    if (st.offline) {
+      cta.innerHTML = `<button type="button" class="lab-btn" data-act="reload"><i class="fas fa-redo"></i>Try again</button><span class="lab-hero-note">We couldn't reach the sign-in service. Check your internet connection.</span>`;
+    } else if (st.mode === "closed") {
       cta.innerHTML = `<a class="lab-btn" href="${esc(CFG.notifyUrl)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i>Notify me at launch</a><span class="lab-hero-note">Opening soon</span>`;
     } else if (!st.user) {
       cta.innerHTML = promoActive()

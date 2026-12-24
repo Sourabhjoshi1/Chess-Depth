@@ -24,6 +24,7 @@ function gateHTML(st, toolName) {
       <li><i class="fas fa-clipboard-check"></i>A daily training plan, streaks and badges</li>
       <li><i class="fas fa-chart-line"></i>Progress dashboard and reports for parents and coaches</li>
       <li><i class="fas fa-trophy"></i>Weekly leaderboard</li></ul>`;
+  if (st.offline) return problemCard("We couldn't reach the sign-in service", "Check your internet connection, then try again. Your progress is safe.");
   if (st.mode === "closed") {
     return `<div class="lab-gate-card"><p class="lab-gate-kicker">Opening soon</p><h2>The Chess Lab is almost ready</h2>
       <p>Student accounts open shortly. Leave your number on WhatsApp and we'll tell you the day it launches.</p>${promoActive() ? `<p class="lab-offer-note"><i class="fas fa-gift"></i> Launch offer: everything free until ${esc(promoLabel())}.</p>` : ""}${features}
@@ -55,6 +56,10 @@ function gateHTML(st, toolName) {
     <p class="lab-gate-or">Not an academy student yet? Join the Chess Lab membership:</p>${price}${pay}
     <p class="lab-gate-small">${st.mode === "demo" ? "This is a demo: nothing is charged." : "After you pay, your access is switched on, usually within a few hours. Signed in as " + esc(st.user.email) + "."}</p>
     <button type="button" class="lab-link" data-act="signout">Use a different account</button></div>`;
+}
+function problemCard(title, text) {
+  return `<div class="lab-gate-card"><p class="lab-gate-kicker"><i class="fas fa-wifi"></i> Connection problem</p><h2>${esc(title)}</h2>
+        <p>${esc(text)}</p><button type="button" class="lab-btn" data-act="reload"><i class="fas fa-redo"></i>Try again</button></div>`;
 }
 function googleIcon() {
   return `<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
@@ -105,11 +110,14 @@ export async function startLabPage({ toolName, ready, publicPage }) {
     if (publicPage) { publicPage(st, prog); return; }
     if (st.user && st.access && prog) {
       gate.innerHTML = ""; gate.classList.add("hidden"); app.classList.remove("hidden");
-      if (!started) { started = true; ready(st, prog); }
+      if (!started) {
+        started = true;
+        // A tool that cannot load its puzzles or lessons says so, instead of staying half empty.
+        Promise.resolve().then(() => ready(st, prog)).catch((e) => { console.error(e); app.classList.add("hidden"); gate.classList.remove("hidden"); gate.innerHTML = problemCard("This page couldn't load fully", "Check your internet connection, then try again. Your progress is safe."); });
+      }
     } else {
       app.classList.add("hidden"); gate.classList.remove("hidden");
-      gate.innerHTML = failed ? `<div class="lab-gate-card"><p class="lab-gate-kicker"><i class="fas fa-wifi"></i> Connection problem</p><h2>We couldn't load your progress</h2>
-        <p>Your progress is safe. Check your internet connection, then try again.</p><button type="button" class="lab-btn" data-act="reload"><i class="fas fa-redo"></i>Try again</button></div>` : gateHTML(st, toolName);
+      gate.innerHTML = failed ? problemCard("We couldn't load your progress", "Your progress is safe. Check your internet connection, then try again.") : gateHTML(st, toolName);
     }
   }
   document.addEventListener("click", async (e) => {

@@ -57,6 +57,8 @@ async function run(st, prog) {
     }
   }
   ui.board.addEventListener("pointerdown", (e) => { const b = e.target.closest(".co-sq"); if (!b || drill !== "find") return; e.preventDefault(); answer(b.dataset.sq, b); });
+  // Enter or Space on a square, for keyboard users (a mouse click is already handled above).
+  ui.board.addEventListener("click", (e) => { const b = e.target.closest(".co-sq"); if (b && e.detail === 0 && drill === "find") answer(b.dataset.sq, b); });
   ui.answers.addEventListener("click", (e) => { const b = e.target.closest("[data-ans]"); if (b) answer(b.dataset.ans, b); });
 
   function start() {
@@ -64,6 +66,7 @@ async function run(st, prog) {
     ui.start.disabled = true; ui.answers.classList.toggle("hidden", drill !== "name");
     document.querySelectorAll(".co-modes button, .co-sides button").forEach((b) => (b.disabled = true));
     setStatus("Go!", drill === "find" ? "Tap the square shown on the board." : "Pick the name of the lit square.", "");
+    { const r = ui.board.getBoundingClientRect(), hd = document.querySelector("header"), top = (hd && /sticky|fixed/.test(getComputedStyle(hd).position) ? hd.offsetHeight : 0) + 10; if (r.top < top || r.top > innerHeight * 0.5) scrollTo({ top: scrollY + r.top - top }); }
     nextTarget(); renderTop();
     clearInterval(tick); tick = setInterval(() => { renderTop(); if (Date.now() >= endAt) end(); }, 100);
     track("lab_coords_start", { drill, side });

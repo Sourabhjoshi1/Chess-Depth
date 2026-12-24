@@ -4,7 +4,7 @@ import { startLabPage, toast, esc } from "./shell.js";
 import { listMyStudies, listSharedStudies, getStudy, saveStudy, deleteStudy, shareStudy, newStudyId, adminListEnrollments, studyDone, markStudyDone, track } from "./lab-core.js";
 import { makeBoard, Chess } from "./board.js";
 import { mountEditor } from "./position-editor.js";
-import { bestMove } from "./engine.js";
+import { topLines } from "./engine.js";
 import { START, NAG, newRoot, addMove, parsePgn, toPgn, findPath, strip, revive, nid } from "./pgn.js";
 
 const $ = (id) => document.getElementById(id);
@@ -92,7 +92,7 @@ async function flush() {
   clearTimeout(saveTimer); dirty = false;
   S.chapters.forEach((c, i) => { c.data = JSON.stringify(strip(trees[i])); });
   const body = { title: ($("sd-title").value || "Untitled study").slice(0, 80), chapters: S.chapters };
-  if (JSON.stringify(body).length > MAX_BYTES) { $("sd-save").textContent = "This study is too big to save. Split it into two studies."; return; }
+  if (JSON.stringify(body).length > MAX_BYTES) { dirty = true; $("sd-save").textContent = "This study is too big to save. Split it into two studies."; return; }
   try { await saveStudy(S.id, body, false); $("sd-save").textContent = "All changes saved"; }
   catch (e) { console.error(e); dirty = true; $("sd-save").textContent = "Couldn't save. Check your connection; we'll try again."; saveTimer = setTimeout(flush, 5000); }
 }
@@ -190,7 +190,7 @@ async function analyse() {
   const g0 = new Chess(fen);
   if (g0.isGameOver()) { $("sd-eval-n").textContent = g0.isCheckmate() ? "Mate" : "½"; return; }
   try {
-    const r = await bestMove(fen, 900); if (tok !== engineTok) return;
+    const [r] = await topLines(fen, 900, 1); if (tok !== engineTok || !r) return;
     const white = fen.split(" ")[1] === "w", s = r.score || { cp: 0 };
     let txt; if (s.mate != null) { const m = white ? s.mate : -s.mate; txt = (m > 0 ? "#" : "#-") + Math.abs(m); } else { const v = (white ? s.cp : -s.cp) / 100; txt = (v > 0 ? "+" : "") + v.toFixed(1); }
     const g = new Chess(fen), sans = [];
@@ -225,7 +225,8 @@ function autoReply() {
   if (!cur.children.length) { finishQuiz(); return; }
   if (quizTurn() === quiz.side) { quiz.msg = cur.comment ? "" : "Your move: find the best continuation."; renderQuizBar(); return; }
   quiz.busy = true;
-  setTimeout(() => { if (!quiz) return; quiz.busy = false; goto(cur.children[0]); quiz.msg = ""; autoReply(); }, 650);
+  const q = quiz;   // the chapter may be changed or restarted while the reply is on its way
+  setTimeout(() => { if (quiz !== q) return; quiz.busy = false; goto(cur.children[0]); quiz.msg = ""; autoReply(); }, 650);
 }
 function quizMove(mv) {
   const uci = mv.from + mv.to + (mv.promotion || ""), want = cur.children[0];

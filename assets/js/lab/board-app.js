@@ -60,6 +60,7 @@ function loadFen(raw) {
   if (!/^([pnbrqkPNBRQK1-8]{1,8}\/){7}[pnbrqkPNBRQK1-8]{1,8}$/.test(parts[0] || "")) return "That doesn't look like a position code. A FEN starts like rnbqkbnr/pppppppp/8/…";
   turn = parts[1] === "b" ? "b" : "w";
   const cr = parts[2] || "KQkq";
+  if (parts[0].split("/").some((r) => [...r].reduce((n, ch) => n + (Number(ch) || 1), 0) !== 8)) return "One row of that position code doesn't add up to 8 squares. Please check it.";
   quiet = true; ui.board.setPosition(parts[0], false);
   setTimeout(() => {
     ui.castle.forEach((cb) => { cb.checked = cr.includes(cb.dataset.c); });

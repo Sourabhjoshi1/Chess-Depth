@@ -20,7 +20,7 @@ async function run(st, prog) {
   const rec = (prog.lessons[course.id] = prog.lessons[course.id] || { done: [], finished: false });
   let i = Math.min(N - 1, L.findIndex((_, k) => !rec.done.includes(k)) < 0 ? 0 : L.findIndex((_, k) => !rec.done.includes(k)));
   let step = 0, solved = false, busy = false, token = 0;
-  const board = await makeBoard($("ln-board"), { onUserMove, canDrag: () => !!L[i].move && !solved && !busy, continueHere: () => !busy });
+  const board = await makeBoard($("ln-board"), { onUserMove, canDrag: () => !!L[i].move && !solved && !busy, continueHere: () => !busy && (solved || (!L[i].move && !L[i].quiz)) });
 
   const shapes = (l) => l.arrows.map((a) => ({ from: a.slice(0, 2), to: a.slice(2, 4), c: "g" })).concat(l.marks.map((m) => ({ from: m, to: m, c: "g" })));
   function feedback(html, kind) { ui.fb.className = "op-status " + (kind || ""); ui.fb.innerHTML = html; ui.fb.classList.toggle("hidden", !html); }
@@ -89,15 +89,18 @@ async function run(st, prog) {
     board.draw.show([{ from: u.slice(0, 2), to: u.slice(2, 4), c: "g" }]); feedback("The arrow shows the move.", "");
   });
   ui.reset.addEventListener("click", () => show(i));
-  ui.prev.addEventListener("click", () => i > 0 && show(i - 1));
+  // On phones the buttons are at the bottom: start the next lesson from its title.
+  const toTop = () => { if (matchMedia("(max-width: 899px)").matches) ui.course.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  ui.prev.addEventListener("click", () => { if (i > 0) { show(i - 1); toTop(); } });
   ui.next.addEventListener("click", () => {
     const l = L[i];
     if (!l.move && !l.quiz && !rec.done.includes(i)) complete();
-    if (i < N - 1) show(i + 1); else location.href = POSITIONAL.includes(course.id) ? "/lab/positional/" : "/lab/courses/?cat=" + course.cat;
+    if (i < N - 1) { show(i + 1); toTop(); } else location.href = POSITIONAL.includes(course.id) ? "/lab/positional/" : "/lab/courses/?cat=" + course.cat;
   });
   ui.dots.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) show(Number(b.dataset.k)); });
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input, select, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest("[role=tab]")) return;
     if (e.key === "ArrowRight" && !ui.next.disabled) ui.next.click();
     if (e.key === "ArrowLeft" && !ui.prev.disabled) ui.prev.click();
   });

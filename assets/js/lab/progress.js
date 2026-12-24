@@ -4,7 +4,7 @@ import { levelFor, LEVELS, leaderboard, weekKey, resetDemoProgress, dayKey, firs
 import { BADGES, checkBadges } from "./badges.js";
 import * as TR from "./trainer.js";
 
-const THEMES = { fork: "Fork", pin: "Pin", skewer: "Skewer", discoveredAttack: "Discovered attack", deflection: "Deflection", attraction: "Decoy", hangingPiece: "Hanging piece", sacrifice: "Sacrifice", mateIn1: "Mate in 1", mateIn2: "Mate in 2", mateIn3: "Mate in 3", backRankMate: "Back-rank mate", promotion: "Promotion", endgame: "Endgame", rookEndgame: "Rook endgame", pawnEndgame: "Pawn endgame", middlegame: "Middlegame", opening: "Opening", defensiveMove: "Defensive move", quietMove: "Quiet move", advancedPawn: "Advanced pawn", kingsideAttack: "Kingside attack", exposedKing: "Exposed king", intermezzo: "Zwischenzug", clearance: "Clearance", doubleCheck: "Double check", trappedPiece: "Trapped piece", capturingDefender: "Capture the defender", interference: "Interference", xRayAttack: "X-ray", smotheredMate: "Smothered mate" };
+const THEMES = { advantage: "Winning advantage", fork: "Fork", pin: "Pin", skewer: "Skewer", discoveredAttack: "Discovered attack", deflection: "Deflection", attraction: "Decoy", hangingPiece: "Hanging piece", sacrifice: "Sacrifice", mateIn1: "Mate in 1", mateIn2: "Mate in 2", mateIn3: "Mate in 3", backRankMate: "Back-rank mate", promotion: "Promotion", endgame: "Endgame", rookEndgame: "Rook endgame", pawnEndgame: "Pawn endgame", middlegame: "Middlegame", opening: "Opening", defensiveMove: "Defensive move", quietMove: "Quiet move", advancedPawn: "Advanced pawn", kingsideAttack: "Kingside attack", exposedKing: "Exposed king", intermezzo: "Zwischenzug", clearance: "Clearance", doubleCheck: "Double check", trappedPiece: "Trapped piece", capturingDefender: "Capture the defender", interference: "Interference", xRayAttack: "X-ray", smotheredMate: "Smothered mate" };
 
 startLabPage({ toolName: "your Progress dashboard", ready: run });
 
@@ -18,7 +18,7 @@ async function run(st, prog) {
     <p class="pd-small">${lv.next ? `${lv.toNext} points to ${lv.next.icon} ${lv.next.name}` : "Highest level reached!"}</p></div>`);
   set("pd-points", `<p class="pd-label">Total points</p><p class="pd-big">${prog.points}</p><p class="pd-small">${prog.week.points} this week</p>`);
   set("pd-streak", `<p class="pd-label">Day streak</p><p class="pd-big"><i class="fas fa-fire"></i> ${prog.streak.count || 0}</p><p class="pd-small">Best: ${prog.streak.best || 0} days</p>`);
-  set("pd-rating", `<p class="pd-label">Puzzle rating</p><p class="pd-big">${Math.round(P.rating)}</p><p class="pd-small">${P.solved} solved of ${P.attempted} tried · best run ${P.bestRun || 0}</p>`);
+  set("pd-rating", `<p class="pd-label">Puzzle rating</p><p class="pd-big">${Math.round(P.rating)}</p><p class="pd-small">${P.solved} solved · best run ${P.bestRun || 0}</p>`);
 
   const PS = prog.pstreak || { best: 0, runs: 0, last: 0 };
   set("pd-pstreak", `<p class="pd-label">Depth Dive best</p><p class="pd-big"><i class="fas fa-fire-alt"></i> ${PS.best}</p><p class="pd-small">${PS.runs ? `${PS.runs} runs · last ${PS.last}` : `<a href="/lab/streak/">Play your first streak</a>`}</p>`);
@@ -82,11 +82,12 @@ async function run(st, prog) {
     + areas() : areas() || `<p class="pd-empty">Solve at least 3 puzzles of a theme to see your strongest and weakest themes here.</p>`);
 
   // Openings
-  const data = await fetch("/assets/lab/openings.json").then((r) => r.json());
+  const data = await fetch("/assets/lab/openings.json").then((r) => r.json()).catch(() => ({ courses: [] }));
   const rows = data.courses.map((c) => { const r = prog.openings[c.id]; const s = !r ? "Not started" : (r.whole >= 1 || r.perfect >= 2) ? "Mastered" : r.learned ? "Learned" : "Started"; return { c, r, s }; });
   const counts = { Mastered: 0, Learned: 0, Started: 0 }; rows.forEach((x) => { if (counts[x.s] != null) counts[x.s]++; });
-  set("pd-openings", `<p class="pd-small">${counts.Mastered} mastered · ${counts.Learned} learned · ${data.courses.length - counts.Mastered - counts.Learned - counts.Started} not started</p>
-    <ul class="pd-list">${rows.map((x) => `<li><span>${esc(x.c.name)}</span><span class="pd-state pd-${x.s.replace(/\s/g, "").toLowerCase()}">${x.s}</span></li>`).join("")}</ul>`);
+  const begun = rows.filter((x) => x.s !== "Not started");
+  set("pd-openings", !data.courses.length ? `<p class="pd-empty">The openings list couldn't load right now.</p>` : `<p class="pd-small">${counts.Mastered} mastered · ${counts.Learned} learned · ${data.courses.length - counts.Mastered - counts.Learned - counts.Started} not started</p>
+    ${begun.length ? "" : `<p class="pd-empty">Openings you learn will appear here.</p>`}<ul class="pd-list">${begun.map((x) => `<li><span><a href="/lab/openings/#${x.c.id}">${esc(x.c.name)}</a></span><span class="pd-state pd-${x.s.replace(/\s/g, "").toLowerCase()}">${x.s}</span></li>`).join("")}</ul><p class="pd-small"><a href="/lab/openings/">${begun.length ? "Open the opening courses" : "Choose your first opening"}</a></p>`);
 
   // Activity
   set("pd-activity", prog.log.length ? `<ul class="pd-list">${prog.log.slice(0, 10).map((l) => `<li><span>${esc(l.why)}</span><span class="pd-pts">+${l.pts}</span></li>`).join("")}</ul>` : `<p class="pd-empty">Your recent points will appear here.</p>`);

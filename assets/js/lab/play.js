@@ -26,7 +26,7 @@ async function run(st, prog) {
   const ui = { setup: $("pl-setup"), levels: $("pl-levels"), levelNote: $("pl-level-note"), fenNote: $("pl-fen-note"), start: $("pl-start"), game: $("pl-game"), status: $("pl-status"), hint: $("pl-hint"), back: $("pl-back"), flip: $("pl-flip"), resign: $("pl-resign"), moves: $("pl-moves"), after: $("pl-after"), review: $("pl-review"), again: $("pl-again"), lichess: $("pl-lichess"), rv: $("pl-rv"), record: $("pl-record"), top: $("pl-top"), bottom: $("pl-bottom") };
   const P = prog.play;
   // A game: { fen0, ucis: [], level, me, hints, over, result }
-  let G = null, busy = false, token = 0, view = null;
+  let G = null, busy = false, token = 0, view = null, asking = false;
   const params = new URLSearchParams(location.search);
   let customFen = null;
   if (params.get("fen")) { try { const g = new Chess(params.get("fen")); if (!g.isGameOver()) customFen = g.fen(); } catch (e) { customFen = null; } }
@@ -66,9 +66,10 @@ async function run(st, prog) {
     const g = new Chess(G.fen0), sans = G.ucis.map((u) => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san);
     const black0 = new Chess(G.fen0).turn() === "b", n0 = Number(G.fen0.split(" ")[5]) || 1;
     const items = []; let i = 0, num = n0;
-    if (black0 && sans.length) { items.push(`<li><span class="pl-n">${num}.</span><span class="pl-gap">…</span><button type="button" class="pl-mv" data-ply="1">${esc(sans[0])}</button></li>`); i = 1; num++; }
+    if (black0 && sans.length) { items.push(`<li><span class="pl-n">${num}.</span><span class="pl-gap">…</span><button type="button" class="pl-mv" data-ply="1"${view === 1 ? ' aria-current="true"' : ""}>${esc(sans[0])}</button></li>`); i = 1; num++; }
     for (; i < sans.length; i += 2, num++) items.push(`<li><span class="pl-n">${num}.</span><button type="button" class="pl-mv${view === i + 1 ? " is-cur" : ""}" data-ply="${i + 1}">${esc(sans[i])}</button>${sans[i + 1] ? `<button type="button" class="pl-mv${view === i + 2 ? " is-cur" : ""}" data-ply="${i + 2}">${esc(sans[i + 1])}</button>` : ""}</li>`);
-    ui.moves.innerHTML = items.join(""); ui.moves.scrollTop = ui.moves.scrollHeight;
+    ui.moves.innerHTML = items.join("");
+    const at = ui.moves.querySelector(".is-cur"); ui.moves.scrollTop = at ? Math.max(0, at.offsetTop - ui.moves.offsetTop - ui.moves.clientHeight / 2) : ui.moves.scrollHeight;
   }
   function showSetup() {
     G = null; view = null; token++; busy = false;
@@ -80,6 +81,7 @@ async function run(st, prog) {
   }
   async function startGame(saved) {
     token++; view = null;
+    ui.review.disabled = false; stopAsking();
     if (saved) G = saved;
     else { const me = color === "r" ? (Math.random() < .5 ? "w" : "b") : color; G = { fen0: customFen || START, ucis: [], level, me, hints: 0, backs: 0, over: false, result: null, t: Date.now() }; }
     ui.setup.classList.add("hidden"); ui.game.classList.remove("hidden"); ui.after.classList.add("hidden"); ui.rv.classList.add("hidden"); ui.rv.innerHTML = "";
@@ -107,7 +109,7 @@ async function run(st, prog) {
       const legal = board.game.moves({ verbose: true });
       if (L.random && Math.random() < L.random) { const m = legal[Math.floor(Math.random() * legal.length)]; uci = m.from + m.to + (m.promotion || ""); await new Promise((r) => setTimeout(r, 400)); }
       else { const r = await engineMove(fen, L.opts); uci = r.move; }
-    } catch (e) { busy = false; setStatus("The computer couldn't start on this device. Try another browser.", "bad"); return; }
+    } catch (e) { if (t !== token) return; busy = false; setStatus('The computer didn\'t answer. <button type="button" class="lab-link" id="pl-retry">Try again</button>', "bad"); return; }
     if (t !== token || !G || G.over) return;
     if (!uci || uci === "(none)") { busy = false; checkEnd(); return; }
     if (view != null) { view = null; sync(); }   // looking at an earlier move when the reply came: return to the game first
@@ -147,6 +149,10 @@ async function run(st, prog) {
   // ---- post-game review: Stockfish checks every position and marks the moves that lost the most.
   const toCp = (s) => (!s ? 0 : s.mate != null ? (s.mate > 0 ? 1 : -1) * (1000 - Math.min(Math.abs(s.mate), 20) * 10) : Math.max(-1000, Math.min(1000, s.cp)));
   async function review() {
+    try { await runReview(); }
+    catch (e) { console.error(e); ui.rv.innerHTML = `<p class="pl-rv-tip">The review couldn't finish on this device. Press "Review my game" to try again.</p>`; ui.review.disabled = false; }
+  }
+  async function runReview() {
     const t = token; ui.review.disabled = true; ui.rv.classList.remove("hidden");
     const g = new Chess(G.fen0), fens = [g.fen()], sans = [];
     for (const u of G.ucis) { sans.push(g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); fens.push(g.fen()); }
@@ -203,11 +209,18 @@ async function run(st, prog) {
   // ---- controls
   ui.levels.addEventListener("click", (e) => { const b = e.target.closest("[data-lv]"); if (!b) return; level = Number(b.dataset.lv); ls.set("cd-lab-play-level", level); renderLevels(); players(); });
   document.querySelector(".pl-colors").addEventListener("click", (e) => { const b = e.target.closest("[data-color]"); if (!b) return; color = b.dataset.color; renderColors(); board.orient(color === "b" ? "b" : "w"); players(); });
-  ui.start.addEventListener("click", () => startGame(null));
+  ui.start.addEventListener("click", () => { startGame(null); board.reveal(); });
   ui.again.addEventListener("click", () => { ls.del(LS_KEY); showSetup(); });
   ui.review.addEventListener("click", review);
   ui.flip.addEventListener("click", () => { board.orient($("pl-board").orientation === "black" ? "w" : "b"); players(); });
-  ui.resign.addEventListener("click", () => { if (!G || G.over || busy) return; if (G.ucis.length < 2) { ls.del(LS_KEY); showSetup(); return; } token++; finish("l", "You resigned"); });
+  // Resigning takes two taps, so a slip of the finger cannot lose the game. It also works while the computer is thinking.
+  function stopAsking() { asking = false; clearTimeout(ui.resign._t); ui.resign.innerHTML = '<i class="far fa-flag"></i>Resign'; ui.resign.classList.remove("is-asking"); }
+  ui.resign.addEventListener("click", () => {
+    if (!G || G.over) return;
+    if (G.ucis.length < 2) { ls.del(LS_KEY); showSetup(); return; }
+    if (!asking) { asking = true; ui.resign.innerHTML = '<i class="fas fa-flag"></i>Tap again to resign'; ui.resign.classList.add("is-asking"); ui.resign._t = setTimeout(stopAsking, 4000); return; }
+    stopAsking(); token++; if (view != null) { view = null; sync(); renderMoves(); } finish("l", "You resigned");
+  });
   ui.hint.addEventListener("click", async () => {
     if (!G || G.over || busy || view != null || board.game.turn() !== G.me) return;
     busy = true; ui.hint.disabled = true; G.hints++; save(); const t = token;
@@ -228,6 +241,7 @@ async function run(st, prog) {
   ui.rv.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) showPly(Number(b.dataset.i), b.dataset.best || null); });
   document.addEventListener("click", (e) => {
     if (e.target.id === "pl-live" && G) { view = null; sync(); renderMoves(); setStatus(G.over ? "Final position." : "Your move."); }
+    if (e.target.id === "pl-retry" && G && !G.over && !busy) computerMove(token);
     if (e.target.id === "pl-clear-fen") { customFen = null; history.replaceState(null, "", location.pathname); color = "w"; showSetup(); }
   });
   document.addEventListener("keydown", (e) => {
@@ -238,7 +252,7 @@ async function run(st, prog) {
   });
 
   // Resume a saved game (unless this visit asks for a new position).
-  let saved = null; try { saved = JSON.parse(ls.get(LS_KEY) || "null"); } catch (e) { saved = null; }
+  let saved = null; try { saved = JSON.parse(ls.get(LS_KEY) || "null"); if (saved) { G = saved; rebuild(); G = null; } } catch (e) { saved = G = null; ls.del(LS_KEY); }   // a damaged saved game is dropped
   if (saved && !saved.over && !customFen && saved.ucis) { showSetup(); await startGame(saved); if (board.game.turn() === G.me) setStatus("Welcome back! Your game is where you left it. Your move."); }
   else showSetup();
 }

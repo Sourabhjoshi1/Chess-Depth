@@ -87,7 +87,7 @@ async function run(st, prog) {
   prog.egPractice = prog.egPractice || {}; const P = prog.egPractice;
   const ui = { list: $("eg-list"), title: $("eg-title"), intro: $("eg-intro"), positions: $("eg-positions"), goal: $("eg-goal"), status: $("eg-status"), hint: $("eg-hint"), back: $("eg-back"), restart: $("eg-restart"), next: $("eg-next"), tips: $("eg-tips"), judge: $("eg-judge"), sum: $("eg-summary") };
   let L = null, pi = 0, me = "w", moves = 0, helps = 0, over = false, busy = false, badEvals = 0, token = 0, practice = false, par = null, startFen = null;
-  const board = await makeBoard($("eg-board"), { onUserMove, canDrag: () => L && !over && !busy && board.game.turn() === me, continueHere: () => !!L && !busy });
+  const board = await makeBoard($("eg-board"), { onUserMove, canDrag: () => L && !over && !busy && board.game.turn() === me, continueHere: () => !!L && over });
   loadEngine().catch(() => {});
 
   const rec = (id) => (E[id] = E[id] || { stars: {} });
@@ -268,6 +268,7 @@ async function run(st, prog) {
     open(L, pi);
   });
   ui.next.addEventListener("click", () => {
+    board.reveal();
     if (practice) { open(L, 0, true); return; }
     if (pi + 1 < L.pos.length) open(L, pi + 1);
     else if (L.gen) open(L, 0, true);
@@ -277,7 +278,7 @@ async function run(st, prog) {
     const b = e.target.closest("[data-pi],[data-practice]"); if (!b) return;
     if (b.dataset.practice) open(L, 0, true); else open(L, Number(b.dataset.pi));
   });
-  ui.list.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) { open(lessons.find((l) => l.id === b.dataset.id), 0); history.replaceState(null, "", "#" + b.dataset.id); } });
+  ui.list.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) { open(lessons.find((l) => l.id === b.dataset.id), 0); if (matchMedia("(max-width: 759px)").matches) ui.title.scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", "#" + b.dataset.id); } });
   renderList();
   const fromHash = lessons.find((l) => l.id === decodeURIComponent(location.hash.slice(1)));
   const firstNew = lessons.find((l) => starsOf(l).some((s) => !s));

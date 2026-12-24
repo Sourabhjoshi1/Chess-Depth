@@ -1,6 +1,7 @@
 // ChessDepth Chess Lab - course catalogue: every opening, tactics, endgame and board-vision course,
 // with level and status filters, search, list/grid views and the member's progress.
 import { startLabPage, esc } from "./shell.js";
+import { promoActive } from "./lab-core.js";
 import { puzzlesNear } from "./puzzles.js";
 
 const CATS = [
@@ -166,7 +167,7 @@ function draw(st, prog) {
   const done = all.filter((c) => statusOf(c, p).key === "done").length, going = all.filter((c) => statusOf(c, p).key === "progress").length;
   document.getElementById("cr-summary").innerHTML = member
     ? `<i class="fas fa-graduation-cap"></i><span><b>${done} completed</b><small>${going} in progress</small></span>`
-    : `<i class="fas fa-lock"></i><span><b>Sign in to track progress</b><small>Free during the launch offer</small></span>`;
+    : `<i class="fas fa-lock"></i><span><b>Sign in to track progress</b><small>${promoActive() ? "Free during the launch offer" : "Free for academy students"}</small></span>`;
   const list = document.getElementById("cr-list");
   list.className = "cr-list" + (state.view === "grid" ? " cr-grid" : "");
   syncUrl();

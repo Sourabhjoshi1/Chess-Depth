@@ -3,6 +3,7 @@ import { startLabPage, toast, esc } from "./shell.js";
 import { award, recordStreakRun, streakLeaderboard, track, saveProgress } from "./lab-core.js";
 import { makeBoard, uciToSan } from "./board.js";
 import { puzzlesNear, loadIndex } from "./puzzles.js";
+import { addMissed } from "./trainer.js";
 
 const START = 650, STEP = 50, MAX = 2700;
 
@@ -41,7 +42,11 @@ async function run(st, prog) {
   }
 
   async function nextPuzzle() {
-    busy = true; cur = await pick(); step = 0;
+    busy = true; let p = null;
+    while (!p) {   // no connection: the run waits instead of stopping
+      try { p = await pick(); } catch (e) { setStatus("Connection problem", "Your run is safe. Trying again…", "bad"); await wait(2000); }
+    }
+    cur = p; step = 0;
     board.load(cur.fen);
     const solver = board.game.turn() === "w" ? "b" : "w";
     board.orient(solver);
@@ -50,6 +55,7 @@ async function run(st, prog) {
   }
 
   async function start() {
+    if (running) return; board.reveal();
     running = true; score = 0; skipUsed = false; used = new Set(); solvedRatings = [];
     ui.start.classList.add("hidden"); ui.again.classList.add("hidden"); ui.skip.classList.remove("hidden"); ui.skip.disabled = false; ui.recap.innerHTML = "";
     renderScore(); track("lab_streak_start", {});
@@ -85,13 +91,14 @@ async function run(st, prog) {
     const failFen = board.game.fen();
     let pts = score * 2 + (score >= 10 ? 10 : 0) + (score >= 20 ? 20 : 0) + (score >= 30 ? 30 : 0);
     const { newBest } = recordStreakRun(score);
+    addMissed(prog.puzzle, cur); saveProgress();
     const res = pts ? award(pts, `Depth Dive: ${score} in a row`) : { added: 0 };
     renderScore();
     setStatus(`Dive over: ${score}`, newBest && score ? "That's a new personal best!" : `Your best is ${prog.pstreak.best}. Go again!`, newBest && score ? "ok" : "bad");
     ui.recap.innerHTML = `<p><b>The answer was:</b> ${esc(line.join(" "))}</p>
       <p><b>Puzzles solved:</b> ${score}${solvedRatings.length ? ` · hardest ${Math.max(...solvedRatings)}` : ""}</p>
       ${res.added ? `<p><b>Points:</b> +${res.added}</p>` : ""}
-      <p class="tt-links"><a href="https://lichess.org/training/${esc(cur.id)}" target="_blank" rel="noopener"><i class="fas fa-search"></i> See this puzzle on Lichess</a></p>`;
+      <p class="tt-links"><a href="/lab/tactics/?set=missed"><i class="fas fa-redo"></i> Try it again later</a> (it is on your missed list) · <a href="https://lichess.org/training/${esc(cur.id)}" target="_blank" rel="noopener"><i class="fas fa-search"></i> See this puzzle on Lichess</a></p>`;
     ui.again.classList.remove("hidden");
     track("lab_streak_end", { score, new_best: newBest });
     loadBoard();

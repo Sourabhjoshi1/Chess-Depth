@@ -30,9 +30,13 @@ async function run(st, prog) {
   const params = new URLSearchParams(location.search);
   if (params.get("set") === "trainer") ui.set.value = "trainer";
   if (T.GROUPS[params.get("area")]) { ui.set.value = "trainer"; focus = params.get("area"); }
-  if (params.get("set") === "missed" && P.missed.length) ui.set.value = "missed";
+  if (params.get("set") === "missed" && P.missed.length) {   // the option has to exist before it can be chosen
+    ui.set.insertAdjacentHTML("beforeend", '<option value="missed"></option>'); ui.set.value = "missed";
+  }
   if (params.get("set") === "originals") { ui.set.value = "originals"; if (COLLECTIONS[params.get("col")]) ui.col.value = params.get("col"); }
-  if (params.get("theme") && FILTER_THEMES.includes(params.get("theme"))) ui.theme.value = params.get("theme");
+  { const t = params.get("theme");   // the Progress page also links to themes that are not in the short list
+    if (THEME_LABELS[t] && !FILTER_THEMES.includes(t)) ui.theme.insertAdjacentHTML("beforeend", `<option value="${t}">${themeLabel(t)}</option>`);
+    if (THEME_LABELS[t]) ui.theme.value = t; }
   function renderTrainer() {
     const box = document.getElementById("tt-trainer"), on = ui.set.value === "trainer";
     box.classList.toggle("hidden", !on); if (!on) return;
@@ -86,7 +90,9 @@ async function run(st, prog) {
   async function pickPuzzle() {
     if (ui.set.value === "trainer") { const p = await pickTrainer(); if (p) return p; }
     if (ui.set.value === "missed" && P.missed.length) {
-      const m = P.missed[Math.floor(Math.random() * Math.min(P.missed.length, 10))];
+      // Puzzles that are due come first, and the same one never twice in a row.
+      const due = T.dueMissed(P), other = (l) => (l.length > 1 && cur ? l.filter((x) => x.id !== cur.id) : l), l = other(due.length ? due : P.missed);
+      const m = l[Math.floor(Math.random() * Math.min(l.length, 10))];
       return { ...m, moves: m.moves.slice(), themes: m.themes.slice(), retry: true };
     }
     if (ui.set.value === "originals") {
@@ -95,7 +101,7 @@ async function run(st, prog) {
       if (ui.col.value) {
         const l = inCollection(await loadOriginals(), ui.col.value), fresh = l.filter((p) => !P.seen.includes(p.id));
         document.getElementById("tt-col-note").textContent = `${l.length - fresh.length} of ${l.length} tried in this collection.`;
-        return fresh[0] || l[Math.floor(Math.random() * l.length)];
+        return fresh[0] || { ...l[Math.floor(Math.random() * l.length)], retry: true, again: true };   // seen before: practice only, the rating stays
       }
       document.getElementById("tt-col-note").textContent = "";
       const all = await loadOriginals(), theme = ui.theme.value, band = BANDS.find((x) => x[0] === ui.level.value);
@@ -126,10 +132,10 @@ async function run(st, prog) {
 
   async function next() {
     const my = ++runNo; busy = true; done = false; mistakes = 0; hinted = 0; step = 0;
-    ui.info.innerHTML = ""; ui.next.classList.add("hidden"); ui.hint.disabled = false; ui.show.disabled = false;
+    ui.info.innerHTML = ""; ui.next.classList.add("hidden"); ui.hint.classList.remove("hidden"); ui.show.classList.remove("hidden"); ui.hint.disabled = false; ui.show.disabled = false;
     ui.hint.innerHTML = `<i class="far fa-lightbulb"></i>Hint`;
     let picked = null;
-    try { picked = await pickPuzzle(); } catch (e) { if (my !== runNo) return; cur = null; setStatus("Couldn't load a puzzle", "Check your internet connection, then press Next puzzle.", "bad"); ui.next.classList.remove("hidden"); ui.hint.disabled = ui.show.disabled = true; return; }
+    try { picked = await pickPuzzle(); } catch (e) { if (my !== runNo) return; cur = null; busy = false; setStatus("Couldn't load a puzzle", "Check your internet connection, then press Next puzzle.", "bad"); ui.next.classList.remove("hidden"); ui.hint.disabled = ui.show.disabled = true; return; }
     if (my !== runNo) return;   // the set or filter changed while this was loading
     cur = picked;
     if (!cur) { setStatus("No puzzles match these filters", "Try another theme."); busy = false; return; }
@@ -137,7 +143,7 @@ async function run(st, prog) {
     const solverColor = cur.opponentFirst ? (board.game.turn() === "w" ? "b" : "w") : board.game.turn();
     board.orient(solverColor);
     const side = solverColor === "w" ? "White" : "Black";
-    setStatus(`${side} to move`, (cur.kind === "review" ? "Review: " : cur.retry ? "Retry: " : "") + (cur.title || "Find the best move."), "");
+    setStatus(`${side} to move`, (cur.kind === "review" ? "Review: " : cur.retry && !cur.again ? "Retry: " : "") + (cur.title || "Find the best move."), "");
     if (cur.opponentFirst) {
       await wait(500); if (my !== runNo) return; board.play(cur.moves[0]); step = 1;
     }
@@ -169,6 +175,7 @@ async function run(st, prog) {
 
   function finish(solved) {
     done = true; ui.hint.disabled = true; ui.show.disabled = true; ui.next.classList.remove("hidden");
+    ui.hint.classList.add("hidden"); ui.show.classList.add("hidden");   // only "Next puzzle" is useful now
     board.draw.clear();
     const clean = solved && mistakes === 0 && !hinted;
     const isReview = cur.kind === "review", why = cur.kind ? T.reason(P, cur.kind, cur.group) : "";   // the reason names the theme, so it is only shown after the puzzle
@@ -194,13 +201,13 @@ async function run(st, prog) {
     const mi = P.missed.findIndex((m) => m.id === cur.id);
     const rev = isReview ? T.review(P, cur.id, clean) : "";
     if (!isReview && clean && mi >= 0) P.missed.splice(mi, 1);
-    if (!clean && mi < 0) { P.missed.unshift({ id: cur.id, fen: cur.fen, moves: cur.moves, rating: cur.rating, themes: cur.themes, title: cur.title || "", opponentFirst: !!cur.opponentFirst, ...T.schedule() }); P.missed = P.missed.slice(0, 60); }
+    if (!clean && mi < 0) T.addMissed(P, cur);
     renderSetOptions();
     const res = pts ? award(pts, `Puzzle ${clean ? "solved" : "completed"} (${cur.rating})`) : (saveProgress(), { added: 0 });
     const diff = Math.round(P.rating - before);
     setStatus(clean ? "Solved!" : solved ? "Completed" : "Solution shown", clean ? `+${res.added} points` + (P.cleanRun % 5 === 0 ? " (5 in a row bonus!)" : "") : solved ? `+${res.added} points. Solve it without mistakes for full points.` : "No points this time. You'll get the next one!", clean ? "ok" : solved ? "" : "bad");
-    ui.info.innerHTML = `${why ? `<p class="tt-why"><b>Why this puzzle:</b> ${esc(why)}</p>` : ""}${isReview ? `<p>${rev === "learned" ? "Learned! It leaves your review list." : rev === "later" ? "Good. It comes back after a longer gap." : "It comes back tomorrow."}</p>` : ""}<p><b>Puzzle rating:</b> ${cur.rating}</p><p><b>Themes:</b> ${cur.themes.map(themeLabel).map(esc).join(", ")}</p><p><b>Your rating:</b> ${Math.round(P.rating)} ${cur.retry ? "<small>(no change: you have seen this puzzle before)</small>" : `<span class="${diff >= 0 ? "tt-up" : "tt-down"}">(${diff >= 0 ? "+" : ""}${diff})</span>`}</p>${isReview ? "" : !clean ? `<p class="tt-retry"><i class="fas fa-redo"></i> ${cur.kind ? "Added to your review list. It comes back tomorrow." : 'Added to your missed puzzles. Choose "Retry my missed puzzles" to try it again later.'}</p>` : cur.retry ? `<p class="tt-retry ok"><i class="fas fa-check"></i> Taken off your missed list.</p>` : ""}
-      <p class="tt-links"><a href="/lab/play/?fen=${encodeURIComponent(board.game.fen())}"><i class="fas fa-chess"></i> Play on from here</a> · <a href="https://lichess.org/analysis/standard/${encodeURIComponent(startFen).replace(/%20/g, "_")}" target="_blank" rel="noopener"><i class="fas fa-search"></i> Analyse on Lichess</a>${cur.opponentFirst ? ` · <a href="https://lichess.org/training/${esc(cur.id)}" target="_blank" rel="noopener">Puzzle on Lichess</a>` : ""}</p>
+    ui.info.innerHTML = `${why ? `<p class="tt-why"><b>Why this puzzle:</b> ${esc(why)}</p>` : ""}${isReview ? `<p>${rev === "learned" ? "Learned! It leaves your review list." : rev === "later" ? "Good. It comes back after a longer gap." : "It comes back tomorrow."}</p>` : ""}<p><b>Puzzle rating:</b> ${cur.rating}</p><p><b>Themes:</b> ${cur.themes.map(themeLabel).map(esc).join(", ")}</p><p><b>Your rating:</b> ${Math.round(P.rating)} ${cur.retry ? "<small>(no change: you have seen this puzzle before)</small>" : `<span class="${diff >= 0 ? "tt-up" : "tt-down"}">(${diff >= 0 ? "+" : ""}${diff})</span>`}</p>${isReview ? "" : !clean ? `<p class="tt-retry"><i class="fas fa-redo"></i> ${cur.kind ? "Added to your review list. It comes back tomorrow." : 'Added to your missed puzzles. Choose "Retry my missed puzzles" to try it again later.'}</p>` : cur.retry && mi >= 0 ? `<p class="tt-retry ok"><i class="fas fa-check"></i> Taken off your missed list.</p>` : ""}
+      <p class="tt-links"><a href="/lab/play/?fen=${encodeURIComponent(board.game.fen())}"><i class="fas fa-chess"></i> Play on from here</a> · <a href="/lab/board/?fen=${encodeURIComponent(startFen)}" target="_blank" rel="noopener"><i class="fas fa-microscope"></i> Analyse this puzzle</a>${cur.opponentFirst ? ` · <a href="https://lichess.org/training/${esc(cur.id)}" target="_blank" rel="noopener">Puzzle on Lichess</a>` : ""}</p>
       ${cur.opponentFirst ? `<p class="tt-credit">Puzzle from the Lichess database (CC0)</p>` : `<p class="tt-credit">ChessDepth Original</p>`}`;
     updateStats();
     track("lab_puzzle", { result: clean ? "clean" : solved ? "completed" : "shown", rating: cur.rating });
@@ -229,7 +236,7 @@ async function run(st, prog) {
     busy = false; finish(false);
     ui.info.insertAdjacentHTML("afterbegin", `<p><b>Solution:</b> ${esc(line.join(" "))}</p>`);
   });
-  ui.next.addEventListener("click", next);
+  ui.next.addEventListener("click", () => { next(); board.reveal(); });
   document.getElementById("tt-trainer").addEventListener("click", (e) => {
     const b = e.target.closest("[data-focus]"); if (!b) return;
     focus = b.dataset.focus === focus ? "" : b.dataset.focus; track("lab_trainer_focus", { area: focus || "mixed" }); renderTrainer(); next();
@@ -238,7 +245,7 @@ async function run(st, prog) {
   // Keyboard: N or Enter = next puzzle, H = hint.
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input, select, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
-    if ((e.key === "n" || e.key === "Enter") && done) { e.preventDefault(); next(); }
+    if ((e.key === "n" || (e.key === "Enter" && !e.target.closest("a, button"))) && (done || (!cur && !busy))) { e.preventDefault(); next(); }
     if (e.key === "h" && !done) { e.preventDefault(); ui.hint.click(); }
   });
   updateStats();

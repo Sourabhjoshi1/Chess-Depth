@@ -451,7 +451,7 @@ html.dark .lab-new { background: rgba(16,185,129,.18); color: #6ee7b7; }
 .cr-seg button { border: 0; background: transparent; border-radius: 7px; padding: .35rem .7rem; font-size: .85rem; font-weight: 600; color: #4b5563; white-space: nowrap; }
 .cr-seg button:hover { color: #111827; }
 .cr-seg button.is-active { background: #6366f1; color: #fff; }
-.cr-search { flex: 1 1 12rem; display: flex; align-items: center; gap: .5rem; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 9px; padding: .1rem .7rem; min-width: 0; }
+.cr-search { flex: 1 1 8rem; display: flex; align-items: center; gap: .5rem; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 9px; padding: .1rem .7rem; min-width: 0; }
 .cr-search i { color: #9ca3af; font-size: .85rem; }
 .cr-search input { border: 0; background: transparent; outline: none; padding: .4rem 0; width: 100%; font-size: .9rem; color: inherit; }
 .cr-count { color: #6b7280; font-size: .88rem; margin: 1rem 0 .6rem; }
@@ -1043,3 +1043,50 @@ html.dark .tt-tr-list li.is-on { background: #1e1b4b; } html.dark .tt-tr-today {
 .tt-col-note { font-size: .88rem; color: #4b5563; margin-top: .5rem; } .tt-col-note a { color: #4338ca; text-decoration: underline; }
 html.dark .or-card { background: #1e293b; border-color: #334155; color: #cbd5e1; } html.dark .or-name { color: #f1f5f9; } html.dark .or-meta, html.dark .or-sum, html.dark .tt-col-note { color: #cbd5e1; }
 html.dark .or-card > i, html.dark .or-go, html.dark .tt-col-note a { color: #a5b4fc; } html.dark .or-bar { background: #334155; } html.dark .or-bar > span { background: #818cf8; }
+
+/* "hidden" always wins inside the Lab: button and flex styles used to show items that should be hidden. */
+.lab-page .hidden, .lab-bar .hidden, .lab-section.hidden { display: none !important; }
+
+/* Lab audit, December 2026 */
+.cr-cats { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.sd-empty { grid-column: 1 / -1; max-width: 42rem; }
+.is-asking { border-color: #dc2626; color: #b91c1c; background: #fef2f2; }
+html.dark .is-asking { border-color: #f87171; color: #fecaca; background: #3b1a1f; }
+.pr-later { margin-top: .5rem; } .pr-later a, .pd-list li a { color: #4338ca; text-decoration: underline; } html.dark .pr-later a, html.dark .pd-list li a { color: #a5b4fc; }
+.co-check input, .ab-castle input { width: 1.15rem; height: 1.15rem; }
+.pd-grid2 { align-items: start; }
+@media (max-width: 1199px) { .cr-cats { grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr)); } }
+/* Phones and small tablets: name of the tool, then the board, then what to do next, then everything else. */
+@media (max-width: 899px) {
+  .lab-page { padding-top: 1.1rem; }
+  .tt-layout { display: flex; flex-direction: column; gap: .9rem; }
+  .tt-layout > .tt-side { display: contents; }
+  .tt-side:not(.ln-side) > * { order: 9; }
+  .tt-side:not(.ln-side) > .lab-h1 { order: 0; font-size: 1.45rem; margin: 0; }
+  .tt-side:not(.ln-side) > .op-modes, .tt-side:not(.ln-side) > .co-check { order: 1; }
+  .tt-side:not(.ln-side) > .ps-scores { order: 2; }
+  .tt-layout > .tt-board-col { order: 3; }
+  .tt-side:not(.ln-side) > .tt-status { order: 4; } .tt-side:not(.ln-side) > .tt-actions { order: 5; } .tt-side:not(.ln-side) > .tt-info { order: 6; }
+  .tt-side:not(.ln-side) > .tt-info:empty { display: none; }
+  /* A lesson: the idea, the board, then the task and the buttons. */
+  .ln-side > * { order: 1; } .ln-side > .ln-task { order: 4; } .ln-side > #ln-feedback { order: 5; } .ln-side > .ln-actions { order: 6; } .ln-side > .tt-points-note { order: 9; }
+  .ln-title { font-size: 1.4rem; margin: 0; }
+  .ps-scores > div { padding: .45rem .7rem; } .ps-score, .ps-best { font-size: 1.5rem; }
+}
+.lab-board { aspect-ratio: 1 / 1; min-height: 0; }   /* the board element keeps an empty strip under the board; this removes it */
+/* The chat button covered the corner squares on phones; on pages with a board it steps aside. */
+@media (max-width: 899px) { body:has(.lab-page .lab-board) .cda:not(.is-open), body:has(.lab-page .co-board) .cda:not(.is-open), body:has(.ab-page) .cda:not(.is-open) { display: none; } }
+/* Openings and endgames on phones: a short list, the course, the board, then the status right under it. */
+@media (max-width: 759px) {
+  .op-layout { display: flex; flex-direction: column; gap: .8rem; }
+  .op-layout > .op-side { display: contents; }
+  .op-courses { order: 0; } .op-list { max-height: 15.5rem; border-bottom: 1px solid #e5e7eb; } html.dark .op-list { border-color: #334155; }
+  .op-side > * { order: 7; margin: 0; }
+  .op-side > .op-title, .op-side > .op-intro, .op-side > .op-vars, .op-side > .op-modes, .op-side > .eg-goal { order: 1; }
+  .op-board-col { order: 3; } .op-side > .op-status { order: 4; } .op-side > .tt-actions, .op-side > .op-note { order: 5; } .op-side > .eg-judge { order: 6; }
+  .op-title, .tt-side > .ln-course { scroll-margin-top: 5.5rem; }
+}
+@media (max-width: 899px) { .ln-course { scroll-margin-top: 5.5rem; } }
+@media (max-width: 420px) { .lab-bar .lab-tab-row { gap: .1rem; } .lab-bar .lab-tab-row .lab-tab { letter-spacing: -.01em; } }
+@media (min-width: 1200px) { .cr-seg button { padding: .35rem .6rem; } }
+html.dark .ln-back a, html.dark .ln-course { color: #a5b4fc; } html.dark .ln-task .fa-hand-pointer { color: #a5b4fc; }

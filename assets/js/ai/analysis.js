@@ -247,6 +247,7 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
     const fen = g.fen(), turn = g.turn();
     if (g.isGameOver()) {
       ab.draw.show([]);
+      ui.lines.classList.remove("is-busy"); ui.deeper.disabled = true; if (ui.why) ui.why.innerHTML = "";
       ui.lines.innerHTML = ""; ui.evalFill.style.width = g.isCheckmate() ? (turn === "w" ? "0%" : "100%") : "50%";
       ui.evalTxt.textContent = g.isCheckmate() ? "#" : "½";
       ui.verdict.textContent = g.isCheckmate() ? `Checkmate. ${turn === "w" ? "Black" : "White"} wins.` : g.isStalemate() ? "Stalemate. It's a draw." : "Draw.";
@@ -268,7 +269,7 @@ export function initAnalysis({ getFen, setTurn, onSetup }) {
         if (ui.why) { const why = res[0] ? explainMove(Chess, fen, res[0].move, res[0].pv || [], res[0].score || {}) : [];
           ui.why.innerHTML = why.length ? `<p class="ai-why-h"><i class="fas fa-lightbulb" aria-hidden="true"></i> Why ${lineSan(fen, [res[0].move], 1).split(" ")[0].replace(/^\d+\.+/, "")}?</p><ul>` + why.map((t) => `<li>${t}</li>`).join("") + "</ul>" : ""; }
         track("ai_analyse_eval", { deep: !!ms });
-      } catch (e) { if (id === runId) ui.verdict.textContent = "The engine couldn't start in this browser. Use Analyse on Lichess instead."; }
+      } catch (e) { if (id === runId) ui.verdict.textContent = "The engine didn't answer. Press Think longer to try again."; }
       finally { if (id === runId) { ui.lines.classList.remove("is-busy"); ui.deeper.disabled = false; } }
     }, ms ? 0 : 250);
   }

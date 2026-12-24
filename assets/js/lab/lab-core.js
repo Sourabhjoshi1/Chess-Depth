@@ -37,8 +37,8 @@ export function promoEnd() {
 }
 export function promoActive() { const e = promoEnd(); return !!e && Date.now() <= e.getTime(); }
 export function promoLabel() { const e = promoEnd(); return e ? e.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : ""; }
-let paid = false, accessError = false;
-export function state() { return { mode, user, access, accessError, paid, academy, enrollment: enrollmentNo, promo: promoActive(), admin: !!(user && isAdminEmail(user.email)) }; }
+let paid = false, accessError = false, offline = false;   // offline: the sign-in service could not be reached
+export function state() { return { mode, offline, user, access, accessError, paid, academy, enrollment: enrollmentNo, promo: promoActive(), admin: !!(user && isAdminEmail(user.email)) }; }
 let adminFor = null; // email whose SHA-256 matched CFG.adminHashes
 function isAdminEmail(email) { return !!email && adminFor === String(email).toLowerCase(); }
 async function checkAdmin(email) {
@@ -386,7 +386,7 @@ export async function initLab() {
   if (params.get("demo") === "0") { ["cd-lab-demo", "cd-lab-demo-user", "cd-lab-demo-access"].forEach(LS.del); }
   if (configured) {
     mode = "firebase";
-    try { await initFirebase(); } catch (e) { console.error(e); mode = "closed"; }
+    try { await initFirebase(); } catch (e) { console.error(e); mode = "closed"; offline = true; }
   } else if (LS.get("cd-lab-demo") === "1") {
     mode = "demo";
     try { user = JSON.parse(LS.get("cd-lab-demo-user") || "null"); } catch (e) { user = null; }
