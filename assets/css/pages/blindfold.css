@@ -271,15 +271,15 @@ html.dark .bf-jump a.bf-jump-main { background: #ea580c; border-color: #ea580c; 
 }
 
 /* ===== New layout, 24 Dec 2026: playable banner, plan first, drills beside the trainer ===== */
-.bf-hero { background: #1e2547; color: #e4e7f5; }
+.bf-hero { color: #fff; }   /* background: the site's main purple banner (.cd-hero-bg) */
 .bf-hero-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 22rem); gap: 3.5rem; align-items: center; justify-content: space-between; padding-top: 2.6rem; padding-bottom: 2.8rem; }
-.bf-hero-eye { color: #e2c48d; font-weight: 600; margin-bottom: .5rem; }
+.bf-hero-eye { color: #fde8bf; font-weight: 600; margin-bottom: .5rem; }
 .bf-hero h1 { color: #fff; font-weight: 800; font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.1; letter-spacing: -.015em; }
-.bf-hero-lead { font-size: 1.15rem; line-height: 1.65; margin-top: 1rem; max-width: 34rem; color: #d3d8ee; }
+.bf-hero-lead { font-size: 1.15rem; line-height: 1.65; margin-top: 1rem; max-width: 34rem; color: #f1efff; }
 .bf-hero-btns { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-top: 1.6rem; }
-.bf-hero .bf-start { font-size: 1.1rem; padding: .9rem 1.7rem; background: #ea580c; } .bf-hero .bf-start:hover { background: #c2410c; }
+.bf-hero .bf-start { font-size: 1.1rem; padding: .9rem 1.7rem; background: #c2410c; } .bf-hero .bf-start:hover { background: #9a3412; }
 .bf-hero-link { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; padding: .5rem 0; }
-.bf-demo { background: #2a3260; border-radius: 1rem; padding: 1rem; } .bf-demo .bf-board { aspect-ratio: 1 / 1; min-height: 0; --light-color: #dfe3f7; --dark-color: #7d87c9; }
+.bf-demo { background: #2e2378; box-shadow: 0 18px 40px -18px rgba(20,12,70,.6); border-radius: 1rem; padding: 1rem; } .bf-demo .bf-board { aspect-ratio: 1 / 1; min-height: 0; --light-color: #dfe3f7; --dark-color: #7d87c9; }
 .bf-demo-q { min-height: 3.1rem; display: flow-root; line-height: 1.5; margin-bottom: .6rem; color: #e4e7f5; } .bf-demo-q b { color: #fff; }
 .bf-demo-act { min-height: 2.9rem; margin-top: .8rem; }
 .bf-demo-btn { width: 100%; background: #e2c48d; color: #1e2547; font-weight: 700; border-radius: .6rem; padding: .7rem 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; } .bf-demo-btn:hover { background: #edd5a8; }
