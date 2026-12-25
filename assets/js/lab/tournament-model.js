@@ -106,17 +106,17 @@ export function opponentStats(games, name) {
   }
   const is = (h) => (who ? h === who : hit(h));
   const out = { name: who || name, n: 0, white: {}, e4: {}, d4: {}, other: {} };
-  const add = (t, k, p) => { const x = (t[k] = t[k] || { n: 0, p: 0 }); x.n++; x.p += p; };
+  const add = (t, k, p) => { const x = (t[k] = t[k] || { n: 0, p: 0, s: 0 }); x.n++; if (p != null) { x.p += p; x.s++; } };   // s = games with a known result
   games.forEach((g) => {
     const w = is(g.headers.White), b = !w && is(g.headers.Black); if (!w && !b) return;
     const ml = mainline(g.root); if (ml.length < 2 || g.root.fen !== START) return;
-    const r = g.headers.Result, p = r === "1/2-1/2" ? .5 : r === "1-0" ? (w ? 1 : 0) : r === "0-1" ? (w ? 0 : 1) : .5;
+    const r = g.headers.Result, p = r === "1/2-1/2" ? .5 : r === "1-0" ? (w ? 1 : 0) : r === "0-1" ? (w ? 0 : 1) : null;
     out.n++;
     if (w) add(out.white, `1.${ml[0].san}`, p);
     else add(ml[0].san === "e4" ? out.e4 : ml[0].san === "d4" ? out.d4 : out.other, (ml[0].san === "e4" || ml[0].san === "d4" ? "" : `1.${ml[0].san} `) + `1...${ml[1].san}` + (ml[3] ? ` 2.${ml[2].san} ${ml[3].san}` : ""), p);
   });
   if (!out.n) return null;
-  const top = (t) => Object.entries(t).map(([k, x]) => ({ m: k, n: x.n, p: x.p })).sort((a, b) => b.n - a.n).slice(0, 5);
+  const top = (t) => Object.entries(t).map(([k, x]) => ({ m: k, n: x.n, p: x.p, s: x.s })).sort((a, b) => b.n - a.n).slice(0, 5);
   return { name: out.name, n: out.n, white: top(out.white), e4: top(out.e4), d4: top(out.d4), other: top(out.other) };
 }
 
@@ -147,3 +147,71 @@ export function newInfo(d = {}) {
     drill: {} };
 }
 export const CAUSES = { opening: "Opening", tactics: "Missed tactic", plan: "No clear plan", time: "Time trouble", endgame: "Endgame", focus: "Lost focus", good: "I played well", opp: "Opponent played well" };
+
+// ---------- getting ready for one opponent: which of my lines will probably be played? ----------
+// stats = the result of opponentStats, rep = my repertoire tree for this colour. Lines are matched on the first moves.
+export function likely(stats, rep, side) {
+  const L = lines(rep), out = [], first = (t) => { const n = {}; t.forEach((x) => { const m = x.m.match(/1\.\.\.(\S+)/); if (m) n[m[1]] = (n[m[1]] || 0) + x.n; }); return n; };
+  if (!stats) return out;
+  if (side === "b") {
+    const all = stats.white.reduce((a, x) => a + x.n, 0);
+    stats.white.forEach((x) => { const san = x.m.replace(/^1\./, ""); out.push({ name: x.m, n: x.n, all, ids: L.filter((p) => p[1].san === san).map((p) => p[p.length - 1].id) }); });
+  } else rep.children.forEach((c) => {
+    const t = c.san === "e4" ? stats.e4 : c.san === "d4" ? stats.d4 : stats.other.filter((x) => x.m.startsWith(`1.${c.san} `)), n = first(t), all = Object.values(n).reduce((a, x) => a + x, 0);
+    Object.entries(n).forEach(([san, k]) => out.push({ name: `1.${c.san} ${san}`, n: k, all, ids: L.filter((p) => p[1] === c && p[2] && p[2].san === san).map((p) => p[p.length - 1].id) }));
+  });
+  return out.sort((a, b) => b.n - a.n).slice(0, 4);
+}
+
+// ---------- the clock ----------
+// Reads what people write: "90 min + 30 sec", "25+10", "1 hour", "G/60;d5". Returns { base, inc } in minutes and seconds, or null.
+export function parseTc(text) {
+  const t = String(text || "").toLowerCase().replace(/,/g, "."); if (!t.trim()) return null;
+  let base = 0; const h = t.match(/(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)(?![a-z])/); let rest = t;
+  if (h) { base = Number(h[1]) * 60; rest = t.slice(h.index + h[0].length); const m = (rest.match(/^\D*?(\d+)\s*(?:m|')/) || rest.match(/^(\d+)(?!\s*s)/)); if (m && !/\+/.test(rest.slice(0, m.index + m[0].length))) base += Number(m[1]); }
+  else { const m = t.match(/\d+(?:\.\d+)?/); if (!m) return null; base = Number(m[0]); rest = t.slice(m.index + m[0].length); }
+  const sec = [...rest.matchAll(/(?:\+|d|inc\w*|delay)\s*(\d+)\s*(m|')?(?!\d)/g)].filter((m) => !m[2] || /''/.test(rest.slice(m.index, m.index + m[0].length + 1))).map((m) => Number(m[1])), inc = sec.length ? sec[sec.length - 1] : 0;
+  return base >= 1 && base <= 240 && inc <= 60 ? { base, inc } : null;
+}
+// How much time to have left after move 10, 20, 30 and 40: little time for the opening, most of it for the middlegame, a tenth kept as a reserve.
+export function clockPlan(text) {
+  const c = parseTc(text); if (!c) return null; if (c.base < 10) return { ...c, fast: true };
+  const inc = c.inc / 60, use = .9 * c.base + 40 * inc;
+  return { ...c, at: [[10, .15], [20, .45], [30, .75], [40, 1]].map(([m, k]) => ({ m, left: Math.max(1, Math.round(c.base + inc * m - k * use)) })) };
+}
+export const CLOCK = { low: "Almost no time left", ok: "Enough time left", high: "Lots of time left" };
+
+// ---------- my own mistakes as puzzles ----------
+export function mistakes(rounds, trees, title = "") {
+  const out = [];
+  rounds.forEach((r) => {
+    const t = r.game && trees[r.game]; if (!t || !r.color) return; let p = t;
+    mainline(t).forEach((n) => {
+      const best = n.best || ((n.comment || "").match(/Better was (\S+)\.(?:\s|$)/) || [])[1];
+      if (turnOf(p) === r.color && best && best !== n.san && (n.nags || []).some((k) => k === 2 || k === 4)) out.push({ id: n.id, fen: p.fen, best, played: n.san, side: r.color, bad: n.nags.includes(4), move: plyNo(p.fen).replace(/\.+$/, ""), no: r.no, opp: r.opp || "", title });
+      p = n;
+    });
+  });
+  return out;
+}
+
+// ---------- what all my tournaments say together ----------
+export function patterns(list) {
+  const P = { games: 0, after: [0, 0], rest: [0, 0], w: [0, 0], b: [0, 0], late: [0, 0], early: [0, 0], low: 0, fast: 0, causes: {} }, add = (x, v) => { x[0] += v; x[1]++; };
+  list.forEach((i) => { let prev = null; const n = (i.rounds || []).length; (i.rounds || []).forEach((r, k) => {
+    if (!PLAYED.includes(r.result)) { if (r.result) prev = null; return; }
+    const v = PTS[r.result]; P.games++; add(prev === "0" ? P.after : P.rest, v); prev = r.result;
+    if (r.color === "w") add(P.w, v); if (r.color === "b") add(P.b, v); if (n >= 5) add(k >= n - 2 ? P.late : P.early, v);
+    if (v < 1) { if (r.clock === "low" || (r.causes || []).includes("time")) P.low++; if (r.clock === "high") P.fast++; (r.causes || []).forEach((c) => { P.causes[c] = (P.causes[c] || 0) + 1; }); }
+  }); });
+  const out = [], pct = (x) => x[0] / x[1], enough = (a, b) => a[1] >= 3 && b[1] >= 3, sc = (x) => `${fmtPts(x[0])} from ${x[1]}`;
+  if (P.games < 5) return { games: P.games, out };
+  if (enough(P.after, P.rest) && pct(P.rest) - pct(P.after) >= .2) out.push(["You lose points in the game after a loss", `After a loss you scored ${sc(P.after)}. In your other games you scored ${sc(P.rest)}. Take the break before the next round.`]);
+  if (enough(P.after, P.rest) && pct(P.after) >= pct(P.rest)) out.push(["You come back well after a loss", `After a loss you scored ${sc(P.after)}. That is a real strength.`]);
+  if (enough(P.w, P.b) && Math.abs(pct(P.w) - pct(P.b)) >= .2) { const lo = pct(P.w) < pct(P.b); out.push([`${lo ? "White" : "Black"} is your weaker colour`, `You scored ${sc(P.w)} with White and ${sc(P.b)} with Black. Practise your ${lo ? "White" : "Black"} openings first.`]); }
+  if (enough(P.late, P.early) && pct(P.early) - pct(P.late) >= .2) out.push(["You get tired in the last rounds", `You scored ${sc(P.early)} in the early rounds and ${sc(P.late)} in the last two. Sleep, food and short walks matter.`]);
+  if (P.low >= 2) out.push(["The clock costs you points", `You were short of time in ${P.low} games that you didn't win. Learn your clock plan before the next tournament.`]);
+  if (P.fast >= 2) out.push(["You play too fast", `You had lots of time left in ${P.fast} games that you didn't win. Use it for the difficult moves.`]);
+  const c = Object.entries(P.causes).filter(([k, n]) => n >= 2 && !["good", "opp", "time"].includes(k)).sort((a, b) => b[1] - a[1])[0]; if (c) out.push([`Most common problem: ${CAUSES[c[0]].toLowerCase()}`, `You chose it in ${c[1]} games that you didn't win.`]);
+  return { games: P.games, out };
+}

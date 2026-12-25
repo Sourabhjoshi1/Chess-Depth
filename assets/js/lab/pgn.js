@@ -99,7 +99,7 @@ export function mainline(root) { const out = []; let n = root; while (n.children
 export function strip(node) {                   // compact copy for saving
   const o = { id: node.id, fen: node.fen, children: node.children.map(strip) };
   if (node.san) { o.san = node.san; o.uci = node.uci; }
-  if (node.comment) o.comment = node.comment; if (node.nags && node.nags.length) o.nags = node.nags; if (node.shapes && node.shapes.length) o.shapes = node.shapes;
+  if (node.comment) o.comment = node.comment; if (node.nags && node.nags.length) o.nags = node.nags; if (node.shapes && node.shapes.length) o.shapes = node.shapes; if (node.best) o.best = node.best;
   return o;
 }
 export function revive(o) { return { comment: "", nags: [], shapes: [], ...o, children: (o.children || []).map(revive) }; }

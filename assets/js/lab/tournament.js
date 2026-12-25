@@ -7,26 +7,27 @@ import { makeBoard, Chess } from "./board.js";
 import { bestMove } from "./engine.js";
 import { START, NAG, newRoot, addMove, parsePgn, toPgn, findPath, mainline, strip, revive, nid } from "./pgn.js";
 import * as M from "./tournament-model.js";
+import { RULES, RESET, parentCard } from "./tournament-help.js";
 
 const $ = (id) => document.getElementById(id);
 const MAX_BYTES = 900000, MAX_ROUNDS = 30;
 const SIDE = { w: "White", b: "Black" };
 let ST = null, PR = null, board = null;
 let S = null, I = null, trees = {}, tab = "info", rid = "", side = "w";      // the open tournament, its info, its trees by chapter id
-let ctx = null, cur = null, drill = null, checking = 0;                      // ctx: { kind: "rep" | "game", id } = what is on the board
+let ctx = null, cur = null, drill = null, checking = 0, fix = null, quiz = null, wanted = null;                      // ctx: { kind: "rep" | "game", id } = what is on the board
 let dirty = false, saveTimer = null, COURSES = null, routeNo = 0;
 
 startLabPage({ toolName: "Tournament prep", ready: async (st, prog) => { ST = st; PR = prog; await init(); } });
 
 async function init() {
-  board = await makeBoard($("tp-board"), { onUserMove, canDrag: () => !!ctx && !(drill && (drill.busy || drill.done)) });
+  board = await makeBoard($("tp-board"), { onUserMove, canDrag: () => !!ctx && !(drill && (drill.busy || drill.done)) && !(fix && (fix.busy || fix.ok)) });
   wire(); window.addEventListener("hashchange", route); await route();
 }
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const go = (t, r) => { const h = `#${S.id}/${t}${r ? "/" + r : ""}`; if (location.hash === h) route(); else location.hash = h; };
 async function route() {
   const my = ++routeNo, [id, t, r] = location.hash.slice(1).split("/");
-  checking++; drill = null;
+  checking++; drill = null; fix = null; quiz = null;
   if (dirty) await flush();
   if (my !== routeNo) return;
   if (!id) { S = null; ctx = null; $("tp-view").classList.add("hidden"); $("tp-home").classList.remove("hidden"); return renderHome(); }
@@ -97,7 +98,8 @@ async function renderHome() {
   }
   const past = all.filter((s) => countdown(s.i) === "Finished").sort((a, b) => (a.i.start < b.i.start ? 1 : -1)), next = all.filter((s) => !past.includes(s)).sort((a, b) => ((a.i.start || "9") > (b.i.start || "9") ? 1 : -1));
   const sec = (h, list) => (list.length ? `<h2 class="sd-h2">${h}</h2><div class="sd-grid">${list.map(card).join("")}</div>` : "");
-  L.innerHTML = sec("Coming up", next) + sec("Finished", past);
+  const P = M.patterns(all.map((s) => s.i));
+  L.innerHTML = sec("Coming up", next) + sec("Finished", past) + (P.out.length ? `<h2 class="sd-h2">What your tournaments show</h2><p class="sd-small">From ${plural(P.games, "game")}. ${P.games < 20 ? "That is still a small number, so see it as a hint." : ""}</p><ul class="tp-patterns">${P.out.slice(0, 4).map(([h, t]) => `<li><b>${esc(h)}</b><span>${esc(t)}</span></li>`).join("")}</ul>` : P.games ? `<p class="sd-small tp-link">After five games you also see your patterns here, for example how you play after a loss.</p>` : "");
 }
 async function newTournament() {
   let old = []; try { old = await allMine(); } catch (e) { /* the list is only needed for copying openings */ }
@@ -129,27 +131,37 @@ function render() {
   header();
   $("tp-tabs").querySelectorAll("[data-tab]").forEach((a) => { a.href = `#${S.id}/${a.dataset.tab}`; if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const R = tab === "rounds" && rid ? I.rounds.find((r) => r.id === rid) : null;
-  $("tp-work").classList.toggle("hidden", !(tab === "openings" || R)); $("tp-panel").classList.toggle("hidden", tab === "openings" || !!R);
-  ctx = null; cur = null;
-  if (tab === "openings") { if (rid === "w" || rid === "b") side = rid; return showOpenings(); }
+  const F = tab === "report" && rid === "mistakes", onBoard = tab === "openings" || !!R || F;
+  $("tp-work").classList.toggle("hidden", !onBoard); $("tp-panel").classList.toggle("hidden", onBoard);
+  ctx = null; cur = null; showWork();
+  if (tab === "openings") { if (rid === "w" || rid === "b") side = rid; showOpenings(); const w = wanted; wanted = null; if (w && w.side === side) startDrill(w.ids, w.back); return; }
   if (R) return showRound(R);
+  if (F) return startFix();
+  if (tab === "checklist" && rid === "rules") return startQuiz();
   ({ info: showInfo, rounds: showRounds, checklist: showChecklist, report: showReport })[tab]();
 }
 
 // ---------------- overview ----------------
 const ready = (x) => { const L = M.lines(trees["rep-" + x]); return { all: L.length, ok: L.filter((p) => (I.drill[p[p.length - 1].id] || {}).ok).length }; };
+const hasMoves = (r) => !!(r.game && trees[r.game] && trees[r.game].children.length);
+const lines2 = (x) => (x ? [x] : ["w", "b"]).flatMap((s) => M.lines(trees["rep-" + s]).map((p) => I.drill[p[p.length - 1].id] || {}));
+const lastPlayed = () => [...I.rounds].reverse().find((r) => r.result);
+const live = () => { const a = M.daysTo(I.start); return a != null && a <= 0 && countdown(I) !== "Finished" && I.rounds.some((r) => !r.result); };
 function nextStep() {
   const w = ready("w"), b = ready("b"), days = M.daysTo(I.start), over = countdown(I) === "Finished";
-  const noGame = I.rounds.find((r) => ["1", "=", "0"].includes(r.result) && !r.game), open = I.rounds.find((r) => !r.result);
+  const noGame = I.rounds.find((r) => ["1", "=", "0"].includes(r.result) && !hasMoves(r)), open = I.rounds.find((r) => !r.result);
   const noLesson = I.rounds.find((r) => r.game && r.result && !r.lesson);
-  const started = days != null && days <= 0;
+  const started = days != null && days <= 0, last = lastPlayed(), old = lines2().filter((x) => x.ok && Date.now() - x.t > 3 * 864e5).length;
+  if (!over && open && last && last.result === "0" && (last.reset || []).length < RESET.length && Date.now() - (last.at || 0) < 4 * 36e5) return [`Take a break before round ${open.no}`, "That game is finished. A short break now helps you more than looking at your mistakes.", `rounds/${last.id}`, "Start the break"];
   if (!started && !w.all) return ["Choose your openings for White", "Add a ready-made opening or play your own moves on the board.", "openings/w", "Build my White openings"];
   if (!started && !b.all) return ["Choose your openings for Black", "You need an answer to 1.e4 and to 1.d4.", "openings/b", "Build my Black openings"];
   if (!started && (w.ok < w.all || b.ok < b.all)) return ["Practise your openings", `You know ${w.ok + b.ok} of ${plural(w.all + b.all, "line")} by heart.`, `openings/${w.ok < w.all ? "w" : "b"}`, "Practise now"];
+  if (!started && days != null && days <= 3 && old) return ["Refresh your openings", `You last practised ${plural(old, "line")} more than three days ago.`, `openings/${lines2("w").some((x) => x.ok && Date.now() - x.t > 3 * 864e5) ? "w" : "b"}`, "Practise now"];
+  if (over && open) return [`Add your result for round ${open.no}`, "Your report is complete when every round has a result. Delete rounds that were not played.", `rounds/${open.id}`, `Open round ${open.no}`];
   if (noGame) return [`Save your round ${noGame.no} game`, "Enter the moves from your score sheet while you still remember the game.", `rounds/${noGame.id}`, "Add the game"];
+  if (started && open) return [`Get ready for round ${open.no}`, open.opp ? `You play ${open.opp}.` : "Add your opponent and colour when the pairings are out.", `rounds/${open.id}`, `Open round ${open.no}`];
   if (noLesson) return [`What did you learn in round ${noLesson.no}?`, "One sentence is enough. Your report uses it.", `rounds/${noLesson.id}`, "Write it down"];
   if (over && !open) return ["See your report", "Your score, your openings and what to work on next.", "report", "Open the report"];
-  if (started && open) return [`Get ready for round ${open.no}`, open.opp ? `You play ${open.opp}.` : "Add your opponent and colour when the pairings are out.", `rounds/${open.id}`, `Open round ${open.no}`];
   if (I.prep.some((x) => !x.d)) return ["Work through your checklist", `${I.prep.filter((x) => !x.d).length} things left to do before the tournament.`, "checklist", "Open the checklist"];
   return ["You are ready", "Your openings are practised and your checklist is done. Play some practice games and rest well.", "checklist", "Look at the checklist"];
 }
@@ -163,8 +175,15 @@ function showInfo() {
       <p class="tp-link${safeUrl(I.link) ? "" : " hidden"}" id="i-openlink"><a href="${esc(safeUrl(I.link) || "#")}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Open the tournament link</a></p>
       <label class="sd-lab" for="i-notes">Notes</label><textarea id="i-notes" class="tp-ta" rows="6" maxlength="8000" placeholder="Travel, hotel, entry fee, phone numbers, prizes, anything you want to keep">${esc(I.notes)}</textarea></section>
     <section><h2 class="sd-h2">My openings</h2>${bar("w", w)}${bar("b", b)}
+      <h2 class="sd-h2">My clock plan</h2><div id="tp-clock">${clockHtml()}</div>
       <h2 class="sd-h2">My score</h2>${sc.done ? `<p class="tp-score"><b>${M.fmtPts(sc.pts)}</b> from ${plural(sc.done, "round")}</p><p class="sd-small">${sc.w} won, ${sc.d} drawn, ${sc.l} lost</p>` : `<p class="sd-empty">Your score appears here after round 1.</p>`}
       <button type="button" class="sd-small-btn sd-danger tp-del" data-do="delete"><i class="fas fa-trash"></i> Delete this tournament</button></section></div>`;
+}
+function clockHtml() {
+  const c = M.clockPlan(I.tc);
+  if (!c) return `<p class="sd-empty">${I.tc ? "Write the time control like this: 60 min + 30 sec." : "Add the time control and you will see how much time to have left at each stage of the game."}</p>`;
+  if (c.fast) return `<p class="sd-small">In very fast games, play your openings from memory and keep a few seconds for the end.</p>`;
+  return `<table class="tp-clock"><tr><th scope="row">After move</th>${c.at.map((x) => `<td>${x.m}</td>`).join("")}</tr><tr><th scope="row">Minutes left</th>${c.at.map((x) => `<td><b>${x.left}</b></td>`).join("")}</tr></table><p class="sd-small">Learn the four numbers by heart, because you can't use notes during a game. It is a guide, so spend more time when the position is difficult.</p>`;
 }
 const safeUrl = (u) => { const s = String(u || "").trim(); if (!s) return ""; try { const x = new URL(/^https?:\/\//i.test(s) ? s : "https://" + s); return /^https?:$/.test(x.protocol) && x.hostname.includes(".") ? x.href : ""; } catch (e) { return ""; } };
 
@@ -175,10 +194,10 @@ function showRounds() {
   $("tp-panel").innerHTML = `<div class="tp-rounds-head"><p class="tp-score"><b>${M.fmtPts(sc.pts)}</b> from ${plural(sc.done, "round")}</p><button type="button" class="sd-small-btn" data-do="add-round"><i class="fas fa-plus"></i> Add a round</button></div>
     <ol class="tp-rounds">${I.rounds.map((r) => {
     const res = r.result ? (r.result in M.PTS ? M.fmtPts(M.PTS[r.result]) : "") : "", cls = r.result ? (M.PTS[r.result] === 1 ? "w" : M.PTS[r.result] === .5 ? "d" : "l") : "";
-    const need = ["1", "=", "0"].includes(r.result) && !r.game;
+    const need = ["1", "=", "0"].includes(r.result) && !hasMoves(r);
     return `<li><a href="#${S.id}/rounds/${r.id}"><span class="tp-rno">${r.no}</span>${r.color ? `<span class="pl-dot pl-dot-${r.color}" title="${SIDE[r.color]}"></span>` : `<span class="tp-nodot"></span>`}
       <span class="tp-ropp"><b>${esc(r.opp || (/^bye/.test(r.result) ? "Bye" : "Opponent not known yet"))}</b><small>${[r.oppRating && `Rated ${esc(r.oppRating)}`, r.color && `I play ${SIDE[r.color]}`, r.date && M.fmtDates(r.date), r.time && esc(r.time)].filter(Boolean).join(" · ")}</small></span>
-      ${r.game ? `<span class="tp-chip"><i class="fas fa-check"></i> Game saved</span>` : need ? `<span class="tp-chip is-warn">Add the game</span>` : ""}
+      ${hasMoves(r) ? `<span class="tp-chip"><i class="fas fa-check"></i> Game saved</span>` : need ? `<span class="tp-chip is-warn">Add the game</span>` : ""}
       ${res ? `<span class="tp-res tp-res-${cls}" aria-label="${esc(M.RESULT[r.result])}">${res}</span>` : ""}<i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>`;
   }).join("")}</ol>`;
 }
@@ -192,17 +211,18 @@ function showRound(r) {
     <div class="tp-form4" id="tp-round">${field("r-opp", "Opponent", r.opp, 'maxlength="60" placeholder="Name"')}${field("r-oppRating", "Opponent's rating", r.oppRating, 'inputmode="numeric" maxlength="4" placeholder="If you know it"')}
       <div><span class="sd-lab" id="r-cl">I play</span><div class="tp-seg" role="group" aria-labelledby="r-cl">${seg("w", "White")}${seg("b", "Black")}</div></div>
       <div><label class="sd-lab" for="r-result">Result</label><select id="r-result">${resOpts(r.result)}</select></div>
-      ${field("r-date", "Date", r.date, 'type="date"')}${field("r-time", "Start time", r.time, 'type="time"')}${field("r-board", "Board number", r.board, 'inputmode="numeric" maxlength="5"')}</div>`;
+      ${field("r-date", "Date", r.date, 'type="date"')}${field("r-time", "Start time", r.time, 'type="time"')}${field("r-board", "Board number", r.board, 'inputmode="numeric" maxlength="5"')}</div><div id="tp-reset"></div>`;
   if (r.game && !trees[r.game]) r.game = "";
   if (!r.game) { r.game = ""; trees["draft-" + r.id] = trees["draft-" + r.id] || newRoot(); }
   ctx = { kind: "game", id: r.game || "draft-" + r.id, r };
   $("tp-extra").innerHTML = `<div class="sd-node-tools"><button type="button" class="sd-small-btn" data-do="paste-game"><i class="fas fa-paste"></i> Paste the game (PGN)</button><button type="button" class="sd-small-btn" data-do="check-game"><i class="fas fa-search"></i> Find my mistakes</button><button type="button" class="sd-small-btn" data-do="dl-game"><i class="fas fa-download"></i> Download</button></div>`;
-  $("tp-below").innerHTML = `<div class="tp-cols"><section><h3 class="sd-h2">Before the game</h3><label class="sd-lab" for="r-before">My plan for this opponent</label><textarea id="r-before" class="tp-ta" rows="3" maxlength="3000" placeholder="Which opening will I play? What does this opponent like?">${esc(r.before)}</textarea>
+  $("tp-below").innerHTML = `<div class="tp-cols"><section><h3 class="sd-h2">Before the game</h3><div id="tp-likely"></div><label class="sd-lab" for="r-before">My plan for this opponent</label><textarea id="r-before" class="tp-ta" rows="3" maxlength="3000" placeholder="Which opening will I play? What does this opponent like?">${esc(r.before)}</textarea>
       <div id="tp-opp"></div><button type="button" class="sd-small-btn" data-do="paste-opp"><i class="fas fa-user-secret"></i> Look at this opponent's old games</button></section>
     <section><h3 class="sd-h2">After the game</h3><p class="sd-lab" id="r-cc">What decided the game?</p><div class="tp-causes" role="group" aria-labelledby="r-cc">${Object.entries(M.CAUSES).map(([k, l]) => `<button type="button" data-cause="${k}" aria-pressed="${(r.causes || []).includes(k)}">${l}</button>`).join("")}</div>
+      <p class="sd-lab" id="r-kc">My clock at the end</p><div class="tp-causes" role="group" aria-labelledby="r-kc">${Object.entries(M.CLOCK).map(([k, l]) => `<button type="button" data-clock="${k}" aria-pressed="${r.clock === k}">${l}</button>`).join("")}</div>
       <label class="sd-lab" for="r-lesson">What did I learn?</label><textarea id="r-lesson" class="tp-ta" rows="3" maxlength="3000" placeholder="One sentence is enough">${esc(r.lesson)}</textarea></section></div>
     <p class="sd-small tp-fair"><i class="fas fa-info-circle"></i> Use this page before and after your games. Using a phone or computer for help during a game is against the rules of chess.</p>`;
-  renderOpp(r); board.orient(r.color === "b" ? "b" : "w"); goto(tree(), true); renderMsg();
+  renderOpp(r); renderReset(r); board.orient(r.color === "b" ? "b" : "w"); goto(tree(), true); renderMsg();
 }
 const tree = () => trees[ctx.id];
 // The first move turns the draft into a saved game.
@@ -210,10 +230,26 @@ function keepGame() {
   if (ctx.kind !== "game" || ctx.r.game) return; const id = "g" + nid(); trees[id] = trees[ctx.id]; delete trees[ctx.id]; ctx.id = id; ctx.r.game = id;
 }
 function renderOpp(r) {
-  const o = r.stats, box = $("tp-opp"); if (!o) { box.innerHTML = ""; return; }
-  const list = (h, L) => (L && L.length ? `<div><b>${h}</b><ul>${L.map((x) => `<li><span>${esc(x.m)}</span><small>${plural(x.n, "game")}, scored ${Math.round((x.p / x.n) * 100)}%</small></li>`).join("")}</ul></div>` : "");
+  renderLikely(r); const o = r.stats, box = $("tp-opp"); if (!o) { box.innerHTML = ""; return; }
+  const list = (h, L) => (L && L.length ? `<div><b>${h}</b><ul>${L.map((x) => `<li><span>${esc(x.m)}</span><small>${plural(x.n, "game")}${(x.s == null ? x.n : x.s) ? `, scored ${Math.round((x.p / (x.s == null ? x.n : x.s)) * 100)}%` : ""}</small></li>`).join("")}</ul></div>` : "");
   const asW = list("With White", o.white), asB = list("Against 1.e4", o.e4) + list("Against 1.d4", o.d4) + list("Against other first moves", o.other);
   box.innerHTML = `<div class="tp-oppbox"><p>${esc(o.name)}, from ${plural(o.n, "game")}</p>${r.color === "w" ? asB + asW : asW + asB}</div>`;
+}
+
+// Which of my lines will this opponent probably play? One tap practises only those.
+function renderLikely(r) {
+  const box = $("tp-likely"); if (r.result || !r.color) { box.innerHTML = r.result ? "" : `<p class="sd-small">Choose your colour above and you can practise the right openings for this round.</p>`; return; }
+  const rep = trees["rep-" + r.color], L = M.likely(r.stats, rep, r.color), all = M.lines(rep).length;
+  box.innerHTML = `<div class="tp-likely"><b>${L.length ? `${esc(r.opp || "This opponent")} will probably play` : "Ten minutes before the round"}</b>${L.length ? `<ul>${L.map((x, i) => `<li><span><b>${esc(x.name)}</b><small>${x.n} of ${plural(x.all, "game")}</small></span>${x.ids.length ? `<button type="button" class="sd-small-btn" data-do="drill-likely" data-i="${i}">Practise ${plural(x.ids.length, "line")}</button>` : `<a class="tp-warn" href="#${S.id}/openings/${r.color}">Not in your openings</a>`}</li>`).join("")}</ul>` : `<p>${all ? "Go through your openings once, then put the phone away. Don't learn anything new now." : `You have no openings for ${SIDE[r.color]} yet.`}</p>${all ? `<button type="button" class="sd-small-btn" data-do="drill-likely"><i class="fas fa-dumbbell"></i> Practise my ${SIDE[r.color]} openings</button>` : ""}`}</div>`;
+  likelyNow = L;
+}
+let likelyNow = [];
+// The break after a loss, while there are rounds left to play.
+function renderReset(r) {
+  const box = $("tp-reset"), next = I.rounds.find((x) => !x.result), done = r.reset || [];
+  if (r.result !== "0" || !next || countdown(I) === "Finished") { box.innerHTML = ""; return; }
+  box.innerHTML = `<section class="tp-reset"><h3>Your break before round ${next.no}</h3><p>${done.length === RESET.length ? `Well done. Round ${next.no} starts from zero for both players.` : "Losing hurts, and every player knows the feeling. Do these four things before the next game."}</p>
+    <ul class="tp-checks">${RESET.map((t, i) => `<li><label><input type="checkbox" data-reset="${i}"${done.includes(i) ? " checked" : ""}><span>${t}</span></label></li>`).join("")}</ul>${done.length === RESET.length ? `<a class="lab-btn" href="#${S.id}/rounds/${next.id}">Go to round ${next.no}<i class="fas fa-arrow-right"></i></a>` : ""}</section>`;
 }
 
 // ---------------- the opening check on a round page, and mistakes ----------------
@@ -243,7 +279,7 @@ async function addNovelty() {
 let jumpTo = null;
 async function checkGame(btn) {
   const r = ctx.r, t = tree(), ml = mainline(t); if (ml.length < 2) { toast("Add the moves of the game first."); return; }
-  const ok = await dialog("Find my mistakes", `<p>Look at the game yourself first and mark the moves you are not sure about. You learn more that way.</p><p>Then let the computer check it. This takes about ${Math.max(10, Math.round(ml.length * .35 / 5) * 5)} seconds.</p>`, "Check the game"); if (!ok) return;
+  const ok = await dialog("Find my mistakes", `${live() ? `<p class="sd-small sd-warn"><i class="fas fa-moon"></i> You still have rounds to play. It is better to save this for the evening.</p>` : ""}<p>Look at the game yourself first and mark the moves you are not sure about. You learn more that way.</p><p>Then let the computer check it. This takes about ${Math.max(10, Math.round(ml.length * .35 / 5) * 5)} seconds.</p>`, "Check the game"); if (!ok) return;
   const my = ++checking, old = btn.innerHTML; btn.disabled = true; let before = null, bestU = "", n = 0;
   const white = (fen, s) => { const k = fen.split(" ")[1] === "w" ? 1 : -1; return k * (s.mate != null ? (s.mate > 0 ? 1000 : -1000) : s.cp); };
   try {
@@ -254,7 +290,7 @@ async function checkGame(btn) {
       else { const b = await bestMove(node.fen, 300); if (my !== checking) return; v = white(node.fen, b.score || { cp: 0 }); mv = b.move; }
       if (before != null) {
         const mover = M.turnOf(node) === "w" ? "b" : "w", j = M.judge(before, v, mover);
-        node.nags = j && bestU !== node.uci ? [j] : (node.nags || []).filter((x) => ![2, 4, 6].includes(x)); node.best = "";
+        node.nags = j && bestU !== node.uci ? [j] : (node.nags || []).filter((x) => ![2, 4, 6].includes(x)); node.best = ""; node.comment = (node.comment || "").replace(/ ?Better was \S+\.$/, "");
         if (node.nags[0] === j && j) { const p = findPath(t, node.id), par = p[p.length - 2]; try { const m = new Chess(par.fen).move({ from: bestU.slice(0, 2), to: bestU.slice(2, 4), promotion: bestU[4] }); node.best = m ? m.san : ""; } catch (e) { node.best = ""; }
           if (node.best && !/Better was/.test(node.comment || "")) node.comment = `${node.comment ? node.comment + " " : ""}Better was ${node.best}.`; }
       }
@@ -263,7 +299,7 @@ async function checkGame(btn) {
     const bad = ml.filter((x) => (x.nags || []).some((k) => [2, 4].includes(k))), mine = r.color ? bad.filter((x) => M.turnOf(x) !== r.color) : bad;
     r.checked = { n: mine.length }; touch(); if (my !== checking) return;
     renderTree(); renderNode(); track("tournament_check", { n: mine.length });
-    if (mine[0]) { goto(mine[0], true); toast(`<b>${r.color ? `You made ${plural(mine.length, "big mistake")}.` : `${plural(mine.length, "big mistake")} in this game.`}</b> They are marked with ? and ??. Here is the first one.`); }
+    if (mine[0]) { goto(mine[0], true); toast(`<b>${r.color ? `You made ${plural(mine.length, "big mistake")}.` : `${plural(mine.length, "big mistake")} in this game.`}</b> They are marked with ? and ??. Here is the first one.`); if (r.color) renderMsg(); }
     else toast("<b>No big mistakes found.</b> Well played!");
   } catch (e) { console.error(e); toast("The computer check couldn't finish in this browser."); }
   finally { btn.disabled = false; btn.innerHTML = old; }
@@ -308,15 +344,15 @@ async function pasteRep() {
 }
 
 // ---------------- practice ----------------
-function startDrill() {
-  const t = tree(), L = M.lines(t).filter((p) => p.some((n, i) => i > 0 && M.turnOf(p[i - 1]) === side)); if (!L.length) { toast("Add some opening moves first."); return; }
+function startDrill(ids, back) {
+  const t = tree(), L = M.lines(t).filter((p) => !ids || ids.includes(p[p.length - 1].id)).filter((p) => p.some((n, i) => i > 0 && M.turnOf(p[i - 1]) === side)); if (!L.length) { toast("Add some opening moves first."); return; }
   const ok = (p) => ((I.drill[p[p.length - 1].id] || {}).ok ? 1 : 0), last = (p) => (I.drill[p[p.length - 1].id] || {}).t || 0;
   const q = L.map((p) => [ok(p), last(p) + Math.random(), p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]).slice(0, 10);   // new lines first, then the ones practised longest ago
-  drill = { q, i: 0, clean: 0, wrong: 0, tries: 0, busy: false, done: false }; $("tp-moves").classList.add("hidden"); $("tp-below").classList.add("hidden"); $("tp-nav").classList.add("hidden"); track("tournament_drill", { n: q.length });
+  drill = { q, i: 0, clean: 0, wrong: 0, tries: 0, busy: false, done: false, ids, back }; $("tp-moves").classList.add("hidden"); $("tp-below").classList.add("hidden"); $("tp-nav").classList.add("hidden"); track("tournament_drill", { n: q.length });
   startLine(); board.reveal();
 }
 function drillMsg(html, kind = "") {
-  const d = drill; $("tp-msg").innerHTML = `<div class="op-status ${kind}">${html}</div><p class="sd-small">Line ${Math.min(d.i + 1, d.q.length)} of ${d.q.length}</p><div class="sd-node-tools">${d.done ? `<button type="button" class="lab-btn" data-do="drill">Practise again</button>` : `<button type="button" class="sd-small-btn" data-do="drill-show"><i class="fas fa-eye"></i> Show the move</button>`}<button type="button" class="sd-small-btn" data-do="drill-stop">Back to my openings</button></div>`;
+  const d = drill; $("tp-msg").innerHTML = `<div class="op-status ${kind}">${html}</div><p class="sd-small">Line ${Math.min(d.i + 1, d.q.length)} of ${d.q.length}</p><div class="sd-node-tools">${d.done ? `<button type="button" class="lab-btn" data-do="drill">Practise again</button>` : `<button type="button" class="sd-small-btn" data-do="drill-show"><i class="fas fa-eye"></i> Show the move</button>`}<button type="button" class="sd-small-btn" data-do="drill-stop">${d.back ? "Back to the round" : "Back to my openings"}</button></div>`;
 }
 function startLine() { const d = drill; d.path = d.q[d.i]; d.at = 0; d.wrong = 0; d.tries = 0; d.busy = false; board.orient(side); board.load(START); step("Play your opening from memory."); }
 function step(msg, kind) {
@@ -347,11 +383,59 @@ function drillDone() {
   const d = drill; d.done = true; const day = dayKey(), T = (PR.tourn = PR.tourn || {}); if (T.day !== day) { T.day = day; T.pts = 0; }
   const pts = Math.min(5 * d.clean, Math.max(0, 30 - (T.pts || 0))); T.pts = (T.pts || 0) + pts;          // at most 30 points a day
   if (pts) award(pts, "Tournament opening practice"); else saveProgress();
-  const L = M.lines(tree()), left = L.filter((p) => !(I.drill[p[p.length - 1].id] || {}).ok).length;
-  drillMsg(`<b>${d.clean} of ${d.q.length} lines without a mistake.</b>${pts ? ` +${pts} points.` : ""} ${left ? `${plural(left, "line")} still to learn.` : "You know all your lines!"}`, d.clean === d.q.length ? "ok" : "");
+  const L = M.lines(tree()).filter((p) => !d.ids || d.ids.includes(p[p.length - 1].id)), left = L.filter((p) => !(I.drill[p[p.length - 1].id] || {}).ok).length;
+  drillMsg(`<b>${d.clean} of ${d.q.length} lines without a mistake.</b>${pts ? ` +${pts} points.` : ""} ${left ? `${plural(left, "line")} still to learn.` : d.ids ? "You know these lines!" : "You know all your lines!"}`, d.clean === d.q.length ? "ok" : "");
 }
-function stopDrill() { drill = null; showWork(); showOpenings(); }
+function stopDrill() { const b = drill && drill.back; drill = null; showWork(); if (b) go("rounds", b); else showOpenings(); }
 const showWork = () => ["tp-moves", "tp-below", "tp-nav"].forEach((x) => $(x).classList.remove("hidden"));
+
+// ---------------- my own mistakes as puzzles ----------------
+async function allMistakes() {
+  let out = M.mistakes(I.rounds, trees, S.title);
+  try { (await allMine()).filter((s) => s.id !== S.id).forEach((s) => { const t = {}; (s.chapters || []).forEach((c) => { if (/^rep-/.test(c.id)) return; try { t[c.id] = revive(JSON.parse(c.data)); } catch (e) { /* skip a broken game */ } }); out = out.concat(M.mistakes(s.i.rounds || [], t, s.title)); }); } catch (e) { /* offline: this tournament only */ }
+  return out;
+}
+async function startFix() {
+  const my = routeNo; $("tp-workhead").innerHTML = `<p><a class="sd-back" href="#${S.id}/report"><i class="fas fa-arrow-left"></i> Back to the report</a></p><h2 class="tp-h2">My mistakes</h2>`;
+  ["tp-moves", "tp-below", "tp-nav"].forEach((x) => $(x).classList.add("hidden")); $("tp-extra").innerHTML = ""; $("tp-msg").innerHTML = `<p class="lab-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading…</p>`; board.load(START);
+  const L = await allMistakes(); if (my !== routeNo || !S) return; const F = (I.fixed = I.fixed || {});
+  if (!L.length) { $("tp-msg").innerHTML = `<div class="op-status"><b>No mistakes to practise yet.</b> Open a round, save the game, choose your colour and press Find my mistakes. Your mistakes then become puzzles here.</div><div class="sd-node-tools"><a class="sd-small-btn" href="#${S.id}/rounds">Go to my rounds</a></div>`; return; }
+  const q = L.map((x) => [F[x.id] || 0, x.bad ? 0 : 1, Math.random(), x]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map((x) => x[3]).slice(0, 10);
+  fix = { q, i: 0, right: 0, all: L.length }; ctx = { kind: "fix" }; fixShow(); track("tournament_mistakes", { n: q.length });
+}
+function fixMsg(html, kind = "") {
+  const f = fix, last = f.i === f.q.length - 1;
+  $("tp-msg").innerHTML = `<div class="op-status ${kind}">${html}</div><p class="sd-small">Position ${f.i + 1} of ${f.q.length}</p><div class="sd-node-tools">${f.ok ? (last ? `<a class="lab-btn" href="#${S.id}/report">Finish</a>` : `<button type="button" class="lab-btn" data-do="fix-next">Next position</button>`) : `<button type="button" class="sd-small-btn" data-do="fix-show"><i class="fas fa-eye"></i> Show the best move</button>`}</div>`;
+}
+function fixShow() {
+  const f = fix, x = f.q[f.i]; f.tries = 0; f.ok = false; f.busy = false; board.orient(x.side); board.load(x.fen); board.draw.show([]); board.reveal();
+  fixMsg(`<b>${SIDE[x.side]} to move. Find a better move than ${esc(x.played)}.</b><br>${esc([`Round ${x.no}`, x.opp && `against ${x.opp}`, `move ${x.move}`].filter(Boolean).join(", "))}${x.title && x.title !== S.title ? `<br>${esc(x.title)}` : ""}`);
+}
+function fixMove(mv) {
+  const f = fix, x = f.q[f.i]; if (f.busy || f.ok) return false; let m; const g = new Chess(x.fen); try { m = g.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); } catch (e) { return false; } if (!m) return false;
+  if (m.san === x.played) { f.tries++; fixMsg(`That is the move you played in the game. Look for something better.`, "bad"); return false; }
+  board.game.move({ from: mv.from, to: mv.to, promotion: mv.promotion });
+  if (m.san === x.best || g.isCheckmate()) { setTimeout(() => { if (fix === f) fixRight(`<b>Correct! ${esc(m.san)} is the move.</b>`); }, 0); return true; }
+  f.busy = true; fixMsg("Checking your move…");
+  (async () => {
+    const side = x.side, k = side === "w" ? 1 : -1, v = (s, sign) => sign * (s.mate != null ? (s.mate > 0 ? 1000 : -1000) : s.cp); let good = false, failed = false;
+    try { const a = await bestMove(x.fen, 400), z = g.isGameOver() ? { score: { cp: 0 } } : await bestMove(g.fen(), 400); good = a.score && z.score && !M.judge(v(a.score, k), v(z.score, -k), side); } catch (e) { console.error(e); failed = true; }
+    if (fix !== f || f.q[f.i] !== x) return; f.busy = false;
+    if (good) return fixRight(`<b>${esc(m.san)} is a good move too.</b> The computer's first choice was ${esc(x.best)}.`);
+    f.tries++; board.load(x.fen); fixMsg(failed ? `This browser couldn't check ${esc(m.san)}. The best move is a different one.` : `${esc(m.san)} isn't good enough. ${f.tries > 1 ? "Look at checks, captures and threats, for both players." : "Try again."}`, "bad");
+  })();
+  return true;
+}
+function fixRight(html) { const f = fix; f.busy = false; f.ok = true; const x = f.q[f.i]; if (!f.shown) { f.right++; I.fixed[x.id] = (I.fixed[x.id] || 0) + 1; touch(); } f.shown = false; const end = f.i === f.q.length - 1; fixMsg(`${html}${end ? `<br>You solved ${f.right} of ${f.q.length} by yourself.` : ""}`, "ok"); }
+
+// ---------------- what to do at the board: a short quiz ----------------
+function startQuiz() { const mix = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]); quiz = { q: mix(RULES).slice(0, 6).map((r) => ({ ...r, o: mix(r.a) })), i: 0, right: 0, pick: null }; showQuiz(); }
+function showQuiz() {
+  const z = quiz, x = z.q[z.i], end = z.i === z.q.length - 1, ok = z.pick === x.a[0];
+  $("tp-panel").innerHTML = `<section class="tp-quiz"><p><a class="sd-back" href="#${S.id}/checklist"><i class="fas fa-arrow-left"></i> Back to the checklist</a></p><p class="sd-small">Question ${z.i + 1} of ${z.q.length}</p><h2 class="tp-h2" tabindex="-1">${esc(x.q)}</h2>
+    <div class="tp-opts">${x.o.map((o, k) => `<button type="button" data-pick="${k}"${z.pick ? " disabled" : ""} class="${z.pick ? (o === x.a[0] ? "is-right" : o === z.pick ? "is-wrong" : "") : ""}">${esc(o)}</button>`).join("")}</div>
+    ${z.pick ? `<div class="op-status ${ok ? "ok" : "bad"}" role="status"><b>${ok ? "Correct." : "Not quite."}</b> ${esc(x.why)}</div>${end ? `<p class="tp-score"><b>${z.right}</b> of ${z.q.length} correct</p><button type="button" class="lab-btn" data-do="quiz-again">Try six more</button>` : `<button type="button" class="lab-btn" data-do="quiz-next">Next question</button>`}` : ""}</section>`;
+}
 
 // ---------------- moves on the board ----------------
 function goto(node, hard) {
@@ -362,13 +446,13 @@ function goto(node, hard) {
 }
 const parentOf = (n) => { const p = findPath(tree(), n.id); return p && p.length > 1 ? p[p.length - 2] : null; };
 function nav(d) {
-  if (!cur || !ctx || drill) return; let n = cur;
+  if (!cur || !ctx || drill || fix) return; let n = cur;
   if (d === "prev") { n = parentOf(cur); if (n) goto(n, true); } if (d === "next" && cur.children[0]) goto(cur.children[0]); if (d === "first") goto(tree(), true);
   if (d === "last") { while (n.children[0]) n = n.children[0]; goto(n, true); } if (d === "flip") board.orient($("tp-board").orientation === "white" ? "b" : "w");
   if (d === "analyse") window.open("/lab/board/?fen=" + encodeURIComponent(cur.fen), "_blank", "noopener");
 }
 function onUserMove(mv) {
-  if (!ctx || !cur) return false; if (drill) return drillMove(mv);
+  if (fix) return fixMove(mv); if (!ctx || !cur) return false; if (drill) return drillMove(mv);
   const had = cur.children.length, n = addMove(cur, { from: mv.from, to: mv.to, promotion: mv.promotion }); if (!n) return false;
   const fresh = cur.children.length > had; board.game.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); cur = n; board.draw.show(n.shapes || []);
   if (fresh) { keepGame(); touch(); }
@@ -436,26 +520,32 @@ function download(name, text) {
 function showChecklist() {
   const list = (k, h, sub) => `<section><h2 class="sd-h2">${h} <small>${I[k].filter((x) => x.d).length} of ${I[k].length} done</small></h2><p class="sd-small">${sub}</p><ul class="tp-checks">${I[k].map((x) => `<li><label><input type="checkbox" data-check="${k}" data-id="${esc(x.id)}"${x.d ? " checked" : ""}><span>${esc(x.t)}</span></label><button type="button" data-uncheck="${k}" data-id="${esc(x.id)}" aria-label="Remove: ${esc(x.t)}"><i class="fas fa-times"></i></button></li>`).join("")}</ul>
     <form class="tp-add" data-add="${k}"><label class="sr-only" for="a-${k}">Add something</label><input id="a-${k}" maxlength="140" placeholder="Add something"><button class="sd-small-btn">Add</button></form></section>`;
-  $("tp-panel").innerHTML = `<div class="tp-cols">${list("prep", "Before the tournament", "Things to do in the days before round 1.")}${list("pack", "In my bag", "Check this the evening before.")}</div><p class="tp-link"><a href="/lab/resources/"><i class="fas fa-print"></i> Print a score sheet from our free guides</a></p>`;
+  $("tp-panel").innerHTML = `<div class="tp-cols">${list("prep", "Before the tournament", "Things to do in the days before round 1.")}${list("pack", "In my bag", "Check this the evening before.")}</div><p class="tp-link"><a href="/lab/resources/"><i class="fas fa-print"></i> Print a score sheet from our free guides</a></p>
+    <div class="tp-cols"><section><h2 class="sd-h2">What do I do if…?</h2><p class="sd-small">Problems at the board, from the FIDE Laws of Chess. Some tournaments have their own rules, so when in doubt, raise your hand and ask the arbiter.</p><button type="button" class="lab-btn tp-quizbtn" data-do="quiz"><i class="fas fa-question-circle"></i>Test myself</button>
+      <div class="tp-rules">${RULES.map((r) => `<details><summary>${esc(r.q)}</summary><p><b>${esc(r.a[0])}.</b> ${esc(r.why)}</p></details>`).join("")}</div></section>
+    <section><h2 class="sd-h2">For my parents</h2><p class="sd-small">Send this to your parents before the tournament. It tells them what helps you.</p><div class="tp-parent">${esc(parentCard(S.title, I, M.fmtDates(I.start, I.end))).replace(/\n+/g, "<br>")}</div><div class="sd-node-tools"><button type="button" class="sd-small-btn" data-do="copy-parent"><i class="fas fa-copy"></i> Copy the message</button></div></section></div>`;
 }
 
 // ---------------- report ----------------
-const FIX = { opening: ["Practise your openings again", (x) => `#${x}/openings`], tactics: ["Solve tactics puzzles every day", () => "/lab/tactics/"], endgame: ["Train the basic endgames", () => "/lab/endgames/"], time: ["Practise deciding faster with Depth Sprint", () => "/lab/rush/"], plan: ["Learn how to make a plan", () => "/lab/positional/"], focus: ["Play longer practice games without a break", () => "/lab/play/"] };
+const FIX = { opening: ["Practise your openings again", (x) => `#${x}/openings`], tactics: ["Solve tactics puzzles every day", () => "/lab/tactics/"], endgame: ["Train the basic endgames", () => "/lab/endgames/"], time: ["Practise deciding faster with Depth Sprint", () => "/lab/rush/"], plan: ["Learn how to make a plan", () => "/lab/positional/"], fast: ["Use more of your time on difficult moves", () => "/lab/play/"], focus: ["Play longer practice games without a break", () => "/lab/play/"] };
+const CNAME = (k) => (k === "fast" ? "Played too fast" : M.CAUSES[k]);
 function reportData() {
   const s = M.score(I.rounds), n = {}; I.rounds.forEach((r) => (r.causes || []).forEach((c) => { n[c] = (n[c] || 0) + 1; }));
-  const op = I.rounds.filter((r) => r.game && r.color).map((r) => ({ r, c: M.compareGame(trees[r.game], trees["rep-" + r.color], r.color) }));
+  I.rounds.forEach((r) => { if (r.clock === "low" && !(r.causes || []).includes("time")) n.time = (n.time || 0) + 1; if (r.clock === "high" && ["=", "0"].includes(r.result)) n.fast = (n.fast || 0) + 1; });
+  const op = I.rounds.filter((r) => hasMoves(r) && r.color).map((r) => ({ r, c: M.compareGame(trees[r.game], trees["rep-" + r.color], r.color) }));
   op.filter((x) => x.c.kind === "me").forEach(() => { n.openingAuto = (n.openingAuto || 0) + 1; });
   const work = Object.keys(FIX).filter((k) => n[k] || (k === "opening" && n.openingAuto)).sort((a, b) => (n[b] || 0) - (n[a] || 0)).slice(0, 3);
   return { s, n, op, work, lessons: I.rounds.filter((r) => r.lesson) };
 }
 const OPTXT = { me: (c) => `Left my openings on move ${M.plyNo(c.at.fen).replace(/\.+$/, "")}: played ${c.played.san}, prepared ${c.want.san}`, opp: (c) => `Surprised by ${M.moveText(c.at, c.played.san)}`, end: (c) => `Followed my openings until move ${M.plyNo(c.at.fen).replace(/\.+$/, "")}`, all: () => "Followed my openings all the way", off: () => "Not in my openings", norep: () => "No openings prepared", none: () => "" };
 function showReport() {
-  const { s, n, op, work, lessons } = reportData();
+  const { s, n, op, work, lessons } = reportData(), mist = M.mistakes(I.rounds, trees).length;
   if (!s.done) { $("tp-panel").innerHTML = `<div class="tp-empty"><h2>Your report starts after round 1</h2><p>Add your results and games in Rounds. The report then shows your score, your openings and what to work on.</p><a class="lab-btn" href="#${S.id}/rounds">Go to my rounds</a></div>`; return; }
   const box = (v, l) => `<div><dt>${l}</dt><dd>${v}</dd></div>`, co = (c) => (c.n ? `${M.fmtPts(c.p)} from ${c.n}` : "–");
   $("tp-panel").innerHTML = `<div class="tp-report" id="tp-report"><p class="tp-print-h"><b>${esc(S.title)}</b> ${esc([M.fmtDates(I.start, I.end), I.place].filter(Boolean).join(", "))}</p>
     <dl class="tp-stats">${box(`${M.fmtPts(s.pts)} <small>from ${s.done}</small>`, "Score")}${box(`${s.w} / ${s.d} / ${s.l}`, "Won / drawn / lost")}${box(co(s.white), "With White")}${box(co(s.black), "With Black")}${s.avg ? box(s.avg, "Average opponent") : ""}${s.rated >= 3 ? box(`about ${s.perf}`, "Performance") : ""}</dl>
-    <div class="tp-cols"><section><h2 class="sd-h2">What to work on next</h2>${work.length ? `<ol class="tp-work-list">${work.map((k) => `<li><a href="${esc(FIX[k][1](S.id))}">${FIX[k][0]}</a><small>${k === "opening" && !n.opening ? `You left your openings in ${plural(n.openingAuto, "game")}` : `${M.CAUSES[k]} in ${plural(n[k], "game")}`}</small></li>`).join("")}</ol>` : `<p class="sd-empty">Open each round and choose what decided the game. Your next steps appear here.</p>`}
+    <div class="tp-cols"><section><h2 class="sd-h2">What to work on next</h2>${work.length ? `<ol class="tp-work-list">${work.map((k) => `<li><a href="${esc(FIX[k][1](S.id))}">${FIX[k][0]}</a><small>${k === "opening" && !n.opening ? `You left your openings in ${plural(n.openingAuto, "game")}` : `${CNAME(k)} in ${plural(n[k], "game")}`}</small></li>`).join("")}</ol>` : `<p class="sd-empty">Open each round and choose what decided the game. Your next steps appear here.</p>`}
+      <h2 class="sd-h2">My mistakes</h2>${mist ? `<p>${plural(mist, "position")} from your own games ${mist === 1 ? "is" : "are"} ready to practise.</p>` : `<p class="sd-empty">Press Find my mistakes in a round. Your mistakes then become puzzles.</p>`}<div class="sd-node-tools tp-noprint"><a class="sd-small-btn" href="#${S.id}/report/mistakes"><i class="fas fa-redo"></i> Practise my mistakes</a></div>
       <h2 class="sd-h2">What I learned</h2>${lessons.length ? `<ul class="tp-lessons">${lessons.map((r) => `<li><b>Round ${r.no}:</b> ${esc(r.lesson)}</li>`).join("")}</ul>` : `<p class="sd-empty">Nothing written yet.</p>`}</section>
     <section><h2 class="sd-h2">My openings in this tournament</h2>${op.length ? `<ul class="tp-lessons">${op.map(({ r, c }) => `<li><b>Round ${r.no}, ${SIDE[r.color]}:</b> ${esc(M.lineName([trees[r.game], ...mainline(trees[r.game])], 6))}<small>${esc(OPTXT[c.kind](c))}</small></li>`).join("")}</ul>` : `<p class="sd-empty">Save your games to see how your openings went.</p>`}</section></div></div>
     <div class="sd-node-tools tp-noprint"><button type="button" class="lab-btn" data-do="copy-report"><i class="fas fa-copy"></i>Copy for my coach</button><button type="button" class="sd-small-btn" data-do="dl-all"><i class="fas fa-download"></i> Download all games (PGN)</button><button type="button" class="sd-small-btn" data-do="print"><i class="fas fa-print"></i> Print</button></div>`;
@@ -465,13 +555,17 @@ function reportText() {
   return [S.title, [M.fmtDates(I.start, I.end), I.place].filter(Boolean).join(", "), "", `Score: ${M.fmtPts(s.pts)} from ${s.done} (${s.w} won, ${s.d} drawn, ${s.l} lost)`, s.avg ? `Average opponent: ${s.avg}` : "", "", "Rounds:",
     ...I.rounds.filter((r) => r.result).map((r) => `${r.no}. ${r.color ? SIDE[r.color] + " against " : ""}${r.opp || "opponent"}${r.oppRating ? ` (${r.oppRating})` : ""}: ${M.RESULT[r.result]}`),
     ...(op.length ? ["", "Openings:", ...op.map(({ r, c }) => `Round ${r.no}: ${OPTXT[c.kind](c)}`)] : []), ...(lessons.length ? ["", "What I learned:", ...lessons.map((r) => `Round ${r.no}: ${r.lesson}`)] : []),
-    ...(work.length ? ["", "To work on: " + work.map((k) => M.CAUSES[k].toLowerCase()).join(", ")] : []), "", "Made with ChessDepth Tournament Prep: www.chessdepth.in/lab/tournament"].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
+    ...(work.length ? ["", "To work on: " + work.map((k) => CNAME(k).toLowerCase()).join(", ")] : []), "", "Made with ChessDepth Tournament Prep: www.chessdepth.in/lab/tournament"].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
 }
 
 // ---------------- wiring ----------------
 const DO = {
-  new: newTournament, "add-round": addRound, drill: startDrill, courses: addCourse, "paste-rep": pasteRep, "paste-game": pasteGame, "paste-opp": pasteOpp, "check-game": checkGame, "add-novelty": addNovelty, "drill-stop": stopDrill,
+  new: newTournament, "add-round": addRound, drill: () => startDrill(drill && drill.ids, drill && drill.back), courses: addCourse, "paste-rep": pasteRep, "paste-game": pasteGame, "paste-opp": pasteOpp, "check-game": checkGame, "add-novelty": addNovelty, "drill-stop": stopDrill,
   "drill-show": () => { const d = drill; if (!d || d.busy) return; const w = d.path[d.at + 1]; if (!w) return; d.wrong++; d.tries = 2; board.draw.show([{ from: w.uci.slice(0, 2), to: w.uci.slice(2, 4), c: "g" }]); drillMsg(`Your move here is <b>${esc(w.san)}</b>.${w.comment ? " " + esc(w.comment) : ""} Play it now.`); },
+  "drill-likely": (b) => { const x = likelyNow[b.dataset.i], r = ctx.r; wanted = { side: r.color, ids: x && x.ids, back: r.id }; go("openings", r.color); },
+  "fix-next": () => { fix.i++; fixShow(); }, "fix-show": () => { const f = fix; if (!f || f.busy) return; const x = f.q[f.i]; f.shown = true; let m = null; try { m = new Chess(x.fen).move(x.best); } catch (e) { /* old note */ } if (m) board.play(m.from + m.to + (m.promotion || "")); fixRight(`The best move was <b>${esc(x.best)}</b>. This position comes back later.`); },
+  quiz: () => go("checklist", "rules"), "quiz-again": startQuiz, "quiz-next": () => { quiz.i++; quiz.pick = null; showQuiz(); $("tp-panel").querySelector("h2").focus(); },
+  "copy-parent": async () => { try { await navigator.clipboard.writeText(parentCard(S.title, I, M.fmtDates(I.start, I.end))); toast("<b>Copied.</b> Paste it into a message to your parents."); } catch (e) { toast("Couldn't copy. Select the text and copy it yourself."); } },
   "dl-rep": () => { if (!tree().children.length) return toast("There are no moves to download yet."); download(`${S.title} ${SIDE[side]} openings`, toPgn(tree(), { Event: `${S.title}: ${SIDE[side]} openings`, Orientation: side === "b" ? "black" : "white" })); },
   "dl-game": () => { if (!ctx.r.game) return toast("Add the moves of the game first."); download(`${S.title} round ${ctx.r.no}`, gamePgn(ctx.r)); },
   "dl-all": () => { const g = I.rounds.filter((r) => r.game); if (!g.length) return toast("There are no saved games yet."); download(S.title, g.map(gamePgn).join("\n")); },
@@ -496,6 +590,8 @@ function wire() {
     const s = t.closest("[data-side]"); if (s) { go("openings", s.dataset.side); return; }
     const c = t.closest("[data-color]"); if (c && ctx) { ctx.r.color = c.dataset.color; root.querySelectorAll("[data-color]").forEach((x) => x.setAttribute("aria-pressed", String(x === c))); touch(); board.orient(ctx.r.color); renderMsg(); renderOpp(ctx.r); return; }
     const k = t.closest("[data-cause]"); if (k && ctx) { const L = (ctx.r.causes = ctx.r.causes || []), i = L.indexOf(k.dataset.cause); if (i < 0) L.push(k.dataset.cause); else L.splice(i, 1); k.setAttribute("aria-pressed", String(i < 0)); touch(); return; }
+    const pk = t.closest("[data-pick]"); if (pk && quiz && !quiz.pick) { const x = quiz.q[quiz.i]; quiz.pick = x.o[pk.dataset.pick]; if (quiz.pick === x.a[0]) quiz.right++; showQuiz(); return; }
+    const ck = t.closest("[data-clock]"); if (ck && ctx) { ctx.r.clock = ctx.r.clock === ck.dataset.clock ? "" : ck.dataset.clock; root.querySelectorAll("[data-clock]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.clock === ctx.r.clock))); touch(); return; }
     const u = t.closest("[data-uncheck]"); if (u) { I[u.dataset.uncheck] = I[u.dataset.uncheck].filter((x) => x.id !== u.dataset.id); touch(); showChecklist(); return; }
     const v = t.closest("[data-nav]"); if (v) nav(v.dataset.nav);
   });
@@ -507,9 +603,10 @@ function wire() {
     if (x.id.startsWith("r-") && ctx && ctx.r) { ctx.r[x.id.slice(2)] = x.value; touch(); }
   });
   root.addEventListener("change", (e) => {
-    const x = e.target; if (x.dataset.check) { const it = I[x.dataset.check].find((y) => y.id === x.dataset.id); if (it) { it.d = x.checked; touch(); showChecklist(); const again = root.querySelector(`[data-check][data-id="${CSS.escape(it.id)}"]`); if (again) again.focus(); } return; }
-    if (/^i-(start|end|place|tc|link)$/.test(x.id)) { if (x.id === "i-end" && I.start && I.end && I.end < I.start) toast("The last day is before the first day. Please check the dates."); header(); const u = safeUrl(I.link), p = $("i-openlink"); if (p) { p.classList.toggle("hidden", !u); p.querySelector("a").href = u || "#"; } }
-    if (x.id === "r-result") header();
+    const x = e.target; if (x.dataset.reset && ctx && ctx.r) { const k = Number(x.dataset.reset), D = (ctx.r.reset || []).filter((y) => y !== k); if (x.checked) D.push(k); ctx.r.reset = D; touch(); renderReset(ctx.r); const again = root.querySelector(`[data-reset="${k}"]`); if (again) again.focus(); return; }
+    if (x.dataset.check) { const it = I[x.dataset.check].find((y) => y.id === x.dataset.id); if (it) { it.d = x.checked; touch(); showChecklist(); const again = root.querySelector(`[data-check][data-id="${CSS.escape(it.id)}"]`); if (again) again.focus(); } return; }
+    if (/^i-(start|end|place|tc|link)$/.test(x.id)) { if (x.id === "i-end" && I.start && I.end && I.end < I.start) toast("The last day is before the first day. Please check the dates."); header(); if (x.id === "i-tc") $("tp-clock").innerHTML = clockHtml(); const u = safeUrl(I.link), p = $("i-openlink"); if (p) { p.classList.toggle("hidden", !u); p.querySelector("a").href = u || "#"; } }
+    if (x.id === "r-result" && ctx) { ctx.r.at = Date.now(); header(); renderReset(ctx.r); renderLikely(ctx.r); touch(); }
   });
   root.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".sd-mv")) { e.preventDefault(); e.target.click(); } });
   $("tp-main").onclick = () => { const p = parentOf(cur); if (!p) return; p.children = [cur, ...p.children.filter((c) => c !== cur)]; touch(); goto(cur, true); renderMsg(); renderBelow(); }; $("tp-cut").onclick = cut;

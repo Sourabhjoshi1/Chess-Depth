@@ -78,7 +78,7 @@ const HELP = {
   play: ["Choose a level and a colour, then press Start.", "Drag a piece, or tap it and then tap a square. You can use Hint and Take back.", "After the game, press Review my game to see your mistakes."],
   board: ["Put the pieces on the board, or paste a position code (FEN).", "Press Analyse & play moves.", "See who is better and the best moves."],
   study: ["Make a new study, or paste a game (PGN).", "Play moves on the board and write notes.", "Share the link with your coach or friends."],
-  tournament: ["Add your tournament. Choose your openings for White and Black, then practise them.", "After each round, write the result and save your game.", "Open the report to see what to work on next."],
+  tournament: ["Add your tournament. Choose your openings for White and Black, then practise them.", "Before a round, get ready for your opponent. After it, write the result and save your game.", "Open the report to practise your own mistakes and see what to work on next."],
   progress: ["Points and days show how much you train.", "Your puzzle rating goes up when you solve harder puzzles.", "Press the report button to share it with a parent or coach."],
 };
 const helpKey = () => { const k = location.pathname.split("/")[2] || ""; return HELP[k] ? k : null; };
