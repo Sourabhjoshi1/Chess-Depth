@@ -4,7 +4,7 @@
 {%- assign lab_g = '' -%}
 {%- if lab_u == '/lab/courses/' or lab_u == '/lab/openings/' or lab_u == '/lab/endgames/' or lab_u == '/lab/positional/' or lab_u == '/lab/coordinates/' or lab_u == '/lab/study/' or lab_u == '/lab/resources/' -%}{%- assign lab_g = 'learn' -%}{%- endif -%}
 {%- if lab_u == '/lab/tactics/' or lab_u == '/lab/originals/' or lab_u == '/lab/streak/' or lab_u == '/lab/rush/' -%}{%- assign lab_g = 'puzzle' -%}{%- endif -%}
-{%- if lab_u == '/lab/play/' or lab_u == '/lab/board/' -%}{%- assign lab_g = 'drill' -%}{%- endif -%}
+{%- if lab_u == '/lab/play/' or lab_u == '/lab/board/' or lab_u == '/lab/tournament/' -%}{%- assign lab_g = 'drill' -%}{%- endif -%}
 {%- if lab_u == '/lab/progress/' -%}{%- assign lab_g = 'you' -%}{%- endif -%}
 <div class="lab-bar">
   <div class="cd-wrap lab-bar-inner">
@@ -35,6 +35,7 @@
       {% if lab_g == 'drill' %}<div class="lab-subnav lab-tab-drill">
         <a href="/lab/play/"{% if lab_u == '/lab/play/' %} aria-current="page"{% endif %}>Play the computer</a>
         <a href="/lab/board/"{% if lab_u == '/lab/board/' %} aria-current="page"{% endif %}>Analysis board</a>
+        <a href="/lab/tournament/"{% if lab_u == '/lab/tournament/' %} aria-current="page"{% endif %}>Tournament prep</a>
       </div>{% endif %}
     </nav>
     <div id="lab-bar-status" class="lab-bar-status" aria-live="polite"></div>

@@ -1,0 +1,88 @@
+---
+title: "Tournament Prep | ChessDepth Chess Lab"
+seo_description: "Prepare for a chess tournament in one place: build your opening repertoire, plan each round, save your games, check them and get a report. Free."
+description: "A private space for each chess tournament: build and practise your opening repertoire, plan every round, look at your opponents, save and check your games, and finish with a report for your coach."
+permalink: /lab/tournament/
+page_css: lab
+ads: false
+crumb: Tournament Prep
+head_scripts:
+  - src: "https://cdn.jsdelivr.net/npm/chessboard-element@1.2.0/bundled/chessboard-element.bundled.js"
+    type: module
+---
+{% include lab-bar.html %}
+<section class="cd-wrap lab-page tp-page">
+  <div id="lab-gate" class="lab-gate"><p class="lab-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading…</p></div>
+  <div id="lab-app" class="hidden">
+
+    <!-- All tournaments -->
+    <div id="tp-home">
+      <div class="sd-head">
+        <div><h1 class="lab-h1">Tournament prep</h1>
+          <p class="sd-lead">One space for each tournament. Choose and practise your openings, plan your rounds, save your games and see what to work on next.</p></div>
+        <button type="button" id="tp-new" class="lab-btn"><i class="fas fa-plus"></i>New tournament</button>
+      </div>
+      <div id="tp-list"></div>
+    </div>
+
+    <!-- One tournament -->
+    <div id="tp-view" class="hidden">
+      <a href="#" class="sd-back"><i class="fas fa-arrow-left"></i> All tournaments</a>
+      <div class="tp-head">
+        <div><h1 class="lab-h1" id="tp-title"></h1><p id="tp-sub" class="tp-sub"></p></div>
+        <div id="tp-chips" class="tp-chips"></div>
+      </div>
+      <nav class="tp-tabs" aria-label="Tournament sections" id="tp-tabs">
+        <a data-tab="info"><i class="fas fa-flag"></i><span>Overview</span></a>
+        <a data-tab="openings"><i class="fas fa-book-open"></i><span>Openings</span></a>
+        <a data-tab="rounds"><i class="fas fa-chess"></i><span>Rounds</span></a>
+        <a data-tab="checklist"><i class="fas fa-check-square"></i><span>Checklist</span></a>
+        <a data-tab="report"><i class="fas fa-chart-bar"></i><span>Report</span></a>
+      </nav>
+      <p id="tp-save" class="sd-save" role="status"></p>
+
+      <div id="tp-panel"></div>
+
+      <!-- The board, shared by Openings and by each round -->
+      <div id="tp-work" class="hidden">
+        <div id="tp-workhead"></div>
+        <div class="tp-layout">
+          <div class="tp-board-col">
+            <chess-board id="tp-board" class="lab-board" draggable-pieces></chess-board>
+            <div class="sd-nav" role="group" aria-label="Move through the game" id="tp-nav">
+              <button type="button" data-nav="first" title="Start (Home)"><i class="fas fa-fast-backward"></i><span class="sr-only">Start</span></button>
+              <button type="button" data-nav="prev" title="Back (←)"><i class="fas fa-step-backward"></i><span class="sr-only">Back</span></button>
+              <button type="button" data-nav="next" title="Forward (→)"><i class="fas fa-step-forward"></i><span class="sr-only">Forward</span></button>
+              <button type="button" data-nav="last" title="End (End)"><i class="fas fa-fast-forward"></i><span class="sr-only">End</span></button>
+              <button type="button" data-nav="flip" title="Flip board"><i class="fas fa-retweet"></i><span class="sr-only">Flip board</span></button>
+              <button type="button" data-nav="analyse" title="Open in the Analysis board (new tab)"><i class="fas fa-microscope"></i><span class="sr-only">Open in the Analysis board</span></button>
+            </div>
+          </div>
+          <div class="tp-side" id="tp-side">
+            <div id="tp-msg"></div>
+            <div id="tp-moves">
+              <div id="tp-tree" class="sd-tree" aria-label="Moves"></div>
+              <div class="tp-note"><label class="sd-lab" for="tp-comment">Note on this move</label>
+                <textarea id="tp-comment" rows="2" maxlength="2000"></textarea></div>
+              <div class="sd-node-tools">
+                <button type="button" id="tp-main" class="sd-small-btn"><i class="fas fa-level-up-alt"></i> Make this my main move</button>
+                <button type="button" id="tp-cut" class="sd-small-btn sd-danger"><i class="fas fa-cut"></i> Delete from here</button>
+              </div>
+            </div>
+            <div id="tp-extra"></div>
+          </div>
+        </div>
+        <div id="tp-below"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="tp-dlg" class="sd-dlg" aria-labelledby="tp-dlg-h">
+  <form method="dialog">
+    <h2 id="tp-dlg-h"></h2>
+    <div id="tp-dlg-body"></div>
+    <div class="sd-dlg-btns"><button type="button" id="tp-dlg-no" class="sd-small-btn">Cancel</button><button value="ok" id="tp-dlg-ok" class="lab-btn">OK</button></div>
+  </form>
+</dialog>
+<script type="module" src="/assets/js/lab/tournament.js?v={{ site.time | date: "%s" }}"></script>

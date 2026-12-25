@@ -53,7 +53,8 @@ function card(s, shared) {
 async function renderHome() {
   $("sd-mine").innerHTML = $("sd-shared").innerHTML = `<p class="lab-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading…</p>`;
   try {
-    const [mine, shared] = await Promise.all([listMyStudies(), listSharedStudies().catch(() => [])]);
+    const [all, shared] = await Promise.all([listMyStudies(), listSharedStudies().catch(() => [])]);
+    const mine = all.filter((s) => s.kind !== "tournament");   // Tournament Prep keeps its spaces in the same store
     $("sd-mine").innerHTML = mine.length ? mine.map((s) => card(s, false)).join("")
       : `<p class="sd-empty">No studies yet. Press <b>New study</b> to start one, or import a PGN of your own games.</p>`;
     $("sd-shared").innerHTML = shared.length ? shared.map((s) => card(s, true)).join("")
