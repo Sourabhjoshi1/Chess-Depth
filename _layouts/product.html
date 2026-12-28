@@ -3,6 +3,7 @@ layout: default
 ---
 {%- assign p = page -%}
 {%- assign cat = site.data.shop | where: "id", page.category | first -%}
+{% if page.gumroad and page.gumroad != "" and page.category != "club" %}{% include sale-banner.html %}{% else %}{% include sale-banner.html quiet=true %}{% endif %}
 <section class="sp-detail-hero cd-hero-bg">
   <div class="cd-wrap sp-detail">
     <div class="sp-detail-cover">{% include product-cover.html p=p %}{% if p.badge %}<span class="sp-badge">{{ p.badge }}</span>{% endif %}</div>

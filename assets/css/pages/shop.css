@@ -272,3 +272,7 @@ html.dark .sp-off { background: #14532d; color: #bbf7d0; }
 .sp-courses { --c1: #1f2547; --c2: #b08a4e; }
 .sp-annotated { --c1: #3f1d38; --c2: #9d174d; }
 .sp-club { --c1: #064e3b; --c2: #0d9488; }
+
+.sp-sale { background: #fde68a; color: #1f2937; padding: .8rem 0; } .sp-sale .cd-wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; } .sp-sale b { font-size: 1.1rem; font-weight: 800; } .sp-sale small { flex-basis: 100%; font-size: .85rem; color: #4b5563; }
+[data-sale-on][hidden], [data-sale-off][hidden] { display: none !important; }
+.sp-trust b span { font: inherit; color: inherit; }

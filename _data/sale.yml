@@ -1,0 +1,8 @@
+# Shop sale. Prices on the site switch back by themselves after "ends" (assets/js/shop-sale.js).
+# The discount itself runs on Gumroad; end dates must match. Does not cover the Club category.
+active: true
+name: "Happy New Year Sale"
+pct: 50
+ends: "2027-01-07T23:59:00+05:30"
+ends_date: "2027-01-07"
+ends_text: "7 January"

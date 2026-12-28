@@ -1,0 +1,7 @@
+{%- assign sale = site.data.sale -%}
+{%- if sale.active -%}
+{%- unless include.quiet -%}
+<div class="sp-sale" data-sale-on role="note"><div class="cd-wrap"><b>{{ sale.name }}</b><span>{{ sale.pct }}% off every paid book, plan and course pack until {{ sale.ends_text }}. No code needed.</span><small>If your country already gets a lower price on Gumroad, you get the bigger of the two discounts.</small></div></div>
+{%- endunless %}
+<script>window.CD_SALE_END="{{ sale.ends }}";</script><script src="{{ '/assets/js/shop-sale.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif -%}
