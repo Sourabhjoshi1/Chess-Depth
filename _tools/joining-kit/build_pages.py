@@ -1,7 +1,7 @@
 # Rebuilds pages 4 (levels, progress, certificates) and 6 (fees and class rules) of base.pdf
 # in the kit's design, keeping pages 1-3 and 5 and the header and footer of every page.
 # Usage: python3 build_pages.py   (reads base.pdf, writes base-india.pdf and base-abroad.pdf)
-import io, os, copy
+import io, json, os, copy
 from pypdf import PdfReader, PdfWriter
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import Color, white
@@ -95,6 +95,9 @@ def page4():
     return s
 
 REGION = 'india'   # set by __main__: 'india' or 'abroad'
+# Bank details are kept out of the public repository: put them in private.json (git-ignored), e.g.
+# {"bank": "ICICI Bank, account <b>...</b>, IFSC <b>...</b>"}. Without it the India kit shows the UPI ID only.
+PRIVATE = json.load(open(os.path.join(HERE, 'private.json'))) if os.path.exists(os.path.join(HERE, 'private.json')) else {}
 
 def page6():
     india = REGION == 'india'
@@ -105,11 +108,10 @@ def page6():
             [Paragraph('One-to-One Personalised Training', cellb), Paragraph(one, cell), Paragraph('8 to 10 live classes, a summary after every class, worksheets, quizzes, Chess Lab', cell)],
             [Paragraph('Group Classes (2 to 4 students)', cellb), Paragraph(grp, cell), Paragraph('8 to 10 live classes, a summary after every class, worksheets, quizzes, Chess Lab', cell)]]
     s.append(table(rows, [175, 150, WID - 325]))
-    s.append(Spacer(1, 4))
     s.append(Paragraph('These are the fees for students living in India.' if india else 'These are the fees for every student living outside India, including Indian families abroad.', small))
     s += [Paragraph('How to pay', h2),
-          B('Fees are paid monthly, in advance. There is no registration fee.'),
-          B('Pay by UPI to <b>chessdepth@ybl</b>.') if india else
+          B('Fees are paid monthly, in advance, with no registration fee.'),
+          B('Pay by UPI to <b>chessdepth@ybl</b>' + (', or by bank transfer: ' + PRIVATE['bank'] if PRIVATE.get('bank') else '') + '.') if india else
           B('Pay with Wise in your own currency, by card or bank transfer: ' + link('wise.com/pay/business/sourabhjoshi1')),
           B('Then upload the screenshot at ' + link('www.chessdepth.in/register') + ' or send it on WhatsApp.'),
           Paragraph('Attendance and missed classes', h2),
