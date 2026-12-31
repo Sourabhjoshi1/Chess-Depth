@@ -18,6 +18,12 @@ page_css: courses
       <div class="cs-reg-frame">
         <iframe src="{{ site.registration_form }}?embedded=true" title="ChessDepth Academy student registration form" loading="lazy">Loading the form…</iframe>
       </div>
+      <div class="cs-reg-pay">
+        <h2>Already paid? Send us the screenshot</h2>
+        <p><span class="px-in">Students in India pay by UPI to <b>{{ site.upi_id }}</b>.</span><span class="px-or"> </span><span class="px-ab">Students outside India pay in their own currency with <a href="https://wise.com/pay/business/sourabhjoshi1" target="_blank" rel="noopener noreferrer">Wise</a>.</span> After paying, upload the payment screenshot so we can confirm your classes.</p>
+        <a class="cs-btn" href="{{ site.payment_form }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-receipt"></i> Upload payment screenshot</a>
+        <p class="cs-note">Uploading needs a Google account. No Google account? Send the screenshot on <a href="https://wa.me/{{ site.contact.phone_intl }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+      </div>
       <p class="cs-note">Form not loading? <a href="{{ site.registration_form }}" target="_blank" rel="noopener noreferrer">Open the registration form in a new tab</a>, or message us on <a href="https://wa.me/{{ site.contact.phone_intl }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
     </div>
   </section>

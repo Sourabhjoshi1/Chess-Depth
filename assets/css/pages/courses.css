@@ -220,3 +220,11 @@ html.dark .cs-subs b { color: #f1f5f9; } html.dark .cs-subs span { color: #cbd5e
 .cs-syl:hover, .cs-syl:focus-visible { text-decoration: underline; }
 .cs-syl-soon { margin-top: .3rem; font-size: .75rem; color: #8a8fa8; font-style: normal; }
 html.dark .cs-syl { color: #fdba74; } html.dark .cs-syl-soon { color: #94a3b8; }
+.cs-reg-pay { margin: 1.5rem 0 1rem; padding: 1.2rem 1.3rem; border-radius: 14px; background: #f5f7ff; border: 1px solid #dfe4fb; }
+.cs-reg-pay h2 { font-size: 1.15rem; font-weight: 700; color: #1f2547; margin: 0 0 .4rem; }
+.cs-reg-pay p { color: #374151; font-size: .95rem; line-height: 1.55; margin: 0 0 .9rem; }
+.cs-reg-pay .cs-btn { display: inline-flex; width: auto; }
+.cs-reg-pay .cs-note { margin: .8rem 0 0; }
+html.dark .cs-reg-pay { background: #162032; border-color: #273449; }
+html.dark .cs-reg-pay h2 { color: #f1f5f9; }
+html.dark .cs-reg-pay p { color: #cbd5e1; }

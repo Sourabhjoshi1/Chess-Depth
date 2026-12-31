@@ -109,9 +109,9 @@ def page6():
     s.append(Paragraph('These are the fees for students living in India.' if india else 'These are the fees for every student living outside India, including Indian families abroad.', small))
     s += [Paragraph('How to pay', h2),
           B('Fees are paid monthly, in advance. There is no registration fee.'),
-          B('Pay by UPI or bank transfer. We send the details on WhatsApp.') if india else
+          B('Pay by UPI to <b>chesssdepth@ybl</b>.') if india else
           B('Pay with Wise in your own currency, by card or bank transfer: ' + link('wise.com/pay/business/sourabhjoshi1')),
-          B('After paying, please send the receipt on WhatsApp so we can confirm your classes.'),
+          B('Then upload the screenshot at ' + link('www.chessdepth.in/register') + ' or send it on WhatsApp.'),
           Paragraph('Attendance and missed classes', h2),
           Paragraph('One-to-one classes', h3),
           B('Tell us at least 12 hours before a class and we will move it to another time in the same month (or the next month if the month is ending).'),
