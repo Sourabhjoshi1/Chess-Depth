@@ -209,3 +209,11 @@
     });
   })();
 })();
+
+/* Class fees: switch between India and outside-India prices, and remember the choice. */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-px-toggle]"); if (!b) return;
+  var h = document.documentElement, r = h.classList.contains("rg-in") ? "ab" : "in";
+  h.classList.remove("rg-in", "rg-ab"); h.classList.add("rg-" + r);
+  try { localStorage.setItem("cd-region", r); } catch (err) {}
+});

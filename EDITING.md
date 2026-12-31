@@ -144,4 +144,6 @@ If you add new Tailwind classes to a page, rebuild it before committing:
 
 ## Dollar prices
 
-Dollar prices are adjusted for purchasing power: **1.5 × (₹ ÷ 100)**, i.e. about ₹67 = $1, rounded to a clean price (e.g. ₹19,999 → $299). Exception: the monthly class fees are set by hand: one-to-one from ₹5,600 / $90 (depends on the coach), group ₹2,999 / $60.
+Dollar prices are adjusted for purchasing power: **1.5 × (₹ ÷ 100)**, i.e. about ₹67 = $1, rounded to a clean price (e.g. ₹19,999 → $299). Exception: the monthly class fees are set by hand: one-to-one from ₹5,600 / $99 (depends on the coach), group ₹2,999 / $59.
+
+**Class fees go by where the student lives, not by currency or nationality:** ₹ fees for students living in India, $ fees for everyone living outside India (Indian families abroad included). Each visitor sees one price: the page head sets `rg-in` or `rg-ab` on `<html>` from the device time zone (or the saved choice `cd-region`), and `{% include price-switch.html %}` lets them switch. Mark prices up as `<span class="px-in">₹…</span><span class="px-or"> or </span><span class="px-ab">$…</span>`.

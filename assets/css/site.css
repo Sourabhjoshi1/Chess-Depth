@@ -564,3 +564,13 @@ html.dark .nl-fields input { background: #0f172a; color: #f3f4f6; border-color: 
 .sp-trust-bar .sp-trust span { color: #4b5563; } .sp-trust-bar .sp-trust i { background: #eef2ff; color: #4f46e5; }
 html.dark .sp-trust-bar { background: #111827; border-color: #273449; } html.dark .sp-trust-bar .sp-trust { color: #f1f5f9; }
 html.dark .sp-trust-bar .sp-trust span { color: #cbd5e1; } html.dark .sp-trust-bar .sp-trust i { background: #1e293b; color: #a5b4fc; }
+
+/* Class fees: one price per visitor (html.rg-in = lives in India, html.rg-ab = lives abroad). Without either class both show. */
+.rg-in .px-ab, .rg-ab .px-in, .rg-in .px-or, .rg-ab .px-or { display: none !important; }
+html:not(.rg-ab) .px-only { display: none !important; }
+.px-switch { font-size: .85rem; color: #6b7280; margin-top: 1rem; }
+html:not(.rg-in):not(.rg-ab) .px-switch { display: none; }
+.px-toggle { background: none; border: 0; padding: 0; color: #4338ca; font-weight: 600; text-decoration: underline; cursor: pointer; font-size: inherit; }
+html.dark .px-switch { color: #94a3b8; }
+html.dark .px-toggle { color: #a5b4fc; }
+.kd-price .px-in, .kd-price .px-ab { font-size: inherit; font-weight: inherit; color: inherit; }

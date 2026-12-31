@@ -6,6 +6,14 @@
       if (t !== "light" && t !== "dark") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
       if (t === "dark") document.documentElement.classList.add("dark");
     })();
+    /* Class fees: show the price for where the student lives. Saved choice first, otherwise the device's time zone. */
+    (function () {
+      try {
+        var r = localStorage.getItem("cd-region");
+        if (r !== "in" && r !== "ab") r = /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "") ? "in" : "ab";
+        document.documentElement.classList.add("rg-" + r);
+      } catch (e) { /* no time zone: both prices stay visible */ }
+    })();
   </script>
   <meta name="theme-color" content="#1f2547">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">

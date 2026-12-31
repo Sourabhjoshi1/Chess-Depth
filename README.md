@@ -47,7 +47,7 @@ This repository is the whole website: a Jekyll site built and deployed to GitHub
 
 | Page | What it covers | Source |
 | --- | --- | --- |
-| **Live Classes** | One-to-one (from ₹5,600 / US$90 a month) and group classes of 2 to 4 (₹2,999 / US$60), ten levels in four groups, how to pay | `pages/courses.html` |
+| **Live Classes** | One-to-one (from ₹5,600 / US$99 a month) and group classes of 2 to 4 (₹2,999 / US$59), ten levels in four groups, how to pay | `pages/courses.html` |
 | **Curriculum** | Beginner, Intermediate, Advanced and Elite, three stages each, every topic and quiz | `pages/curriculum.html`, `_data/curriculum.yml` |
 | **Free demo class** | Booking form with a time picker in the visitor's own time zone (only slots a coach in India can take), linked from the header, footer, courses and every tool page | `pages/demo.html`, `_includes/demo-form.html` |
 | **Classes for kids** | A parents' guide: ages, the free demo class, FAQ | `pages/kids.html` |
@@ -166,7 +166,7 @@ Everything in `_tools/` runs locally and is excluded from the published site.
 
 Day-to-day editing (prices, coaches, products, jobs, Lab settings) is in **[EDITING.md](EDITING.md)**. The main rules:
 
-- **Prices:** class fees are set by hand: one-to-one from ₹5,600 / US$90 (depending on the coach), group ₹2,999 / US$60.
+- **Prices:** class fees are set by hand: one-to-one from ₹5,600 / US$99 (depending on the coach), group ₹2,999 / US$59.
 - **Shop products:** one file per product in `_products/`. Text containing a colon must be in double quotes; the deploy stops with a clear message if a product file is broken.
 - **Tailwind:** `assets/css/tailwind.min.css` is committed. After adding new Tailwind classes, rebuild it:
   ```

@@ -1,6 +1,6 @@
 # Rebuilds pages 4 (levels, progress, certificates) and 6 (fees and class rules) of base.pdf
 # in the kit's design, keeping pages 1-3 and 5 and the header and footer of every page.
-# Usage: python3 build_pages.py   (reads base.pdf, writes base.pdf)
+# Usage: python3 build_pages.py   (reads base.pdf, writes base-india.pdf and base-abroad.pdf)
 import io, os, copy
 from pypdf import PdfReader, PdfWriter
 from reportlab.pdfgen import canvas
@@ -94,16 +94,23 @@ def page4():
           callout('<b>For parents:</b> after every class you get an AI-generated summary of what was covered and what to practise, and after each quiz we tell you what your child did well and what we will work on next. You are welcome to message the coach on WhatsApp at any time.')]
     return s
 
+REGION = 'india'   # set by __main__: 'india' or 'abroad'
+
 def page6():
+    india = REGION == 'india'
+    one = 'From \u20b95,600 (depends on the coach)' if india else 'From US$99 (depends on the coach)'
+    grp = '\u20b92,999' if india else 'US$59'
     s = [Paragraph('T H E &nbsp; P R A C T I C A L &nbsp; P A R T', kick), Paragraph('Fees, payment and class rules', title)]
     rows = [[Paragraph(h, head) for h in ('Format', 'Fee per month', 'Includes')],
-            [Paragraph('One-to-One Personalised Training', cellb), Paragraph('From \u20b95,600 or $90 (depends on the coach)', cell), Paragraph('8 to 10 live classes, a summary after every class, worksheets, quizzes, Chess Lab', cell)],
-            [Paragraph('Group Classes (2 to 4 students)', cellb), Paragraph('\u20b92,999 or $60', cell), Paragraph('8 to 10 live classes, a summary after every class, worksheets, quizzes, Chess Lab', cell)]]
+            [Paragraph('One-to-One Personalised Training', cellb), Paragraph(one, cell), Paragraph('8 to 10 live classes, a summary after every class, worksheets, quizzes, Chess Lab', cell)],
+            [Paragraph('Group Classes (2 to 4 students)', cellb), Paragraph(grp, cell), Paragraph('8 to 10 live classes, a summary after every class, worksheets, quizzes, Chess Lab', cell)]]
     s.append(table(rows, [175, 150, WID - 325]))
+    s.append(Spacer(1, 4))
+    s.append(Paragraph('These are the fees for students living in India.' if india else 'These are the fees for every student living outside India, including Indian families abroad.', small))
     s += [Paragraph('How to pay', h2),
           B('Fees are paid monthly, in advance. There is no registration fee.'),
-          B('<b>Students in India:</b> UPI or bank transfer. We send the details on WhatsApp.'),
-          B('<b>Students outside India:</b> pay in your own currency with Wise: ' + link('wise.com/pay/business/sourabhjoshi1')),
+          B('Pay by UPI or bank transfer. We send the details on WhatsApp.') if india else
+          B('Pay with Wise in your own currency, by card or bank transfer: ' + link('wise.com/pay/business/sourabhjoshi1')),
           B('After paying, please send the receipt on WhatsApp so we can confirm your classes.'),
           Paragraph('Attendance and missed classes', h2),
           Paragraph('One-to-one classes', h3),
@@ -133,12 +140,13 @@ def body_page(flow, page_no):
     c.showPage(); c.save(); return PdfReader(io.BytesIO(buf.getvalue())).pages[0]
 
 if __name__ == '__main__':
+    # base.pdf is the design source. Writes base-india.pdf (rupee fees, UPI) and base-abroad.pdf (US$ fees, Wise).
     import strip_body
-    src = PdfReader(os.path.join(HERE, 'base.pdf'))
-    w = PdfWriter(clone_from=src)
-    for idx, flow in ((3, page4()), (5, page6())):
-        pg = strip_body.strip(w.pages[idx], w)          # header and footer only
-        pg.merge_page(body_page(flow, idx + 1))
-    w.add_metadata({'/Title': 'ChessDepth Academy: Student Joining Kit', '/Author': 'ChessDepth Academy'})
-    with open(os.path.join(HERE, 'base.pdf'), 'wb') as fh: w.write(fh)
-    print('base.pdf rebuilt')
+    for REGION in ('india', 'abroad'):
+        w = PdfWriter(clone_from=PdfReader(os.path.join(HERE, 'base.pdf')))
+        for idx, flow in ((3, page4()), (5, page6())):
+            pg = strip_body.strip(w.pages[idx], w)          # header and footer only
+            pg.merge_page(body_page(flow, idx + 1))
+        w.add_metadata({'/Title': 'ChessDepth Academy: Student Joining Kit', '/Author': 'ChessDepth Academy'})
+        with open(os.path.join(HERE, 'base-%s.pdf' % REGION), 'wb') as fh: w.write(fh)
+        print('base-%s.pdf built' % REGION)

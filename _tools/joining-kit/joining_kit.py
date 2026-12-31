@@ -1,6 +1,6 @@
 # ChessDepth Academy: personalised Student Joining Kit (6-page A4 PDF).
 # Usage: python3 joining_kit.py student.json   (see example.json)
-# base.pdf is the full kit with the cover's "Your details" values left blank;
+# base-india.pdf / base-abroad.pdf are the full kit (built by build_pages.py) with the cover's "Your details" values left blank;
 # this script writes the student's details onto the cover in the same font, size and colour.
 import sys, json, io, os
 from pypdf import PdfReader, PdfWriter
@@ -27,7 +27,9 @@ for y, k in ROWS:
     c.setFont('PB', size); c.drawString(X, y, t)
 c.save()
 
-w = PdfWriter(clone_from=PdfReader(os.path.join(HERE, 'base.pdf')))
+region = S.get('region', 'india')   # 'india' = lives in India (rupee fees, UPI); 'abroad' = lives outside India (US$ fees, Wise)
+if region not in ('india', 'abroad'): raise SystemExit('region must be "india" or "abroad"')
+w = PdfWriter(clone_from=PdfReader(os.path.join(HERE, 'base-%s.pdf' % region)))
 w.pages[0].merge_page(PdfReader(io.BytesIO(buf.getvalue())).pages[0])
 w.add_metadata({'/Title': 'ChessDepth Academy: Student Joining Kit', '/Author': 'ChessDepth Academy'})
 out = S.get('out') or 'ChessDepth-Joining-Kit-%s-%s.pdf' % (S['student'].replace(' ', '-'), S['no'])

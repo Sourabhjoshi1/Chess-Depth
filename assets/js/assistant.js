@@ -146,7 +146,7 @@
   function recommend() {
     var one = A.format === "one", inr = A.place === "in";
     var fmt = one ? "One-to-one personalised training" : "Group classes (2 to 4 students)";
-    var fee = one ? (inr ? "from ₹5,600 a month" : "from US$90 a month") : (inr ? "₹2,999 a month" : "US$60 a month");
+    var fee = one ? (inr ? "from ₹5,600 a month" : "from US$99 a month") : (inr ? "₹2,999 a month" : "US$59 a month");
     var levelTxt = A.level === "Beginner or Intermediate" ? "Beginner or Intermediate (the coach confirms in the demo)" : A.level;
     track("assistant_recommend", { format: A.format, level: A.level, region: A.place });
     say("Here's my suggestion:", 400).then(function () {
@@ -171,7 +171,11 @@
     { k: /refund|cancel|\bstop|\bpause|\bmiss(ed|ing)?\b|reschedul|\bleave\b/, a: "The refund and cancellation terms, including missed and rescheduled classes, are on our Refunds page.",
       l: [{ label: "Refunds and cancellations", href: "/refunds/", icon: "fas fa-file-lines" }] },
     { k: /\bfees?\b|pric(e|ing)|\bcosts?\b|charge|how much (is|are|do|does|will|for)|\brates?\b|₹|\$|\binr\b|\busd\b|dollar|rupee|afford|expensive|discount/, a: function () {
-        return "<b>One-to-one:</b> from ₹5,600 or US$90 a month, depending on the coach.<br><b>Group (2 to 4 students):</b> ₹2,999 or US$60 a month.<br>Both include 8 to 10 live classes of 60 to 70 minutes. The first demo class is free."; },
+        var inIndia = document.documentElement.classList.contains("rg-in"), abroad = document.documentElement.classList.contains("rg-ab");
+        var fees = inIndia ? "<b>One-to-one:</b> from ₹5,600 a month, depending on the coach.<br><b>Group (2 to 4 students):</b> ₹2,999 a month.<br>These are the fees for students living in India. Outside India they are from US$99 and US$59 a month.<br>"
+          : abroad ? "<b>One-to-one:</b> from US$99 a month, depending on the coach.<br><b>Group (2 to 4 students):</b> US$59 a month.<br>These are the fees for students living outside India, whatever their nationality. In India they are from ₹5,600 and ₹2,999 a month.<br>"
+          : "<b>One-to-one:</b> from ₹5,600 (India) or US$99 (outside India) a month, depending on the coach.<br><b>Group (2 to 4 students):</b> ₹2,999 (India) or US$59 (outside India) a month.<br>The fee depends on where the student lives.<br>";
+        return fees + "Both include 8 to 10 live classes of 60 to 70 minutes. The first demo class is free."; },
       l: [{ label: "Fees and plans", href: "/courses/#fees", icon: "fas fa-tag" }] },
     { k: /demo|trial|free class|\btry\b/, a: "The first class is a free 30-minute demo. The coach checks the level and suggests the right course. There's no obligation to join.",
       l: [{ label: "Book the free demo", href: "/demo/", icon: "fas fa-calendar-check", main: true, event: "book_demo_click" }] },
@@ -179,7 +183,7 @@
       l: [{ label: "Try DepthVision", href: "/ai/", icon: "fas fa-camera" }] },
     { k: /\blab\b|puzzle|tactic|practi[cs]e|\btools?\b|blindfold|quiz|worksheet|homework|tournament/, a: "Students get an AI-generated summary after every class, worksheets, a quiz every eight sessions, club tournaments and free access to the Chess Lab and our other training tools.",
       l: [{ label: "Open the Chess Lab", href: "/lab/", icon: "fas fa-flask" }] },
-    { k: /abroad|\busa?\b.*(class|live|from|based)|\busa\b|america|\buk\b|england|london|europe|dubai|\buae\b|saudi|qatar|singapore|canada|australia|overseas|outside india|\bnri\b/, a: "Yes, we teach students around the world. Fees are in US dollars (one-to-one from $90, group $60 a month) and class times are set to your time zone." },
+    { k: /abroad|\busa?\b.*(class|live|from|based)|\busa\b|america|\buk\b|england|london|europe|dubai|\buae\b|saudi|qatar|singapore|canada|australia|overseas|outside india|\bnri\b/, a: "Yes, we teach students around the world. Fees are in US dollars (one-to-one from $99, group $59 a month) and class times are set to your time zone." },
     { k: /\bpay|\bupi\b|\bcards?\b|\bwise\b|\bbank\b|transfer|invoice|\bgst\b|\btax/, a: "Fees are paid monthly, in advance. In India you pay by UPI or bank transfer, and we send the details on WhatsApp when you enrol. Outside India you can pay in your own currency with Wise.",
       l: [{ label: "How to pay", href: "/courses/#pay", icon: "fas fa-credit-card" }] },
     { k: /job|career|hiring|work with you|join as/, a: "We're always glad to hear from good coaches. See the Careers page for open roles.", l: [{ label: "Careers", href: "/careers/", icon: "fas fa-briefcase" }] },
