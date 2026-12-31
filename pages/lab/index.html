@@ -23,6 +23,8 @@ seo_title: "Chess Lab: Free Online Chess Training | ChessDepth"
 
 <section class="cd-wrap lab-section lab-today hidden" id="lab-today" aria-label="Your training today"></section>
 
+<section class="cd-wrap lab-section lab-free-plan hidden" id="lab-free-plan" aria-labelledby="lfp-h"></section>
+
 <section class="cd-wrap lab-section" id="lab-tools">
   <h2 class="lab-h2">What do you want to do?</h2>
   <p class="lab-sub" id="lab-free-note"></p>
@@ -33,7 +35,7 @@ seo_title: "Chess Lab: Free Online Chess Training | ChessDepth"
         <li><a href="/lab/courses/"><span><b>Lessons</b><small>Short lessons with a board. Start here if you are new.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="/lab/openings/"><span><b>Openings</b><small>Learn how to start a game, move by move.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="/lab/endgames/"><span><b>Endgames</b><small>Learn to win when few pieces are left.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
-        <li><a href="/lab/positional/"><span><b>Strategy</b><small>What to do when there is nothing to capture.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/positional/"><span><b>Strategy</b> <em class="lab-free-tag">Find the plan: free</em><small>What to do when there is nothing to capture.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="/lab/coordinates/"><span><b>Learn the squares</b><small>Find e4 or g7 in a second.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="/lab/study/"><span><b>Studies</b><small>Save your own games and notes.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="/lab/resources/"><span><b>Free guides</b><small>PDFs, books and training plans.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
@@ -46,6 +48,8 @@ seo_title: "Chess Lab: Free Online Chess Training | ChessDepth"
         <li><a href="/lab/originals/"><span><b>ChessDepth Originals</b><small>482 puzzles made by us. Easy ones first.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="/lab/streak/"><span><b>Depth Dive</b><small>How many can you solve in a row?</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
         <li><a href="/lab/rush/"><span><b>Depth Sprint</b><small>How many can you solve in 3 minutes?</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/safety/"><span><b>Blunder check</b> <em class="lab-free-tag">free</em><small>Is your move safe? Find your opponent's best reply.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="/lab/clock/"><span><b>Time scramble</b> <em class="lab-free-tag">free</em><small>10 quick puzzles before your flag falls.</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>
       </ul>
     </section>
     <section class="lab-group lab-tab-blind">
@@ -116,7 +120,7 @@ seo_title: "Chess Lab: Free Online Chess Training | ChessDepth"
 
 <section class="cd-wrap lab-section lab-faq">
   <h2 class="lab-h2">Questions</h2>
-  <details><summary>How much does the Chess Lab cost?</summary><p>It is free for every ChessDepth Academy student, and free for everyone until 31 December 2026. From 1 January 2027 the membership is <b>US$5 a month</b> or <b>US$50 a year</b> (two months free). You can stop at any time.</p></details>
+  <details><summary>How much does the Chess Lab cost?</summary><p>It is free for every ChessDepth Academy student, and free for everyone until 31 January 2027. From 1 February 2027 the membership is <b>US$5 a month</b> or <b>US$50 a year</b> (two months free). You can stop at any time.</p></details>
   <details><summary>Is the Chess Lab included in ChessDepth classes?</summary><p>Yes. The Chess Lab is <b>free forever for every student enrolled at ChessDepth Academy</b>. Sign in, enter your enrollment number once, and everything unlocks. Don't know your number? WhatsApp us. Players who don't take classes with us can join with a Chess Lab membership.</p></details>
   <details><summary>Do I need to install anything?</summary><p>No. Everything works in your web browser on a computer, tablet or phone.</p></details>
   <details><summary>Where do the puzzles come from?</summary><p>From the free <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess puzzle database</a> (rated by millions of solves), carefully filtered for quality, plus ChessDepth Originals, the puzzles we make ourselves. The newest ones come from computer games we generated.</p></details>
@@ -125,5 +129,5 @@ seo_title: "Chess Lab: Free Online Chess Training | ChessDepth"
 <script type="module" src="/assets/js/lab/lab-home.js?v={{ site.time | date: "%s" }}"></script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"ChessDepth Chess Lab","url":"{{ '/lab/' | absolute_url }}","description":{{ page.description | jsonify }},"applicationCategory":"EducationalApplication","applicationSubCategory":"Chess training","operatingSystem":"Any (runs in a web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Daily training plan","Tactics trainer with puzzle rating","Play against the computer at eight levels with game review","Opening courses","Endgame trainer","Positional chess course","Coordinates trainer","Tournament preparation","Progress reports"],"publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en"}
+{"@context":"https://schema.org","@type":"WebApplication","name":"ChessDepth Chess Lab","url":"{{ '/lab/' | absolute_url }}","description":{{ page.description | jsonify }},"applicationCategory":"EducationalApplication","applicationSubCategory":"Chess training","operatingSystem":"Any (runs in a web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Daily training plan","Tactics trainer with puzzle rating","Play against the computer at eight levels with game review","Opening courses","Endgame trainer","Positional chess course","Find the plan positional trainer","Blunder check trainer","Time scramble time-trouble trainer","Coordinates trainer","Tournament preparation","Progress reports"],"publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":"en"}
 </script>

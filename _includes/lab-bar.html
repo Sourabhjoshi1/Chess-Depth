@@ -3,7 +3,7 @@
 {%- if lab_u == '/lab/learn/' -%}{%- assign lab_u = '/lab/courses/' -%}{%- endif -%}
 {%- assign lab_g = '' -%}
 {%- if lab_u == '/lab/courses/' or lab_u == '/lab/openings/' or lab_u == '/lab/endgames/' or lab_u == '/lab/positional/' or lab_u == '/lab/coordinates/' or lab_u == '/lab/study/' or lab_u == '/lab/resources/' -%}{%- assign lab_g = 'learn' -%}{%- endif -%}
-{%- if lab_u == '/lab/tactics/' or lab_u == '/lab/originals/' or lab_u == '/lab/streak/' or lab_u == '/lab/rush/' -%}{%- assign lab_g = 'puzzle' -%}{%- endif -%}
+{%- if lab_u == '/lab/tactics/' or lab_u == '/lab/originals/' or lab_u == '/lab/streak/' or lab_u == '/lab/rush/' or lab_u == '/lab/safety/' or lab_u == '/lab/clock/' -%}{%- assign lab_g = 'puzzle' -%}{%- endif -%}
 {%- if lab_u == '/lab/play/' or lab_u == '/lab/board/' -%}{%- assign lab_g = 'drill' -%}{%- endif -%}
 {%- if lab_u == '/lab/progress/' -%}{%- assign lab_g = 'you' -%}{%- endif -%}
 <div class="lab-bar">
@@ -32,6 +32,8 @@
         <a href="/lab/originals/"{% if lab_u == '/lab/originals/' %} aria-current="page"{% endif %}>ChessDepth Originals</a>
         <a href="/lab/streak/"{% if lab_u == '/lab/streak/' %} aria-current="page"{% endif %}>Depth Dive</a>
         <a href="/lab/rush/"{% if lab_u == '/lab/rush/' %} aria-current="page"{% endif %}>Depth Sprint</a>
+        <a href="/lab/safety/"{% if lab_u == '/lab/safety/' %} aria-current="page"{% endif %}>Blunder check</a>
+        <a href="/lab/clock/"{% if lab_u == '/lab/clock/' %} aria-current="page"{% endif %}>Time scramble</a>
       </div>{% endif %}
       {% if lab_g == 'drill' %}<div class="lab-subnav lab-tab-drill">
         <a href="/lab/play/"{% if lab_u == '/lab/play/' %} aria-current="page"{% endif %}>Play the computer</a>

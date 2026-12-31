@@ -34,7 +34,7 @@ lab:
   price_year: "50"     # US$ per year (12 x 5 = 60, so 2 months free)
   payment_link: ""        # monthly checkout link (e.g. a Gumroad or Razorpay subscription). Empty = join on WhatsApp.
   payment_link_year: ""   # yearly checkout link. Empty = join on WhatsApp.
-  free_until: "2026-12-31"   # Launch offer: everything free for signed-in users until the end of this day. Empty = no offer.
+  free_until: "2027-01-31"   # Launch offer: everything free for signed-in users until the end of this day. Empty = no offer.
   # Google accounts that can open /lab/admin/, stored as SHA-256 of the lowercase email so no address is shown on the site.
   # New one: printf '%s' name@example.com | sha256sum   (the real check is in firebase/firestore.rules)
   admin_hashes:

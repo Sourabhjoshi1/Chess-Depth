@@ -1,0 +1,50 @@
+---
+title: "Time Scramble: Chess Time-Trouble Trainer | ChessDepth Chess Lab"
+seo_title: "Time Trouble Trainer: Fast, Safe Moves | ChessDepth"
+description: "Free chess trainer for time trouble: solve 10 quick puzzles with 60 seconds on the clock and 5 seconds added for every solve. Practise fast, safe decisions for blitz and rapid."
+permalink: /lab/clock/
+page_css: lab
+ads: false
+crumb: Time scramble
+head_scripts:
+  - src: "https://cdn.jsdelivr.net/npm/chessboard-element@1.2.0/bundled/chessboard-element.bundled.js"
+    type: module
+---
+{% include lab-bar.html %}
+<section class="cd-wrap lab-page fr-page">
+  <div id="lab-gate" class="hidden"></div>
+  <div id="lab-app" class="tt-layout">
+    <div class="tt-board-col">
+      <div class="tc-clock" id="tc-clock" aria-live="off"><i class="fas fa-stopwatch" aria-hidden="true"></i><span id="tc-time">1:00</span></div>
+      <chess-board id="tc-board" class="lab-board" draggable-pieces></chess-board>
+    </div>
+    <aside class="tt-side">
+      <div class="fr-head">
+        <p class="lab-hero-kicker">Chess Lab · free</p>
+        <h1 class="lab-h1">Time scramble</h1>
+        <p class="fr-lede">The end of a blitz or rapid game, when your clock is nearly empty. Solve <b>10 puzzles</b> before your flag falls. You start with <b>60 seconds</b> and get <b>5 seconds</b> back for every puzzle you solve. A wrong move costs 10 seconds.</p>
+      </div>
+      <div class="op-modes fr-levels" role="group" aria-label="Level" id="tc-levels"></div>
+      <div class="tt-status" id="tc-status-box" aria-live="polite"><p id="tc-status" class="tt-status-main">Ready?</p><p id="tc-sub" class="tt-status-sub">Choose your level and press Start.</p></div>
+      <div class="tt-actions">
+        <button type="button" id="tc-start" class="lab-btn"><i class="fas fa-play"></i>Start</button>
+        <button type="button" id="tc-stop" class="lab-btn-o hidden"><i class="fas fa-stop"></i>Stop</button>
+      </div>
+      <div class="ps-scores fr-scores">
+        <div><p class="pd-label">Solved</p><p class="ps-score" id="tc-solved">0/10</p></div>
+        <div><p class="pd-label">Best time left</p><p class="ps-score" id="tc-best">–</p></div>
+      </div>
+      <div id="tc-recap" class="fr-recap"></div>
+      <p class="fr-note">The puzzles are a little easier than your level on purpose: in time trouble the skill is to see simple things quickly and not make a careless move. Want more puzzles against the clock? Try <a href="/lab/rush/">Depth Sprint</a>.</p>
+    </aside>
+  </div>
+  <section class="fr-how">
+    <h2 class="po-h2"><i class="fas fa-hourglass-half"></i> How to play when your clock is low</h2>
+    <ol class="po-check">
+      <li><b>Look for checks and captures first</b><span>They are the fastest moves to calculate and the most likely to decide the game.</span></li>
+      <li><b>Keep your pieces protected</b><span>With little time, a safe move is better than a brilliant one you can't check.</span></li>
+      <li><b>Use the increment</b><span>Play simple moves quickly to build time back up, and save your thinking for the one move that matters.</span></li>
+    </ol>
+  </section>
+</section>
+<script type="module" src="/assets/js/lab/clock.js?v={{ site.time | date: "%s" }}"></script>

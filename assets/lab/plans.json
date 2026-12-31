@@ -1,0 +1,967 @@
+{
+"note": "Quiet-move positions reached from ChessDepth opening lines; every option checked with a strong engine (depth 19, 7 lines).",
+"positions": [
+{
+"id": "fp01",
+"fen": "rn2kb1r/pp3ppp/2p1p3/5q2/2BP3P/2B2P2/PPP1QP2/3RK2R b Kkq - 2 14",
+"theme": "Develop and castle",
+"options": [
+{
+"uci": "f8e7",
+"san": "Be7",
+"best": true,
+"why": "Black's king is still on e8 and White is ready to open the centre with d4-d5. ...Be7 develops the last kingside piece so the king can get away. In the opening, finish development before anything else."
+},
+{
+"uci": "b8d7",
+"san": "Nd7",
+"best": false,
+"why": "After 15.d5 cxd5 16.Rxd5 the d-file opens straight at Black's king."
+},
+{
+"uci": "e8d8",
+"san": "Kd8",
+"best": false,
+"why": "The king walks onto the d-file and can never castle. After 15.Qe4 Black has to trade queens into a worse ending."
+}
+],
+"line": [
+"f8e7",
+"h4h5",
+"h8g8"
+],
+"evals": [
+-60,
+-147,
+-171
+]
+},
+{
+"id": "fp02",
+"fen": "r2r2k1/pp2qppp/2n2n2/2Pp4/Nb4b1/3BPN2/PPQ2PPP/R1B2RK1 w - - 5 12",
+"theme": "Best square for a piece",
+"options": [
+{
+"uci": "f3d4",
+"san": "Nd4",
+"best": true,
+"why": "Nd4 puts the knight in the centre on a square no black pawn can attack, and it hits c6. It also steps out of the way of ...Bxf3, which would have doubled White's kingside pawns."
+},
+{
+"uci": "d3e2",
+"san": "Be2",
+"best": false,
+"why": "Black answers 12...Ne4: now Black's knight takes the strong central square and attacks c5."
+},
+{
+"uci": "f3h4",
+"san": "Nh4",
+"best": false,
+"why": "On the edge the knight does little and is loose: after 12...Ne4 13.f3 Black has 13...Qxh4."
+}
+],
+"line": [
+"f3d4",
+"b4a5",
+"a2a3",
+"a5c7",
+"f2f4"
+],
+"evals": [
+130,
+21,
+-9
+]
+},
+{
+"id": "fp03",
+"fen": "r2qk2r/ppp1bppp/8/5b2/1n1PR3/5N2/PPP2PPP/RNBQ2K1 w kq - 1 11",
+"theme": "Protect your weak points",
+"options": [
+{
+"uci": "e4e2",
+"san": "Re2",
+"best": true,
+"why": "Your rook is attacked, so it must move. Choose the square where it still does a job: on e2 it guards the c2 pawn, which the knight on b4 and the bishop on f5 are both aiming at."
+},
+{
+"uci": "e4e5",
+"san": "Re5",
+"best": false,
+"why": "It leaves c2 unprotected: 11...Bxc2 wins a pawn and attacks the queen."
+},
+{
+"uci": "e4f4",
+"san": "Rf4",
+"best": false,
+"why": "It also leaves c2 unprotected: 11...Bxc2 wins a pawn."
+}
+],
+"line": [
+"e4e2",
+"e8g8",
+"a2a3",
+"b4c6",
+"b1c3"
+],
+"evals": [
+106,
+-28,
+-84
+]
+},
+{
+"id": "fp04",
+"fen": "r2q1rk1/pp2ppbp/2n3p1/8/3PP3/4BP2/P3BP1P/R2Q1RK1 w - - 1 15",
+"theme": "Gain space with tempo",
+"options": [
+{
+"uci": "d4d5",
+"san": "d5",
+"best": true,
+"why": "d5 gains space and attacks the knight on c6, so Black has no time to hit back. It also solves a problem: the d4 pawn was attacked by the knight and the g7 bishop."
+},
+{
+"uci": "e4e5",
+"san": "e5",
+"best": false,
+"why": "It blocks the g7 bishop but gives up d5. After 15...Qd7 and ...Rad8, Black presses against the d4 pawn."
+},
+{
+"uci": "a1b1",
+"san": "Rb1",
+"best": false,
+"why": "It allows 15...Nxd4, and Black's knight lands in the centre."
+}
+],
+"line": [
+"d4d5",
+"c6b4"
+],
+"evals": [
+102,
+0,
+-69
+]
+},
+{
+"id": "fp05",
+"fen": "r3kb1r/pp3pp1/q1p1Pnbp/2n5/3N4/P1N5/BPPB1PPP/R2QK2R b KQkq - 0 13",
+"theme": "King safety",
+"options": [
+{
+"uci": "e8c8",
+"san": "O-O-O",
+"best": true,
+"why": "White's pawn on e6 and pieces are pointing at the e-file and f7, and Black's king is still on e8. Castling long gets the king out of the way and brings the rook to d8, where it attacks the d4 knight. After that, the e6 pawn is a target."
+},
+{
+"uci": "a8d8",
+"san": "Rd8",
+"best": false,
+"why": "The king stays in the middle: 14.exf7+ Bxf7 15.Qe2+ and the checks start."
+},
+{
+"uci": "h6h5",
+"san": "h5",
+"best": false,
+"why": "Too slow. After 14.Qf3 White adds another attacker while Black's king is still in the centre."
+}
+],
+"line": [
+"e8c8",
+"d2e3",
+"c5e6",
+"a2e6",
+"f7e6"
+],
+"evals": [
+43,
+-86,
+-161
+]
+},
+{
+"id": "fp06",
+"fen": "1r3rk1/1p1n1ppp/1q2pn2/p7/P1BpP3/5N1P/1PQ2PP1/R3R1K1 w - - 0 18",
+"theme": "Prophylaxis",
+"options": [
+{
+"uci": "e4e5",
+"san": "e5",
+"best": true,
+"why": "First ask what your opponent wants. Black wants ...e5, which would protect the passed pawn on d4. e4-e5 stops that, gains space and attacks the f6 knight."
+},
+{
+"uci": "a1c1",
+"san": "Rac1",
+"best": false,
+"why": "It lets Black play 18...e5, and the d4 pawn becomes a protected passed pawn."
+},
+{
+"uci": "a1d1",
+"san": "Rad1",
+"best": false,
+"why": "It also allows 18...e5, and Black's centre becomes rock solid."
+}
+],
+"line": [
+"e4e5",
+"f6d5",
+"f3g5",
+"g7g6"
+],
+"evals": [
+70,
+-60,
+-66
+]
+},
+{
+"id": "fp07",
+"fen": "r1b1r1k1/2p1bp1p/2p1q1p1/3pP3/2n2PP1/PN5P/1B2Q1B1/R4RK1 w - - 0 20",
+"theme": "Attack the king",
+"options": [
+{
+"uci": "f4f5",
+"san": "f5",
+"best": true,
+"why": "f5 attacks the queen and starts the kingside attack. After ...gxf5 gxf5 the g-file opens towards Black's king, and White's pieces are ready to join in."
+},
+{
+"uci": "b2d4",
+"san": "Bd4",
+"best": false,
+"why": "Black gets in first with 20...f5, and the kingside closes. After 21.gxf5 Qxf5 Black's queen is active."
+},
+{
+"uci": "b2c3",
+"san": "Bc3",
+"best": false,
+"why": "It leaves the a3 pawn unprotected: 20...Rxa3."
+}
+],
+"line": [
+"f4f5",
+"g6f5",
+"g4f5"
+],
+"evals": [
+60,
+-57,
+-114
+]
+},
+{
+"id": "fp08",
+"fen": "2r2rk1/p3bppp/bq2pn2/2np4/2P5/1PB3P1/3NPPBP/RN1Q1RK1 w - - 0 15",
+"theme": "Space on the queenside",
+"options": [
+{
+"uci": "b3b4",
+"san": "b4",
+"best": true,
+"why": "b4 kicks the knight away from c5, and next c4-c5 gains more space with an attack on the queen. White's queenside pawns roll forward and Black's pieces are pushed back."
+},
+{
+"uci": "e2e3",
+"san": "e3",
+"best": false,
+"why": "It allows 15...dxc4 16.Nxc4 Qxb3, and the b3 pawn is lost."
+},
+{
+"uci": "d1c2",
+"san": "Qc2",
+"best": false,
+"why": "It also allows 15...dxc4 16.Nxc4 Qxb3, and Black wins a pawn."
+}
+],
+"line": [
+"b3b4",
+"c5d7",
+"c4c5",
+"b6b7"
+],
+"evals": [
+153,
+10,
+3
+]
+},
+{
+"id": "fp09",
+"fen": "r2qk2r/pb2bppp/npp1p3/8/2PPp3/1PB2NP1/P4PBP/R2Q1RK1 w kq - 0 13",
+"theme": "Best square for a piece",
+"options": [
+{
+"uci": "f3e5",
+"san": "Ne5",
+"best": true,
+"why": "The knight is attacked by the e4 pawn and must move. On e5 it stands in the centre and eyes c6, d7 and f7. Always ask which square gives the piece the most to do."
+},
+{
+"uci": "f3e1",
+"san": "Ne1",
+"best": false,
+"why": "The knight goes back to the first rank, where it does nothing."
+},
+{
+"uci": "f3d2",
+"san": "Nd2",
+"best": false,
+"why": "After 13...f5 Black's e4 pawn is well protected and the d2 knight has no good squares."
+}
+],
+"line": [
+"f3e5",
+"c6c5"
+],
+"evals": [
+68,
+-40,
+-62
+]
+},
+{
+"id": "fp10",
+"fen": "2kr3r/p2p2pp/b1p1n3/2b1B3/2P2P2/6P1/PP1NB2P/R3K2R b KQ - 4 17",
+"theme": "Fix your weakness",
+"options": [
+{
+"uci": "d7d6",
+"san": "d6",
+"best": true,
+"why": "The pawn on d7 is weak: it sits on the open d-file, and if White castles long the rook joins the attack on it. ...d6 moves it to safety with tempo, because it attacks the bishop on e5."
+},
+{
+"uci": "h8e8",
+"san": "Rhe8",
+"best": false,
+"why": "Too slow: after 18.O-O-O the d7 pawn comes under fire."
+},
+{
+"uci": "c5d4",
+"san": "Bd4",
+"best": false,
+"why": "It gives away a good bishop. After 18.O-O-O Bxe5 19.fxe5 the d7 pawn is still weak and White's rook is on the d-file."
+}
+],
+"line": [
+"d7d6",
+"e5c3",
+"e6d4"
+],
+"evals": [
+-49,
+-150,
+-158
+]
+},
+{
+"id": "fp11",
+"fen": "r1bq2k1/pp3ppp/8/bBP1pP2/6P1/PQ2P3/1P4P1/R1B3K1 b - - 0 20",
+"theme": "Prophylaxis",
+"options": [
+{
+"uci": "e5e4",
+"san": "e4",
+"best": true,
+"why": "...e4 stops White from playing e3-e4, which would build a strong centre and free the bishop on c1. Now that bishop stays shut in behind the e3 pawn."
+},
+{
+"uci": "c8d7",
+"san": "Bd7",
+"best": false,
+"why": "After 21.Bc4 White's bishop gets a great diagonal, and the b7 pawn soon falls."
+},
+{
+"uci": "a5e1",
+"san": "Be1",
+"best": false,
+"why": "White plays 21.e4 at once, and gets the big centre and free bishops Black wanted to stop."
+}
+],
+"line": [
+"e5e4",
+"b3c2",
+"a5c7",
+"c1d2",
+"d8e7"
+],
+"evals": [
+0,
+-118,
+-165
+]
+},
+{
+"id": "fp12",
+"fen": "r1b1k2r/pp3ppp/2p5/n2q4/Q2P4/5N2/PP1N1PPP/R4RK1 b kq - 1 13",
+"theme": "King safety",
+"options": [
+{
+"uci": "e8g8",
+"san": "O-O",
+"best": true,
+"why": "Your king is on the open e-file, and White's rook is ready to come to e1 with check. Castle now. The bishop and rook can be developed after the king is safe."
+},
+{
+"uci": "c8e6",
+"san": "Be6",
+"best": false,
+"why": "After 14.Rae1 the bishop is pinned against the king on the e-file."
+},
+{
+"uci": "b7b6",
+"san": "b6",
+"best": false,
+"why": "After 14.Rae1+ Black must block with 14...Be6, and the king is still stuck in the centre."
+}
+],
+"line": [
+"e8g8",
+"f1e1",
+"b7b6",
+"e1e5",
+"d5d7"
+],
+"evals": [
+-54,
+-180,
+-213
+]
+},
+{
+"id": "fp13",
+"fen": "rn2kb1r/2q2pp1/pp1p4/3Ppb1p/2N5/4BP2/PPPQ2PP/R3KB1R b KQkq - 1 13",
+"theme": "Protect your weak points",
+"options": [
+{
+"uci": "b8d7",
+"san": "Nd7",
+"best": true,
+"why": "The pawn on b6 is attacked twice, by the knight on c4 and the bishop on e3, and defended only once. ...Nd7 develops a piece and gives it a second defender."
+},
+{
+"uci": "b6b5",
+"san": "b5",
+"best": false,
+"why": "It gives the knight a great square: 14.Nb6 attacks the rook and the knight sits deep in Black's camp."
+},
+{
+"uci": "f8e7",
+"san": "Be7",
+"best": false,
+"why": "It doesn't help b6: 14.Nxb6 wins a pawn."
+}
+],
+"line": [
+"b8d7",
+"f1e2",
+"f8e7",
+"e1g1",
+"e8g8"
+],
+"evals": [
+-54,
+-156,
+-194
+]
+},
+{
+"id": "fp14",
+"fen": "2r2rk1/1pqnbppp/pn1pb3/4p3/4P1PP/1NN1BP2/PPPQ4/2KR1B1R b - - 8 15",
+"theme": "Pawn break",
+"options": [
+{
+"uci": "d6d5",
+"san": "d5",
+"best": true,
+"why": "In this kind of position Black's freeing move is ...d5. It gets rid of the weak pawn on d6, opens the centre, and gives Black's pieces room while White's pawns are far up the kingside."
+},
+{
+"uci": "f8d8",
+"san": "Rfd8",
+"best": false,
+"why": "Too slow. Black's chance is in the centre, and every waiting move gives White time to attack on the kingside."
+},
+{
+"uci": "f8e8",
+"san": "Rfe8",
+"best": false,
+"why": "Also too slow. After 16.Kb1 White's king is safe and the attack can start."
+}
+],
+"line": [
+"d6d5",
+"e4d5",
+"b6d5",
+"c3d5",
+"e6d5"
+],
+"evals": [
+93,
+-45,
+-55
+]
+},
+{
+"id": "fp15",
+"fen": "r1bq1rk1/2p1bpp1/pp3n1p/3pP3/8/2N1P1B1/PP3PPP/2RQKB1R b K - 0 12",
+"theme": "Best square for a piece",
+"options": [
+{
+"uci": "f6e4",
+"san": "Ne4",
+"best": true,
+"why": "The knight is attacked by the e5 pawn. On e4 it sits in the centre, supported by the d5 pawn, and attacks c3. Going backwards would also leave the d5 pawn short of defenders."
+},
+{
+"uci": "f6d7",
+"san": "Nd7",
+"best": false,
+"why": "It blocks the queen's defence of d5: 13.Qxd5 wins a pawn."
+},
+{
+"uci": "f6h7",
+"san": "Nh7",
+"best": false,
+"why": "The knight goes to the edge and stops guarding d5: 13.Qxd5 wins a pawn."
+}
+],
+"line": [
+"f6e4",
+"f1d3",
+"e7b4"
+],
+"evals": [
+-17,
+-162,
+-181
+]
+},
+{
+"id": "fp16",
+"fen": "r1bqr1k1/1pb2ppn/2p4p/p2pp3/P3P1Nn/2PP2PP/BP2QP1N/R1B1R1K1 b - - 0 18",
+"theme": "Best square for a piece",
+"options": [
+{
+"uci": "h4g6",
+"san": "Ng6",
+"best": true,
+"why": "The knight on h4 is attacked by the g3 pawn. ...Ng6 brings it back to a solid square, where it guards e5 and can come to f4 later."
+},
+{
+"uci": "f7f5",
+"san": "f5",
+"best": false,
+"why": "It opens the position for White: after 19.exf5 Nxf5 20.Nf3 White's pieces attack the e5 pawn."
+},
+{
+"uci": "h6h5",
+"san": "h5",
+"best": false,
+"why": "It loses a pawn: 19.Ne3 Ng6 20.Qxh5."
+}
+],
+"line": [
+"h4g6",
+"e2f3",
+"c8e6"
+],
+"evals": [
+67,
+-29,
+-81
+]
+},
+{
+"id": "fp17",
+"fen": "r1b1k2r/ppp1qppp/2n2n2/3P4/2BP4/5N2/PP1N1PPP/R2Q1K1R b kq - 2 10",
+"theme": "Best square for a piece",
+"options": [
+{
+"uci": "c6b4",
+"san": "Nb4",
+"best": true,
+"why": "The knight is attacked by the d5 pawn. On b4 it stays active: it attacks d5 and eyes c2 and d3. White's king has already lost the right to castle, so Black wants to keep the pieces working."
+},
+{
+"uci": "c6d8",
+"san": "Nd8",
+"best": false,
+"why": "The knight goes backwards and blocks Black's own pieces."
+},
+{
+"uci": "c6b8",
+"san": "Nb8",
+"best": false,
+"why": "The knight goes back home. After 11.Qa4+ Black loses even more time."
+}
+],
+"line": [
+"c6b4",
+"d1a4",
+"c8d7"
+],
+"evals": [
+-50,
+-132,
+-224
+]
+},
+{
+"id": "fp18",
+"fen": "3rk2r/ppq1bpp1/2p1p2p/4P2P/P5Q1/2P3N1/1P3PP1/R3R1K1 b k - 4 20",
+"theme": "King safety",
+"options": [
+{
+"uci": "e8g8",
+"san": "O-O",
+"best": true,
+"why": "The g7 pawn is attacked by the queen on g4. Castling defends it with the king and gets the king away from the centre at the same time."
+},
+{
+"uci": "h8g8",
+"san": "Rg8",
+"best": false,
+"why": "It defends g7 but leaves the king in the middle and the rook passive."
+},
+{
+"uci": "e8f8",
+"san": "Kf8",
+"best": false,
+"why": "It gives up castling and leaves the rook on h8 out of play."
+}
+],
+"line": [
+"e8g8",
+"e1e2",
+"g8h8"
+],
+"evals": [
+26,
+-80,
+-97
+]
+},
+{
+"id": "fp19",
+"fen": "r1b2rk1/pp2b1p1/2p2n2/6Nq/3P4/2PQP3/P4PPP/1BR2RK1 w - - 3 17",
+"theme": "Protect your pieces",
+"options": [
+{
+"uci": "f2f4",
+"san": "f4",
+"best": true,
+"why": "The knight on g5 is attacked by the queen and has no defender. f4 protects it with a pawn and keeps it on its strong square near Black's king."
+},
+{
+"uci": "g5f3",
+"san": "Nf3",
+"best": false,
+"why": "The knight goes back and gives up its best square. Black has an easy game."
+},
+{
+"uci": "h2h4",
+"san": "h4",
+"best": false,
+"why": "The pawn that defends the knight is unprotected itself: 17...Qxh4."
+}
+],
+"line": [
+"f2f4",
+"c8g4",
+"g5f3"
+],
+"evals": [
+17,
+-113,
+-180
+]
+},
+{
+"id": "fp20",
+"fen": "r4rk1/pb2bpp1/1p2pn1p/8/1pBPq3/4PNB1/P4PPP/2RQ1RK1 w - - 0 16",
+"theme": "Prophylaxis",
+"options": [
+{
+"uci": "c4d3",
+"san": "Bd3",
+"best": true,
+"why": "Black is ready to play ...Rfc8, lining up on the c-file against your bishop on c4 and the rook behind it. Bd3 moves the bishop off that file with tempo, because it attacks the queen."
+},
+{
+"uci": "f1e1",
+"san": "Re1",
+"best": false,
+"why": "It allows 16...Rfc8, and the bishop on c4 is pinned to the rook on c1."
+},
+{
+"uci": "d1e2",
+"san": "Qe2",
+"best": false,
+"why": "It also allows 16...Rfc8, and the c4 bishop is in trouble."
+}
+],
+"line": [
+"c4d3",
+"e4d5"
+],
+"evals": [
+-24,
+-173,
+-179
+]
+},
+{
+"id": "fp21",
+"fen": "r2q1rk1/1pp2ppp/1nn1b3/8/p2P4/1N3N2/PP2BPPP/2RQR1K1 w - - 0 15",
+"theme": "Best square for a piece",
+"options": [
+{
+"uci": "b3c5",
+"san": "Nc5",
+"best": true,
+"why": "The knight is attacked by the a4 pawn. On c5 it attacks b7 and e6 and keeps Black busy. When a piece must move, send it forward if you can."
+},
+{
+"uci": "d4d5",
+"san": "d5",
+"best": false,
+"why": "It attacks two pieces but loses a pawn: 15...Bxd5."
+},
+{
+"uci": "b3a1",
+"san": "Na1",
+"best": false,
+"why": "The knight goes into the corner, where it does nothing, and 15...Bxa2 wins a pawn anyway."
+}
+],
+"line": [
+"b3c5",
+"e6a2",
+"c5b7"
+],
+"evals": [
+11,
+-111,
+-116
+]
+},
+{
+"id": "fp22",
+"fen": "r2q1rk1/1pp3pp/1nn2b2/4p3/p3PPb1/P1NPBN2/1P3PBP/1R1QR1K1 w - - 3 15",
+"theme": "Pawn structure",
+"options": [
+{
+"uci": "f4f5",
+"san": "f5",
+"best": true,
+"why": "Black's e5 pawn attacks f4, and ...exf4 would open the position for Black's pieces. f5 keeps the pawns locked, gains space on the kingside where White will attack, and cuts the g4 bishop off from its own camp."
+},
+{
+"uci": "e3c5",
+"san": "Bc5",
+"best": false,
+"why": "It wastes time: after 15...Be7 16.Be3 exf4 the bishop is back where it was and Black has opened the position."
+},
+{
+"uci": "c3e2",
+"san": "Ne2",
+"best": false,
+"why": "It allows 15...exf4, and Black's pieces get the e5 square."
+}
+],
+"line": [
+"f4f5",
+"c6d4",
+"h2h3",
+"g4f3",
+"g2f3"
+],
+"evals": [
+50,
+-64,
+-67
+]
+},
+{
+"id": "fp23",
+"fen": "r2qk2r/ppp1bppp/2n5/3p4/2PPn3/3B1Q2/PP3PPP/RNB1R1K1 b kq - 0 10",
+"theme": "Protect your pieces",
+"options": [
+{
+"uci": "e4f6",
+"san": "Nf6",
+"best": true,
+"why": "The knight on e4 is defended only by the d5 pawn, and c4xd5 would take that defender away. ...Nf6 brings the knight back to safety and protects d5 again."
+},
+{
+"uci": "f7f5",
+"san": "f5",
+"best": false,
+"why": "After 11.cxd5 Qxd5 12.Nc3 White develops with an attack on the queen, and Black's position is loose."
+},
+{
+"uci": "e4d6",
+"san": "Nd6",
+"best": false,
+"why": "It blocks the queen's defence of d5: 11.Qxd5 wins a pawn."
+}
+],
+"line": [
+"e4f6",
+"c1g5",
+"e8g8",
+"b1c3"
+],
+"evals": [
+-29,
+-187,
+-203
+]
+},
+{
+"id": "fp24",
+"fen": "2rq1rk1/p2nbppp/b1p1p3/1p6/2PPQ3/1PB2NP1/P4PBP/3RK2R w K - 0 15",
+"theme": "Pawn structure",
+"options": [
+{
+"uci": "c4c5",
+"san": "c5",
+"best": true,
+"why": "Black wants ...bxc4, which would break up White's pawns and open a diagonal for the bishop on a6. c4-c5 keeps the pawns together, gains space and leaves that bishop with nothing to do."
+},
+{
+"uci": "e4e2",
+"san": "Qe2",
+"best": false,
+"why": "It allows 15...bxc4, and Black gets active play on the queenside."
+},
+{
+"uci": "e1g1",
+"san": "O-O",
+"best": false,
+"why": "It also allows 15...bxc4, and White's pawns on the queenside are split."
+}
+],
+"line": [
+"c4c5",
+"d7f6",
+"e4c2"
+],
+"evals": [
+105,
+0,
+0
+]
+},
+{
+"id": "fp25",
+"fen": "r2q1rk1/ppp1b1pp/2n5/3b1p2/3Pn3/3B1N2/PP3PPP/RNBQR1K1 w - - 0 12",
+"theme": "Develop with a purpose",
+"options": [
+{
+"uci": "b1c3",
+"san": "Nc3",
+"best": true,
+"why": "Nc3 develops the last minor piece and attacks both the bishop on d5 and the knight on e4. A developing move that also attacks is usually the best kind."
+},
+{
+"uci": "c1f4",
+"san": "Bf4",
+"best": false,
+"why": "It develops, but leaves Black's strong centre pieces alone. After 12...Bb4 Black is more active."
+},
+{
+"uci": "a2a3",
+"san": "a3",
+"best": false,
+"why": "A slow pawn move. After 12...Bf6 the d4 pawn comes under pressure."
+}
+],
+"line": [
+"b1c3",
+"e7b4",
+"d1c2"
+],
+"evals": [
+71,
+-7,
+-12
+]
+},
+{
+"id": "fp26",
+"fen": "r2qr1k1/1ppn2p1/p1nb3p/P2pp3/3P4/2P2N1P/1PQN1PP1/R1B1R1K1 w - - 0 16",
+"theme": "Attack weaknesses",
+"options": [
+{
+"uci": "c2b3",
+"san": "Qb3",
+"best": true,
+"why": "Qb3 attacks the d5 and b7 pawns at the same time. Black must look after them and has no time for ...e4."
+},
+{
+"uci": "d2f1",
+"san": "Nf1",
+"best": false,
+"why": "It allows 16...e4, and the f3 knight is pushed back."
+},
+{
+"uci": "c2f5",
+"san": "Qf5",
+"best": false,
+"why": "Black simply answers 16...Re7 and 17...Qe8, and the queen has achieved nothing."
+}
+],
+"line": [
+"c2b3",
+"d7f6",
+"d4e5",
+"d6e5"
+],
+"evals": [
+92,
+-54,
+-64
+]
+},
+{
+"id": "fp27",
+"fen": "r2qk2r/ppp2ppp/2n1b3/8/2QP4/5N2/PP1N1PPP/R3R1K1 b kq - 0 13",
+"theme": "King safety",
+"options": [
+{
+"uci": "e8g8",
+"san": "O-O",
+"best": true,
+"why": "The bishop on e6 is pinned against the king by the rook on e1, so d4-d5 would win a piece. Castling gets the king off the e-file and breaks the pin."
+},
+{
+"uci": "c6e7",
+"san": "Ne7",
+"best": false,
+"why": "It doesn't solve the pin. After 14.Qb5+ the b7 pawn falls."
+},
+{
+"uci": "e8f8",
+"san": "Kf8",
+"best": false,
+"why": "It breaks the pin but gives up castling. After 14.Qb5 the b7 pawn is attacked and the h8 rook is stuck."
+}
+],
+"line": [
+"e8g8",
+"c4c3",
+"f8e8"
+],
+"evals": [
+34,
+-80,
+-95
+]
+}
+]
+}

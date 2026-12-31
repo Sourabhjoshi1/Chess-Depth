@@ -7,6 +7,9 @@ permalink: /lab/positional/
 page_css: lab
 ads: false
 crumb: Positional play
+head_scripts:
+  - src: "https://cdn.jsdelivr.net/npm/chessboard-element@1.2.0/bundled/chessboard-element.bundled.js"
+    type: module
 ---
 {% include lab-bar.html %}
 <section class="cd-wrap lab-page ps-page">
@@ -18,6 +21,23 @@ crumb: Positional play
     </div>
     <div class="cr-summary" id="po-summary" aria-live="polite"></div>
   </div>
+
+  <section class="fp-wrap" id="find-the-plan" aria-labelledby="fp-h">
+    <h2 class="po-h2" id="fp-h"><i class="fas fa-chess-board"></i> Find the plan <span class="fp-free">free</span></h2>
+    <p class="po-sub">No tactic, no capture: just a position and three quiet moves. Pick the one a strong player would choose, then read why.</p>
+    <div class="tt-layout fp-layout">
+      <div class="tt-board-col"><chess-board id="fp-board" class="lab-board"></chess-board></div>
+      <div class="tt-side">
+        <div class="tt-status" id="fp-status-box" aria-live="polite"><p id="fp-status" class="tt-status-main">Loading positions…</p><p id="fp-sub" class="tt-status-sub"></p></div>
+        <div class="fp-opts" id="fp-opts" role="group" aria-label="Choose a move"></div>
+        <div class="fp-why hidden" id="fp-why"></div>
+        <div class="tt-actions">
+          <button type="button" id="fp-next" class="lab-btn hidden">Next position <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <p class="fr-note" id="fp-score"></p>
+      </div>
+    </div>
+  </section>
 
   <h2 class="po-h2"><i class="fas fa-route"></i> Your learning path</h2>
   <p class="po-sub">Nine short courses in three stages. Each lesson has a position on the board and a question or a move for you to find.</p>
@@ -49,3 +69,4 @@ crumb: Positional play
   </ul>
 </section>
 <script type="module" src="/assets/js/lab/positional.js?v={{ site.time | date: "%s" }}"></script>
+<script type="module" src="/assets/js/lab/plan.js?v={{ site.time | date: "%s" }}"></script>

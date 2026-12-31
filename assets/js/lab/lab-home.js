@@ -1,5 +1,6 @@
 // ChessDepth Chess Lab - public showcase page: show the right call to action for each visitor.
 import { startLabPage, esc } from "./shell.js";
+import { freeDone } from "./free.js";
 import { CFG, levelFor, promoActive, promoLabel, dayKey, firstName, planToday, checkPlan, setPlayerName, saveProgress } from "./lab-core.js";
 import { BADGES, checkBadges } from "./badges.js";
 
@@ -97,9 +98,30 @@ function wireName(st) {
   });
 }
 
+// Everyone who is not a member gets a free 10-minute plan made of the tools that are open to all.
+function freePlan(st, prog) {
+  const box = document.getElementById("lab-free-plan"); if (!box) return;
+  const member = !!(st.user && st.access && prog);
+  box.classList.toggle("hidden", member); if (member) return;
+  const d = freeDone();
+  let daily = false; try { const s = JSON.parse(localStorage.getItem("cd-daily") || "null"); daily = !!(s && s.lastSolved === new Date(Date.now() + 19800000).toISOString().slice(0, 10)); } catch (e) { /* private window */ }
+  const tasks = [
+    { done: daily, title: "Puzzle of the day", sub: "One puzzle, the same for everyone", href: "/#daily", icon: "fa-calendar-day", mins: 1 },
+    { done: !!d.blunder, title: "Blunder check", sub: "10 positions: is the move safe?", href: "/lab/safety/", icon: "fa-shield-alt", mins: 4 },
+    { done: !!d.plan, title: "Find the plan", sub: "5 quiet positions, 3 moves to choose from", href: "/lab/positional/#find-the-plan", icon: "fa-chess-board", mins: 3 },
+    { done: !!d.clock, title: "Time scramble", sub: "Beat the clock: 10 quick puzzles", href: "/lab/clock/", icon: "fa-stopwatch", mins: 2 },
+  ];
+  const n = tasks.filter((t) => t.done).length, next = tasks.find((t) => !t.done);
+  box.innerHTML = `<div class="lfp-head"><div><h2 class="lab-h2" id="lfp-h">Today's 10 minutes</h2><p class="lab-sub">Four short exercises, free for everyone. No sign-in needed.</p></div>
+    <span class="lfp-count">${n === 4 ? '<i class="fas fa-check-circle"></i> All done today. See you tomorrow!' : `${n} of 4 done`}</span></div>
+    <ol class="lfp-list">${tasks.map((t, i) => `<li class="${t.done ? "is-done" : ""}"><a href="${t.href}"><span class="lfp-ic"><i class="fas ${t.done ? "fa-check" : t.icon}" aria-hidden="true"></i></span><span class="lfp-body"><b>${i + 1}. ${t.title}</b><small>${t.sub} · about ${t.mins} min</small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></a></li>`).join("")}</ol>
+    ${next ? `<a class="lab-btn lfp-go" href="${next.href}">${n ? `Next: ${next.title}` : "Start today's 10 minutes"}<i class="fas fa-arrow-right"></i></a>` : ""}
+    <p class="lfp-note">Done on this device only. <b>Sign in</b> to keep a streak, earn points and see your progress.</p>`;
+}
+
 startLabPage({
   publicPage(st, prog) {
-    today(st, prog);
+    today(st, prog); freePlan(st, prog);
     const cta = document.getElementById("lab-hero-cta"), price = document.getElementById("lab-price-line");
     const unlocked = st.user && st.access;
     // Members come here to train: the welcome banner and the joining steps are for visitors.

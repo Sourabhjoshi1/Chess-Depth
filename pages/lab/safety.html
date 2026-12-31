@@ -1,0 +1,53 @@
+---
+title: "Blunder Check: Stop Hanging Pieces | ChessDepth Chess Lab"
+seo_title: "Blunder Check Trainer: Is Your Move Safe? | ChessDepth"
+description: "Free chess trainer for the most common mistake: moves that lose material. See the move you want to play, find your opponent's best reply, then choose a safe move instead."
+permalink: /lab/safety/
+page_css: lab
+ads: false
+crumb: Blunder check
+head_scripts:
+  - src: "https://cdn.jsdelivr.net/npm/chessboard-element@1.2.0/bundled/chessboard-element.bundled.js"
+    type: module
+---
+{% include lab-bar.html %}
+<section class="cd-wrap lab-page fr-page">
+  <div id="lab-gate" class="hidden"></div>
+  <div id="lab-app" class="tt-layout">
+    <div class="tt-board-col">
+      <chess-board id="bc-board" class="lab-board" draggable-pieces></chess-board>
+    </div>
+    <aside class="tt-side">
+      <div class="fr-head">
+        <p class="lab-hero-kicker">Chess Lab · free</p>
+        <h1 class="lab-h1">Blunder check</h1>
+        <p class="fr-lede">Most games below 1600 are lost by one move that leaves something hanging. Before every move, ask: <b>what is my opponent's best reply?</b></p>
+      </div>
+      <div class="op-modes fr-levels" role="group" aria-label="Level" id="bc-levels"></div>
+      <div class="tt-status" id="bc-status-box" aria-live="polite"><p id="bc-status" class="tt-status-main">Loading positions…</p><p id="bc-sub" class="tt-status-sub"></p></div>
+      <ol class="fr-steps" id="bc-steps">
+        <li id="bc-s1"><b>Find their reply.</b> The move you want to play is shown on the board. Play your opponent's best answer.</li>
+        <li id="bc-s2"><b>Choose a safe move.</b> Go back and find a move that keeps everything protected.</li>
+      </ol>
+      <div class="tt-actions">
+        <button type="button" id="bc-show" class="lab-btn-o"><i class="far fa-eye"></i>Show me</button>
+        <button type="button" id="bc-next" class="lab-btn hidden">Next position <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="ps-scores fr-scores">
+        <div><p class="pd-label">This round</p><p class="ps-score" id="bc-round">0/0</p></div>
+        <div><p class="pd-label">Replies found, all time</p><p class="ps-score" id="bc-total">0</p></div>
+      </div>
+      <p class="fr-note" id="bc-note">Ten positions a round. You get a point for spotting the reply and another for a safe move. Signed-in members also earn Chess Lab points.</p>
+    </aside>
+  </div>
+  <section class="fr-how">
+    <h2 class="po-h2"><i class="fas fa-shield-alt"></i> The 10-second blunder check</h2>
+    <ol class="po-check">
+      <li><b>Checks, captures and threats</b><span>After your move, what checks, captures and threats does your opponent have? Look at every one, not just the first.</span></li>
+      <li><b>What did my move leave behind?</b><span>A piece that moves stops guarding something. Which squares and pieces did it protect before?</span></li>
+      <li><b>Is everything protected?</b><span>Count attackers and defenders on each of your pieces. A piece with no defender is a target.</span></li>
+    </ol>
+    <p class="fr-src">Positions from the <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess puzzle database</a> (CC0): in each one a real player made the move shown, and lost material.</p>
+  </section>
+</section>
+<script type="module" src="/assets/js/lab/safety.js?v={{ site.time | date: "%s" }}"></script>
