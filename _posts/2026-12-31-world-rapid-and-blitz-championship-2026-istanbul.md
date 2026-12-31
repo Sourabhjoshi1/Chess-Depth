@@ -33,12 +33,28 @@ Here is how it happened, how the Indian players did, and six positions from the 
 
 Each Open champion won €70,000 (about US$75,000) and each Women's champion €40,000 (about US$43,000).
 
+<figure class="cd-board" style="max-width:820px">
+  <picture>
+    <source srcset="/assets/images/blog/wrb26-closing-ceremony.webp" type="image/webp">
+    <img src="/assets/images/blog/wrb26-closing-ceremony.jpg" alt="Magnus Carlsen and Pranav V hold their champion's plates, with Hans Niemann and Yu Yangyi beside them, as confetti falls at the closing ceremony." width="1200" height="799" loading="lazy">
+  </picture>
+  <figcaption>Confetti at the closing ceremony in Istanbul. From left: Magnus Carlsen, Pranav V, Hans Niemann and Yu Yangyi. Photo: FIDE / Michal Walusza.</figcaption>
+</figure>
+
 ## How the events work
 
 - **Rapid (26 to 28 December):** 15 minutes each plus 10 seconds a move. The Open had 13 rounds and the Women's event 11. The highest score wins.
 - **Blitz (29 and 30 December):** 3 minutes each plus 2 seconds a move. First a Swiss of 19 rounds (15 for the women). Then the top four play knockout matches for the title.
 
 ## World Rapid: Pranav comes from behind
+
+<figure class="cd-board" style="max-width:820px">
+  <picture>
+    <source srcset="/assets/images/blog/wrb26-pranav-rapid-champion.webp" type="image/webp">
+    <img src="/assets/images/blog/wrb26-pranav-rapid-champion.jpg" alt="Pranav V holds the World Rapid Champion plate, with his gold medal around his neck." width="1200" height="798" loading="lazy">
+  </picture>
+  <figcaption>Pranav V, the 2026 World Rapid Champion. Photo: FIDE / Michal Walusza.</figcaption>
+</figure>
 
 After seven rounds Pranav had 4½ points. He had won only two games and drawn five.
 
@@ -79,6 +95,22 @@ Our founder, **Sourabh Joshi**, has played against the new champion. In December
 
 **Final: Carlsen beat Gürel 2½–½.** Gürel lost the first game on time when the position was equal, lost the second, and the third was a draw. It is Carlsen's tenth World Blitz title. Reports put his total at 22 world titles across all forms of chess.
 
+<figure class="cd-board" style="max-width:820px">
+  <picture>
+    <source srcset="/assets/images/blog/wrb26-blitz-podium.webp" type="image/webp">
+    <img src="/assets/images/blog/wrb26-blitz-podium.jpg" alt="The World Blitz podium in Istanbul: Ediz Gürel, Magnus Carlsen holding the champion's plate, Hans Niemann and Yu Yangyi, with an official on the left." width="799" height="533" loading="lazy">
+  </picture>
+  <figcaption>The World Blitz podium. From left, after the official: Ediz Gürel (silver), Magnus Carlsen (gold), Hans Niemann and Yu Yangyi (bronze). Photo: FIDE / Michal Walusza.</figcaption>
+</figure>
+
+<figure class="cd-board" style="max-width:820px">
+  <picture>
+    <source srcset="/assets/images/blog/wrb26-carlsen-autographs.webp" type="image/webp">
+    <img src="/assets/images/blog/wrb26-carlsen-autographs.jpg" alt="Magnus Carlsen signs autographs for a crowd of fans holding chessboards and notebooks." width="799" height="533" loading="lazy">
+  </picture>
+  <figcaption>Fans crowd around Magnus Carlsen for autographs. Photo: FIDE / Michal Walusza.</figcaption>
+</figure>
+
 ### Zhu Jiner's gold and Bodhana's run
 
 **Zhu Jiner** won the women's Swiss with 12/15, beat Tan Zhongyi 2½–1½ in the semifinal and won the final 3–1. She had finished third in this event twice before.
@@ -90,6 +122,14 @@ The other finalist was the story of the week. **Bodhana Sivanandan** plays for E
 - **Koneru Humpy**, a two-time World Rapid Champion
 
 She then won her semifinal against Lu Miaoyi 2½–½. News reports say she is the youngest medallist in the history of the event.
+
+<figure class="cd-board" style="max-width:820px">
+  <picture>
+    <source srcset="/assets/images/blog/wrb26-bodhana-england-flag.webp" type="image/webp">
+    <img src="/assets/images/blog/wrb26-bodhana-england-flag.jpg" alt="Bodhana Sivanandan smiles, holding a bouquet in one hand and the flag of England in the other." width="799" height="533" loading="lazy">
+  </picture>
+  <figcaption>Bodhana Sivanandan with the flag of England after winning silver. Photo: FIDE / Michal Walusza.</figcaption>
+</figure>
 
 ## How the Indian players did
 
