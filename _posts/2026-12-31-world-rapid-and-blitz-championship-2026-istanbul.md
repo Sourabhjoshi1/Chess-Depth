@@ -58,8 +58,8 @@ Our founder, **Sourabh Joshi**, has played against the new champion. In December
 
 <figure class="cd-board" style="max-width:520px">
   <picture>
-    <source srcset="/assets/images/blog/wrb26-pranav-sourabh-gcl-simul.webp" type="image/webp">
-    <img src="/assets/images/blog/wrb26-pranav-sourabh-gcl-simul.jpg" alt="Pranav V, standing, shakes hands with Sourabh Joshi, seated behind the black pieces, at a simultaneous exhibition." width="1200" height="1600" loading="lazy">
+    <source srcset="/assets/images/blog/wrb26-pranav-sourabh-gcl-mumbai.webp" type="image/webp">
+    <img src="/assets/images/blog/wrb26-pranav-sourabh-gcl-mumbai.jpg" alt="Pranav V, standing, shakes hands with Sourabh Joshi, seated behind the black pieces, at a simultaneous exhibition." width="1200" height="1600" loading="lazy">
   </picture>
   <figcaption>Pranav V and Sourabh Joshi at the simultaneous exhibition, Global Chess League, Mumbai, December 2025. Photo courtesy of Sourabh Joshi.</figcaption>
 </figure>
