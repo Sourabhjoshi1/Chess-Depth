@@ -50,6 +50,20 @@ He is the first Indian to win the Open rapid title since **Viswanathan Anand** i
 
 Another name to remember is **Khagan Ahmad** of Azerbaijan. He is 15 years old and was seeded 160th. He was among the leaders after nine rounds, finished ninth with 9/13, and lost only one game.
 
+### A year earlier, in Mumbai
+
+Our founder, **Sourabh Joshi**, has played against the new champion. In December 2025, Pranav was in Mumbai for the Global Chess League. He was a reserve player there and the reigning World Junior Champion, and he gave a simultaneous exhibition, playing many opponents at the same time. Sourabh had one of the boards.
+
+"I was fortunate to have played against him," says Sourabh.
+
+<figure class="cd-board" style="max-width:640px">
+  <picture>
+    <source srcset="/assets/images/blog/wrb26-pranav-sourabh-gcl-simul.webp" type="image/webp">
+    <img src="/assets/images/blog/wrb26-pranav-sourabh-gcl-simul.jpg" alt="Pranav V, standing, shakes hands with Sourabh Joshi, seated behind the black pieces, at a simultaneous exhibition." width="1200" height="1117" loading="lazy">
+  </picture>
+  <figcaption>Pranav V and Sourabh Joshi at the simultaneous exhibition, Global Chess League, Mumbai, December 2025. Photo courtesy of Sourabh Joshi.</figcaption>
+</figure>
+
 ### Lei Tingjie wins when she must
 
 **Lei Tingjie** lost her first game of the event. She then scored 9 out of 10. In the last round she had to beat **Kateryna Lagno**, who was leading. Lagno gave up a piece for an attack in a King's Indian, Lei took the extra material, and the game went on for 86 moves until Lagno's time ran out. It is Lei's first individual world title.
@@ -145,4 +159,4 @@ If you want to try the blitz time control yourself, our [New Year Arena](https:/
 
 Congratulations to all four champions, and to everyone who played through the last week of the year.
 
-*Games: official broadcast of the FIDE World Rapid and Blitz Championships 2026. Sources: [Chess.com, rapid](https://www.chess.com/news/view/pranav-lei-tingjie-win-2026-fide-world-rapid-chess-championships), [Chess.com, blitz](https://www.chess.com/news/view/carlsen-zhu-win-2026-fide-world-blitz-chess-championships), [ChessBase India, rapid](https://chessbase.in/news/fide-world-rapid-championship-2026-day-3-report), [ChessBase India, blitz](https://chessbase.in/news/fide-world-blitz-championship-2026-day-2-report), [ChessBase](https://en.chessbase.com/post/world-rapid-blitz-2026-open-3), [English Chess Federation](https://www.englishchess.org.uk/bodhana-sivanandan-world-blitz-silver/), [IANS](https://ianslive.in/zhu-jiner-wins-world-blitz-championship-11-year-old-bodhana-sivanandan-makes-history-by-claiming-silver--20261230232807).*
+*Games: official broadcast of the FIDE World Rapid and Blitz Championships 2026. Sources: [Chess.com, rapid](https://www.chess.com/news/view/pranav-lei-tingjie-win-2026-fide-world-rapid-chess-championships), [Chess.com, blitz](https://www.chess.com/news/view/carlsen-zhu-win-2026-fide-world-blitz-chess-championships), [ChessBase India, rapid](https://chessbase.in/news/fide-world-rapid-championship-2026-day-3-report), [ChessBase India, blitz](https://chessbase.in/news/fide-world-blitz-championship-2026-day-2-report), [ChessBase](https://en.chessbase.com/post/world-rapid-blitz-2026-open-3), [English Chess Federation](https://www.englishchess.org.uk/bodhana-sivanandan-world-blitz-silver/), [Hindustan Times, on the Global Chess League](https://www.magzter.com/hi/stories/newspaper/Hindustan-Times-Bengaluru/CRAM-SCHOOL-THE-BENEFIT-FACTOR-IN-A-CHESS-LEAGUE), [IANS](https://ianslive.in/zhu-jiner-wins-world-blitz-championship-11-year-old-bodhana-sivanandan-makes-history-by-claiming-silver--20261230232807).*
